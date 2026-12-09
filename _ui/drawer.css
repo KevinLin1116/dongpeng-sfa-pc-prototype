@@ -41,8 +41,7 @@
   background:var(--c-surface,#fff);color:var(--c-text-2,#606266);font:inherit;font-size:13px;font-weight:500;
   line-height:1;white-space:nowrap;cursor:pointer;transition:background .16s,border-color .16s,color .16s;
 }
-.dsk-btn:hover:not([disabled]){background:var(--c-grad,linear-gradient(148.66deg,#F96766 0%,#E21413 100%));border-color:transparent;color:#fff}
-.dsk-btn:hover:not([disabled]) svg{color:#fff}
+.dsk-btn:hover:not(:disabled){background:var(--c-grad,linear-gradient(148.66deg,#F96766 0%,#E21413 100%));border-color:transparent;color:#fff}
 .dsk-btn:active{transform:scale(.98)}
 .dsk-btn:focus-visible{outline:2px solid var(--c-red,#E21413);outline-offset:-2px}
 .dsk-btn.primary{background:var(--c-grad,linear-gradient(148.66deg,#F96766 0%,#E21413 100%));border-color:transparent;color:#fff}

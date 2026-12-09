@@ -419,11 +419,9 @@ html body .workspace-modal .workspace-modal-panel{
 .btn-primary{background:var(--c-grad);color:#fff}
 .btn-primary:hover{opacity:.9}
 .btn-secondary{background:var(--c-surface);border-color:var(--c-red);color:var(--c-red)}
-.btn-secondary:hover:not([disabled]):not(.is-disabled){background:var(--c-grad);border-color:transparent;color:#fff}
-.btn-secondary:hover:not([disabled]):not(.is-disabled) svg{color:#fff}
+.btn-secondary:hover{background:var(--c-red-soft)}
 .btn-tertiary{background:var(--c-surface);border-color:var(--c-line-2);color:var(--c-text-2)}
-.btn-tertiary:hover:not([disabled]):not(.is-disabled){background:var(--c-grad);border-color:transparent;color:#fff}
-.btn-tertiary:hover:not([disabled]):not(.is-disabled) svg{color:#fff}
+.btn-tertiary:hover{background:var(--c-hover);border-color:var(--c-line-3);color:var(--c-text)}
 .btn-text{background:transparent;border-color:transparent;color:var(--c-text-2);padding:0 8px}
 .btn-text:hover{background:var(--c-hover);color:var(--c-text)}
 .btn-danger{background:var(--c-surface);border-color:#F3C6C5;color:var(--c-error)}
