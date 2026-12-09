@@ -205,7 +205,7 @@
       groups:[
         ['基本信息',['商圈名称','经营状态','商圈照片（门头照）','商圈业态']],
         ['经营信息',['商圈开始经营时间','商圈面积(㎡)','商圈平均租金','马可波罗','诺贝尔','蒙娜丽莎']],
-        ['地区定位',['定位','国家','省','市','区','乡镇','市场等级','是否主城区','详细地址']],
+        ['地区定位',['定位','国家','省','市','区','乡镇','详细地址','市场等级','是否主城区']],
         ['归属信息',['负责人','运营中心','零售组','线组']],
         ['关闭信息',['商圈关闭原因','商圈关闭日期','商圈关闭照片','商圈存续年限']],
         ['系统信息',['商圈编码','OA 审批状态','最后修改人','最后修改时间']]
@@ -1267,7 +1267,7 @@
       },
       '地区定位':{
         '定位':r.location,'国家':r.country,'省':r.province,'市':r.city,'区':r.district,'乡镇':r.town,
-        '市场等级':r.marketLevel,'是否主城区':r.isMainUrban,'详细地址':r.addr
+        '详细地址':r.addr,'市场等级':r.marketLevel,'是否主城区':r.isMainUrban
       },
       '归属信息':{
         '负责人':r.owner,'运营中心':r.opCenter,'零售组':r.retailGroup,'线组':r.lineGroup
@@ -1788,7 +1788,7 @@
       '<td>'+mkSel('brand',COMPETITOR_BRANDS,COMPETITOR_BRANDS.includes(brand)?brand:'其它')+'</td>'+
       '<td>'+mkSel('status',['装修中','经营中','已闭店'],status)+'</td>'+
       '<td><input type="date" data-col="openDate" value="'+esc(row.openDate||'')+'"></td>'+
-      '<td><input type="date" data-col="closeDate" value="'+esc(row.closeDate||'')+'"'+(isClosed?'':' hidden')+'><span class="ca-subtbl-hint"'+(isClosed?' hidden':'')+' title="仅当竞品状态选为「已闭店」时才需要填写撤店日期">仅已闭店时填写</span></td>'+
+      '<td><span class="ca-subtbl-closedate"'+(isClosed?'':' hidden')+'><input type="date" data-col="closeDate" value="'+esc(row.closeDate||'')+'"></span><span class="ca-subtbl-hint"'+(isClosed?' hidden':'')+' title="仅当竞品状态选为「已闭店」时才需要填写撤店日期">仅已闭店时填写</span></td>'+
       '<td>'+mkSel('pos',['A类','B类'],String(row.pos||'A类').replace(/\s+/g,''))+'</td>'+
       '<td><input type="number" data-col="floor" min="-3" step="1" placeholder="如 1 或 -1" title="填写数字楼层（不能为 0，不能小于 -3）" value="'+esc(row.floor!=null?String(row.floor).replace(/F$/i,''):'')+'"></td>'+
       '<td>'+mkSel('isCore',['是','否'],row.isCore||'是')+'</td>'+
@@ -1799,7 +1799,7 @@
   function renderCompetitorSection(rows,parentDiv){
     const list=Array.isArray(rows)?rows:[];
     return '<section class="form-section ca-subtbl-section"><div class="ca-subtbl-head-row"><h3 role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>商圈竞品明细</h3><button type="button" class="ca-subtbl-add" id="ca-comp-add">+ 添加竞品明细</button></div>'+
-      '<div class="form-grid"><div class="form-field wide"><div class="ca-subtbl-wrap"><table class="ca-subtbl" style="min-width:1040px"><thead><tr><th style="width:116px"><span class="req">*</span>竞品品牌</th><th style="width:106px"><span class="req">*</span>竞品状态</th><th style="width:146px"><span class="req">*</span>开业时间</th><th style="width:146px" title="仅当竞品状态选为「已闭店」时可填写">撤店日期（已闭店填）</th><th style="width:88px"><span class="req">*</span>竞品位置</th><th style="width:88px"><span class="req">*</span>楼层</th><th style="width:88px"><span class="req">*</span>主要竞对</th><th style="width:220px">定位（默认同商圈，可更改）</th><th style="width:94px">操作</th></tr></thead>'+
+      '<div class="form-grid"><div class="form-field wide"><div class="ca-subtbl-wrap"><table class="ca-subtbl" style="min-width:1060px"><thead><tr><th style="width:116px"><span class="req">*</span>竞品品牌</th><th style="width:106px"><span class="req">*</span>竞品状态</th><th style="width:146px"><span class="req">*</span>开业时间</th><th style="width:146px" title="仅当竞品状态选为「已闭店」时可填写">撤店日期（已闭店填）</th><th style="width:88px"><span class="req">*</span>竞品位置</th><th style="width:104px"><span class="req">*</span>楼层</th><th style="width:88px"><span class="req">*</span>主要竞对</th><th style="width:220px">定位（默认同商圈，可更改）</th><th style="width:94px">操作</th></tr></thead>'+
       '<tbody id="ca-comp-body">'+(list.length?list.map((r,i)=>renderCompetitorSubRow(r,i,parentDiv)).join(''):'')+'</tbody></table>'+
       '</div></div></div></section>';
   }
@@ -2209,6 +2209,7 @@
         if(!compBody)return;
         compBody.querySelectorAll('tr').forEach(tr=>{
           const stSel=tr.querySelector('[data-col="status"]');
+          const closeWrap=tr.querySelector('.ca-subtbl-closedate');
           const closeInp=tr.querySelector('[data-col="closeDate"]');
           const hintSpan=tr.querySelector('.ca-subtbl-hint');
           const locCellInp=tr.querySelector('[data-col="location"]');
@@ -2218,7 +2219,7 @@
           if(stSel&&closeInp){
             stSel.onchange=()=>{
               const closed=stSel.value==='已闭店';
-              closeInp.hidden=!closed;
+              if(closeWrap)closeWrap.hidden=!closed;else closeInp.hidden=!closed;
               if(hintSpan)hintSpan.hidden=closed;
               if(!closed)closeInp.value='';
             };
