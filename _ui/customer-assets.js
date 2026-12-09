@@ -215,16 +215,16 @@
       tabs:['详细信息'],
       list:[
         ['code','配置编号','104px'],
-        ['fullArea','完整区域','24%'],
-        ['marketLevel','市场等级','96px'],
-        ['isMainUrban','是否主城区','104px'],
-        ['province','省','96px'],
-        ['city','市','96px'],
-        ['district','区/县','96px'],
-        ['town','乡镇','108px'],
-        ['owner','负责人','88px'],
-        ['dept','所属部门','124px'],
-        ['recordState','记录状态','92px']
+        ['fullArea','完整区域','240px'],
+        ['marketLevel','市场等级','104px'],
+        ['isMainUrban','是否主城区','110px'],
+        ['province','省','100px'],
+        ['city','市','100px'],
+        ['district','区/县','104px'],
+        ['town','乡镇','116px'],
+        ['owner','负责人','96px'],
+        ['dept','所属部门','150px'],
+        ['recordState','记录状态','100px']
       ],
       filters:['q','marketLevel','isMainUrban','recordState'],
       groups:[

@@ -344,18 +344,25 @@
        再分剩余空间，直到没有列需要保底。这样默认视觉上每列等宽，
        只有内容放不下的列（名称、时间、操作）才略宽。
        用户拖过的列存「占总宽的比例」，换屏宽时按比例缩放。 */
-    var DEF_MIN = 84, HANDLE_MIN = 56;
-    /* 当前列宽换算基准：列多被撑开时会大于容器宽，拖拽存比例要用它 */
+    var DEF_MIN = 120, HANDLE_MIN = 60, MAX_COL_W = 800;
+    /* 当前列宽换算基准：列多被撑开时会大于容器宽，供历史比例换算 */
     var curBase = 0;
 
     function minOf(c) {
       if (typeof c.min === 'number') return c.min;
       if (typeof c.w === 'number') return c.w;
-      if (typeof c.w === 'string' && /px$/.test(c.w)) {
-        var m = parseInt(c.w, 10);
-        if (m > 0) return m;
+      if (typeof c.w === 'string') {
+        if (/px$/.test(c.w)) {
+          var m = parseInt(c.w, 10);
+          if (m > 0) return m;
+        }
+        if (/%$/.test(c.w)) {
+          var pct = parseFloat(c.w);
+          if (pct > 0) return Math.max(180, Math.round(pct * 10));
+        }
       }
-      return DEF_MIN;
+      var titleFloor = c.t ? Math.min(200, c.t.length * 14 + 44) : DEF_MIN;
+      return Math.max(DEF_MIN, titleFloor);
     }
 
     function fill(vc, avail) {
@@ -392,17 +399,23 @@
          列多到放不下时基准 = 各列保底宽度之和，表格撑开 → 出横向滚动条 */
       var base = Math.max(avail, sumMin);
       curBase = base;
-      var map = {}, touched = Object.keys(st.w || {});
+      var map = {}, touched = Object.keys(st.w || {}), hasPixel = false;
       if (!touched.length) {
         map = fill(vc, base);
       } else {
         var used = 0, rest = [];
         vc.forEach(function (c) {
           var r = st.w[c.k];
-          var px = r ? r * base : 0;
-          /* 比例算出来还不够保底宽度，说明这一列该回到均分队列 */
-          if (r && px >= minOf(c) - 1) { map[c.k] = px; used += px; }
-          else rest.push(c);
+          if (r > 1) {
+            hasPixel = true;
+            map[c.k] = Math.max(HANDLE_MIN, Math.min(MAX_COL_W, Math.round(r)));
+            used += map[c.k];
+          } else {
+            var px = r ? r * base : 0;
+            /* 比例算出来还不够保底宽度，说明这一列该回到均分队列 */
+            if (r && px >= minOf(c) - 1) { map[c.k] = px; used += px; }
+            else rest.push(c);
+          }
         });
         if (rest.length) {
           var f2 = fill(rest, Math.max(base - used, rest.length * HANDLE_MIN));
@@ -411,58 +424,49 @@
       }
       var sum = 0;
       vc.forEach(function (c) { map[c.k] = Math.round(map[c.k]); sum += map[c.k]; });
-      /* 取整误差塞给最宽的一列；按 base 对齐，别把撑开的表格又压回容器宽 */
-      var diff = Math.round(base) - sum;
-      if (diff) {
-        var wid = vc.slice().sort(function (a, b) { return map[b.k] - map[a.k]; })[0];
-        map[wid.k] = Math.max(HANDLE_MIN, map[wid.k] + diff);
+      /* 未触发自定义像素扩宽时对齐到 base；用户手动拉宽后保持真实总宽以允许横向滚动查看全部内容 */
+      if (!hasPixel) {
+        var diff = Math.round(base) - sum;
+        if (diff) {
+          var wid = vc.slice().sort(function (a, b) { return map[b.k] - map[a.k]; })[0];
+          map[wid.k] = Math.max(HANDLE_MIN, map[wid.k] + diff);
+        }
       }
-      return { map: map, sel: selW, avail: base };
+      return { map: map, sel: selW, avail: Math.max(base, sum) };
     }
 
-    /* 拖拽调列宽：左侧列加几像素、右侧列减几像素，整表宽度不变 */
-    function colPair(k) {
+    /* 拖拽调列宽：单列独立自由伸缩，整表宽度随之增减，不再挤压相邻列导致拖不动 */
+    function colTarget(k) {
       var vc = visibleCols(), i = -1, off = selMode ? 1 : 0;
       for (var n = 0; n < vc.length; n++) if (vc[n].k === k) { i = n; break; }
-      if (i < 0 || i === vc.length - 1) return null;
-      var c1 = colgroup.children[i + off], c2 = colgroup.children[i + 1 + off];
-      if (!c1 || !c2) return null;
-      var cur = vc[i], nxt = vc[i + 1];
-      return {
-        a: c1, b: c2, next: nxt.k,
-        aMin: Math.max(HANDLE_MIN, minOf(cur)),
-        bMin: Math.max(HANDLE_MIN, minOf(nxt))
-      };
+      if (i < 0) return null;
+      var col = colgroup.children[i + off];
+      if (!col) return null;
+      return { col: col, min: HANDLE_MIN };
     }
-    function commitW(k, pair) {
-      /* 表格被列撑宽时，比例基准要跟着用撑开后的总宽，不能再用容器宽，
-         否则下一次渲染会把所有列重新缩回去 */
-      var avail = Math.max(1, curBase || (Math.round(tw.clientWidth) - (selMode ? 44 : 0)));
-      var r = function (n) { return Math.round(n / avail * 1e5) / 1e5; };
-      st.w[k] = r(parseFloat(pair.a.style.width));
-      st.w[pair.next] = r(parseFloat(pair.b.style.width));
+    function commitW(k, col) {
+      st.w[k] = Math.max(HANDLE_MIN, Math.min(MAX_COL_W, Math.round(parseFloat(col.style.width) || DEF_MIN)));
       persist();
     }
     function startDrag(e, th, k) {
-      var pair = colPair(k);
-      if (!pair) return;
+      var target = colTarget(k);
+      if (!target) return;
       var x0 = e.clientX;
-      var w1 = parseFloat(pair.a.style.width) || 0;
-      var w2 = parseFloat(pair.b.style.width) || 0;
-      var sum = Math.max(w1 + w2, pair.aMin + pair.bMin);
+      var w0 = parseFloat(target.col.style.width) || DEF_MIN;
+      var tableW0 = parseFloat(table.style.width) || table.offsetWidth || 0;
       th.classList.add('rz-on');
       document.body.classList.add('lk-resizing');
       function move(ev) {
-        var a = Math.max(pair.aMin, Math.min(w1 + (ev.clientX - x0), sum - pair.bMin));
-        pair.a.style.width = a + 'px';
-        pair.b.style.width = (sum - a) + 'px';
+        var w = Math.max(target.min, Math.min(MAX_COL_W, Math.round(w0 + (ev.clientX - x0))));
+        target.col.style.width = w + 'px';
+        if (tableW0) table.style.width = Math.max(1, tableW0 + (w - w0)) + 'px';
       }
       function up() {
         document.removeEventListener('mousemove', move);
         document.removeEventListener('mouseup', up);
         document.body.classList.remove('lk-resizing');
         th.classList.remove('rz-on');
-        commitW(k, pair);
+        commitW(k, target.col);
         renderBody();
       }
       document.addEventListener('mousemove', move);
@@ -478,22 +482,22 @@
         });
         h.addEventListener('dblclick', function (e) {
           e.preventDefault(); e.stopPropagation();
-          st.w = {};          // 拖拽是「一列加、一列减」，恢复也整表回到均分
+          st.w = {};
           persist(); renderBody();
-          toast('已恢复均分列宽');
+          toast('已恢复默认列宽');
         });
         h.addEventListener('keydown', function (e) {
           if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
           e.preventDefault();
-          var pair = colPair(k);
-          if (!pair) return;
-          var w1 = parseFloat(pair.a.style.width) || 0;
-          var w2 = parseFloat(pair.b.style.width) || 0;
-          var sum = Math.max(w1 + w2, pair.aMin + pair.bMin);
-          var a = Math.max(pair.aMin, Math.min(w1 + (e.key === 'ArrowLeft' ? -16 : 16), sum - pair.bMin));
-          pair.a.style.width = a + 'px';
-          pair.b.style.width = (sum - a) + 'px';
-          commitW(k, pair);
+          var target = colTarget(k);
+          if (!target) return;
+          var w0 = parseFloat(target.col.style.width) || DEF_MIN;
+          var tableW0 = parseFloat(table.style.width) || table.offsetWidth || 0;
+          var w = Math.max(target.min, Math.min(MAX_COL_W, Math.round(w0 + (e.key === 'ArrowLeft' ? -20 : 20))));
+          target.col.style.width = w + 'px';
+          if (tableW0) table.style.width = Math.max(1, tableW0 + (w - w0)) + 'px';
+          commitW(k, target.col);
+          renderBody();
         });
       });
     }
@@ -1653,7 +1657,7 @@
       var selTh = selMode ? '<th class="lk-sel"><input type="checkbox" class="lk-cb" aria-label="选择本页全部"></th>' : '';
       thead.innerHTML = '<tr>' + selTh + vc.map(function (c, ci) {
         var rz = c.k === lastK || cfg.resize === false ? '' :
-          '<span class="lk-rz" data-k="' + esc(c.k) + '" role="separator" tabindex="0" aria-label="调整「' + esc(c.t) + '」列宽，双击恢复均分" title="拖动调整列宽，双击恢复均分"></span>';
+          '<span class="lk-rz" data-k="' + esc(c.k) + '" role="separator" tabindex="0" aria-label="调整「' + esc(c.t) + '」列宽，双击恢复默认" title="拖动调整列宽，双击恢复默认"></span>';
         var canSort = c.sortable !== false && c.pin !== 'last';
         var activeSort = canSort && st.sort.k === c.k;
         var ariaSort = activeSort ? (st.sort.dir === 'desc' ? 'descending' : 'ascending') : (canSort ? 'none' : '');
