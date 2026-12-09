@@ -670,10 +670,14 @@ select.ctl,.select{
 
 /* 详情页内嵌明细表（紧随分区标题） */
 .related-wrap{padding:2px 0 10px}
-.related-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.related-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--c-line);border-radius:var(--r-md);overflow:hidden;background:#fff}
 .related-table th{height:40px;padding:0 12px;background:var(--c-subtle);border-bottom:1px solid var(--c-line);
   color:var(--c-text-2);font-size:13px;font-weight:500;text-align:left}
-.related-table td{height:46px;padding:0 12px;border-bottom:1px solid #F2F4F7;font-size:14px;color:var(--c-text)}
+.related-table td{height:46px;padding:8px 12px;border-bottom:1px solid #F2F4F7;font-size:14px;line-height:1.45;color:var(--c-text);word-break:break-word}
+.related-table thead tr:first-child th:first-child{border-top-left-radius:var(--r-md)}
+.related-table thead tr:first-child th:last-child{border-top-right-radius:var(--r-md)}
+.related-table tbody tr:last-child td:first-child{border-bottom-left-radius:var(--r-md)}
+.related-table tbody tr:last-child td:last-child{border-bottom-right-radius:var(--r-md)}
 .related-table tbody tr:hover{background:var(--c-subtle)}
 .related-table tbody tr:last-child td{border-bottom:0}
 .related-table .ops{text-align:right;white-space:nowrap}
@@ -1298,10 +1302,12 @@ body .ws .lk-tbl th{height:44px;background:var(--c-subtle);color:var(--c-text-2)
 body .ws .lk-tbl th:last-child{border-right:0}
 body .ws .lk-tbl td{height:48px;font-size:14px;color:var(--c-text);border-bottom:1px solid #F0F2F5;border-right:1px solid #F0F2F5}
 body .ws .lk-tbl td:last-child{border-right:0}
+.related-table,.detail-result-table{border-collapse:separate;border-spacing:0;border:1px solid var(--c-line);border-radius:var(--r-md);overflow:hidden;background:#fff}
 body .ws .tbl th,.related-table th,.detail-result-table th{border-right:1px solid #EBEEF5}
 body .ws .tbl th:last-child,.related-table th:last-child,.detail-result-table th:last-child{border-right:0}
 body .ws .tbl td,.related-table td,.detail-result-table td{border-right:1px solid #F0F2F5;border-bottom:1px solid #F0F2F5}
 body .ws .tbl td:last-child,.related-table td:last-child,.detail-result-table td:last-child{border-right:0}
+.related-table tbody tr:last-child td,.detail-result-table tbody tr:last-child td{border-bottom:0}
 body .ws .lk-tw{border:1px solid var(--c-line);border-radius:var(--r-md)}
 
 /* ── 15. 新建/编辑页：步骤条 · 字段 · 吸底操作 ─────────── */

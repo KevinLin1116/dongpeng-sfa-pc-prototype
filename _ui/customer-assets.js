@@ -290,9 +290,9 @@
         updated:'2026-11-10 10:15',
         updatedBy:'林文凯',
         competitors:[
-          {seq:'JPMKL00001',brand:'马可波罗',status:'经营中',openDate:'2015-05-01',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'广东省',city:'佛山市',district:'禅城区',town:'石湾街道',location:'113.0892,23.0084',addr:'广东省佛山市禅城区江湾三路2号A座1F'},
-          {seq:'JPNBE00002',brand:'诺贝尔',status:'经营中',openDate:'2016-08-18',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'广东省',city:'佛山市',district:'禅城区',town:'石湾街道',location:'113.0895,23.0086',addr:'广东省佛山市禅城区江湾三路2号B座1F'},
-          {seq:'JPMNL00003',brand:'蒙娜丽莎',status:'装修中',openDate:'2026-10-01',closeDate:'',pos:'B类',floor:2,isCore:'是',country:'中国',province:'广东省',city:'佛山市',district:'禅城区',town:'石湾街道',location:'113.0898,23.0081',addr:'广东省佛山市禅城区江湾三路2号C座2F'}
+          {seq:'JPMKL00001',brand:'马可波罗',status:'经营中',openDate:'2015-05-01',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'广东省',city:'佛山市',district:'禅城区',town:'石湾街道',location:'广东省佛山市禅城区江湾三路2号中国陶瓷城A座1F',addr:'广东省佛山市禅城区江湾三路2号A座1F'},
+          {seq:'JPNBE00002',brand:'诺贝尔',status:'经营中',openDate:'2016-08-18',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'广东省',city:'佛山市',district:'禅城区',town:'石湾街道',location:'广东省佛山市禅城区江湾三路2号中国陶瓷城B座1F',addr:'广东省佛山市禅城区江湾三路2号B座1F'},
+          {seq:'JPMNL00003',brand:'蒙娜丽莎',status:'装修中',openDate:'2026-10-01',closeDate:'',pos:'B类',floor:2,isCore:'是',country:'中国',province:'广东省',city:'佛山市',district:'禅城区',town:'石湾街道',location:'广东省佛山市禅城区江湾三路2号中国陶瓷城C座2F',addr:'广东省佛山市禅城区江湾三路2号C座2F'}
         ],
         relatedStores:['东鹏瓷砖·佛山中国陶瓷城旗舰店']
       },
@@ -327,8 +327,8 @@
         updated:'2026-11-09 16:40',
         updatedBy:'林文凯',
         competitors:[
-          {seq:'JPMKL00001',brand:'马可波罗',status:'经营中',openDate:'2019-04-12',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'江苏省',city:'南京市',district:'秦淮区',town:'双桥门街道',location:'118.8045,31.9942',addr:'江苏省南京市秦淮区卡子门大街29号1F'},
-          {seq:'JPJNY00002',brand:'简一',status:'已闭店',openDate:'2020-11-01',closeDate:'2025-09-30',pos:'A类',floor:2,isCore:'否',country:'中国',province:'江苏省',city:'南京市',district:'秦淮区',town:'双桥门街道',location:'118.8041,31.9945',addr:'江苏省南京市秦淮区卡子门大街29号2F'}
+          {seq:'JPMKL00001',brand:'马可波罗',status:'经营中',openDate:'2019-04-12',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'江苏省',city:'南京市',district:'秦淮区',town:'双桥门街道',location:'江苏省南京市秦淮区卡子门大街29号红星美凯龙1F',addr:'江苏省南京市秦淮区卡子门大街29号1F'},
+          {seq:'JPJNY00002',brand:'简一',status:'已闭店',openDate:'2020-11-01',closeDate:'2025-09-30',pos:'A类',floor:2,isCore:'否',country:'中国',province:'江苏省',city:'南京市',district:'秦淮区',town:'双桥门街道',location:'江苏省南京市秦淮区卡子门大街29号红星美凯龙2F',addr:'江苏省南京市秦淮区卡子门大街29号2F'}
         ],
         relatedStores:['东鹏岩板·南京卡子门红星专卖店']
       },
@@ -363,7 +363,7 @@
         updated:'2026-11-08 14:22',
         updatedBy:'林文凯',
         competitors:[
-          {seq:'JPMNL00001',brand:'蒙娜丽莎',status:'经营中',openDate:'2018-06-08',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'四川省',city:'成都市',district:'高新区',town:'桂溪街道',location:'104.0668,30.6088',addr:'四川省成都市高新区盛和二路18号1F'}
+          {seq:'JPMNL00001',brand:'蒙娜丽莎',status:'经营中',openDate:'2018-06-08',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'四川省',city:'成都市',district:'高新区',town:'桂溪街道',location:'四川省成都市高新区盛和二路18号富森美家居1F',addr:'四川省成都市高新区盛和二路18号1F'}
         ],
         relatedStores:['东鹏整装选材馆·成都富森美店']
       },
@@ -1471,6 +1471,35 @@
     const escQ=q.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
     return safe.replace(new RegExp(escQ,'ig'),m=>'<mark>'+m+'</mark>');
   }
+  function formatLocationText(loc,fallback){
+    const raw=String(loc||'').trim();
+    const isCoord=/^\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*$/.test(raw);
+    if(raw&&!isCoord)return raw;
+    return String(fallback||'').trim();
+  }
+  function mapCanvasSvgHtml(){
+    return '<svg class="ca-map-svg" id="ca-map-svg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice">'+
+      '<rect width="800" height="360" fill="#EDF1F5"/>'+
+      '<path d="M-20 245 Q170 210 290 255 T560 225 T830 250 L830 370 L-20 370 Z" fill="#D4E8F8"/>'+
+      '<ellipse cx="320" cy="152" rx="115" ry="52" fill="#D4E8F8"/>'+
+      '<ellipse cx="215" cy="116" rx="68" ry="34" fill="#DCEFE0"/>'+
+      '<ellipse cx="520" cy="108" rx="74" ry="30" fill="#DCEFE0"/>'+
+      '<g stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round">'+
+        '<path d="M0 95 L800 88"/><path d="M0 198 L800 186"/><path d="M165 0 L195 360"/><path d="M365 0 L390 360"/><path d="M585 0 L560 360"/>'+
+      '</g>'+
+      '<g stroke="#F8D87B" stroke-width="7" fill="none">'+
+        '<path d="M0 282 L800 268"/>'+
+      '</g>'+
+      '<g stroke="#F8FAFC" stroke-width="4" fill="none">'+
+        '<path d="M85 0 L85 360"/><path d="M270 0 L282 360"/><path d="M475 0 L465 360"/><path d="M695 0 L680 360"/>'+
+        '<path d="M0 44 L800 40"/><path d="M0 144 L800 138"/><path d="M0 326 L800 318"/>'+
+      '</g>'+
+      '<g fill="#8A94A6" font-family="sans-serif" font-size="11">'+
+        '<text x="410" y="92">科海路</text><text x="415" y="191">科润路</text><text x="480" y="274">季华西路</text><text x="372" y="340" transform="rotate(-3 372 340)">湖田路</text>'+
+        '<text x="292" y="156" fill="#5A8AC2" font-weight="600">绿岛湖中心湖</text>'+
+      '</g>'+
+    '</svg>';
+  }
   function openMapPicker(inputEl){
     const formCity=(document.querySelector('#form-body input[placeholder="请输入市"]')?.value||'').trim();
     const formProv=(document.querySelector('#form-body input[placeholder="请输入省"]')?.value||'').trim();
@@ -1490,30 +1519,10 @@
             '<input type="text" id="ca-map-q" value="'+esc(initialQuery)+'" placeholder="输入写字楼、街道、公司名称搜索位置" autocomplete="off">'+
             '<div class="ca-map-suggest" id="ca-map-suggest" hidden></div>'+
           '</div>'+
-          '<div class="ca-map-city"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/></svg><span>'+esc(selected.city||regionHint)+'</span></div>'+
+          '<div class="ca-map-city"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg><span>'+esc(selected.city||regionHint)+'</span></div>'+
         '</div>'+
         '<div class="ca-map-canvas" id="ca-map-canvas">'+
-          '<svg class="ca-map-svg" id="ca-map-svg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice">'+
-            '<rect width="800" height="360" fill="#EDF1F5"/>'+
-            '<path d="M-20 245 Q170 210 290 255 T560 225 T830 250 L830 370 L-20 370 Z" fill="#D4E8F8"/>'+
-            '<ellipse cx="320" cy="152" rx="115" ry="52" fill="#D4E8F8"/>'+
-            '<ellipse cx="215" cy="116" rx="68" ry="34" fill="#DCEFE0"/>'+
-            '<ellipse cx="520" cy="108" rx="74" ry="30" fill="#DCEFE0"/>'+
-            '<g stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round">'+
-              '<path d="M0 95 L800 88"/><path d="M0 198 L800 186"/><path d="M165 0 L195 360"/><path d="M365 0 L390 360"/><path d="M585 0 L560 360"/>'+
-            '</g>'+
-            '<g stroke="#F8D87B" stroke-width="7" fill="none">'+
-              '<path d="M0 282 L800 268"/>'+
-            '</g>'+
-            '<g stroke="#F8FAFC" stroke-width="4" fill="none">'+
-              '<path d="M85 0 L85 360"/><path d="M270 0 L282 360"/><path d="M475 0 L465 360"/><path d="M695 0 L680 360"/>'+
-              '<path d="M0 44 L800 40"/><path d="M0 144 L800 138"/><path d="M0 326 L800 318"/>'+
-            '</g>'+
-            '<g fill="#8A94A6" font-family="sans-serif" font-size="11">'+
-              '<text x="410" y="92">科海路</text><text x="415" y="191">科润路</text><text x="480" y="274">季华西路</text><text x="372" y="340" transform="rotate(-3 372 340)">湖田路</text>'+
-              '<text x="292" y="156" fill="#5A8AC2" font-weight="600">绿岛湖中心湖</text>'+
-            '</g>'+
-          '</svg>'+
+          mapCanvasSvgHtml()+
           '<div id="ca-map-pois"></div>'+
           '<div class="ca-map-pin" id="ca-map-pin" style="left:'+selected.x+'%;top:'+selected.y+'%">'+
             '<div class="ca-map-pin-card" id="ca-map-pin-card">'+esc(selected.name)+'</div>'+
@@ -1622,22 +1631,83 @@
     };
   }
 
+  function openMapViewer(addrText,regionHint){
+    const raw=String(addrText||'').trim();
+    const matched=POI_CATALOG.find(p=>raw&&(raw.includes(p.name)||p.addr===raw))||searchPois(raw||'绿岛湖',regionHint)[0]||POI_CATALOG[0];
+    const displayAddr=raw||matched.addr;
+    const cityText=regionHint||matched.city||'广东省佛山市禅城区';
+    const mask=document.createElement('div');
+    mask.className='ca-map-mask';
+    let zoom=1;
+    mask.innerHTML=
+      '<div class="ca-map-box" role="dialog" aria-modal="true" aria-label="查看地图点位">'+
+        '<div class="ca-map-head"><h3>查看地图点位</h3><button type="button" class="ca-modal-close" aria-label="关闭">×</button></div>'+
+        '<div class="ca-map-tools">'+
+          '<div class="ca-map-city"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg><span>'+esc(cityText)+'</span></div>'+
+        '</div>'+
+        '<div class="ca-map-canvas readonly" id="ca-map-canvas">'+
+          mapCanvasSvgHtml()+
+          '<div class="ca-map-pin" style="left:'+matched.x+'%;top:'+matched.y+'%">'+
+            '<div class="ca-map-pin-card" title="'+esc(displayAddr)+'">'+esc(displayAddr)+'</div>'+
+            '<svg width="28" height="34" viewBox="0 0 24 30" fill="none"><path d="M12 1C6.5 1 2 5.4 2 10.9c0 7.4 10 17.6 10 17.6s10-10.2 10-17.6C22 5.4 17.5 1 12 1z" fill="#E21413" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="11" r="3.8" fill="#fff"/></svg>'+
+          '</div>'+
+          '<div class="ca-map-zoom">'+
+            '<button type="button" id="ca-zoom-in" title="放大">+</button>'+
+            '<button type="button" id="ca-zoom-out" title="缩小">−</button>'+
+            '<button type="button" id="ca-zoom-reset" title="回到定位点">◎</button>'+
+          '</div>'+
+        '</div>'+
+        '<div class="ca-map-foot">'+
+          '<div class="ca-map-picked"><strong title="'+esc(displayAddr)+'">'+esc(displayAddr)+'</strong><span>'+Number(matched.lng).toFixed(4)+', '+Number(matched.lat).toFixed(4)+'</span></div>'+
+          '<div class="ca-map-acts"><button type="button" class="btn btn-primary" id="ca-map-close-btn">关闭</button></div>'+
+        '</div>'+
+      '</div>';
+    document.body.appendChild(mask);
+    const svgEl=mask.querySelector('#ca-map-svg');
+    mask.querySelector('#ca-zoom-in').onclick=()=>{zoom=Math.min(1.45,+(zoom+0.15).toFixed(2));svgEl.style.transform='scale('+zoom+')';};
+    mask.querySelector('#ca-zoom-out').onclick=()=>{zoom=Math.max(0.85,+(zoom-0.15).toFixed(2));svgEl.style.transform='scale('+zoom+')';};
+    mask.querySelector('#ca-zoom-reset').onclick=()=>{zoom=1;svgEl.style.transform='scale(1)';};
+    const close=()=>{mask.remove();};
+    mask.onclick=e=>{if(e.target===mask)close();};
+    mask.querySelector('.ca-modal-close').onclick=close;
+    mask.querySelector('#ca-map-close-btn').onclick=close;
+  }
+
+  function bindMapViewLinks(container){
+    container.querySelectorAll('[data-ca-map-view]').forEach(btn=>{
+      btn.onclick=e=>{
+        e.stopPropagation();
+        openMapViewer(btn.dataset.caMapView,btn.dataset.caMapCity||'');
+      };
+    });
+  }
+
   function renderDetail(){
     const d=types[kind];
     $('#detail-tabs').innerHTML=d.tabs.map((t,i)=>'<button class="'+(i===detailTab?'on':'')+'" data-tab="'+i+'">'+esc(t)+'</button>').join('');
     $$('#detail-tabs button').forEach(b=>b.onclick=()=>{detailTab=+b.dataset.tab;renderDetail();});
     const host=$('#detail-content');
     const tabName=d.tabs[detailTab];
+    const currentCityHint=[current.province,current.city,current.district].filter(Boolean).join('');
+    const locLinkHtml=(locVal,cityHint)=>{
+      const text=formatLocationText(locVal);
+      if(!text)return '—';
+      return '<button type="button" class="ca-loc-link" data-ca-map-view="'+esc(text)+'" data-ca-map-city="'+esc(cityHint||currentCityHint)+'" title="点击查看地图点位">'+esc(text)+'</button>';
+    };
     if(detailTab===0){
       const groups=lookupFields(current);
       const linkLabels=['所属经销商','代理商','代理商名称','大区总','经销商业务员','渠道经理','线组业务','负责业务员','负责人','定位'];
       host.innerHTML=Object.entries(groups).map(([title,fields])=>'<section class="section"><div class="section-h" role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>'+esc(title)+'</div><div class="kv-grid">'+Object.entries(fields).map(([label,value])=>{
         const wide=String(value||'').length>48||label==='详细地址'||label==='网点变更原因';
         const isImg=/(照片|门头照)/.test(label)&&value&&value!=='—';
+        const isLoc=label==='定位'&&value&&value!=='—';
         const imgItems=isImg?String(value).split(/[、,，]+/).map(s=>s.trim()).filter(Boolean):[];
-        const valHtml=isImg?'<div class="ca-img-thumbs">'+imgItems.map(fn=>'<button type="button" class="ca-img-thumb" data-ca-img-preview="'+esc(fn)+'" data-ca-img-label="'+esc(label)+'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>'+esc(fn)+'</span></button>').join('')+'</div>':esc(value==null||value===''?'—':value);
+        const valHtml=isImg
+          ?'<div class="ca-img-thumbs">'+imgItems.map(fn=>'<button type="button" class="ca-img-thumb" data-ca-img-preview="'+esc(fn)+'" data-ca-img-label="'+esc(label)+'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>'+esc(fn)+'</span></button>').join('')+'</div>'
+          :(isLoc?locLinkHtml(value,currentCityHint):esc(value==null||value===''?'—':value));
         return '<div class="kv '+(wide?'wide':'')+'"><span class="kv-label">'+esc(label)+'</span><span class="kv-value '+(linkLabels.includes(label)?'link':'')+'">'+valHtml+'</span></div>';
       }).join('')+'</div></section>').join('');
+      bindMapViewLinks(host);
       host.querySelectorAll('[data-ca-img-preview]').forEach(btn=>{
         btn.onclick=()=>openImageLightbox(demoImageDataUrl(btn.dataset.caImgLabel,btn.dataset.caImgPreview),btn.dataset.caImgPreview);
       });
@@ -1670,16 +1740,23 @@
       const kids=current.competitors||[];
       host.innerHTML='<div class="related-bar"><b>商圈竞品明细</b><span>共 '+kids.length+' 条</span></div>'+
         (kids.length
-          ?'<table class="related-table"><thead><tr><th>竞品品牌</th><th>竞品状态</th><th>开业时间</th><th>撤店日期</th><th>竞品位置</th><th>楼层</th><th>定位</th><th>主要竞对</th></tr></thead><tbody>'+kids.map(c=>'<tr><td>'+esc(c.brand||'—')+'</td><td>'+esc(c.status||'—')+'</td><td>'+esc(c.openDate||'—')+'</td><td>'+esc(c.closeDate||'—')+'</td><td>'+esc(c.pos||'—')+'</td><td>'+esc(c.floor||'—')+'</td><td>'+esc(c.location||c.addr||[c.district,c.town].filter(Boolean).join('')||'—')+'</td><td>'+esc(c.isCore||'—')+'</td></tr>').join('')+'</tbody></table>'
+          ?'<table class="related-table"><thead><tr><th>竞品品牌</th><th>竞品状态</th><th>开业时间</th><th>撤店日期</th><th>竞品位置</th><th>楼层</th><th>定位</th><th>主要竞对</th></tr></thead><tbody>'+kids.map(c=>{
+            const compLoc=formatLocationText(c.location,c.addr||current.location||[c.province,c.city,c.district,c.town].filter(Boolean).join(''));
+            const compCity=[c.province,c.city,c.district].filter(Boolean).join('')||currentCityHint;
+            return '<tr><td>'+esc(c.brand||'—')+'</td><td>'+esc(c.status||'—')+'</td><td>'+esc(c.openDate||'—')+'</td><td>'+esc(c.closeDate||'—')+'</td><td>'+esc(c.pos||'—')+'</td><td>'+esc(c.floor||'—')+'</td><td>'+locLinkHtml(compLoc,compCity)+'</td><td>'+esc(c.isCore||'—')+'</td></tr>';
+          }).join('')+'</tbody></table>'
           :'<div class="relation-empty">暂无竞品明细记录</div>');
+      bindMapViewLinks(host);
       return;
     }
     if(tabName==='零售门店'){
       const stores=linkedStoresFor(current);
+      const bdLocText=formatLocationText(current.location,current.addr);
       host.innerHTML='<div class="related-bar"><b>商圈关联门店（引用商圈信息）</b><span>共 '+stores.length+' 家</span></div>'+
         (stores.length
-          ?'<table class="related-table"><thead><tr><th>门店名称</th><th>店面编码</th><th>所属商圈</th><th>市场等级</th><th>是否主城区</th><th>商圈定位</th><th>商圈业态</th><th>经营状态</th><th>状态</th></tr></thead><tbody>'+stores.map(s=>'<tr><td class="kv-value link">'+esc(s.name)+'</td><td class="lk-mono">'+esc(s.code)+'</td><td>'+esc(current.name)+'</td><td>'+esc(current.marketLevel||'—')+'</td><td>'+esc(current.isMainUrban||'—')+'</td><td title="'+esc(current.location||'')+'">'+esc(current.location||'—')+'</td><td>'+esc(current.districtFormat||'—')+'</td><td>'+esc(s.operate||'—')+'</td><td>'+esc(s.state||'—')+'</td></tr>').join('')+'</tbody></table>'
+          ?'<table class="related-table"><thead><tr><th>门店名称</th><th>店面编码</th><th>所属商圈</th><th>市场等级</th><th>是否主城区</th><th>商圈定位</th><th>商圈业态</th><th>经营状态</th><th>状态</th></tr></thead><tbody>'+stores.map(s=>'<tr><td class="kv-value link">'+esc(s.name)+'</td><td class="lk-mono">'+esc(s.code)+'</td><td>'+esc(current.name)+'</td><td>'+esc(current.marketLevel||'—')+'</td><td>'+esc(current.isMainUrban||'—')+'</td><td>'+locLinkHtml(bdLocText,currentCityHint)+'</td><td>'+esc(current.districtFormat||'—')+'</td><td>'+esc(s.operate||'—')+'</td><td>'+esc(s.state||'—')+'</td></tr>').join('')+'</tbody></table>'
           :'<div class="relation-empty">暂无关联门店</div>');
+      bindMapViewLinks(host);
       return;
     }
     host.innerHTML='<div class="related-bar"><b>'+esc(tabName)+'</b><span>共 2 条</span></div><table class="related-table"><thead><tr><th>编号</th><th>业务内容</th><th>状态</th><th>更新时间</th></tr></thead><tbody><tr><td>'+esc(current.code||current.id)+'</td><td>'+esc(tabName)+'记录</td><td>正常</td><td>'+esc(current.updated||'2026-11-10 09:26')+'</td></tr><tr><td>'+esc(current.code||current.id)+'-02</td><td>最近业务变更</td><td>已完成</td><td>2026-11-08 16:20</td></tr></tbody></table>';
