@@ -500,12 +500,14 @@ select.ctl,.select{
 .tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;table-layout:fixed}
 .tbl th{
   height:44px;padding:0 12px;background:var(--c-subtle);color:var(--c-text-2);font-size:13px;font-weight:500;
-  text-align:left;white-space:nowrap;border-bottom:1px solid var(--c-line);position:sticky;top:0;z-index:2;
+  text-align:left;white-space:nowrap;border-bottom:1px solid var(--c-line);border-right:1px solid #EBEEF5;position:sticky;top:0;z-index:2;
 }
+.tbl th:last-child{border-right:0}
 .tbl td{
-  height:48px;padding:0 12px;border-bottom:1px solid var(--c-line);color:var(--c-text);
+  height:48px;padding:0 12px;border-bottom:1px solid #F0F2F5;border-right:1px solid #F0F2F5;color:var(--c-text);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
+.tbl td:last-child{border-right:0}
 .tbl tbody tr:last-child td{border-bottom:0}
 .tbl tbody tr{transition:background .12s}
 .tbl tbody tr:hover{background:var(--c-subtle)}
@@ -1065,10 +1067,13 @@ select.ctl,.select{
 .lk-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 .lk-tbl th{
   height:44px;padding:0 12px;background:var(--c-subtle);color:var(--c-text-2);font-size:13px;font-weight:500;
-  border-bottom:1px solid var(--c-line);white-space:nowrap;text-align:left;
+  border-bottom:1px solid var(--c-line);border-right:1px solid #EBEEF5;white-space:nowrap;text-align:left;
 }
+.lk-tbl th:last-child{border-right:0}
+.lk-tbl th+th::before{display:none}
 .lk-tbl th.lk-pin-l,.lk-tbl th.lk-pin-r{background:var(--c-subtle)}
-.lk-tbl td{height:48px;padding:0 12px;border-bottom:1px solid var(--c-line);color:var(--c-text)}
+.lk-tbl td{height:48px;padding:0 12px;border-bottom:1px solid #F0F2F5;border-right:1px solid #F0F2F5;color:var(--c-text)}
+.lk-tbl td:last-child{border-right:0}
 .lk-tbl tbody tr:last-child td{border-bottom:0}
 .lk-tbl tbody tr:hover{background:var(--c-subtle)}
 .lk-tbl tbody tr.on,.lk-tbl tbody tr.sel{background:var(--c-red-soft)}
@@ -1167,10 +1172,13 @@ tbody .status.off,tbody .status-tag.off,tbody .status-tag.mute{
 .lk-tbl th.lk-sortable:hover{color:var(--c-text);background:#F4F6F9}
 .lk-th-label{display:inline-flex;align-items:center}
 .lk-cpop{
-  position:absolute;right:0;top:calc(100% + 6px);z-index:900;width:220px;padding:8px;display:none;
-  background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-md);box-shadow:var(--shadow-up);
+  position:absolute;right:0;top:calc(100% + 6px);z-index:900;width:340px;max-width:calc(100vw - 32px);padding:0;display:none;
+  background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-md);box-shadow:var(--shadow-up);overflow:hidden;
 }
 .lk-cpop.on{display:block}
+.lk-cpop .lk-clist{max-height:440px;padding:8px 10px}
+.lk-cpop .lk-crow{height:38px;padding:0 8px}
+.lk-cpop .lk-crow .nm{font-size:13.5px}
 .lk-cpop .lk-cp-hd{font-size:12px;color:var(--c-text-3);padding:4px 6px 8px}
 .lk-cpop label{display:flex;align-items:center;gap:8px;height:32px;padding:0 6px;border-radius:var(--r-sm);font-size:13px;cursor:pointer}
 .lk-cpop label:hover{background:var(--c-hover)}
@@ -1286,8 +1294,14 @@ body .ws .lk-pg button{
 body .ws .lk-pg button.on{background:var(--c-red-soft);border-color:var(--c-red);color:var(--c-red);font-weight:500}
 body .ws .lk-pg button:disabled{background:transparent;border-color:transparent;color:var(--c-text-4)}
 body .ws .lk-foot{margin-top:0;padding:16px 0 0;min-height:0;gap:12px;border:0;font-size:13px;color:var(--c-text-3)}
-body .ws .lk-tbl th{height:44px;background:var(--c-subtle);color:var(--c-text-2);font-size:13px;font-weight:500;border-bottom:1px solid var(--c-line)}
-body .ws .lk-tbl td{height:48px;font-size:14px;color:var(--c-text);border-bottom:1px solid var(--c-line)}
+body .ws .lk-tbl th{height:44px;background:var(--c-subtle);color:var(--c-text-2);font-size:13px;font-weight:500;border-bottom:1px solid var(--c-line);border-right:1px solid #EBEEF5}
+body .ws .lk-tbl th:last-child{border-right:0}
+body .ws .lk-tbl td{height:48px;font-size:14px;color:var(--c-text);border-bottom:1px solid #F0F2F5;border-right:1px solid #F0F2F5}
+body .ws .lk-tbl td:last-child{border-right:0}
+body .ws .tbl th,.related-table th,.detail-result-table th{border-right:1px solid #EBEEF5}
+body .ws .tbl th:last-child,.related-table th:last-child,.detail-result-table th:last-child{border-right:0}
+body .ws .tbl td,.related-table td,.detail-result-table td{border-right:1px solid #F0F2F5;border-bottom:1px solid #F0F2F5}
+body .ws .tbl td:last-child,.related-table td:last-child,.detail-result-table td:last-child{border-right:0}
 body .ws .lk-tw{border:1px solid var(--c-line);border-radius:var(--r-md)}
 
 /* ── 15. 新建/编辑页：步骤条 · 字段 · 吸底操作 ─────────── */

@@ -1091,6 +1091,243 @@
     if(window.DSDA)DSDA.lift('#detail-view .detail-actions');
   }
 
+  const uploadedSrcMap=new Map();
+  function demoImageDataUrl(label,name){
+    if(name&&uploadedSrcMap.has(name))return uploadedSrcMap.get(name);
+    const title=(label||'图片').slice(0,8);
+    const fname=(name||'示例图片.jpg').slice(0,22);
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">'
+      +'<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7F8FA"/><stop offset="100%" stop-color="#EAECEF"/></linearGradient></defs>'
+      +'<rect width="320" height="240" fill="url(#bg)"/>'
+      +'<rect x="44" y="48" width="232" height="122" rx="8" fill="#fff" stroke="#DCDFE6" stroke-width="2"/>'
+      +'<rect x="44" y="48" width="232" height="26" rx="8" fill="#E21413"/>'
+      +'<rect x="44" y="64" width="232" height="10" fill="#E21413"/>'
+      +'<text x="160" y="65" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#fff">DONGPENG · '+title.replace(/[<>&"]/g,'')+'</text>'
+      +'<rect x="64" y="92" width="76" height="58" rx="4" fill="#F2F4F7" stroke="#E5E6EB"/>'
+      +'<rect x="152" y="92" width="104" height="24" rx="4" fill="#FFF5F5" stroke="#FADCDC"/>'
+      +'<rect x="152" y="124" width="104" height="26" rx="4" fill="#F5F7FA" stroke="#E5E6EB"/>'
+      +'<circle cx="88" cy="112" r="9" fill="#DCDFE6"/>'
+      +'<path d="M68 144l20-16 14 11 12-9 20 14H68z" fill="#C0C4CC"/>'
+      +'<text x="160" y="204" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#606266">'+fname.replace(/[<>&"]/g,'')+'</text>'
+      +'</svg>';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+  function openImageLightbox(src,title){
+    let mask=document.getElementById('ca-img-lightbox');
+    if(!mask){
+      mask=document.createElement('div');
+      mask.id='ca-img-lightbox';
+      mask.className='ca-lightbox-mask';
+      mask.hidden=true;
+      mask.innerHTML='<div class="ca-lightbox-box"><div class="ca-lightbox-head"><span id="ca-lb-title">图片预览</span><button type="button" class="ca-lightbox-close" aria-label="关闭预览">×</button></div><div class="ca-lightbox-body"><img id="ca-lb-img" alt="图片预览"></div></div>';
+      document.body.appendChild(mask);
+      mask.addEventListener('click',e=>{if(e.target===mask||e.target.closest('.ca-lightbox-close'))mask.hidden=true;});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mask.hidden)mask.hidden=true;});
+    }
+    const img=mask.querySelector('#ca-lb-img');
+    const tit=mask.querySelector('#ca-lb-title');
+    if(img)img.src=src||demoImageDataUrl('图片',title);
+    if(tit)tit.textContent=title||'图片预览';
+    mask.hidden=false;
+  }
+
+  const POI_CATALOG=[
+    {name:'绿岛湖地铁站A口',addr:'广东省佛山市禅城区佛山2号线绿岛湖地铁站A口',city:'佛山市禅城区',lng:113.0054,lat:23.0061,x:38,y:36},
+    {name:'绿岛湖地铁站C口',addr:'广东省佛山市禅城区佛山2号线绿岛湖地铁站C口',city:'佛山市禅城区',lng:113.0062,lat:23.0058,x:45,y:41},
+    {name:'绿岛湖湿地公园',addr:'广东省佛山市禅城区科海路与湖田路交叉口处斜对面绿岛湖湿地公园',city:'佛山市禅城区',lng:113.0021,lat:23.0085,x:24,y:30},
+    {name:'绿岛湖(地铁站)',addr:'广东省佛山市禅城区佛山2号线绿岛湖(地铁站)',city:'佛山市禅城区',lng:113.0058,lat:23.0060,x:41,y:38},
+    {name:'绿岛湖国际中心',addr:'广东省佛山市禅城区绿岛湖都市产业区绿岛湖国际中心',city:'佛山市禅城区',lng:113.0086,lat:23.0094,x:58,y:26},
+    {name:'金茂绿岛湖',addr:'广东省佛山市禅城区湖田路与科润路交叉口东南140米金茂绿岛湖',city:'佛山市禅城区',lng:113.0038,lat:23.0032,x:31,y:56},
+    {name:'绿岛广场',addr:'广东省佛山市禅城区南庄镇季华大桥西129-131号绿岛广场',city:'佛山市禅城区',lng:113.0124,lat:23.0044,x:74,y:49},
+    {name:'绿岛湖中心湖',addr:'广东省佛山市禅城区科润路与湖田路交叉口西北20米绿岛湖中心湖',city:'佛山市禅城区',lng:113.0069,lat:23.0048,x:51,y:44},
+    {name:'绿岛湖行政服务中心',addr:'广东省佛山市禅城区季华西路131号绿岛湖行政服务中心',city:'佛山市禅城区',lng:113.0102,lat:23.0052,x:64,y:54},
+    {name:'中国陶瓷城',addr:'广东省佛山市禅城区江湾三路2号中国陶瓷城',city:'佛山市禅城区',lng:113.0892,lat:23.0084,x:72,y:32},
+    {name:'东鹏控股总部大厦',addr:'广东省佛山市禅城区石湾镇街道季华西路东鹏控股总部大厦',city:'佛山市禅城区',lng:113.0468,lat:23.0096,x:56,y:62},
+    {name:'滨江体验店·江南大道',addr:'浙江省杭州市滨江区江南大道518号东鹏家居中心',city:'杭州市滨江区',lng:120.2120,lat:30.2084,x:46,y:42},
+    {name:'卡子门红星美凯龙',addr:'江苏省南京市秦淮区卡子门大街29号红星美凯龙建材馆',city:'南京市秦淮区',lng:118.8045,lat:31.9942,x:62,y:38},
+    {name:'富森美家居·南富森',addr:'四川省成都市高新区盛和二路18号富森美家居建材馆',city:'成都市高新区',lng:104.0668,lat:30.6088,x:36,y:52},
+    {name:'光谷建材广场',addr:'湖北省武汉市洪山区雄楚大道968号光谷居然之家',city:'武汉市洪山区',lng:114.3982,lat:30.5064,x:68,y:60},
+    {name:'章贡建材大市场',addr:'江西省赣州市章贡区文明大道219号兴隆建材广场',city:'赣州市章贡区',lng:114.9402,lat:25.8142,x:40,y:66}
+  ];
+  function searchPois(keyword,regionHint){
+    const q=(keyword||'').trim();
+    const qLower=q.toLowerCase();
+    let list=!q
+      ?POI_CATALOG.slice(0,8)
+      :POI_CATALOG.filter(p=>p.addr.toLowerCase().includes(qLower)||p.name.toLowerCase().includes(qLower)||p.city.toLowerCase().includes(qLower));
+    if(q&&list.length<6){
+      const prefix=regionHint||'广东省佛山市禅城区';
+      const suffixes=[
+        {n:q+'商业广场',s:prefix+q+'商业广场A座',dx:0.004,dy:0.002,x:36,y:42},
+        {n:q+'地铁站A口',s:prefix+q+'地铁站A口',dx:-0.002,dy:0.003,x:48,y:36},
+        {n:q+'国际家居建材城',s:prefix+q+'国际家居建材城1号馆',dx:0.006,dy:-0.003,x:64,y:48},
+        {n:q+'产业园区',s:prefix+'科润路'+q+'产业园3栋',dx:-0.005,dy:-0.004,x:28,y:58},
+        {n:q+'东鹏旗舰展厅',s:prefix+'季华大道'+q+'东鹏品牌体验馆',dx:0.002,dy:0.005,x:54,y:64}
+      ];
+      suffixes.forEach(item=>{
+        if(list.length<8&&!list.some(x=>x.addr===item.s)){
+          list.push({name:item.n,addr:item.s,city:prefix,lng:+(113.005+item.dx).toFixed(4),lat:+(23.006+item.dy).toFixed(4),x:item.x,y:item.y});
+        }
+      });
+    }
+    return list;
+  }
+  function highlightAddr(addr,q){
+    const safe=esc(addr);
+    if(!q||!q.trim())return safe;
+    const escQ=q.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    return safe.replace(new RegExp(escQ,'ig'),m=>'<mark>'+m+'</mark>');
+  }
+  function openMapPicker(inputEl){
+    const formCity=(document.querySelector('#form-body input[placeholder="请输入市"]')?.value||'').trim();
+    const formProv=(document.querySelector('#form-body input[placeholder="请输入省"]')?.value||'').trim();
+    const regionHint=(formProv||formCity)?(formProv+formCity):'广东省佛山市禅城区';
+    const mask=document.createElement('div');
+    mask.className='ca-map-mask';
+    const initialQuery=(inputEl.value||'').trim();
+    const initialList=searchPois(initialQuery||'绿岛湖',regionHint);
+    let selected=initialList[0]||POI_CATALOG[0];
+    let zoom=1;
+    mask.innerHTML=
+      '<div class="ca-map-box" role="dialog" aria-modal="true" aria-label="地图选点">'+
+        '<div class="ca-map-head"><h3>地图选点</h3><button type="button" class="ca-modal-close" aria-label="关闭">×</button></div>'+
+        '<div class="ca-map-tools">'+
+          '<div class="ca-map-search">'+
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'+
+            '<input type="text" id="ca-map-q" value="'+esc(initialQuery)+'" placeholder="输入写字楼、街道、公司名称搜索位置" autocomplete="off">'+
+            '<div class="ca-map-suggest" id="ca-map-suggest" hidden></div>'+
+          '</div>'+
+          '<div class="ca-map-city"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/></svg><span>'+esc(selected.city||regionHint)+'</span></div>'+
+        '</div>'+
+        '<div class="ca-map-canvas" id="ca-map-canvas">'+
+          '<svg class="ca-map-svg" id="ca-map-svg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice">'+
+            '<rect width="800" height="360" fill="#EDF1F5"/>'+
+            '<path d="M-20 245 Q170 210 290 255 T560 225 T830 250 L830 370 L-20 370 Z" fill="#D4E8F8"/>'+
+            '<ellipse cx="320" cy="152" rx="115" ry="52" fill="#D4E8F8"/>'+
+            '<ellipse cx="215" cy="116" rx="68" ry="34" fill="#DCEFE0"/>'+
+            '<ellipse cx="520" cy="108" rx="74" ry="30" fill="#DCEFE0"/>'+
+            '<g stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round">'+
+              '<path d="M0 95 L800 88"/><path d="M0 198 L800 186"/><path d="M165 0 L195 360"/><path d="M365 0 L390 360"/><path d="M585 0 L560 360"/>'+
+            '</g>'+
+            '<g stroke="#F8D87B" stroke-width="7" fill="none">'+
+              '<path d="M0 282 L800 268"/>'+
+            '</g>'+
+            '<g stroke="#F8FAFC" stroke-width="4" fill="none">'+
+              '<path d="M85 0 L85 360"/><path d="M270 0 L282 360"/><path d="M475 0 L465 360"/><path d="M695 0 L680 360"/>'+
+              '<path d="M0 44 L800 40"/><path d="M0 144 L800 138"/><path d="M0 326 L800 318"/>'+
+            '</g>'+
+            '<g fill="#8A94A6" font-family="sans-serif" font-size="11">'+
+              '<text x="410" y="92">科海路</text><text x="415" y="191">科润路</text><text x="480" y="274">季华西路</text><text x="372" y="340" transform="rotate(-3 372 340)">湖田路</text>'+
+              '<text x="292" y="156" fill="#5A8AC2" font-weight="600">绿岛湖中心湖</text>'+
+            '</g>'+
+          '</svg>'+
+          '<div id="ca-map-pois"></div>'+
+          '<div class="ca-map-pin" id="ca-map-pin" style="left:'+selected.x+'%;top:'+selected.y+'%">'+
+            '<div class="ca-map-pin-card" id="ca-map-pin-card">'+esc(selected.name)+'</div>'+
+            '<svg width="28" height="34" viewBox="0 0 24 30" fill="none"><path d="M12 1C6.5 1 2 5.4 2 10.9c0 7.4 10 17.6 10 17.6s10-10.2 10-17.6C22 5.4 17.5 1 12 1z" fill="#E21413" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="11" r="3.8" fill="#fff"/></svg>'+
+          '</div>'+
+          '<div class="ca-map-zoom">'+
+            '<button type="button" id="ca-zoom-in" title="放大">+</button>'+
+            '<button type="button" id="ca-zoom-out" title="缩小">−</button>'+
+            '<button type="button" id="ca-zoom-reset" title="回到选中点">◎</button>'+
+          '</div>'+
+        '</div>'+
+        '<div class="ca-map-foot">'+
+          '<div class="ca-map-picked"><strong id="ca-map-addr">'+esc(selected.addr)+'</strong><span id="ca-map-coord">'+selected.lng.toFixed(4)+', '+selected.lat.toFixed(4)+'</span></div>'+
+          '<div class="ca-map-acts"><button type="button" class="btn" id="ca-map-cancel">取消</button><button type="button" class="btn btn-primary" id="ca-map-ok">确定选点</button></div>'+
+        '</div>'+
+      '</div>';
+    document.body.appendChild(mask);
+
+    const poisHost=mask.querySelector('#ca-map-pois');
+    const pinEl=mask.querySelector('#ca-map-pin');
+    const pinCard=mask.querySelector('#ca-map-pin-card');
+    const addrEl=mask.querySelector('#ca-map-addr');
+    const coordEl=mask.querySelector('#ca-map-coord');
+    const cityLabel=mask.querySelector('.ca-map-city span');
+    const svgEl=mask.querySelector('#ca-map-svg');
+    const qInp=mask.querySelector('#ca-map-q');
+    const sugBox=mask.querySelector('#ca-map-suggest');
+
+    function syncSelected(poi){
+      selected=poi;
+      pinEl.style.left=poi.x+'%';
+      pinEl.style.top=poi.y+'%';
+      pinCard.textContent=poi.name;
+      addrEl.textContent=poi.addr;
+      coordEl.textContent=Number(poi.lng).toFixed(4)+', '+Number(poi.lat).toFixed(4);
+      if(cityLabel&&poi.city)cityLabel.textContent=poi.city;
+      renderPois(searchPois(qInp.value||'',regionHint));
+    }
+    function renderPois(list){
+      poisHost.innerHTML=list.slice(0,8).map((p,i)=>
+        '<button type="button" class="ca-map-poi '+(p.addr===selected.addr?'on':'')+'" data-idx="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%"><i></i><span>'+esc(p.name)+'</span></button>'
+      ).join('');
+      poisHost.querySelectorAll('.ca-map-poi').forEach(btn=>{
+        btn.onclick=e=>{
+          e.stopPropagation();
+          const item=list[+btn.dataset.idx];
+          if(item)syncSelected(item);
+        };
+      });
+    }
+    function renderSug(){
+      const list=searchPois(qInp.value,regionHint);
+      sugBox.innerHTML=list.map((p,i)=>
+        '<button type="button" class="ca-loc-opt" data-idx="'+i+'"><span class="ca-loc-opt-addr">'+highlightAddr(p.addr,qInp.value)+'</span></button>'
+      ).join('');
+      sugBox.hidden=false;
+      sugBox.querySelectorAll('.ca-loc-opt').forEach(btn=>{
+        btn.onclick=()=>{
+          const p=list[+btn.dataset.idx];
+          if(p){qInp.value=p.name;syncSelected(p);}
+          sugBox.hidden=true;
+        };
+      });
+    }
+    renderPois(initialList);
+
+    qInp.oninput=renderSug;
+    qInp.onfocus=()=>{if(qInp.value.trim())renderSug();};
+    mask.querySelector('#ca-map-canvas').onclick=e=>{
+      if(e.target.closest('.ca-map-zoom,.ca-map-poi'))return;
+      const rect=e.currentTarget.getBoundingClientRect();
+      const x=Math.max(8,Math.min(92,+(((e.clientX-rect.left)/rect.width)*100).toFixed(1)));
+      const y=Math.max(12,Math.min(88,+(((e.clientY-rect.top)/rect.height)*100).toFixed(1)));
+      const lng=+(112.990+(x/100)*0.032).toFixed(4);
+      const lat=+(23.016-(y/100)*0.020).toFixed(4);
+      const baseCity=selected.city||regionHint;
+      const customAddr=baseCity+'季华西路'+Math.round(100+x*1.5)+'号';
+      selected={name:'自选位置点',addr:customAddr,city:baseCity,lng,lat,x,y};
+      pinEl.style.left=x+'%';
+      pinEl.style.top=y+'%';
+      pinCard.textContent=customAddr;
+      addrEl.textContent=customAddr;
+      coordEl.textContent=lng.toFixed(4)+', '+lat.toFixed(4);
+      poisHost.querySelectorAll('.ca-map-poi.on').forEach(b=>b.classList.remove('on'));
+    };
+    mask.querySelector('#ca-zoom-in').onclick=()=>{zoom=Math.min(1.45,+(zoom+0.15).toFixed(2));svgEl.style.transform='scale('+zoom+')';};
+    mask.querySelector('#ca-zoom-out').onclick=()=>{zoom=Math.max(0.85,+(zoom-0.15).toFixed(2));svgEl.style.transform='scale('+zoom+')';};
+    mask.querySelector('#ca-zoom-reset').onclick=()=>{zoom=1;svgEl.style.transform='scale(1)';};
+
+    const close=()=>{mask.remove();};
+    mask.onclick=e=>{
+      if(!e.target.closest('.ca-map-search'))sugBox.hidden=true;
+      if(e.target===mask)close();
+    };
+    mask.querySelector('.ca-modal-close').onclick=close;
+    mask.querySelector('#ca-map-cancel').onclick=close;
+    mask.querySelector('#ca-map-ok').onclick=()=>{
+      inputEl.value=selected.addr;
+      inputEl.dataset.lng=selected.lng;
+      inputEl.dataset.lat=selected.lat;
+      const detailAddr=document.querySelector('#form-body textarea');
+      if(detailAddr&&!detailAddr.value.trim())detailAddr.value=selected.addr;
+      toast('已定位至：'+selected.addr);
+      close();
+    };
+  }
+
   function renderDetail(){
     const d=types[kind];
     $('#detail-tabs').innerHTML=d.tabs.map((t,i)=>'<button class="'+(i===detailTab?'on':'')+'" data-tab="'+i+'">'+esc(t)+'</button>').join('');
@@ -1103,9 +1340,12 @@
       host.innerHTML=Object.entries(groups).map(([title,fields])=>'<section class="section"><div class="section-h" role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>'+esc(title)+'</div><div class="kv-grid">'+Object.entries(fields).map(([label,value])=>{
         const wide=String(value||'').length>48||label==='详细地址'||label==='网点变更原因';
         const isImg=/(照片|门头照)$/.test(label)&&value&&value!=='—';
-        const valHtml=isImg?'<span class="ca-img-thumb"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>'+esc(value)+'</span>':esc(value==null||value===''?'—':value);
+        const valHtml=isImg?'<button type="button" class="ca-img-thumb" data-ca-img-preview="'+esc(value)+'" data-ca-img-label="'+esc(label)+'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>'+esc(value)+'</span></button>':esc(value==null||value===''?'—':value);
         return '<div class="kv '+(wide?'wide':'')+'"><span class="kv-label">'+esc(label)+'</span><span class="kv-value '+(linkLabels.includes(label)?'link':'')+'">'+valHtml+'</span></div>';
       }).join('')+'</div></section>').join('');
+      host.querySelectorAll('[data-ca-img-preview]').forEach(btn=>{
+        btn.onclick=()=>openImageLightbox(demoImageDataUrl(btn.dataset.caImgLabel,btn.dataset.caImgPreview),btn.dataset.caImgPreview);
+      });
       host.querySelectorAll('.section-h').forEach(h=>{
         const toggle=()=>{
           const s=h.parentElement;
@@ -1264,7 +1504,8 @@
         const isTextarea=label==='详细地址';
         const isMulti=Boolean(MULTI_OPTIONS[label]);
         const isImg=/(照片|门头照)$/.test(label);
-        const isWide=isTextarea||isMulti||isImg;
+        const isLocation=label==='定位';
+        const isWide=isTextarea||isMulti;
         const opts=selectOptsFor(label);
         const isSelect=opts.length>0;
         const isPerson=['大区总','经销商业务员','渠道经理','线组业务','负责业务员','负责人'].includes(label);
@@ -1274,6 +1515,20 @@
         const isNumber=label==='设计面积（㎡）'||label==='商圈面积(㎡)'||(kind==='tile_store'&&label==='门店东鹏展示面积（㎡）');
         const isReadonly=(kind==='network'&&label==='网点编码')||(kind==='business_district'&&(label==='市场等级'||label==='是否主城区'));
         const reqMark=reqSet.has(label)?'<span class="req">*</span>':'';
+
+        const renderImgCardInner=(fname,srcUrl)=>{
+          const has=fname&&fname!=='—';
+          if(!has){
+            return '<label class="ca-img-uploader"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>上传图片</span><input type="file" accept="image/*" hidden></label>'+
+              '<div class="ca-img-meta"><span class="ca-img-tip">支持 JPG、PNG、WebP</span><span class="ca-img-sub">单张不超过 5MB</span></div>';
+          }
+          const imgSrc=srcUrl||demoImageDataUrl(label,fname);
+          return '<div class="ca-img-card"><img src="'+esc(imgSrc)+'" alt="'+esc(fname)+'"><div class="ca-img-mask">'+
+              '<button type="button" class="ca-img-act preview" title="预览大图" aria-label="预览大图"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>'+
+              '<button type="button" class="ca-img-act del" title="移除图片" aria-label="移除图片"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>'+
+            '</div></div>'+
+            '<div class="ca-img-meta"><span class="ca-img-name" title="'+esc(fname)+'">'+esc(fname)+'</span><label class="ca-img-reup">重新上传<input type="file" accept="image/*" hidden></label></div>';
+        };
 
         let ctl='';
         if(isSelect){
@@ -1286,9 +1541,12 @@
           }).join('')+'</div>';
         }else if(isImg){
           const hasFile=value&&value!=='—';
-          ctl='<div class="ca-upload-row" data-img-field="'+esc(label)+'" data-value="'+esc(hasFile?value:'')+'">'+
-            '<label class="ca-upload-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>上传图片</span><input type="file" accept="image/*" hidden></label>'+
-            (hasFile?'<span class="ca-upload-preview"><span>'+esc(value)+'</span><button type="button" class="ca-upload-del" title="移除">×</button></span>':'<span style="font-size:12px;color:var(--muted)">支持 JPG、PNG，单张不超过 5MB</span>')+
+          ctl='<div class="ca-img-field" data-img-field="'+esc(label)+'" data-value="'+esc(hasFile?value:'')+'">'+renderImgCardInner(hasFile?value:'','')+'</div>';
+        }else if(isLocation){
+          ctl='<div class="ca-loc-wrap" data-loc-wrap="true">'+
+            '<input type="text" class="ca-loc-input" autocomplete="off" value="'+esc(value||'')+'" placeholder="请输入写字楼、街道、公司名称">'+
+            '<button type="button" class="ca-loc-globe" title="打开地图选点" aria-label="打开地图选点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3a13.5 13.5 0 0 1 3.6 9A13.5 13.5 0 0 1 12 21a13.5 13.5 0 0 1-3.6-9A13.5 13.5 0 0 1 12 3z"/></svg></button>'+
+            '<div class="ca-loc-suggest" hidden></div>'+
             '</div>';
         }else if(isPerson||isDept){
           ctl='<div class="op-host" data-picker="'+(isPerson?'person':'department')+'" data-value="'+esc(value||'')+'"></div>';
@@ -1330,30 +1588,90 @@
       });
     });
 
-    /* 图片上传控件事件 */
-    $('#form-body').querySelectorAll('[data-img-field]').forEach(row=>{
-      const bindDel=()=>{
-        const del=row.querySelector('.ca-upload-del');
-        if(!del)return;
-        del.onclick=()=>{
-          row.dataset.value='';
-          const p=row.querySelector('.ca-upload-preview');
-          if(p)p.outerHTML='<span style="font-size:12px;color:var(--muted)">支持 JPG、PNG，单张不超过 5MB</span>';
-        };
+    /* 图片上传卡片交互（支持真实文件预览 / 放大预览 / 重新上传 / 删除） */
+    const renderUploadState=(row,fname,srcUrl)=>{
+      const lbl=row.dataset.imgField||'图片';
+      const has=fname&&fname!=='—';
+      if(!has){
+        row.dataset.value='';
+        row.innerHTML='<label class="ca-img-uploader"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>上传图片</span><input type="file" accept="image/*" hidden></label>'+
+          '<div class="ca-img-meta"><span class="ca-img-tip">支持 JPG、PNG、WebP</span><span class="ca-img-sub">单张不超过 5MB</span></div>';
+      }else{
+        row.dataset.value=fname;
+        const imgSrc=srcUrl||demoImageDataUrl(lbl,fname);
+        row.innerHTML='<div class="ca-img-card"><img src="'+esc(imgSrc)+'" alt="'+esc(fname)+'"><div class="ca-img-mask">'+
+            '<button type="button" class="ca-img-act preview" title="预览大图" aria-label="预览大图"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>'+
+            '<button type="button" class="ca-img-act del" title="移除图片" aria-label="移除图片"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>'+
+          '</div></div>'+
+          '<div class="ca-img-meta"><span class="ca-img-name" title="'+esc(fname)+'">'+esc(fname)+'</span><label class="ca-img-reup">重新上传<input type="file" accept="image/*" hidden></label></div>';
+      }
+      bindUploadRow(row);
+    };
+    const bindUploadRow=row=>{
+      const del=row.querySelector('.ca-img-act.del');
+      if(del)del.onclick=()=>renderUploadState(row,'','');
+      const prev=row.querySelector('.ca-img-act.preview');
+      if(prev)prev.onclick=()=>{
+        const curImg=row.querySelector('.ca-img-card img');
+        openImageLightbox(curImg?curImg.src:demoImageDataUrl(row.dataset.imgField,row.dataset.value),row.dataset.value);
       };
-      bindDel();
-      const inp=row.querySelector('input[type="file"]');
-      if(inp){
+      row.querySelectorAll('input[type="file"]').forEach(inp=>{
         inp.onchange=()=>{
           const file=inp.files&&inp.files[0];
           const fname=file?file.name:(row.dataset.imgField+'_'+(Date.now()%10000)+'.jpg');
-          row.dataset.value=fname;
-          const oldHint=row.querySelector('.ca-upload-preview')||row.querySelector('span:last-child');
-          const previewHtml='<span class="ca-upload-preview"><span>'+esc(fname)+'</span><button type="button" class="ca-upload-del" title="移除">×</button></span>';
-          if(oldHint&&oldHint.parentElement===row)oldHint.outerHTML=previewHtml;else row.insertAdjacentHTML('beforeend',previewHtml);
-          bindDel();
+          if(file&&typeof FileReader!=='undefined'){
+            const reader=new FileReader();
+            reader.onload=()=>{
+              if(reader.result)uploadedSrcMap.set(fname,String(reader.result));
+              renderUploadState(row,fname,reader.result?String(reader.result):'');
+            };
+            reader.readAsDataURL(file);
+          }else{
+            renderUploadState(row,fname,'');
+          }
         };
-      }
+      });
+    };
+    $('#form-body').querySelectorAll('[data-img-field]').forEach(bindUploadRow);
+
+    /* 定位字段：输入联想相似地址 + 点击地球展开地图选点 */
+    $('#form-body').querySelectorAll('[data-loc-wrap]').forEach(wrap=>{
+      const inp=wrap.querySelector('.ca-loc-input');
+      const globe=wrap.querySelector('.ca-loc-globe');
+      const sug=wrap.querySelector('.ca-loc-suggest');
+      if(!inp||!globe||!sug)return;
+      const getHint=()=>{
+        const p=document.querySelector('#form-body input[placeholder="请输入省"]')?.value.trim()||'';
+        const c=document.querySelector('#form-body input[placeholder="请输入市"]')?.value.trim()||'';
+        return (p+c)||'广东省佛山市禅城区';
+      };
+      const showSuggest=()=>{
+        const q=inp.value.trim();
+        if(!q){sug.hidden=true;return;}
+        const list=searchPois(q,getHint());
+        sug.innerHTML=list.length
+          ?list.map((item,idx)=>'<button type="button" class="ca-loc-opt" data-idx="'+idx+'"><span class="ca-loc-opt-addr">'+highlightAddr(item.addr,q)+'</span></button>').join('')
+          :'<div class="ca-loc-empty">未找到相似地址，可点击右侧地球图标在地图上直接选点</div>';
+        sug.hidden=false;
+        sug.querySelectorAll('.ca-loc-opt').forEach(btn=>{
+          btn.onmousedown=e=>{
+            e.preventDefault();
+            const item=list[+btn.dataset.idx];
+            if(!item)return;
+            inp.value=item.addr;
+            inp.dataset.lng=item.lng;
+            inp.dataset.lat=item.lat;
+            const detailTa=document.querySelector('#form-body textarea');
+            if(detailTa&&!detailTa.value.trim())detailTa.value=item.addr;
+            sug.hidden=true;
+          };
+        });
+      };
+      inp.oninput=showSuggest;
+      inp.onfocus=()=>{if(inp.value.trim())showSuggest();};
+      inp.onblur=()=>{setTimeout(()=>{sug.hidden=true;},160);};
+      inp.onkeydown=e=>{if(e.key==='Escape')sug.hidden=true;};
+      globe.onclick=()=>{sug.hidden=true;openMapPicker(inp);};
     });
 
     /* 瓷砖门店：选客户渠道自动带出客户渠道编码 */

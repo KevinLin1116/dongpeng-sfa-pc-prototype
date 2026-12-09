@@ -1488,7 +1488,7 @@
           return '<div class="lk-crow' + (st.hide[k] ? ' dim' : '') + '" data-k="' + k + '" draggable="true">' +
             '<span class="lk-grip" tabindex="0" role="button" aria-label="拖动排序，或用上下方向键调整">' + SVG.grip + '</span>' +
             '<input type="checkbox" ' + (st.hide[k] ? '' : 'checked') + ' aria-label="显示 ' + esc(c.t) + '">' +
-            '<span class="nm">' + esc(c.t) + '</span>' +
+            '<span class="nm" title="' + esc(c.t) + '">' + esc(c.t) + '</span>' +
             '<span class="lk-mv"><button type="button" data-mv="-1" aria-label="上移">' + SVG.up + '</button>' +
             '<button type="button" data-mv="1" aria-label="下移">' + SVG.dn + '</button></span>' +
             '</div>';

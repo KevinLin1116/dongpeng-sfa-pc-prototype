@@ -72,14 +72,16 @@
 .lp-tbl{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
 .lp-tbl th{
   position:sticky;top:0;z-index:2;height:42px;padding:0 12px;
-  background:#FAFAFA;border-bottom:1px solid #EBEEF5;
+  background:#FAFAFA;border-bottom:1px solid #EBEEF5;border-right:1px solid #EBEEF5;
   color:#606266;font-size:13px;font-weight:500;text-align:left;white-space:nowrap;
 }
+.lp-tbl th:last-child{border-right:0}
 .lp-tbl td{
-  height:48px;padding:0 12px;border-bottom:1px solid #F2F4F7;
+  height:48px;padding:0 12px;border-bottom:1px solid #F0F2F5;border-right:1px solid #F0F2F5;
   color:#303133;font-size:13px;vertical-align:middle;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
+.lp-tbl td:last-child{border-right:0}
 .lp-tbl tbody tr{cursor:pointer;transition:background .12s}
 .lp-tbl tbody tr:hover{background:#FAFAFA}
 .lp-tbl tbody tr.is-sel{background:#FFF5F5}
