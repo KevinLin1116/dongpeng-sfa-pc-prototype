@@ -20,7 +20,8 @@
 .lk-btn{height:32px;padding:0 12px;border:1px solid #E5E6EB;border-radius:var(--lk-radius);background:#fff;
   font-size:13px;color:var(--lk-tx-2);font-family:inherit;display:inline-flex;align-items:center;gap:6px;
   cursor:pointer;white-space:nowrap;transition:background .16s,border-color .16s,color .16s}
-.lk-btn:hover{background:#FAFAFA;border-color:#DCDFE6;color:var(--lk-tx)}
+.lk-btn:hover:not([disabled]){background:linear-gradient(148.66deg,#F96766 0%,#E21413 100%);border-color:transparent;color:#fff}
+.lk-btn:hover:not([disabled]) svg{color:#fff}
 .lk-btn:focus-visible{outline:2px solid var(--lk-red);outline-offset:2px}
 .lk-btn.on{background:var(--lk-red-s);border-color:#F5B5B4;color:var(--lk-red)}
 .lk-btn .lk-n{min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--lk-red);color:#fff;
@@ -220,7 +221,7 @@ body.lk-resizing *{user-select:none!important}
 .lk-bclear:hover{color:var(--lk-red)}
 .lk-bact{margin-left:auto;display:flex;align-items:center;gap:8px}
 .lk-btn.danger{color:var(--lk-red);border-color:#F5B5B4;background:#fff}
-.lk-btn.danger:hover{background:#FFF1F1;border-color:var(--lk-red);color:var(--lk-red)}
+.lk-btn.danger:hover:not([disabled]){background:linear-gradient(148.66deg,#F96766 0%,#E21413 100%);border-color:transparent;color:#fff}
 
 /* 空态 -------------------------------------------------- */
 .lk-empty{padding:72px 0 76px;text-align:center}
