@@ -1340,7 +1340,8 @@
       host.innerHTML=Object.entries(groups).map(([title,fields])=>'<section class="section"><div class="section-h" role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>'+esc(title)+'</div><div class="kv-grid">'+Object.entries(fields).map(([label,value])=>{
         const wide=String(value||'').length>48||label==='详细地址'||label==='网点变更原因';
         const isImg=/(照片|门头照)$/.test(label)&&value&&value!=='—';
-        const valHtml=isImg?'<button type="button" class="ca-img-thumb" data-ca-img-preview="'+esc(value)+'" data-ca-img-label="'+esc(label)+'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>'+esc(value)+'</span></button>':esc(value==null||value===''?'—':value);
+        const imgItems=isImg?String(value).split(/[、,，]+/).map(s=>s.trim()).filter(Boolean):[];
+        const valHtml=isImg?'<div class="ca-img-thumbs">'+imgItems.map(fn=>'<button type="button" class="ca-img-thumb" data-ca-img-preview="'+esc(fn)+'" data-ca-img-label="'+esc(label)+'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>'+esc(fn)+'</span></button>').join('')+'</div>':esc(value==null||value===''?'—':value);
         return '<div class="kv '+(wide?'wide':'')+'"><span class="kv-label">'+esc(label)+'</span><span class="kv-value '+(linkLabels.includes(label)?'link':'')+'">'+valHtml+'</span></div>';
       }).join('')+'</div></section>').join('');
       host.querySelectorAll('[data-ca-img-preview]').forEach(btn=>{
@@ -1516,18 +1517,27 @@
         const isReadonly=(kind==='network'&&label==='网点编码')||(kind==='business_district'&&(label==='市场等级'||label==='是否主城区'));
         const reqMark=reqSet.has(label)?'<span class="req">*</span>':'';
 
-        const renderImgCardInner=(fname,srcUrl)=>{
-          const has=fname&&fname!=='—';
-          if(!has){
-            return '<label class="ca-img-uploader"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>上传图片</span><input type="file" accept="image/*" hidden></label>'+
-              '<div class="ca-img-meta"><span class="ca-img-tip">支持 JPG、PNG、WebP</span><span class="ca-img-sub">单张不超过 5MB</span></div>';
+        const CLOUD_SVG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a5 5 0 0 1-.8-9.93A6 6 0 0 1 19.8 10.5 4.2 4.2 0 0 1 17.5 19Z"/><path d="M12 12v5"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg>';
+        const imgSizeKB=name=>42+(String(name||'').split('').reduce((a,ch)=>a+ch.charCodeAt(0),0)%64);
+        const renderImgFieldInner=files=>{
+          if(!files.length){
+            return '<div class="ca-img-box" tabindex="0" title="支持拖拽、粘贴或点击右侧图标上传图片">'+
+              '<span class="ca-img-placeholder">拖拽或点击后粘贴图片，支持jpg、gif、png等格式的图...</span>'+
+              '<label class="ca-img-cloud" title="点击选择图片" aria-label="上传图片">'+CLOUD_SVG+'<input type="file" accept="image/*" multiple hidden></label>'+
+            '</div>';
           }
-          const imgSrc=srcUrl||demoImageDataUrl(label,fname);
-          return '<div class="ca-img-card"><img src="'+esc(imgSrc)+'" alt="'+esc(fname)+'"><div class="ca-img-mask">'+
-              '<button type="button" class="ca-img-act preview" title="预览大图" aria-label="预览大图"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>'+
-              '<button type="button" class="ca-img-act del" title="移除图片" aria-label="移除图片"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>'+
-            '</div></div>'+
-            '<div class="ca-img-meta"><span class="ca-img-name" title="'+esc(fname)+'">'+esc(fname)+'</span><label class="ca-img-reup">重新上传<input type="file" accept="image/*" hidden></label></div>';
+          const totalKB=files.reduce((sum,f)=>sum+(Number(f.sizeKB)||45),0);
+          const totalText=totalKB>=1024?(totalKB/1024).toFixed(1)+'MB':totalKB+'KB';
+          return '<div class="ca-img-box has-files" tabindex="0">'+
+              '<div class="ca-img-grid">'+files.map((f,i)=>
+                '<div class="ca-img-item" data-img-idx="'+i+'" title="'+esc(f.name)+'（点击查看大图）">'+
+                  '<img src="'+esc(f.src||demoImageDataUrl(label,f.name))+'" alt="'+esc(f.name)+'">'+
+                  '<button type="button" class="ca-img-rm" data-img-rm="'+i+'" title="删除图片" aria-label="删除图片">×</button>'+
+                '</div>'
+              ).join('')+'</div>'+
+              '<label class="ca-img-cloud" title="继续添加图片" aria-label="继续添加图片">'+CLOUD_SVG+'<input type="file" accept="image/*" multiple hidden></label>'+
+            '</div>'+
+            '<div class="ca-img-bar"><span>共添加了 '+files.length+' 个文件，总大小'+totalText+'</span><button type="button" class="ca-img-clear">全部删除</button></div>';
         };
 
         let ctl='';
@@ -1540,8 +1550,8 @@
             return '<label class="ca-multi-opt '+(on?'on':'')+'"><input type="checkbox" value="'+esc(opt)+'"'+(on?' checked':'')+'><span>'+esc(opt)+'</span></label>';
           }).join('')+'</div>';
         }else if(isImg){
-          const hasFile=value&&value!=='—';
-          ctl='<div class="ca-img-field" data-img-field="'+esc(label)+'" data-value="'+esc(hasFile?value:'')+'">'+renderImgCardInner(hasFile?value:'','')+'</div>';
+          const initList=(value&&value!=='—')?String(value).split(/[、,，]+/).map(s=>s.trim()).filter(Boolean).map(name=>({name,sizeKB:imgSizeKB(name),src:demoImageDataUrl(label,name)})):[];
+          ctl='<div class="ca-img-field" data-img-field="'+esc(label)+'" data-value="'+esc(initList.map(x=>x.name).join('、'))+'">'+renderImgFieldInner(initList)+'</div>';
         }else if(isLocation){
           ctl='<div class="ca-loc-wrap" data-loc-wrap="true">'+
             '<input type="text" class="ca-loc-input" autocomplete="off" value="'+esc(value||'')+'" placeholder="请输入写字楼、街道、公司名称">'+
@@ -1588,51 +1598,102 @@
       });
     });
 
-    /* 图片上传卡片交互（支持真实文件预览 / 放大预览 / 重新上传 / 删除） */
-    const renderUploadState=(row,fname,srcUrl)=>{
+    /* 图片上传交互（多图网格 + 拖拽/粘贴上传 + 单张×删除 + 大图预览 + 全部删除） */
+    const CLOUD_SVG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a5 5 0 0 1-.8-9.93A6 6 0 0 1 19.8 10.5 4.2 4.2 0 0 1 17.5 19Z"/><path d="M12 12v5"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg>';
+    const imgSizeKB=name=>42+(String(name||'').split('').reduce((a,ch)=>a+ch.charCodeAt(0),0)%64);
+    $('#form-body').querySelectorAll('[data-img-field]').forEach(row=>{
       const lbl=row.dataset.imgField||'图片';
-      const has=fname&&fname!=='—';
-      if(!has){
-        row.dataset.value='';
-        row.innerHTML='<label class="ca-img-uploader"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>上传图片</span><input type="file" accept="image/*" hidden></label>'+
-          '<div class="ca-img-meta"><span class="ca-img-tip">支持 JPG、PNG、WebP</span><span class="ca-img-sub">单张不超过 5MB</span></div>';
-      }else{
-        row.dataset.value=fname;
-        const imgSrc=srcUrl||demoImageDataUrl(lbl,fname);
-        row.innerHTML='<div class="ca-img-card"><img src="'+esc(imgSrc)+'" alt="'+esc(fname)+'"><div class="ca-img-mask">'+
-            '<button type="button" class="ca-img-act preview" title="预览大图" aria-label="预览大图"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>'+
-            '<button type="button" class="ca-img-act del" title="移除图片" aria-label="移除图片"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>'+
-          '</div></div>'+
-          '<div class="ca-img-meta"><span class="ca-img-name" title="'+esc(fname)+'">'+esc(fname)+'</span><label class="ca-img-reup">重新上传<input type="file" accept="image/*" hidden></label></div>';
-      }
-      bindUploadRow(row);
-    };
-    const bindUploadRow=row=>{
-      const del=row.querySelector('.ca-img-act.del');
-      if(del)del.onclick=()=>renderUploadState(row,'','');
-      const prev=row.querySelector('.ca-img-act.preview');
-      if(prev)prev.onclick=()=>{
-        const curImg=row.querySelector('.ca-img-card img');
-        openImageLightbox(curImg?curImg.src:demoImageDataUrl(row.dataset.imgField,row.dataset.value),row.dataset.value);
+      let files=(row.dataset.value||'').split(/[、,，]+/).map(s=>s.trim()).filter(Boolean).map(name=>({name,sizeKB:imgSizeKB(name),src:demoImageDataUrl(lbl,name)}));
+
+      const redraw=()=>{
+        row.dataset.value=files.map(f=>f.name).join('、');
+        if(!files.length){
+          row.innerHTML='<div class="ca-img-box" tabindex="0" title="支持拖拽、粘贴或点击右侧图标上传图片">'+
+            '<span class="ca-img-placeholder">拖拽或点击后粘贴图片，支持jpg、gif、png等格式的图...</span>'+
+            '<label class="ca-img-cloud" title="点击选择图片" aria-label="上传图片">'+CLOUD_SVG+'<input type="file" accept="image/*" multiple hidden></label>'+
+          '</div>';
+        }else{
+          const totalKB=files.reduce((sum,f)=>sum+(Number(f.sizeKB)||45),0);
+          const totalText=totalKB>=1024?(totalKB/1024).toFixed(1)+'MB':totalKB+'KB';
+          row.innerHTML='<div class="ca-img-box has-files" tabindex="0">'+
+              '<div class="ca-img-grid">'+files.map((f,i)=>
+                '<div class="ca-img-item" data-img-idx="'+i+'" title="'+esc(f.name)+'（点击查看大图）">'+
+                  '<img src="'+esc(f.src||demoImageDataUrl(lbl,f.name))+'" alt="'+esc(f.name)+'">'+
+                  '<button type="button" class="ca-img-rm" data-img-rm="'+i+'" title="删除图片" aria-label="删除图片">×</button>'+
+                '</div>'
+              ).join('')+'</div>'+
+              '<label class="ca-img-cloud" title="继续添加图片" aria-label="继续添加图片">'+CLOUD_SVG+'<input type="file" accept="image/*" multiple hidden></label>'+
+            '</div>'+
+            '<div class="ca-img-bar"><span>共添加了 '+files.length+' 个文件，总大小'+totalText+'</span><button type="button" class="ca-img-clear">全部删除</button></div>';
+        }
+        bindEvents();
       };
-      row.querySelectorAll('input[type="file"]').forEach(inp=>{
-        inp.onchange=()=>{
-          const file=inp.files&&inp.files[0];
-          const fname=file?file.name:(row.dataset.imgField+'_'+(Date.now()%10000)+'.jpg');
-          if(file&&typeof FileReader!=='undefined'){
+
+      const appendFileObjs=fileList=>{
+        const arr=Array.from(fileList||[]).filter(f=>!f.type||f.type.startsWith('image/'));
+        if(!arr.length)return;
+        arr.forEach((file,idx)=>{
+          const fname=file.name||(lbl+'_'+(Date.now()%10000+idx)+'.png');
+          const sizeKB=Math.max(1,Math.round((file.size||45000)/1024));
+          if(typeof FileReader!=='undefined'){
             const reader=new FileReader();
             reader.onload=()=>{
-              if(reader.result)uploadedSrcMap.set(fname,String(reader.result));
-              renderUploadState(row,fname,reader.result?String(reader.result):'');
+              const src=reader.result?String(reader.result):demoImageDataUrl(lbl,fname);
+              uploadedSrcMap.set(fname,src);
+              files.push({name:fname,sizeKB,src});
+              redraw();
             };
             reader.readAsDataURL(file);
           }else{
-            renderUploadState(row,fname,'');
+            files.push({name:fname,sizeKB,src:demoImageDataUrl(lbl,fname)});
+            redraw();
           }
-        };
-      });
-    };
-    $('#form-body').querySelectorAll('[data-img-field]').forEach(bindUploadRow);
+        });
+      };
+
+      const bindEvents=()=>{
+        const box=row.querySelector('.ca-img-box');
+        const inp=row.querySelector('input[type="file"]');
+        const clearBtn=row.querySelector('.ca-img-clear');
+        if(inp)inp.onchange=()=>{appendFileObjs(inp.files);inp.value='';};
+        if(clearBtn)clearBtn.onclick=()=>{files=[];redraw();};
+        row.querySelectorAll('[data-img-rm]').forEach(btn=>{
+          btn.onclick=e=>{
+            e.stopPropagation();
+            const idx=+btn.dataset.imgRm;
+            files.splice(idx,1);
+            redraw();
+          };
+        });
+        row.querySelectorAll('.ca-img-item').forEach(item=>{
+          item.onclick=()=>{
+            const f=files[+item.dataset.imgIdx];
+            if(f)openImageLightbox(f.src||demoImageDataUrl(lbl,f.name),f.name);
+          };
+        });
+        if(box){
+          box.ondragover=e=>{e.preventDefault();box.classList.add('drag');};
+          box.ondragleave=()=>{box.classList.remove('drag');};
+          box.ondrop=e=>{
+            e.preventDefault();
+            box.classList.remove('drag');
+            if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){
+              appendFileObjs(e.dataTransfer.files);
+            }
+          };
+          box.onpaste=e=>{
+            const items=e.clipboardData&&e.clipboardData.items?Array.from(e.clipboardData.items):[];
+            const pasted=items.filter(it=>it.type&&it.type.startsWith('image/')).map(it=>it.getAsFile()).filter(Boolean);
+            if(pasted.length){
+              e.preventDefault();
+              appendFileObjs(pasted);
+            }
+          };
+        }
+      };
+
+      bindEvents();
+    });
 
     /* 定位字段：输入联想相似地址 + 点击地球展开地图选点 */
     $('#form-body').querySelectorAll('[data-loc-wrap]').forEach(wrap=>{
