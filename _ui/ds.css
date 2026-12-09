@@ -670,9 +670,23 @@ select.ctl,.select{
 
 /* 详情页内嵌明细表（紧随分区标题） */
 .related-wrap{padding:2px 0 10px}
+.ds-rt-wrap{border:1px solid var(--c-line);border-radius:var(--r-md);overflow-x:auto;background:#fff}
 .related-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--c-line);border-radius:var(--r-md);overflow:hidden;background:#fff}
-.related-table th{height:40px;padding:0 12px;background:var(--c-subtle);border-bottom:1px solid var(--c-line);
-  color:var(--c-text-2);font-size:13px;font-weight:500;text-align:left}
+.ds-rt-wrap .related-table{border:0!important;border-radius:0!important;overflow:visible!important}
+.related-table th{position:relative;height:40px;padding:0 12px;background:var(--c-subtle);border-bottom:1px solid var(--c-line);
+  color:var(--c-text-2);font-size:13px;font-weight:500;text-align:left;white-space:nowrap}
+.related-table th.ds-rt-sortable{cursor:pointer;user-select:none}
+.related-table th.ds-rt-sortable:hover{background:#F3F5F8;color:var(--c-text)}
+.ds-rt-th-label{vertical-align:middle}
+.ds-rt-sort{display:inline-flex;align-items:center;justify-content:center;margin-left:4px;font-size:11px;line-height:1;color:#C0C4CC;vertical-align:middle}
+.ds-rt-sortable:hover .ds-rt-sort{color:var(--c-text-3)}
+.ds-rt-sort.on{color:var(--c-red);font-weight:700}
+.ds-rt-rz{position:absolute;top:0;right:-3px;width:7px;height:100%;z-index:3;cursor:col-resize;background:transparent}
+.ds-rt-rz::after{content:"";position:absolute;top:11px;bottom:11px;left:3px;width:1px;background:transparent;transition:background .12s,width .12s}
+.related-table th:hover .ds-rt-rz::after{background:#E1E5EC}
+.ds-rt-rz:hover::after,.ds-rt-rz.on::after{background:var(--c-red);width:2px;left:2.5px}
+body.ds-rt-resizing{cursor:col-resize}
+body.ds-rt-resizing *{user-select:none!important}
 .related-table td{height:46px;padding:8px 12px;border-bottom:1px solid #F2F4F7;font-size:14px;line-height:1.45;color:var(--c-text);word-break:break-word}
 .related-table thead tr:first-child th:first-child{border-top-left-radius:var(--r-md)}
 .related-table thead tr:first-child th:last-child{border-top-right-radius:var(--r-md)}

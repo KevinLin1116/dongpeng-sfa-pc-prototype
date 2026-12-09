@@ -10,7 +10,7 @@
 .result-row{cursor:pointer}.result-row:focus-visible{outline:2px solid var(--red);outline-offset:-2px}.list-view[hidden],.detail-view[hidden]{display:none}.detail-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}.detail-toolbar .spacer{flex:1}.result-nav{display:inline-flex;align-items:center;gap:4px}.result-nav .btn{min-width:34px;padding:0 10px}.detail-titlebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.detail-id{font-size:24px;font-weight:600;letter-spacing:.2px}.detail-tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#EAF3FF;color:#4590E6;font-size:12px}.detail-tabs{display:flex;align-items:center;gap:24px;margin-top:20px;border-bottom:1px solid var(--line)}.detail-tab{height:38px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--tx2);cursor:pointer}.detail-tab.on{color:var(--red);border-bottom-color:var(--red);font-weight:500}.detail-section{margin-top:20px}.detail-section-title{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:16px;font-weight:600}.detail-section-title:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--red)}.detail-meta{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:0 24px}.detail-meta-item{min-height:74px;padding:10px 4px;border-bottom:1px solid var(--line)}.detail-meta-item .k{margin-bottom:7px;font-size:13px;color:var(--muted)}.detail-meta-item .v{font-size:14px;color:var(--tx);word-break:break-word}.answer-list{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:14px 24px}.answer-item{min-width:0;padding:12px 0;border-bottom:1px solid var(--line2)}.answer-item.full{grid-column:1/-1}.answer-label{margin-bottom:8px;color:var(--muted);font-size:13px}.answer-value{line-height:1.6;white-space:pre-wrap;word-break:break-word}.answer-attachment{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#FAFBFC}.attachment-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:4px;background:#EAF3FF;color:#4590E6;font-size:11px;font-weight:600}.attachment-title{font-size:13px;color:var(--blue)}.attachment-meta{margin-top:3px;color:var(--muted);font-size:12px}.answer-empty{color:#C0C4CC}.detail-sample{margin-top:18px;color:var(--muted);font-size:12px}.detail-all .detail-meta{grid-template-columns:repeat(4,minmax(150px,1fr))}.detail-all .answer-list{grid-template-columns:1fr}
 
 .detail-view{margin:-16px;min-height:calc(100% + 32px);padding:0;background:#fff;border:1px solid var(--line);border-radius:8px}.detail-toolbar{min-height:64px;margin:0;padding:10px 20px;background:#fff;border-radius:8px 8px 0 0}.detail-toolbar .spacer{display:none}.detail-titlebar{min-height:68px;margin:0 16px;padding:12px 20px;background:#fff}.detail-tag{background:#4590E6;color:#fff}.detail-id{font-size:22px}.detail-tabs,.detail-section{margin-left:16px;margin-right:16px}.detail-tabs{margin-top:0;padding:0 10px;background:#fff}.detail-section{margin-top:0;padding:16px 20px;background:#fff}.detail-section-title:before{content:"▾";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#EEF0F3;color:#606266;font-size:12px}
-</style><link rel="stylesheet" href="_ui/listkit.css?v=20261209184723"><script src="_ui/shell.js?v=20261209184723" defer></script>
+</style><link rel="stylesheet" href="_ui/listkit.css?v=20261209192332"><script src="_ui/shell.js?v=20261209192332" defer></script>
 <style>
 .pg-title{font-size:18px;line-height:1.4;font-weight:600}
 #cols-slot{display:inline-flex;align-items:center}
@@ -18,9 +18,9 @@
 /* 页头按钮尺寸统一走 ds.css 规范（36 高 / 14px / 16px 图标），
    这里不再压小，否则「导出」比其它列表页矮一截、字号也小一号 */
 </style>
-<link rel="stylesheet" href="_ui/ds.css?v=20261209184723">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261209184723">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261209184723">
+<link rel="stylesheet" href="_ui/ds.css?v=20261209192332">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261209192332">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261209192332">
 <style>
 /* 详情视图：左侧业务数据 + 右侧审批流组件 */
 .pc.detail-view{margin:0;min-height:100%;padding:0;background:#fff;border:1px solid #EBEEF5;border-radius:8px;overflow:hidden}
@@ -33,7 +33,7 @@
 html.ds-embed .pc.detail-view{border:0;border-radius:0}
 html.ds-embed .detail-head{display:none!important}
 </style>
-</head><body><div class="shell"><header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261209184723" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+</head><body><div class="shell"><header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261209192332" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd"><aside class="sb" id="sb">
       <div class="sb-nav">
       <div id="tenant-slot"></div>
@@ -95,7 +95,7 @@ html.ds-embed .detail-head{display:none!important}
     </div>
 </section>
 </div></main></div></div>
-<script src="_ui/pubdata.js?v=20261209184723"></script><script src="_ui/orgdata.js?v=20261209184723"></script><script src="_ui/org-picker.js?v=20261209184723"></script><script src="_ui/listkit.js?v=20261209184723"></script><script src="_ui/tenant.js?v=20261209184723"></script><script src="_ui/taskitem-result-samples.js?v=20261209184723"></script><script src="_ui/tasklist-results.js?v=20261209184723"></script><script src="_ui/resident.js?v=20261209184723"></script><script src="_ui/approval-panel.js?v=20261209184723"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').onclick=()=>document.getElementById('sb').classList.toggle('min');</script><script>
+<script src="_ui/pubdata.js?v=20261209192332"></script><script src="_ui/orgdata.js?v=20261209192332"></script><script src="_ui/org-picker.js?v=20261209192332"></script><script src="_ui/listkit.js?v=20261209192332"></script><script src="_ui/tenant.js?v=20261209192332"></script><script src="_ui/taskitem-result-samples.js?v=20261209192332"></script><script src="_ui/tasklist-results.js?v=20261209192332"></script><script src="_ui/resident.js?v=20261209192332"></script><script src="_ui/approval-panel.js?v=20261209192332"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').onclick=()=>document.getElementById('sb').classList.toggle('min');</script><script>
 const routeItem=new URLSearchParams(location.search).get('item')||'';
 /* 执行结果的唯一取数口：派发任务的结果 + 自主填报直接落的结果，
    两者行结构同构（字段都来自任务项），所以列表、详情、导出共用一套渲染 */
@@ -247,6 +247,6 @@ function showListView(){document.getElementById('detail-view').hidden=true;docum
 function exportCsv(){const data=LK.filtered();let output;if(data.length&&data.every(r=>r.taskItemName===data[0].taskItemName)){const fields=data[0].fields||[],headers=['结果编号','清单编号','任务项编号','任务名称','业务对象','对象编号','执行人','大区','提交时间','执行状态','审批状态',...fields.map(f=>f.label)];output=[headers,...data.map(r=>[r.resultId,r.taskListId,r.taskItemId,r.taskName,r.businessObjectName,r.businessObjectId,r.assignee,r.region,r.submittedAt,r.executionStatus,r.approvalStatus,...fields.map(f=>r.values[f.key]||'')])] }else{const headers=['结果编号','清单编号','任务项编号','任务项','任务名称','业务对象','对象编号','执行人','大区','提交时间','执行状态','审批状态','字段编码','字段名称','字段值'];output=[headers];data.forEach(r=>(r.fields||[]).forEach(f=>output.push([r.resultId,r.taskListId,r.taskItemId,r.taskItemName,r.taskName,r.businessObjectName,r.businessObjectId,r.assignee,r.region,r.submittedAt,r.executionStatus,r.approvalStatus,f.key,f.label,r.values[f.key]||''])))}const csv='\ufeff'+output.map(row=>row.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=(routeItemName?routeItemName+'_':'')+'任务执行结果.csv';a.click();URL.revokeObjectURL(a.href)}
 const initialResult=new URLSearchParams(location.search).get('result');if(initialResult)showResult(initialResult);window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('result');if(id)showResult(id);else showListView()});
 </script>
-<script src="_ui/ds.js?v=20261209184723"></script>
-<script src="_ui/drawer.js?v=20261209184723"></script>
+<script src="_ui/ds.js?v=20261209192332"></script>
+<script src="_ui/drawer.js?v=20261209192332"></script>
 </body></html>

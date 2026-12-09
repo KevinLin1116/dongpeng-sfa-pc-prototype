@@ -7,6 +7,7 @@
   position:fixed;inset:0;z-index:1200;display:flex;
   background:rgba(31,35,41,.42);opacity:0;transition:opacity .2s ease;
 }
+.dsk-mask[data-lvl]:not([data-lvl="0"]){background:transparent}
 .dsk-mask.on{opacity:1}
 .dsk-mask[data-side="right"]{justify-content:flex-end}
 .dsk-mask[data-side="left"]{justify-content:flex-start}

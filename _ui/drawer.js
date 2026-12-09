@@ -88,12 +88,35 @@
 
   function open(opt) {
     opt = opt || {};
+    var isEmb = (document.documentElement.classList.contains('ds-embed') || /[?&]embed=1(&|$)/.test(location.search)) &&
+      window.parent && window.parent !== window;
+    if (isEmb) {
+      try {
+        window.parent.postMessage({
+          type: 'ds:open',
+          opt: {
+            title: opt.title,
+            side: opt.side,
+            sub: opt.sub,
+            src: opt.src,
+            html: opt.html,
+            maskClose: opt.maskClose
+          }
+        }, '*');
+      } catch (e) {}
+      return {
+        close: function () {
+          try { window.parent.postMessage({ type: 'ds:close' }, '*'); } catch (e) {}
+        }
+      };
+    }
     var side = opt.side === 'left' ? 'left' : 'right';
     var lvl = stack.length;
 
     var mask = document.createElement('div');
     mask.className = 'dsk-mask';
     mask.dataset.side = side;
+    mask.dataset.lvl = String(lvl);
     mask.style.zIndex = String(1200 + lvl * 2);
     var bodyHtml = (opt.html && !opt.src)
       ? '<div class="dsk-bd dsk-bd-html">' + opt.html + '</div>'
@@ -178,26 +201,40 @@
     return item;
   }
 
+  function itemForSource(srcWin) {
+    if (srcWin) {
+      for (var i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].frame && stack[i].frame.contentWindow === srcWin) return stack[i];
+      }
+    }
+    return stack[stack.length - 1];
+  }
+
   /* 内层页面想主动关掉抽屉（比如「保存成功」「取消」）时：
      parent.postMessage({type:'ds:close'}, '*') */
   window.addEventListener('message', function (e) {
     var d = e.data;
     if (!d || typeof d !== 'object') return;
-    /* 内层页面改了状态：就地换掉标题行的胶囊，抽屉不动 */
+    /* 嵌套抽屉请求向上传递到最外层宿主的 DSDrawer 打开，保持与底层抽屉完全同宽同位置覆盖 */
+    if (d.type === 'ds:open' && d.opt) {
+      open(d.opt);
+      return;
+    }
+    /* 内层页面改了状态：就地换掉对应抽屉标题行的胶囊，抽屉不动 */
     if (d.type === 'ds:sub') {
-      var cur = stack[stack.length - 1];
+      var cur = itemForSource(e.source);
       if (cur && cur.setSub) cur.setSub(d.html);
       return;
     }
     /* 内层页面在同一层里换了内容：标题跟着换 */
     if (d.type === 'ds:title') {
-      var curt = stack[stack.length - 1];
+      var curt = itemForSource(e.source);
       if (curt && curt.setTitle) curt.setTitle(d.text);
       return;
     }
     /* 内层详情页把「编辑 / 停用 / 保存」这类主操作报上来，画到标题行关闭按钮左侧 */
     if (d.type === 'ds:actions') {
-      var top0 = stack[stack.length - 1];
+      var top0 = itemForSource(e.source);
       if (top0 && top0.setActions) top0.setActions(d.items);
       return;
     }
