@@ -812,13 +812,7 @@
     return list;
   }
 
-  function openNetworkApprovalFlow(rec,flowNo){
-    const flows=networkFlowsFor(rec);
-    const flow=flows.find(f=>f.flowNo===flowNo)||flows[0];
-    if(!flow)return;
-    $('#ca-ap-code').textContent=flow.flowNo;
-    apDrawerMask.hidden=false;
-    const host=$('#ca-ap-host');
+  function mountNetworkApprovalPanel(host,rec,flow,onUpdated){
     if(!window.ApprovalPanel||typeof window.ApprovalPanel.mount!=='function'){
       host.innerHTML='<div style="padding:16px;color:var(--muted)">审批流组件未加载</div>';
       return;
@@ -848,8 +842,7 @@
         rec.updatedBy='林文凯';
         persistRecords();
         notifyHost('ds:data');
-        openNetworkApprovalFlow(rec,flow.flowNo);
-        openDetail(rec.id,true);
+        if(typeof onUpdated==='function')onUpdated();
         toast('审批已通过');
       },
       onReject:note=>{
@@ -864,8 +857,7 @@
         rec.updatedBy='林文凯';
         persistRecords();
         notifyHost('ds:data');
-        openNetworkApprovalFlow(rec,flow.flowNo);
-        openDetail(rec.id,true);
+        if(typeof onUpdated==='function')onUpdated();
         toast('已驳回该审批流程');
       },
       onTransfer:toName=>{
@@ -878,7 +870,7 @@
           flow.nodes[idx+1].name=toName;
         }
         persistRecords();
-        openNetworkApprovalFlow(rec,flow.flowNo);
+        if(typeof onUpdated==='function')onUpdated();
         toast('已转办给 '+toName);
       },
       onRecall:()=>{
@@ -888,10 +880,21 @@
         flow.endTime=ts;
         persistRecords();
         notifyHost('ds:data');
-        openNetworkApprovalFlow(rec,flow.flowNo);
-        openDetail(rec.id,true);
+        if(typeof onUpdated==='function')onUpdated();
         toast('已撤回该审批流程');
       }
+    });
+  }
+
+  function openNetworkApprovalFlow(rec,flowNo){
+    const flows=networkFlowsFor(rec);
+    const flow=flows.find(f=>f.flowNo===flowNo)||flows[0];
+    if(!flow)return;
+    $('#ca-ap-code').textContent=flow.flowNo;
+    apDrawerMask.hidden=false;
+    mountNetworkApprovalPanel($('#ca-ap-host'),rec,flow,()=>{
+      openNetworkApprovalFlow(rec,flow.flowNo);
+      openDetail(rec.id,true);
     });
   }
 
@@ -1297,10 +1300,40 @@
     return {t:r.oaStatus||'—',tone:r.oaStatus==='已通过'?'ok':r.oaStatus==='审批中'?'warn':'mute'};
   }
 
+  function hostDrawer(){
+    try{
+      if(window.top&&window.top.DSDrawer)return window.top.DSDrawer;
+    }catch(e){}
+    try{
+      if(window.parent&&window.parent.DSDrawer)return window.parent.DSDrawer;
+    }catch(e){}
+    return window.DSDrawer||null;
+  }
+  function drawerSubHtml(code,statusText,tone){
+    const dr=hostDrawer()||window.DSDrawer;
+    const stHtml=statusText&&dr&&dr.st?dr.st(statusText,tone||'mute'):'';
+    return (code?'<span class="lk-mono">'+esc(code)+'</span>':'')+stHtml;
+  }
   function drawerSubFor(r){
     if(!r)return '';
     const m=statusMeta(kind,r);
-    return '<span class="lk-mono">'+esc(r.code||r.id)+'</span>'+(window.DSDrawer&&DSDrawer.st?DSDrawer.st(m.t,m.tone):'');
+    return drawerSubHtml(r.code||r.id,m.t,m.tone);
+  }
+  function genericRelatedRows(tabName,rec){
+    const baseCode=(rec&&(rec.code||rec.id))||'REC';
+    const targetName=(rec&&(rec.fullArea||rec.name))||'当前档案';
+    const owner=(rec&&(rec.owner||rec.sales||rec.updatedBy))||'林文凯';
+    const upd=(rec&&rec.updated)||'2026-11-10 09:26';
+    if(tabName==='任务'||tabName==='任务明细'){
+      return [
+        {code:baseCode+'-RW01',content:targetName+' · 周期巡检与上样打卡',status:'进行中',tone:'run',owner:owner,created:'2026-11-01 09:00',updated:upd,target:targetName,desc:'按月度巡店计划完成门店/网点基础信息核验与陈列拍照打卡。'},
+        {code:baseCode+'-RW02',content:targetName+' · 建档核查与资料完善',status:'已完成',tone:'ok',owner:owner,created:'2026-10-18 14:15',updated:'2026-11-08 16:20',target:targetName,desc:'完成基础档案资料复核、定位校对及负责人确认。'}
+      ];
+    }
+    return [
+      {code:baseCode+'-01',content:tabName+'记录',status:'正常',tone:'ok',owner:owner,created:'2026-11-01 09:00',updated:upd,target:targetName,desc:tabName+'关联业务明细记录。'},
+      {code:baseCode+'-02',content:'最近业务变更',status:'已完成',tone:'ok',owner:owner,created:'2026-10-20 10:30',updated:'2026-11-08 16:20',target:targetName,desc:'最近一次关联业务变更与档案同步记录。'}
+    ];
   }
   function openDetailDrawer(id){
     const r=records[kind].find(x=>x.id===id);
@@ -1711,20 +1744,13 @@
       host.querySelectorAll('[data-ca-img-preview]').forEach(btn=>{
         btn.onclick=()=>openImageLightbox(demoImageDataUrl(btn.dataset.caImgLabel,btn.dataset.caImgPreview),btn.dataset.caImgPreview);
       });
-      host.querySelectorAll('.section-h').forEach(h=>{
-        const toggle=()=>{
-          const s=h.parentElement;
-          s.classList.toggle('collapsed');
-          h.setAttribute('aria-expanded',String(!s.classList.contains('collapsed')));
-        };
-        h.onclick=toggle;
-        h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}};
-      });
+      bindSectionCollapses(host);
       return;
     }
     if(tabName==='审批流程'){
       const flows=networkFlowsFor(current);
       const stCls=s=>s==='已通过'?'done':(s==='已驳回'||s==='已撤回')?'reject':'doing';
+      const stTone=s=>s==='已通过'?'ok':(s==='已驳回'||s==='已撤回')?'err':'warn';
       host.innerHTML='<div class="related-bar"><b>审批流程</b><span>共 '+flows.length+' 条</span></div>'+
         (flows.length
           ?'<table class="related-table"><thead><tr><th>流程编号</th><th>业务内容</th><th>状态</th><th>流程发起人</th><th>发起时间</th><th>最后更新时间</th><th>结束时间</th></tr></thead><tbody>'+
@@ -1732,7 +1758,20 @@
           '</tbody></table>'
           :'<div class="relation-empty">暂无审批流程记录</div>');
       host.querySelectorAll('[data-ca-flow]').forEach(tr=>{
-        tr.onclick=()=>openNetworkApprovalFlow(current,tr.dataset.caFlow);
+        tr.onclick=()=>{
+          const f=flows.find(x=>x.flowNo===tr.dataset.caFlow);
+          const dr=hostDrawer();
+          if(dr&&f){
+            dr.open({
+              title:f.content||'审批流程',
+              side:'right',
+              sub:drawerSubHtml(f.flowNo,f.status,stTone(f.status)),
+              src:'客户资产.html?type='+encodeURIComponent(kind)+'&record='+encodeURIComponent(current.id)+'&flow='+encodeURIComponent(f.flowNo)
+            });
+            return;
+          }
+          openNetworkApprovalFlow(current,tr.dataset.caFlow);
+        };
       });
       return;
     }
@@ -1740,13 +1779,28 @@
       const kids=current.competitors||[];
       host.innerHTML='<div class="related-bar"><b>商圈竞品明细</b><span>共 '+kids.length+' 条</span></div>'+
         (kids.length
-          ?'<table class="related-table"><thead><tr><th>竞品品牌</th><th>竞品状态</th><th>开业时间</th><th>撤店日期</th><th>竞品位置</th><th>楼层</th><th>定位</th><th>主要竞对</th></tr></thead><tbody>'+kids.map(c=>{
+          ?'<table class="related-table"><thead><tr><th>竞品品牌</th><th>竞品状态</th><th>开业时间</th><th>撤店日期</th><th>竞品位置</th><th>楼层</th><th>定位</th><th>主要竞对</th></tr></thead><tbody>'+kids.map((c,i)=>{
             const compLoc=formatLocationText(c.location,c.addr||current.location||[c.province,c.city,c.district,c.town].filter(Boolean).join(''));
             const compCity=[c.province,c.city,c.district].filter(Boolean).join('')||currentCityHint;
-            return '<tr><td>'+esc(c.brand||'—')+'</td><td>'+esc(c.status||'—')+'</td><td>'+esc(c.openDate||'—')+'</td><td>'+esc(c.closeDate||'—')+'</td><td>'+esc(c.pos||'—')+'</td><td>'+esc(c.floor||'—')+'</td><td>'+locLinkHtml(compLoc,compCity)+'</td><td>'+esc(c.isCore||'—')+'</td></tr>';
+            return '<tr class="clickable" data-ca-comp-idx="'+i+'"><td class="kv-value link">'+esc(c.brand||'—')+'</td><td>'+esc(c.status||'—')+'</td><td>'+esc(c.openDate||'—')+'</td><td>'+esc(c.closeDate||'—')+'</td><td>'+esc(c.pos||'—')+'</td><td>'+esc(c.floor||'—')+'</td><td>'+locLinkHtml(compLoc,compCity)+'</td><td>'+esc(c.isCore||'—')+'</td></tr>';
           }).join('')+'</tbody></table>'
           :'<div class="relation-empty">暂无竞品明细记录</div>');
       bindMapViewLinks(host);
+      host.querySelectorAll('[data-ca-comp-idx]').forEach(tr=>{
+        tr.onclick=()=>{
+          const idx=+tr.dataset.caCompIdx;
+          const c=kids[idx];
+          const dr=hostDrawer();
+          if(!c||!dr)return;
+          const tone=c.status==='经营中'?'ok':(c.status==='已闭店'?'mute':'run');
+          dr.open({
+            title:(c.brand||'商圈竞品')+' · 商圈竞品',
+            side:'right',
+            sub:drawerSubHtml(c.seq||current.code,c.status||'经营中',tone),
+            src:'客户资产.html?type=business_district&record='+encodeURIComponent(current.id)+'&comp='+idx
+          });
+        };
+      });
       return;
     }
     if(tabName==='零售门店'){
@@ -1754,12 +1808,159 @@
       const bdLocText=formatLocationText(current.location,current.addr);
       host.innerHTML='<div class="related-bar"><b>商圈关联门店（引用商圈信息）</b><span>共 '+stores.length+' 家</span></div>'+
         (stores.length
-          ?'<table class="related-table"><thead><tr><th>门店名称</th><th>店面编码</th><th>所属商圈</th><th>市场等级</th><th>是否主城区</th><th>商圈定位</th><th>商圈业态</th><th>经营状态</th><th>状态</th></tr></thead><tbody>'+stores.map(s=>'<tr><td class="kv-value link">'+esc(s.name)+'</td><td class="lk-mono">'+esc(s.code)+'</td><td>'+esc(current.name)+'</td><td>'+esc(current.marketLevel||'—')+'</td><td>'+esc(current.isMainUrban||'—')+'</td><td>'+locLinkHtml(bdLocText,currentCityHint)+'</td><td>'+esc(current.districtFormat||'—')+'</td><td>'+esc(s.operate||'—')+'</td><td>'+esc(s.state||'—')+'</td></tr>').join('')+'</tbody></table>'
+          ?'<table class="related-table"><thead><tr><th>门店名称</th><th>店面编码</th><th>所属商圈</th><th>市场等级</th><th>是否主城区</th><th>商圈定位</th><th>商圈业态</th><th>经营状态</th><th>状态</th></tr></thead><tbody>'+stores.map(s=>'<tr class="clickable" data-ca-store-id="'+esc(s.id)+'"><td class="kv-value link">'+esc(s.name)+'</td><td class="lk-mono">'+esc(s.code)+'</td><td>'+esc(current.name)+'</td><td>'+esc(current.marketLevel||'—')+'</td><td>'+esc(current.isMainUrban||'—')+'</td><td>'+locLinkHtml(bdLocText,currentCityHint)+'</td><td>'+esc(current.districtFormat||'—')+'</td><td>'+esc(s.operate||'—')+'</td><td>'+esc(s.state||'—')+'</td></tr>').join('')+'</tbody></table>'
           :'<div class="relation-empty">暂无关联门店</div>');
       bindMapViewLinks(host);
+      host.querySelectorAll('[data-ca-store-id]').forEach(tr=>{
+        tr.onclick=()=>{
+          const s=stores.find(x=>x.id===tr.dataset.caStoreId);
+          const dr=hostDrawer();
+          if(!s||!dr)return;
+          const m=statusMeta('tile_store',s);
+          dr.open({
+            title:s.name,
+            side:'right',
+            sub:drawerSubHtml(s.code||s.id,m.t,m.tone),
+            src:'客户资产.html?type=tile_store&record='+encodeURIComponent(s.id)
+          });
+        };
+      });
       return;
     }
-    host.innerHTML='<div class="related-bar"><b>'+esc(tabName)+'</b><span>共 2 条</span></div><table class="related-table"><thead><tr><th>编号</th><th>业务内容</th><th>状态</th><th>更新时间</th></tr></thead><tbody><tr><td>'+esc(current.code||current.id)+'</td><td>'+esc(tabName)+'记录</td><td>正常</td><td>'+esc(current.updated||'2026-11-10 09:26')+'</td></tr><tr><td>'+esc(current.code||current.id)+'-02</td><td>最近业务变更</td><td>已完成</td><td>2026-11-08 16:20</td></tr></tbody></table>';
+    const relRows=genericRelatedRows(tabName,current);
+    host.innerHTML='<div class="related-bar"><b>'+esc(tabName)+'</b><span>共 '+relRows.length+' 条</span></div><table class="related-table"><thead><tr><th>编号</th><th>业务内容</th><th>状态</th><th>更新时间</th></tr></thead><tbody>'+
+      relRows.map((row,i)=>'<tr class="clickable" data-ca-rel-idx="'+i+'"><td class="kv-value link lk-mono">'+esc(row.code)+'</td><td>'+esc(row.content)+'</td><td>'+esc(row.status)+'</td><td class="lk-mono">'+esc(row.updated)+'</td></tr>').join('')+
+      '</tbody></table>';
+    host.querySelectorAll('[data-ca-rel-idx]').forEach(tr=>{
+      tr.onclick=()=>{
+        const idx=+tr.dataset.caRelIdx;
+        const row=relRows[idx];
+        const dr=hostDrawer();
+        if(!row||!dr)return;
+        dr.open({
+          title:row.content,
+          side:'right',
+          sub:drawerSubHtml(row.code,row.status,row.tone),
+          src:'客户资产.html?type='+encodeURIComponent(kind)+'&record='+encodeURIComponent(current.id)+'&relTab='+encodeURIComponent(tabName)+'&relIdx='+idx
+        });
+      };
+    });
+  }
+
+  function bindSectionCollapses(container){
+    container.querySelectorAll('.section-h').forEach(h=>{
+      const toggle=()=>{
+        const s=h.parentElement;
+        s.classList.toggle('collapsed');
+        h.setAttribute('aria-expanded',String(!s.classList.contains('collapsed')));
+      };
+      h.onclick=toggle;
+      h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}};
+    });
+  }
+  function renderSectionsHtml(sections,cityHint){
+    return Object.entries(sections).map(([title,fields])=>
+      '<section class="section"><div class="section-h" role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>'+esc(title)+'</div><div class="kv-grid">'+
+      Object.entries(fields).map(([label,value])=>{
+        const isLoc=label==='定位'&&value&&value!=='—';
+        const wide=String(value||'').length>48||label==='详细地址'||label==='业务说明';
+        const valHtml=isLoc?'<button type="button" class="ca-loc-link" data-ca-map-view="'+esc(value)+'" data-ca-map-city="'+esc(cityHint||'')+'" title="点击查看地图点位">'+esc(value)+'</button>':esc(value==null||value===''?'—':value);
+        return '<div class="kv '+(wide?'wide':'')+'"><span class="kv-label">'+esc(label)+'</span><span class="kv-value'+(isLoc?' link':'')+'">'+valHtml+'</span></div>';
+      }).join('')+
+      '</div></section>'
+    ).join('');
+  }
+  function showSubDetailShell(title,codeText,statusText,tone){
+    $('#list-view').style.display='none';
+    $('#form-view').style.display='none';
+    $('#detail-view').style.display='block';
+    $('#detail-title').textContent=title;
+    $('#detail-code').textContent=codeText||'';
+    const actHost=$('#detail-view .detail-actions');
+    if(actHost)actHost.innerHTML='';
+    const tabsEl=$('#detail-tabs');
+    if(tabsEl)tabsEl.style.display='none';
+    if(isEmbed())syncDrawerHeader(title,drawerSubHtml(codeText,statusText,tone));
+    if(window.DSDA)DSDA.lift('#detail-view .detail-actions');
+  }
+  function openCompetitorDetail(recordId,compIdx){
+    const rec=records[kind].find(r=>r.id===recordId);
+    const comp=rec&&(rec.competitors||[])[compIdx];
+    if(!rec||!comp)return;
+    current=rec;
+    const compLoc=formatLocationText(comp.location,comp.addr||rec.location||[comp.province,comp.city,comp.district,comp.town].filter(Boolean).join(''));
+    const compCity=[comp.province||rec.province,comp.city||rec.city,comp.district||rec.district].filter(Boolean).join('');
+    const tone=comp.status==='经营中'?'ok':(comp.status==='已闭店'?'mute':'run');
+    const title=(comp.brand||'商圈竞品')+' · 商圈竞品';
+    showSubDetailShell(title,comp.seq||rec.code,comp.status||'经营中',tone);
+    const host=$('#detail-content');
+    host.innerHTML=renderSectionsHtml({
+      '基本信息':{
+        '竞品品牌':comp.brand||'—','竞品状态':comp.status||'—','开业时间':comp.openDate||'—',
+        '撤店日期':comp.closeDate||'—','竞品位置':comp.pos||'—','楼层':comp.floor!=null&&comp.floor!==''?String(comp.floor):'—',
+        '主要竞对':comp.isCore||'—'
+      },
+      '地区定位':{
+        '定位':compLoc||'—','国家':comp.country||rec.country||'中国','省':comp.province||rec.province||'—',
+        '市':comp.city||rec.city||'—','区':comp.district||rec.district||'—','乡镇':comp.town||rec.town||'—',
+        '详细地址':comp.addr||compLoc||'—'
+      },
+      '所属商圈':{
+        '商圈名称':rec.name||'—','商圈编码':rec.code||'—','市场等级':rec.marketLevel||'—',
+        '是否主城区':rec.isMainUrban||'—','商圈业态':rec.districtFormat||'—','负责人':rec.owner||'—'
+      }
+    },compCity);
+    bindMapViewLinks(host);
+    bindSectionCollapses(host);
+  }
+  function openApprovalFlowDetail(recordId,flowNo){
+    const rec=records[kind].find(r=>r.id===recordId);
+    if(!rec)return;
+    current=rec;
+    const flows=networkFlowsFor(rec);
+    const flow=flows.find(f=>f.flowNo===flowNo)||flows[0];
+    if(!flow)return;
+    const stTone=s=>s==='已通过'?'ok':(s==='已驳回'||s==='已撤回')?'err':'warn';
+    const renderView=()=>{
+      showSubDetailShell(flow.content||'审批流程',flow.flowNo,flow.status,stTone(flow.status));
+      const host=$('#detail-content');
+      const leftHtml=renderSectionsHtml({
+        '审批流程信息':{
+          '流程编号':flow.flowNo,'业务内容':flow.content,'审批状态':flow.status,
+          '流程发起人':flow.initiator,'发起部门':flow.dept||'—','发起时间':flow.startedAt||'—',
+          '最后更新时间':flow.updatedAt||'—','结束时间':flow.endTime||'—'
+        },
+        '关联流通网点':{
+          '网点名称':rec.name||'—','网点编码':rec.code||'—','网点类型':rec.networkType||'—',
+          '代理商名称':rec.agentName||rec.dealer||'—','代理商编码':rec.agentCode||'—','负责人':rec.sales||'—'
+        }
+      },'');
+      host.innerHTML='<div class="ca-ap-split"><div class="ca-ap-split-main">'+leftHtml+'</div><div class="ca-ap-split-side" id="ca-ap-split-host"></div></div>';
+      bindSectionCollapses(host);
+      mountNetworkApprovalPanel($('#ca-ap-split-host'),rec,flow,renderView);
+    };
+    renderView();
+  }
+  function openGenericRelatedDetail(recordId,relTab,relIdx){
+    const rec=records[kind].find(r=>r.id===recordId);
+    if(!rec)return;
+    current=rec;
+    const relRows=genericRelatedRows(relTab,rec);
+    const row=relRows[relIdx]||relRows[0];
+    if(!row)return;
+    showSubDetailShell(row.content,row.code,row.status,row.tone);
+    const host=$('#detail-content');
+    host.innerHTML=renderSectionsHtml({
+      '基本信息':{
+        '编号':row.code,'所属页签':relTab,'业务内容':row.content,
+        '状态':row.status,'负责人':row.owner,'创建时间':row.created,
+        '更新时间':row.updated,'业务说明':row.desc
+      },
+      '关联对象':{
+        '对象名称':row.target,'对象编码':rec.code||rec.id,'最近修改人':rec.updatedBy||'林文凯'
+      }
+    },'');
+    bindSectionCollapses(host);
   }
 
   function genNetworkCode(){
@@ -2688,7 +2889,14 @@
   loadType(kind,false);
   const initialMode=params.get('mode')||'';
   const initialRecord=params.get('record')||'';
+  const initialComp=params.get('comp');
+  const initialFlow=params.get('flow')||'';
+  const initialRelTab=params.get('relTab')||'';
+  const initialRelIdx=params.get('relIdx');
   if(initialMode==='create'){setTimeout(()=>{current=null;openForm(false);},0);}
   else if(initialMode==='edit'&&initialRecord){openedDirectlyInEdit=true;setTimeout(()=>{current=records[kind].find(r=>r.id===initialRecord)||null;if(current)openForm(true);},0);}
+  else if(initialRecord&&initialComp!==null&&initialComp!==''){setTimeout(()=>openCompetitorDetail(initialRecord,+initialComp),0);}
+  else if(initialRecord&&initialFlow){setTimeout(()=>openApprovalFlowDetail(initialRecord,initialFlow),0);}
+  else if(initialRecord&&initialRelTab){setTimeout(()=>openGenericRelatedDetail(initialRecord,initialRelTab,+(initialRelIdx||0)),0);}
   else if(initialRecord){setTimeout(()=>openDetail(initialRecord),0);}
 })();

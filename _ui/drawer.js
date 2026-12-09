@@ -95,6 +95,9 @@
     mask.className = 'dsk-mask';
     mask.dataset.side = side;
     mask.style.zIndex = String(1200 + lvl * 2);
+    var bodyHtml = (opt.html && !opt.src)
+      ? '<div class="dsk-bd dsk-bd-html">' + opt.html + '</div>'
+      : '<div class="dsk-bd"><iframe title="' + esc(opt.title || '预览') + '" src="' + esc(withEmbed(opt.src)) + '"></iframe></div>';
     mask.innerHTML =
       '<div class="dsk" role="dialog" aria-modal="true" aria-label="' + esc(opt.title || '预览') +
       '" style="width:' + stackWidth(opt) + '">' +
@@ -104,7 +107,7 @@
           '<div class="dsk-acts"></div>' +
           '<button class="dsk-x" type="button" aria-label="关闭" title="关闭">' + X_SVG + '</button>' +
         '</div>' +
-        '<div class="dsk-bd"><iframe title="' + esc(opt.title || '预览') + '" src="' + esc(withEmbed(opt.src)) + '"></iframe></div>' +
+        bodyHtml +
       '</div>';
 
     document.body.appendChild(mask);
