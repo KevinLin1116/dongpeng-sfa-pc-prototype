@@ -68,7 +68,8 @@ window.DS = (function () {
     assetHome: ico('<path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/>'),
     assetNetwork: ico('<circle cx="6.5" cy="7" r="2.4"/><circle cx="17.5" cy="7" r="2.4"/><circle cx="12" cy="17.5" r="2.4"/><path d="M8.6 8.3 11 15.3M15.4 8.3 13 15.3M8.9 7h6.2"/>'),
     assetTileStore: ico('<path d="M3.5 9.5 5 4.5h14l1.5 5a2.3 2.3 0 0 1-2.3 2.5 2.2 2.2 0 0 1-2.1-1.5 2.2 2.2 0 0 1-4.2 0 2.2 2.2 0 0 1-4.2 0A2.2 2.2 0 0 1 5.8 12a2.3 2.3 0 0 1-2.3-2.5Z"/><path d="M5.5 12v8h13v-8"/><path d="M9.5 20v-4.5h5V20"/>'),
-    assetDistrict: ico('<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11Z"/><rect x="9.5" y="7.5" width="5" height="5" rx="1"/>')
+    assetDistrict: ico('<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11Z"/><rect x="9.5" y="7.5" width="5" height="5" rx="1"/>'),
+    assetMarketCfg: ico('<path d="M12 3 4 7.5 12 12l8-4.5L12 3Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/>')
   };
 
   /* ── 菜单（唯一来源） ─────────────────────────────────
@@ -77,7 +78,8 @@ window.DS = (function () {
   var ASSET_MENU_ITEMS = currentTenantId === 'tile'
     ? [
         { t: '门店档案', i: I.assetTileStore, href: '客户资产.html?type=tile_store' },
-        { t: '商圈档案', i: I.assetDistrict, href: '客户资产.html?type=business_district' }
+        { t: '商圈档案', i: I.assetDistrict, href: '客户资产.html?type=business_district' },
+        { t: '市场等级配置', i: I.assetMarketCfg, href: '客户资产.html?type=market_level_config' }
       ]
     : [
         { t: '零售门店', i: I.assetRetail, href: '客户资产.html?type=retail' },
@@ -155,7 +157,7 @@ window.DS = (function () {
   }
 
   /* ── 工作标签页（会话内保持） ─────────────────────────── */
-  var TKEY = 'sfa.worktabs.v4';
+  var TKEY = 'sfa.worktabs.v5';
   function readTabs() {
     try {
       var raw = sessionStorage.getItem(TKEY);
@@ -914,7 +916,7 @@ window.DS = (function () {
 
 /* ── Online build freshness check (auto-injected for _pc-site) ── */
 (function () {
-  var BUILD_VER = '20261209161140';
+  var BUILD_VER = '20261209163354';
   try {
     if (location.protocol === 'file:' || window.self !== window.top) return;
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })

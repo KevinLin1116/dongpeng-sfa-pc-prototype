@@ -186,7 +186,8 @@
       var tenantId = (window.Tenant && typeof window.Tenant.current === 'function') ? window.Tenant.current().id : 'bath';
       var assetSubHtml = tenantId === 'tile'
         ? '<a class="nav-i" href="客户资产.html?type=tile_store" data-kind="tile_store" data-customer-asset-link="tile_store" data-tip="门店档案">门店档案</a>' +
-          '<a class="nav-i" href="客户资产.html?type=business_district" data-kind="business_district" data-customer-asset-link="business_district" data-tip="商圈档案">商圈档案</a>'
+          '<a class="nav-i" href="客户资产.html?type=business_district" data-kind="business_district" data-customer-asset-link="business_district" data-tip="商圈档案">商圈档案</a>' +
+          '<a class="nav-i" href="客户资产.html?type=market_level_config" data-kind="market_level_config" data-customer-asset-link="market_level_config" data-tip="市场等级配置">市场等级配置</a>'
         : '<a class="nav-i" href="客户资产.html?type=retail" data-kind="retail" data-customer-asset-link="retail" data-tip="零售门店">零售门店</a>' +
           '<a class="nav-i" href="客户资产.html?type=home" data-kind="home" data-customer-asset-link="home" data-tip="家装门店">家装门店</a>' +
           '<a class="nav-i" href="客户资产.html?type=network" data-kind="network" data-customer-asset-link="network" data-tip="流通网点">流通网点</a>';
