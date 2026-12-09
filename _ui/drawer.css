@@ -1,0 +1,83 @@
+/* ── 抽屉预览层（在当前屏打开子页面，关闭后原页状态不丢） ────────────
+   结构：.dsk-mask(遮罩) > .dsk(浮板) > .dsk-hd(标题栏) + .dsk-bd > iframe
+   由 _ui/drawer.js 动态创建，页面里不需要写结构。
+   要点：面板贴边内缩 8px 做成一块浮起来的板，左侧露出原页，
+        关闭时只卸载这一层，底下页面全程没被卸载 → tab / 筛选 / 滚动位置天然保留。 */
+.dsk-mask{
+  position:fixed;inset:0;z-index:1200;display:flex;
+  background:rgba(31,35,41,.42);opacity:0;transition:opacity .2s ease;
+}
+.dsk-mask.on{opacity:1}
+.dsk-mask[data-side="right"]{justify-content:flex-end}
+.dsk-mask[data-side="left"]{justify-content:flex-start}
+
+.dsk{
+  position:relative;display:flex;flex-direction:column;height:100%;margin:8px;
+  background:var(--c-surface,#fff);border-radius:var(--r-lg,12px);overflow:hidden;
+  box-shadow:0 24px 64px rgba(31,35,41,.22),0 2px 8px rgba(31,35,41,.06);
+  transition:transform .32s cubic-bezier(.32,.72,0,1);will-change:transform;
+}
+.dsk-mask[data-side="right"] .dsk{transform:translateX(calc(100% + 16px))}
+.dsk-mask[data-side="left"] .dsk{transform:translateX(calc(-100% - 16px))}
+.dsk-mask.on .dsk{transform:none}
+
+/* 标题栏：左边是这一层看的是什么，右边只有一个关闭，返回语义统一交给关闭 */
+.dsk-hd{
+  height:56px;flex:none;display:flex;align-items:center;gap:10px;
+  padding:0 8px 0 20px;border-bottom:1px solid var(--c-line,#EBEEF5);
+}
+.dsk-tt{
+  font-size:16px;font-weight:600;color:var(--c-text,#303133);
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.dsk-sub{display:inline-flex;align-items:center;gap:8px;flex:none;font-size:13px;color:var(--c-text-3,#909399)}
+/* 详情页主操作：跟着标题行走，紧挨在关闭按钮左边。
+   按钮样式在这里定死，不再借用各页自己的 .btn——各页按钮高度从 30 到 36 不等，
+   借过来会让标题行忽高忽低。 */
+.dsk-acts{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.dsk-acts:empty{display:none}
+.dsk-btn{
+  height:30px;padding:0 12px;border:1px solid var(--c-line-2,#E5E6EB);border-radius:var(--r-sm,4px);
+  background:var(--c-surface,#fff);color:var(--c-text-2,#606266);font:inherit;font-size:13px;font-weight:500;
+  line-height:1;white-space:nowrap;cursor:pointer;transition:background .16s,border-color .16s,color .16s;
+}
+.dsk-btn:hover{background:var(--c-hover,#F5F7FA);border-color:var(--c-line-3,#DCDFE6);color:var(--c-text,#303133)}
+.dsk-btn:active{transform:scale(.98)}
+.dsk-btn:focus-visible{outline:2px solid var(--c-red,#E21413);outline-offset:-2px}
+.dsk-btn.primary{background:var(--c-grad,linear-gradient(148.66deg,#F96766 0%,#E21413 100%));border-color:transparent;color:#fff}
+.dsk-btn.primary:hover{opacity:.9;background:var(--c-grad,linear-gradient(148.66deg,#F96766 0%,#E21413 100%));color:#fff}
+/* 状态跟着标题行：统一采用 v2.0 语义底色状态标签（无圆点、高 24px、圆角 4px） */
+.dsk-st{
+  display:inline-flex;align-items:center;height:24px;padding:0 8px;
+  border-radius:var(--r-sm,4px);font-size:12px;line-height:1;font-weight:500;white-space:nowrap;
+}
+.dsk-st.ok{background:#F0FDF4;color:#16A34A}
+.dsk-st.run{background:#EAF3FF;color:#4590E6}
+.dsk-st.warn{background:#FFF4E5;color:#ED6C02}
+.dsk-st.err{background:#FFF1F1;color:#E21413}
+.dsk-st.mute{background:#F5F5F5;color:#666666}
+.dsk-x{
+  margin-left:auto;display:grid;place-items:center;flex:none;width:34px;height:34px;
+  border:0;border-radius:var(--r-sm,4px);background:transparent;color:var(--c-text-3,#909399);cursor:pointer;
+}
+/* 有操作区时由操作区顶开左边距，关闭按钮贴住操作区，两者之间只留 8。
+   注意用 :not(:empty)——空的操作区虽然不显示，但仍是兄弟节点，
+   只写 `.dsk-acts~.dsk-x` 会把关闭按钮拽到标题旁边（标题行右边空出一大片）。 */
+.dsk-acts:not(:empty)~.dsk-x{margin-left:0}
+.dsk-x:hover{background:var(--c-hover,#F5F7FA);color:var(--c-text,#303133)}
+.dsk-x svg{width:16px;height:16px}
+.dsk-x:focus-visible{outline:2px solid var(--c-red,#E21413);outline-offset:-2px}
+
+.dsk-bd{flex:1;min-height:0;background:#fff}
+.dsk-bd iframe{display:block;width:100%;height:100%;border:0}
+
+/* 抽屉开着时锁住底页滚动，避免滚轮穿透到被压暗的原页 */
+body.dsk-lock{overflow:hidden}
+
+/* 窄屏：不再露出原页，直接铺满，避免内容挤成一条 */
+@media(max-width:960px){
+  .dsk{margin:0;border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .dsk-mask,.dsk{transition:none}
+}

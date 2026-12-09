@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任务发布 · 东鹏 SFA</title>
+<link rel="stylesheet" href="_ui/listkit.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/ds.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261209145831">
+</head>
+<body data-page="任务发布">
+<div class="shell">
+  <div class="app-body">
+    <div class="app-main">
+      <div class="ws">
+        <div class="page">
+
+          <div class="page-hd">
+            <div class="page-hd-l">
+              <h1 class="page-title">任务发布</h1>
+              <div class="page-sub">共 <b id="total-count">—</b> 个发布任务 · 覆盖 <b id="obj-count">—</b> 个业务对象</div>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-tertiary" type="button" id="btn-export">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+                导出
+              </button>
+              <button class="btn btn-primary" type="button" onclick="openNewPub()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                新建发布
+              </button>
+              <span id="cols-slot"></span>
+            </div>
+          </div>
+
+          <div id="lk"></div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="_ui/pubdata.js?v=20261209145831"></script>
+<script src="_ui/orgdata.js?v=20261209145831"></script>
+<script src="_ui/org-picker.js?v=20261209145831"></script>
+<script src="_ui/listkit.js?v=20261209145831"></script>
+<script src="_ui/formkit.js?v=20261209145831"></script>
+<script src="_ui/tenant.js?v=20261209145831"></script>
+<script src="_ui/ds.js?v=20261209145831"></script>
+<script src="_ui/pubui.js?v=20261209145831"></script>
+<script src="_ui/drawer.js?v=20261209145831"></script>
+<script>
+(function () {
+  var P = window.PubData, ST = P.ST;
+  var DT = window.ListKit.dt;
+
+  function pct(p) { var s = P.stats(p); return s.total ? Math.round(s.rate * 100) : 0; }
+  function pctExec(p) { var s = P.stats(p); return s.total ? Math.round(s.execRate * 100) : 0; }
+
+  var TYPE_OPTS = [].concat.apply([], [P.all().map(function (p) { return [p.type, p.type]; })]);
+  TYPE_OPTS = TYPE_OPTS.filter(function (o, i, a) { return a.findIndex(function (x) { return x[0] === o[0]; }) === i; });
+  var ITEM_OPTS = [].concat.apply([], P.all().map(function (p) { return (p.itemNames || []).map(function (n) { return [n, n]; }); }))
+    .filter(function (o, i, a) { return a.findIndex(function (x) { return x[0] === o[0]; }) === i; });
+  var ROLE_OPTS = [].concat.apply([], [P.all().map(function (p) { return [p.role, p.role]; })]);
+  ROLE_OPTS = ROLE_OPTS.filter(function (o, i, a) { return a.findIndex(function (x) { return x[0] === o[0]; }) === i; });
+
+  var LK = window.ListKit.mount({
+    el: '#lk', key: 'publish6', name: '任务发布', pageSize: 20,
+    rows: function () { return Tenant.scoped(P.all()); },
+    select: true,
+    rowKey: function (p) { return p.no; },
+    onRowClick: function (p) { openDetail(p.no); },
+    onCreate: function () { openNewPub(); },
+    exportBtn: false,
+    colsBtn: '#cols-slot',
+    search: { label: '任务发布', ph: '搜索任务名称、单号', keys: ['name', 'no'] },
+    /* 每行放几个字段交给容器宽度决定（见《筛选区设计规范.md》） */
+    filters: ['type', 'exec', 'obj', 'st', 'start', 'end', 'rate'],
+    batch: [
+      { label: '导出所选', onClick: function (rows, api) { api.exportSelected(); } },
+      { label: '任务延期', onClick: function (rows) { PubUI.extend(rows.map(function (r) { return r.no; }), refresh); } },
+      { label: '任务取消', cls: 'danger', onClick: function (rows) { PubUI.cancelPub(rows.map(function (r) { return r.no; }), refresh); } }
+    ],
+    columns: [
+      { k: 'name', t: '任务名称', w: '24%', min: 168, pin: 'first',
+        cell: function (p) {
+          return '<span class="lk-nm"><span class="tx" title="' + p.name + '">' + p.name + '</span></span>';
+        },
+        text: function (p) { return p.name; } },
+      { k: 'type', t: '任务类型', w: '132px', min: 120,
+        flt: { type: 'enum', ctl: 'multi', label: '任务类型', opts: TYPE_OPTS },
+        cell: function (p) { return '<span class="lk-celltx" title="' + p.type + '">' + p.type + '</span>'; },
+        text: function (p) { return p.type; } },
+      { k: 'objn', t: '派发数量', w: '96px', min: 88, align: 'right',
+        /* 指定模式派的是对象，自选模式派的是人：两行都读得懂，不额外加说明 */
+        flt: { type: 'num', label: '派发数量' },
+        get: function (p) { return p.exec === 'self' ? p.crew.length : p.objs.length; },
+        cell: function (p) {
+          var n = p.exec === 'self' ? p.crew.length : p.objs.length;
+          var u = p.exec === 'self' ? '人' : P.unitOf(p.obj);
+          return '<span class="num">' + n.toLocaleString() + '</span> <span class="lk-celltx">' + u + '</span>';
+        },
+        text: function (p) { return String(p.exec === 'self' ? p.crew.length : p.objs.length); } },
+      { k: 'end', t: '截止时间', w: '144px', min: 138,
+        flt: { type: 'date', label: '截止时间', op: 'before' },
+        cell: function (p) { return '<span class="lk-celltx">' + DT(p.end) + '</span>'; },
+        text: function (p) { return p.end; } },
+      { k: 'rate', t: '完成率', w: '124px', min: 108,
+        flt: { type: 'num', range: true, label: '完成率', phFrom: '最低 %', phTo: '最高 %' },
+        get: function (p) { return pct(p); },
+        cell: function (p) {
+          return '<div class="lk-prog"><span class="bar"><i class="' + (p.st === 'done' ? 'done' : p.st === 'cancel' ? 'cancel' : '') +
+            '" style="width:' + pct(p) + '%"></i></span><b>' + pct(p) + '%</b></div>';
+        },
+        text: function (p) { return pct(p) + '%'; } },
+      { k: 'st', t: '状态', w: '90px', min: 84,
+        flt: { type: 'enum', ctl: 'multi', label: '状态', opts: [['wait', '待下发'], ['run', '进行中'], ['done', '已完成'], ['cancel', '已取消']] },
+        cell: function (p) { return '<span class="st-txt ' + (p.st === 'done' ? 'on' : p.st === 'cancel' ? 'mute' : p.st === 'wait' ? 'wait' : 'run') + '">' + ST[p.st] + '</span>'; },
+        text: function (p) { return ST[p.st]; } },
+      { k: 'ops', t: '操作', w: '68px', align: 'right', pin: 'last',
+        cell: function (p) {
+          /* 整行点击已直达详情，操作列不再重复放置「详情」按钮（规范 v2.0 §2.7.5） */
+          return '<div class="lk-acts"><button class="lk-a" onclick="event.stopPropagation();openNewPub(\'' + p.no + '\')">复制</button></div>';
+        } },
+      /* 默认收起列（收进列设置，首屏收敛至 8 列免横向滚动） */
+      { k: 'no', t: '任务编号', w: '124px', min: 120, hide: true,
+        flt: { type: 'text', label: '任务编号' },
+        cell: function (p) { return '<span class="lk-mono">' + p.no + '</span>'; },
+        text: function (p) { return p.no; } },
+      { k: 'obj', t: '任务覆盖对象', w: '104px', min: 96, hide: true,
+        flt: { type: 'enum', ctl: 'multi', label: '任务覆盖对象',
+          opts: [['门店', '门店'], ['经销商', '经销商'], ['人员', '人员']],
+          match: function (p, arr) {
+            var cats = String(p.obj || '').split('、').filter(Boolean);
+            return cats.some(function (c) { return arr.map(String).indexOf(c) >= 0; });
+          } },
+        cell: function (p) {
+          var cats = String(p.obj || '').split('、').filter(Boolean);
+          if (!cats.length) return '<span class="lk-zero">—</span>';
+          return '<span class="lk-celltx" title="' + cats.join('、') + '">' + cats.join('、') + '</span>';
+        },
+        text: function (p) { return p.obj; } },
+      { k: 'exec', t: '执行方式', w: '110px', min: 106, hide: true,
+        flt: { type: 'enum', ctl: 'multi', label: '执行方式',
+          opts: [['指定', '指定对象'], ['自选', '执行人自选']],
+          match: function (p, arr) {
+            var me = p.exec === 'self' ? '自选' : '指定';
+            return arr.map(String).indexOf(me) >= 0;
+          } },
+        cell: function (p) { return '<span class="lk-celltx">' + P.execTx(p) + '</span>'; },
+        text: function (p) { return P.execTx(p); } },
+      { k: 'start', t: '开始时间', w: '140px', min: 136, hide: true,
+        flt: { type: 'date', label: '开始时间', op: 'after' },
+        cell: function (p) { return '<span class="lk-celltx">' + DT(p.start) + '</span>'; },
+        text: function (p) { return p.start; } },
+      { k: 'vis', t: '下发时间', w: '132px', hide: true,
+        flt: { type: 'date', label: '下发时间' },
+        cell: function (p) { return DT(p.vis); }, text: function (p) { return p.vis; } },
+      { k: 'execrate', t: '执行率', w: '150px', min: 130, hide: true,
+        flt: { type: 'num', range: true, label: '执行率', phFrom: '最低 %', phTo: '最高 %' },
+        get: function (p) { return pctExec(p); },
+        cell: function (p) {
+          return '<div class="lk-prog"><span class="bar"><i style="width:' + pctExec(p) + '%"></i></span><b>' + pctExec(p) + '%</b></div>';
+        },
+        text: function (p) { return pctExec(p) + '%'; } },
+      { k: 'total', t: '对象数', w: '92px', align: 'right', hide: true,
+        flt: { type: 'num', label: '对象数' },
+        cell: function (p) { return p.objs.length.toLocaleString(); },
+        text: function (p) { return p.objs.length; } },
+      { k: 'done', t: '已完成', w: '92px', align: 'right', hide: true,
+        cell: function (p) { var s = P.stats(p); return s.done ? s.done.toLocaleString() : '<span class="lk-zero">0</span>'; },
+        text: function (p) { return P.stats(p).done; } },
+      { k: 'role', t: '执行角色', w: '140px', hide: true,
+        flt: { type: 'enum', label: '执行角色', opts: ROLE_OPTS },
+        cell: function (p) { return p.role; }, text: function (p) { return p.role; } },
+      { k: 'items', t: '任务项', w: '110px', hide: true,
+        flt: { type: 'enum', ctl: 'multi', label: '任务项', opts: ITEM_OPTS,
+          match: function (p, arr) { return p.itemNames.some(function (n) { return arr.map(String).indexOf(n) >= 0; }); } },
+        cell: function (p) { return p.items; }, text: function (p) { return p.items; } },
+      { k: 'creator', t: '创建人', w: '100px', hide: true,
+        flt: { type: 'person', label: '创建人' },
+        get: function (p) { return p.creator || p.by; },
+        cell: function (p) { return p.creator || p.by; }, text: function (p) { return p.creator || p.by; } },
+      { k: 'src', t: '数据来源', w: '180px', hide: true,
+        cell: function (p) { return '<span class="lk-celltx">' + p.src + '</span>'; },
+        text: function (p) { return p.src; } },
+      /* 审计字段：默认隐藏，可在「列设置」里放开 */
+      ...ListKit.auditCols({skip:['creator']}),
+    ]
+  });
+
+  function refresh() { LK.render(); LK.clearSel(); }
+  /* 新建也走右滑抽屉：底下的列表（筛选、页签、滚动位置）保持不动，
+     提交后只把列表刷新一次，不整页跳走 */
+  function openNewPub(from) {
+    var q = from ? '?from=' + encodeURIComponent(from) : '';
+    if (window.DSDrawer) {
+      DSDrawer.open({ title: from ? '复制任务发布' : '新建任务发布', side: 'right', src: '新建发布.html' + q });
+      return;
+    }
+    location.href = '新建发布.html' + q;
+  }
+  window.openNewPub = openNewPub;
+
+  /* 看详情不换页：从右侧滑出一层抽屉，底下的列表（筛选、页签、滚动位置）原样保留 */
+  /* 状态跟标题行：待下发橙、进行中蓝、已完成绿、已取消灰 */
+  var ST_TONE = { wait: 'warn', run: 'run', done: 'ok', cancel: 'mute' };
+
+  function openDetail(no) {
+    var p = P.get(no);
+    DSDrawer.open({
+      title: (p && p.name) || '任务发布详情',
+      side: 'right',
+      /* 单号在前、状态在后；详情页不再单开一行状态 */
+      sub: p ? '<span class="lk-mono">' + p.no + '</span>' +
+        (DSDrawer.st ? DSDrawer.st(ST[p.st] || p.st, ST_TONE[p.st]) : '') : '',
+      src: '任务发布详情.html?no=' + encodeURIComponent(no)
+    });
+  }
+  window.__openDetail = openDetail;
+
+  /* 抽屉里改了数据（延期、取消、变更执行人、更新任务项……）就地把列表重读一遍 */
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.type === 'ds:data') refresh();
+  });
+
+  document.getElementById('btn-export').addEventListener('click', function () { LK.export(); });
+
+  var totalEl = document.getElementById('total-count');
+  var objEl = document.getElementById('obj-count');
+  var scoped = Tenant.scoped(P.all());
+  if (totalEl) totalEl.textContent = scoped.length;
+  if (objEl) objEl.textContent = scoped.reduce(function (a, p) { return a + p.objs.length; }, 0).toLocaleString('zh-CN');
+})();
+</script>
+</body>
+</html>

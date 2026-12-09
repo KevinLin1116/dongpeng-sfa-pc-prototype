@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>待办中心 · 东鹏 SFA</title>
+<link rel="stylesheet" href="_ui/listkit.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/ds.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261209145831">
+<style>
+/* 标题栏右侧清爽分段切换（与考勤配置视觉统一） */
+.todo-hd{align-items:center!important;margin-bottom:16px}
+.todo-hd-l{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-width:0}
+.todo-tabs{
+  display:inline-flex;align-items:center;gap:2px;height:36px;padding:3px;
+  border-radius:6px;background:#F1F3F6;flex:none;
+}
+.category-tab{
+  height:30px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:0 12px;border:0;border-radius:4px;background:transparent;
+  color:var(--c-text-2);font:inherit;font-size:13px;line-height:1;
+  white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;
+}
+.category-tab:hover{color:var(--c-text)}
+.category-tab .n{
+  font-size:12px;font-weight:500;color:var(--c-text-3);font-variant-numeric:tabular-nums;
+}
+.category-tab.on{
+  background:var(--c-surface);color:var(--c-text);font-weight:600;
+  box-shadow:0 1px 3px rgba(16,24,40,.08);
+}
+.category-tab.on .n{color:var(--c-red)}
+
+.due-toggle{
+  height:36px;padding:0 12px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
+  background:var(--c-surface);color:var(--c-text-2);font:inherit;font-size:13px;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;transition:all .15s;
+}
+.due-toggle:hover{border-color:var(--c-line-3);color:var(--c-text);background:var(--c-subtle)}
+.due-toggle.on{border-color:#F5B5B4;background:var(--c-red-soft);color:var(--c-red);font-weight:500}
+.due-toggle .dot{width:6px;height:6px;border-radius:50%;background:var(--c-red);flex:none}
+.due-toggle[hidden]{display:none!important}
+
+/* 待办列表克制配色：去除五颜六色视觉噪点，仅对逾期/待补充作柔和提醒 */
+.todo-item-title{display:block;overflow:hidden;color:var(--c-text);font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.todo-kind{font-size:13px;color:var(--c-text-2);white-space:nowrap}
+.object-name{display:block;overflow:hidden;color:var(--c-text-2);text-overflow:ellipsis;white-space:nowrap}
+.todo-due{font-size:13px;color:var(--c-text-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.due-plain{font-size:13px;color:var(--c-text-3);white-space:nowrap}
+.due-soon{font-size:13px;color:var(--c-text);font-weight:500;white-space:nowrap}
+.due-over{font-size:13px;color:var(--c-red);font-weight:500;white-space:nowrap}
+
+/* 列表状态极简胶囊：低饱和度，避免与时效列色彩冲突 */
+tbody .todo-st{
+  display:inline-flex!important;align-items:center;gap:6px;height:24px;padding:0 8px!important;
+  border-radius:var(--r-sm)!important;font-size:12px!important;font-weight:500;line-height:1;
+  white-space:nowrap;background:#F5F6F8!important;color:#4E5969!important;
+}
+tbody .todo-st i{display:inline-block!important;width:6px;height:6px;border-radius:50%;background:#909399;flex:none}
+tbody .todo-st.apr i{background:#ED6C02}
+tbody .todo-st.exec i{background:#4590E6}
+tbody .todo-st.err{background:#FFF5F5!important;color:#E21413!important}
+tbody .todo-st.err i{background:#E21413}
+tbody .todo-st.ok{background:#F0FDF4!important;color:#16A34A!important}
+tbody .todo-st.ok i{background:#16A34A}
+
+/* 详情弹层 / 抽屉内分栏布局（左：业务数据，右：审批流组件） */
+.detail-mask{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(31,35,41,.42)}
+.detail-mask[hidden]{display:none!important}
+.detail-dialog{
+  width:min(1240px,calc(100vw - 48px));height:min(820px,calc(100vh - 48px));
+  display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-md);
+  background:var(--c-surface);box-shadow:var(--shadow-up);
+}
+.dialog-head{
+  flex:none;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;
+  border-bottom:1px solid var(--c-line);
+}
+.dialog-title-row{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.detail-back{
+  width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:var(--r-sm);
+  background:transparent;color:var(--c-text-2);cursor:pointer;flex:none;
+}
+.detail-back:hover{background:var(--c-hover);color:var(--c-text)}
+.dialog-head h2{font-size:18px;font-weight:600;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail-code{padding:2px 7px;border:1px solid var(--c-line);border-radius:4px;background:var(--c-subtle);color:var(--c-text-3);font-size:12px;flex:none}
+.dialog-close{width:32px;height:32px;border:0;border-radius:4px;background:transparent;color:var(--c-text-3);font-size:20px;cursor:pointer}
+.dialog-close:hover{background:var(--c-hover);color:var(--c-text)}
+
+.detail-tabs{height:44px;display:flex;align-items:stretch;gap:20px;flex:none;margin:0 0 14px;border-bottom:1px solid var(--c-line)}
+.result-tabs{display:flex;align-items:stretch;gap:12px;overflow:auto;margin:0 0 14px;border-bottom:1px solid var(--c-line)}
+.detail-tab{position:relative;padding:0 6px;border:0;background:transparent;color:var(--c-text-2);font:inherit;font-size:14px;cursor:pointer}
+.detail-tab:hover{color:var(--c-text)}
+.detail-tab.on{color:var(--c-red);font-weight:500}
+.detail-tab.on::after{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--c-red);content:""}
+
+.detail-group{margin:0 0 22px}
+.detail-group-title{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:600;color:var(--c-text)}
+.group-collapse{width:20px;height:20px;display:grid;place-items:center;flex:none;border:0;border-radius:50%;background:#F0F1F3;color:var(--c-text-2);cursor:pointer}
+.group-collapse svg{width:12px;height:12px;transition:transform .16s ease}
+.group-collapse[aria-expanded="false"] svg{transform:rotate(-90deg)}
+.detail-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.detail-fields.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.detail-field{min-width:0;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:start;gap:10px;padding:8px 0}
+.detail-field dt{margin:0;color:var(--c-text-3);font-size:13px;line-height:1.6}
+.detail-field dd{min-width:0;min-height:26px;margin:0;padding:0 0 7px;border-bottom:1px solid #E7E9ED;color:var(--c-text);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.detail-field.full{grid-column:1/-1}
+.detail-result-table{width:100%;border-collapse:collapse;margin-top:8px}
+.detail-result-table th,.detail-result-table td{height:42px;padding:8px 12px;border-bottom:1px solid var(--c-line);text-align:left;font-size:13px}
+.detail-result-table th{background:var(--c-subtle);color:var(--c-text-2);font-weight:500}
+.detail-result-table .result-row-link{cursor:pointer}
+.detail-result-table .result-row-link:hover{background:var(--c-subtle)}
+.result-link{color:var(--c-info);text-decoration:none}
+.result-return{height:32px;margin:0 0 12px;padding:0 6px;border:0;background:transparent;color:var(--c-info);font:inherit;font-size:13px;cursor:pointer}
+.result-return:hover{color:var(--c-red)}
+
+/* 任务执行类底栏 */
+.exec-foot{
+  flex:none;padding:14px 24px;border-top:1px solid var(--c-line);background:#fff;
+  display:flex;align-items:center;gap:12px;
+}
+.exec-foot[hidden]{display:none!important}
+.exec-foot input{
+  flex:1;height:36px;padding:0 12px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
+  font:inherit;font-size:13px;color:var(--c-text);outline:none;
+}
+.exec-foot input::placeholder{color:var(--c-text-3)}
+.exec-foot input:focus{border-color:var(--c-red)}
+
+/* 嵌入抽屉态 */
+html.ds-embed .ws > .page{display:none!important}
+html.ds-embed .detail-mask{position:static;display:block;padding:0;background:none;height:100%}
+html.ds-embed .detail-dialog{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+html.ds-embed .dialog-head{display:none!important}
+</style>
+</head>
+<body data-page="待办中心">
+<div class="shell">
+  <div class="app-body">
+    <div class="app-main">
+      <div class="ws">
+        <div class="page">
+
+          <div class="page-hd todo-hd">
+            <div class="todo-hd-l">
+              <h1 class="page-title">待办中心</h1>
+              <div class="todo-tabs" role="tablist" aria-label="待办分类">
+                <button class="category-tab on" type="button" role="tab" aria-selected="true" data-kind="all">全部待办 <span class="n">18</span></button>
+                <button class="category-tab" type="button" role="tab" aria-selected="false" data-kind="approval">审批待办 <span class="n">6</span></button>
+                <button class="category-tab" type="button" role="tab" aria-selected="false" data-kind="execution">任务执行 <span class="n">12</span></button>
+                <button class="category-tab" type="button" role="tab" aria-selected="false" data-kind="done">已办记录 <span class="n">0</span></button>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button class="due-toggle" id="due-summary" type="button" aria-pressed="false" hidden>
+                <span class="dot"></span>
+                <span id="due-summary-tx">仅看临期 / 逾期</span>
+              </button>
+              <button class="btn btn-tertiary" type="button" id="export-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+                导出
+              </button>
+              <span id="cols-slot"></span>
+            </div>
+          </div>
+
+          <div id="todo-list"></div>
+        </div>
+
+        <div class="detail-mask" id="detail-mask" hidden>
+          <section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+            <header class="dialog-head">
+              <div class="dialog-title-row">
+                <button class="detail-back" type="button" data-close aria-label="返回待办列表">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>
+                </button>
+                <h2 id="detail-title"></h2>
+                <code class="detail-code" id="detail-code"></code>
+              </div>
+              <button class="dialog-close" type="button" data-close aria-label="关闭详情">×</button>
+            </header>
+            <div class="ap-split">
+              <div class="ap-split-main">
+                <nav class="detail-tabs" id="detail-tabs" role="tablist"></nav>
+                <div id="detail-body"></div>
+              </div>
+              <aside class="approval-panel" id="approval-panel" hidden></aside>
+            </div>
+            <footer class="exec-foot" id="exec-foot" hidden></footer>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="_ui/tenant.js?v=20261209145831"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261209145831"></script>
+<script src="_ui/listkit.js?v=20261209145831"></script>
+<script src="_ui/approval-panel.js?v=20261209145831"></script>
+<script src="_ui/ds.js?v=20261209145831"></script>
+<script src="_ui/drawer.js?v=20261209145831"></script>
+<script>
+(function(){
+  var STORE_KEY='sfa.todo.state.v1';
+  function pad2(n){return (n<10?'0':'')+n}
+  function relDate(offsetDays,hm){
+    var d=new Date();d.setDate(d.getDate()+offsetDays);
+    return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+(hm||'18:00');
+  }
+  function nowStr(){
+    var d=new Date();
+    return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());
+  }
+  function seedItems(){
+    return [
+      {id:'APR-261110-014',title:'门店材料审批',kind:'approval',kindName:'审批待办',dept:'华南大区',object:'东鹏瓷砖·惠州旗舰店',owner:'周海',approver:'林文凯',created:relDate(-1,'09:42'),due:relDate(0,'18:00'),priority:'紧急',status:'待审批',summary:'门店材料申请已提交，等待业务负责人核对材料清单与现场照片。'},
+      {id:'APR-261110-012',title:'经销商库存异常审批',kind:'approval',kindName:'审批待办',dept:'佛山区域',object:'华南经销商·佛山区域',owner:'陈文锋',approver:'林文凯',created:relDate(-1,'08:56'),due:relDate(0,'17:30'),priority:'紧急',status:'待审批',summary:'库存盘点结果存在差异，需要确认异常说明及附件后完成审批。'},
+      {id:'TL-1107-001',title:'11 月门店巡检 · 华南',kind:'execution',kindName:'任务执行',taskType:'门店巡检',object:'东鹏卫浴·杭州滨江体验店',owner:'吴敏',created:relDate(-3,'08:30'),due:relDate(-2,'23:59'),priority:'高',status:'待执行',summary:'完成门店基础信息核对、陈列照片上传与促销物料签收。'},
+      {id:'APR-261109-008',title:'休假申请',kind:'approval',kindName:'审批待办',dept:'浙北子公司',object:'考勤中心·休假/报备',owner:'潘炬',approver:'林文凯',created:relDate(-2,'16:20'),due:relDate(1,'12:00'),priority:'高',status:'待审批',summary:'员工提交 2 天休假申请，请核对日期与排班安排。'},
+      {id:'TL-1108-023',title:'新品上样核查 · 华东',kind:'execution',kindName:'任务执行',taskType:'产品上样-门店',object:'东鹏卫浴·南京旗舰店',owner:'赵明',created:relDate(-2,'08:12'),due:relDate(-1,'23:59'),priority:'高',status:'待补充',summary:'已提交上样结果，现场照片缺少产品全景，请补充后重新提交。'},
+      {id:'APR-261109-006',title:'考勤异常报备',kind:'approval',kindName:'审批待办',dept:'浙北子公司',object:'考勤中心·日常考勤',owner:'潘炬',approver:'林文凯',created:relDate(-2,'15:48'),due:relDate(1,'18:00'),priority:'普通',status:'待审批',summary:'考勤异常原因已补充，等待直属负责人审批。'},
+      {id:'TL-1109-016',title:'竞品陈列照片补充',kind:'execution',kindName:'任务执行',taskType:'竞品信息采集',object:'东鹏卫浴·广州天河店',owner:'陈琳',created:relDate(-1,'07:55'),due:relDate(2,'18:00'),priority:'普通',status:'待补充',summary:'请补充竞品品牌、产品型号及现场陈列照片。'},
+      {id:'APR-261108-003',title:'经销商业代信息变更',kind:'approval',kindName:'审批待办',dept:'华东大区',object:'客户资产·经销商业代',owner:'王磊',approver:'林文凯',created:relDate(-3,'14:36'),due:relDate(2,'18:00'),priority:'普通',status:'待审批',summary:'经销商业代负责人信息变更，等待资料核验。'},
+      {id:'TL-1109-009',title:'到店赋能工作清单',kind:'execution',kindName:'任务执行',taskType:'到店赋能',object:'东鹏卫浴·佛山南海店',owner:'王磊',created:relDate(-1,'07:40'),due:relDate(3,'23:59'),priority:'普通',status:'待执行',summary:'完成到店培训记录、现场照片及店员反馈收集。'},
+      {id:'APR-261108-001',title:'门店巡检结果复核',kind:'approval',kindName:'审批待办',dept:'广东区域',object:'东鹏卫浴·东莞旗舰店',owner:'吴敏',approver:'林文凯',created:relDate(-3,'10:10'),due:relDate(3,'18:00'),priority:'普通',status:'待审批',summary:'巡检结果已提交，请确认问题项与整改建议。'},
+      {id:'TL-1108-015',title:'卫浴物料上刊任务',kind:'execution',kindName:'任务执行',taskType:'卫浴物料上刊',object:'东鹏卫浴·长沙体验店',owner:'孙悦',created:relDate(-2,'09:20'),due:relDate(4,'23:59'),priority:'普通',status:'待执行',summary:'完成物料上刊、信息填写与门店照片上传。'},
+      {id:'TL-1107-031',title:'门店基础信息核对',kind:'execution',kindName:'任务执行',taskType:'门店巡检',object:'东鹏卫浴·合肥政务区店',owner:'李佳',created:relDate(-2,'08:50'),due:relDate(5,'18:00'),priority:'普通',status:'待执行',summary:'核对门店营业信息、负责人联系方式与营业状态。'},
+      {id:'TL-1106-028',title:'竞品品牌信息采集',kind:'execution',kindName:'任务执行',taskType:'竞品信息采集',object:'东鹏卫浴·武汉光谷店',owner:'罗杰',created:relDate(-3,'13:15'),due:relDate(5,'23:59'),priority:'普通',status:'待执行',summary:'采集在售竞品品牌、产品价格及陈列位置。'},
+      {id:'TL-1106-021',title:'经销商库存盘点 Q4',kind:'execution',kindName:'任务执行',taskType:'库存盘点反馈',object:'华南经销商·广州区域',owner:'林文凯',created:relDate(-3,'10:06'),due:relDate(6,'18:00'),priority:'普通',status:'待执行',summary:'按清单完成经销商库存盘点并上传盘点表。'},
+      {id:'TL-1106-018',title:'集训任务签到与反馈',kind:'execution',kindName:'任务执行',taskType:'集训任务',object:'东鹏卫浴·华南集训点',owner:'赵明',created:relDate(-4,'09:02'),due:relDate(7,'18:00'),priority:'普通',status:'待执行',summary:'完成集训签到、课程反馈与现场照片回传。'},
+      {id:'TL-1105-013',title:'门店巡检 · 华北',kind:'execution',kindName:'任务执行',taskType:'门店巡检',object:'东鹏卫浴·北京体验店',owner:'王磊',created:relDate(-5,'16:10'),due:relDate(8,'23:59'),priority:'普通',status:'待执行',summary:'完成门店巡检和陈列情况记录。'},
+      {id:'TL-1105-008',title:'产品上样复核',kind:'execution',kindName:'任务执行',taskType:'产品上样-门店',object:'东鹏卫浴·郑州旗舰店',owner:'孙悦',created:relDate(-5,'14:30'),due:relDate(9,'18:00'),priority:'普通',status:'待执行',summary:'确认新品上样状态并提交复核结果。'},
+      {id:'TL-1104-004',title:'门店促销物料签收',kind:'execution',kindName:'任务执行',taskType:'促销活动落地',object:'东鹏卫浴·厦门体验店',owner:'陈琳',created:relDate(-6,'11:20'),due:relDate(10,'18:00'),priority:'普通',status:'待执行',summary:'确认物料数量、完好状态并上传签收照片。'}
+    ];
+  }
+  function loadItems(){
+    try{
+      var raw=sessionStorage.getItem(STORE_KEY);
+      if(raw){var parsed=JSON.parse(raw);if(Array.isArray(parsed)&&parsed.length)return parsed}
+    }catch(e){}
+    var init=seedItems();saveItems(init);return init;
+  }
+  function saveItems(list){
+    try{sessionStorage.setItem(STORE_KEY,JSON.stringify(list))}catch(e){}
+    var pendingCount=Tenant.scoped(list).filter(function(x){return !x.doneAt}).length;
+    if(window.DS&&DS.setTodoCount)DS.setTodoCount(pendingCount);
+    else{try{sessionStorage.setItem('sfa.todo.pendingCount',String(pendingCount))}catch(e){}}
+  }
+
+  var items=loadItems();
+  var initTab=new URLSearchParams(location.search).get('tab');
+  var kindFilter=(initTab==='approval'||initTab==='execution'||initTab==='done')?initTab:'all';
+  var dueOnly=false, activeDetail=null, LK;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function dueDays(x){var today=new Date();today.setHours(0,0,0,0);var due=new Date(String(x.due).replace(' ','T'));due.setHours(0,0,0,0);return Math.round((due-today)/86400000)}
+  function isDueSoon(x){return !x.doneAt&&dueDays(x)<=3}
+
+  function visible(){
+    var scoped=Tenant.scoped(items);
+    if(kindFilter==='done')return scoped.filter(function(x){return !!x.doneAt});
+    return scoped.filter(function(x){
+      return !x.doneAt&&(kindFilter==='all'||x.kind===kindFilter)&&(!dueOnly||isDueSoon(x));
+    });
+  }
+
+  function renderCounts(){
+    var allScoped=Tenant.scoped(items);
+    var pending=allScoped.filter(function(x){return !x.doneAt});
+    var approval=pending.filter(function(x){return x.kind==='approval'}).length;
+    var execution=pending.filter(function(x){return x.kind==='execution'}).length;
+    var doneCount=allScoped.filter(function(x){return !!x.doneAt}).length;
+    var totalEl=document.getElementById('total-count');
+    if(totalEl)totalEl.textContent='共 '+pending.length+' 项待办'+(doneCount?' · 已办 '+doneCount+' 项':'');
+    document.querySelectorAll('.category-tab .n').forEach(function(n){
+      var k=n.parentElement.dataset.kind;
+      n.textContent=k==='all'?pending.length:k==='approval'?approval:k==='execution'?execution:doneCount;
+    });
+    if(window.DS&&DS.setTodoCount)DS.setTodoCount(pending.length);
+    /* 右侧轻量临期开关：只在有临期项且非已办页签显示 */
+    var duePool=pending.filter(function(x){return (kindFilter==='all'||x.kind===kindFilter)&&isDueSoon(x)});
+    var btn=document.getElementById('due-summary');
+    var tx=document.getElementById('due-summary-tx');
+    if(kindFilter==='done'||!duePool.length){
+      btn.hidden=true;
+    }else{
+      var overdue=duePool.filter(function(x){return dueDays(x)<0}).length;
+      tx.textContent='仅看临期 / 逾期 ('+duePool.length+(overdue?' · 逾期 '+overdue:'')+')';
+      btn.classList.toggle('on',dueOnly);
+      btn.setAttribute('aria-pressed',String(dueOnly));
+      btn.hidden=false;
+    }
+  }
+
+  function badgeStatus(s){
+    var cls='todo-st ';
+    if(s==='已通过'||s==='已提交')cls+='ok';
+    else if(s==='待补充'||s==='已驳回')cls+='err';
+    else if(s==='待审批')cls+='apr';
+    else if(s==='待执行')cls+='exec';
+    return '<span class="'+cls+'"><i></i>'+esc(s)+'</span>';
+  }
+  function dueCell(r){
+    if(r.doneAt)return '<span class="due-plain">已办理</span>';
+    var d=dueDays(r);
+    if(d<0)return '<span class="due-over">已逾期 '+Math.abs(d)+' 天</span>';
+    if(d===0)return '<span class="due-soon">今天截止</span>';
+    if(d===1)return '<span class="due-soon">明天截止</span>';
+    if(d<=3)return '<span class="due-soon">'+d+' 天内</span>';
+    return '<span class="due-plain">充裕</span>';
+  }
+  function dueText(r){
+    if(r.doneAt)return '已办理';
+    var d=dueDays(r);
+    return d<0?'已逾期 '+Math.abs(d)+' 天':d===0?'今天截止':d===1?'明天截止':d<=3?d+' 天内':'充裕';
+  }
+
+  function fieldRows(data,full){return data.map(function(x){return '<div class="detail-field '+(full&&full.indexOf(x[0])>=0?'full':'')+'"><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1]||'—')+'</dd></div>'}).join('')}
+  function groupTitle(title){return '<h3 class="detail-group-title"><button class="group-collapse" type="button" aria-expanded="true" aria-label="收起'+esc(title)+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+esc(title)+'</h3>'}
+  function makeGroup(title,data,full,cols3){return '<section class="detail-group">'+groupTitle(title)+'<dl class="detail-fields'+(cols3?' cols-3':'')+'">'+fieldRows(data,full||[])+'</dl></section>'}
+  function collapseGroups(root){root.querySelectorAll('.group-collapse').forEach(function(btn){btn.addEventListener('click',function(){var expanded=btn.getAttribute('aria-expanded')==='true',body=btn.closest('.detail-group-title').nextElementSibling;btn.setAttribute('aria-expanded',String(!expanded));body.hidden=expanded})})}
+
+  function taskItemsFor(row){var map={'门店巡检':['门店基础信息核对','陈列照片','门头照片核对'],'产品上样-门店':['卫浴物料上刊结果'],'竞品信息采集':['竞品任务','竞品品牌'],'到店赋能':['到店赋能工作清单'],'卫浴物料上刊':['卫浴物料上刊结果'],'库存盘点反馈':['库存盘点反馈'],'集训任务':['集训任务'],'促销活动落地':['促销活动落地']};return map[row.taskType]||[row.taskType||'任务执行结果']}
+  function renderChecklistInfo(row){
+    var objectCode=/经销商/.test(row.object)?'DLSH0008':/南海|佛山/.test(row.object)?'MDHN0001':'MDHZ0001';
+    var base=[['清单编号',row.id],['业务对象',row.object],['对象编号',objectCode],['执行人',row.owner],['执行状态',row.status],['任务类型',row.taskType]];
+    var content=[['任务名称',row.title],['任务发布编号',row.releaseId||'P20261107001'],['任务项',taskItemsFor(row).join('、')],['执行要求',row.summary]];
+    var system=[['开始时间',row.start||row.created],['截止时间',row.due],['创建时间',row.created],['最后修改时间',row.doneAt||row.created]];
+    return makeGroup('基本信息',base,[],true)+makeGroup('任务内容',content,['执行要求'],true)+makeGroup('系统信息',system,[],true);
+  }
+  function taskResultRows(row){
+    var itemsList=taskItemsFor(row);
+    if(row.resultRows)return row.resultRows;
+    var generic={'门店基础信息核对':[['store','门店'],['store_code','门店编码'],['inspection_date','核对日期'],['business_hours','营业时间'],['contact','门店联系人'],['inspection_status','核对状态'],['remark','备注']]};
+    var examples={'门店基础信息核对':['东鹏卫浴·杭州滨江体验店','DPWY04501826','2026-11-10','09:00–21:00','王店长','已核对','营业信息与系统一致']};
+    row.resultRows=itemsList.map(function(item,i){
+      var fields=TaskItemResultSamples.fields(item);
+      if(!fields.length)fields=(generic[item]||[['task','所属任务'],['store','所属门店'],['status','执行状态'],['remark','执行说明']]).map(function(f){return {key:f[0],label:f[1]}});
+      var values=TaskItemResultSamples.values(item,row.status==='待执行'?'未开始':row.status);
+      if(!values.length)values=row.status==='待执行'?[]:(examples[item]||[]);
+      var payload={};fields.forEach(function(f,n){payload[f.key]=values[n]||'—'});
+      return {item:item,no:row.id.replace(/^TL-/,'TR-')+'-'+String(i+1).padStart(2,'0'),status:row.status,approval:row.status==='待补充'?'待补充':row.status==='待执行'?'未提交':'已通过',submitted:row.status==='待执行'?'—':row.created,fields:fields,values:payload};
+    });
+    return row.resultRows;
+  }
+  function renderTaskResults(row){
+    var itemsList=taskItemsFor(row),rows=taskResultRows(row),activeIndex=Math.min(row.activeResultItem||0,itemsList.length-1);
+    return '<nav class="result-tabs" role="tablist">'+itemsList.map(function(item,i){return '<button class="detail-tab '+(i===activeIndex?'on':'')+'" type="button" role="tab" data-result-item="'+i+'">'+esc(item)+'</button>'}).join('')+'</nav>'+
+      '<section class="detail-group"><table class="detail-result-table"><thead><tr><th>结果编号</th><th>任务对象</th><th>执行人</th><th>执行状态</th><th>审批状态</th><th>提交时间</th></tr></thead><tbody>'+
+      rows.filter(function(r){return r.item===itemsList[activeIndex]}).map(function(r,i){return '<tr class="result-row-link" tabindex="0" data-open-result="'+i+'"><td><a class="result-link">'+esc(r.no)+'</a></td><td>'+esc(row.object)+'</td><td>'+esc(row.owner)+'</td><td>'+badgeStatus(r.status)+'</td><td>'+esc(r.approval)+'</td><td>'+esc(r.submitted)+'</td></tr>'}).join('')+
+      '</tbody></table></section>';
+  }
+  function renderResultDetail(row,result){
+    var basics=[['结果编号',result.no],['所属任务',row.title],['任务对象',row.object],['执行人',row.owner],['执行状态',result.status],['审批状态',result.approval],['提交时间',result.submitted]];
+    var fields=result.fields.map(function(f){return [f.label,result.values[f.key]||'—']});
+    return '<button type="button" class="result-return" data-result-back>‹ 返回任务执行结果</button>'+makeGroup('基本信息',basics,[],true)+makeGroup('执行结果',fields,fields.filter(function(f){return /备注|说明|要求|内容/.test(f[0])}).map(function(f){return f[0]}),true);
+  }
+
+  /* 构造右侧审批流节点（移植自考勤中心右侧审批流组件） */
+  function buildApprovalNodes(row){
+    var nodes=[{role:'发起申请',name:row.owner,dept:row.dept||'卫浴事业部',status:'done',st:'已提交',time:row.created}];
+    (row.transfers||[]).forEach(function(t){nodes.push({role:'转办',from:t.from,to:t.to,status:'done',st:'转办',time:t.time})});
+    var approver=row.approver||'林文凯';
+    if(!row.doneAt){
+      nodes.push({role:'业务审批',name:approver,dept:'卫浴事业部',status:'doing',st:'审批中',time:'',opinion:''});
+      nodes.push({role:'归档通知',name:row.owner,dept:row.dept||'卫浴事业部',status:'wait',st:'待流转',time:'',opinion:''});
+    }else if(row.status==='已通过'){
+      nodes.push({role:'业务审批',name:approver,dept:'卫浴事业部',status:'done',st:'已通过',time:row.doneAt,opinion:row.decisionNote||'同意'});
+      nodes.push({role:'归档通知',name:row.owner,dept:row.dept||'卫浴事业部',status:'done',st:'已归档',time:row.doneAt,opinion:''});
+    }else{
+      nodes.push({role:'业务审批',name:approver,dept:'卫浴事业部',status:'reject',st:'已驳回',time:row.doneAt,opinion:row.decisionNote||'不同意'});
+    }
+    return nodes;
+  }
+
+  function mountRightApproval(row){
+    var panel=document.getElementById('approval-panel');
+    if(row.kind!=='approval'){
+      panel.hidden=true;panel.innerHTML='';return;
+    }
+    panel.hidden=false;
+    ApprovalPanel.mount(panel,{
+      initiator:row.owner,
+      dept:row.dept||'卫浴事业部',
+      time:row.created,
+      sourceLabel:'待办审批',
+      status:row.doneAt?row.status:'审批中',
+      subject:row.title,
+      subjectShort:row.object,
+      code:row.id,
+      readonly:!!row.doneAt,
+      nodes:buildApprovalNodes(row),
+      onApprove:function(note){completeTodo(row,'已通过',note)},
+      onReject:function(note){completeTodo(row,'已驳回',note)},
+      onTransfer:function(toName){
+        row.transfers=row.transfers||[];
+        row.transfers.push({from:row.approver||'林文凯',to:toName,time:nowStr()});
+        row.approver=toName;
+        saveItems(items);
+        mountRightApproval(row);
+        if(window.DS&&DS.toast)DS.toast('已转办给 '+toName+' 继续审批');
+      },
+      onRecall:function(){
+        if(window.DS&&DS.toast)DS.toast('仅申请人可撤回本单据，当前以审批人视角查看');
+      }
+    });
+  }
+
+  function renderDetailTab(tab){
+    var row=activeDetail,body=document.getElementById('detail-body');
+    if(tab==='info'){
+      if(row.kind==='execution'){body.innerHTML=renderChecklistInfo(row)}
+      else{
+        var base=[['待办编号',row.id],['待办类型',row.kindName],['当前状态',row.status],['业务对象',row.object],['申请人',row.owner],['所属部门',row.dept||'卫浴事业部'],['接收时间',row.created],['截止时间',row.due]];
+        var content=[['申请事项',row.title],['审批对象',row.object],['申请说明',row.summary]];
+        var system=[['所属模块','审批流程'],['记录编号',row.id],['最后修改时间',row.doneAt||row.created]];
+        body.innerHTML=makeGroup('基本信息',base)+makeGroup('申请内容',content,['申请说明'])+makeGroup('系统信息',system);
+      }
+      collapseGroups(body);
+      return;
+    }
+    if(tab==='results'){
+      body.innerHTML=renderTaskResults(row);
+      body.querySelectorAll('[data-result-item]').forEach(function(btn){btn.addEventListener('click',function(){row.activeResultItem=Number(btn.dataset.resultItem);renderDetailTab('results')})});
+      body.querySelectorAll('[data-open-result]').forEach(function(tr){
+        var index=Number(tr.dataset.openResult),result=taskResultRows(row).filter(function(r){return r.item===taskItemsFor(row)[row.activeResultItem||0]})[index];
+        function openResult(){body.innerHTML=renderResultDetail(row,result);collapseGroups(body);body.querySelector('[data-result-back]').addEventListener('click',function(){renderDetailTab('results')})}
+        tr.addEventListener('click',openResult);tr.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openResult()}});
+      });
+    }
+  }
+
+  function renderExecFoot(row){
+    var foot=document.getElementById('exec-foot');
+    if(row.kind!=='execution'||row.doneAt){foot.hidden=true;foot.innerHTML='';return}
+    foot.hidden=false;
+    foot.innerHTML='<input id="exec-note" type="text" placeholder="填写执行或补充说明（选填）" aria-label="执行说明">'+
+      '<button type="button" class="btn btn-primary" id="btn-submit-exec">'+(row.status==='待补充'?'提交补充结果':'标记已执行')+'</button>';
+    document.getElementById('btn-submit-exec').addEventListener('click',function(){
+      var note=(document.getElementById('exec-note').value||'').trim()||'已完成核对并提交结果';
+      completeTodo(row,'已提交',note);
+    });
+  }
+
+  function completeTodo(row,newStatus,note){
+    row.status=newStatus;row.doneAt=nowStr();row.decisionNote=note;
+    saveItems(items);
+    if(document.documentElement.classList.contains('ds-embed')&&window.parent&&window.parent!==window){
+      try{
+        window.parent.postMessage({type:'ds:todo-updated',id:row.id,status:newStatus},'*');
+        window.parent.postMessage({type:'ds:close'},'*');
+      }catch(e){}
+      return;
+    }
+    closeDetail();renderCounts();LK.render();
+    ListKit.toast('已办理：'+row.title+'（'+newStatus+'）');
+  }
+
+  function openDetail(row){
+    activeDetail=row;row.activeResultItem=0;
+    var mask=document.getElementById('detail-mask');
+    document.getElementById('detail-title').textContent=row.title;
+    document.getElementById('detail-code').textContent=row.id;
+    var tabs=row.kind==='execution'?[['info','详细信息'],['results','任务执行结果']]:[['info','业务详情']];
+    var nav=document.getElementById('detail-tabs');
+    nav.innerHTML=tabs.map(function(t,i){return '<button class="detail-tab '+(i===0?'on':'')+'" type="button" role="tab" aria-selected="'+(i===0)+'" data-detail-tab="'+t[0]+'">'+t[1]+'</button>'}).join('');
+    nav.querySelectorAll('[data-detail-tab]').forEach(function(b){
+      b.addEventListener('click',function(){
+        nav.querySelectorAll('.detail-tab').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',String(x===b))});
+        renderDetailTab(b.dataset.detailTab);
+      });
+    });
+    renderDetailTab('info');
+    mountRightApproval(row);
+    renderExecFoot(row);
+    mask.hidden=false;
+  }
+
+  LK=ListKit.mount({
+    el:'#todo-list',key:'todo-center-v4',name:'待办中心',pageSize:20,rows:visible,select:true,
+    rowKey:function(r){return r.id},onRowClick:openTodoDrawer,exportBtn:false,colsBtn:'#cols-slot',
+    search:{label:'待办事项',ph:'名称、编号或业务对象',keys:['title','id','object','owner']},
+    filters:['kindName','taskType','status','due'],
+    batch:[
+      {label:'批量审批通过',onClick:function(rows,api){
+        var targets=rows.filter(function(r){return r.kind==='approval'&&!r.doneAt});
+        if(!targets.length){ListKit.toast('所选记录中没有可审批的待办项');return}
+        var ts=nowStr();
+        targets.forEach(function(r){r.status='已通过';r.doneAt=ts;r.decisionNote='批量审批通过'});
+        saveItems(items);api.clearSel();renderCounts();api.render();
+        ListKit.toast('已批量审批通过 '+targets.length+' 项，可在「已办记录」查看');
+      }},
+      {label:'导出所选',onClick:function(rows,api){api.exportSelected()}}
+    ],
+    columns:[
+      {k:'title',t:'待办事项',w:'20%',min:176,pin:'first',flt:{type:'text',label:'待办事项'},cell:function(r){return '<span class="todo-item-title" title="'+esc(r.title)+'">'+esc(r.title)+'</span>'},text:function(r){return r.title}},
+      {k:'kindName',t:'待办类型',w:'96px',min:90,flt:{type:'enum',label:'待办类型',opts:[['审批待办','审批待办'],['任务执行','任务执行']]},cell:function(r){return '<span class="todo-kind">'+esc(r.kindName)+'</span>'}},
+      {k:'object',t:'业务对象',w:'auto',min:190,cell:function(r){return '<span class="object-name" title="'+esc(r.object)+'">'+esc(r.object)+'</span>'}},
+      {k:'owner',t:'责任人',w:'88px',min:84},
+      {k:'due',t:'截止时间',w:'144px',min:138,flt:{type:'date',label:'截止时间'},cell:function(r){return ListKit.dt(r.due)},text:function(r){return r.due}},
+      {k:'dueHint',t:'时效',w:'96px',min:92,cell:dueCell,text:dueText},
+      {k:'status',t:'状态',w:'94px',min:88,flt:{type:'enum',label:'状态',opts:[['待审批','待审批'],['待执行','待执行'],['待补充','待补充'],['已通过','已通过'],['已驳回','已驳回'],['已提交','已提交']]},cell:function(r){return badgeStatus(r.status)}},
+      {k:'id',t:'待办编号',w:'146px',min:140,hide:true,cell:function(r){return '<span class="lk-mono">'+esc(r.id)+'</span>'},text:function(r){return r.id},flt:{type:'text',label:'待办编号'}},
+      {k:'taskType',t:'任务类型',w:'126px',min:120,hide:true,flt:{type:'enum',label:'任务类型',opts:[['门店巡检','门店巡检'],['产品上样-门店','产品上样-门店'],['竞品信息采集','竞品信息采集'],['到店赋能','到店赋能'],['卫浴物料上刊','卫浴物料上刊'],['库存盘点反馈','库存盘点反馈'],['集训任务','集训任务'],['促销活动落地','促销活动落地']]},cell:function(r){return r.taskType?esc(r.taskType):'—'}},
+      {k:'created',t:'接收时间',w:'144px',min:138,hide:true,cell:function(r){return ListKit.dt(r.created)},text:function(r){return r.created}},
+      ...ListKit.auditCols({created:'auCreated'}),
+    ]
+  });
+
+  function syncSegments(){
+    document.querySelectorAll('.category-tab').forEach(function(b){
+      var on=b.dataset.kind===kindFilter;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-selected',String(on));
+    });
+  }
+  document.querySelectorAll('.category-tab').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      kindFilter=btn.dataset.kind;dueOnly=false;
+      syncSegments();renderCounts();LK.render();
+    });
+  });
+  document.getElementById('due-summary').addEventListener('click',function(){
+    dueOnly=!dueOnly;renderCounts();LK.render();
+  });
+  document.getElementById('export-btn').addEventListener('click',function(){LK.export()});
+  syncSegments();renderCounts();
+
+  var mask=document.getElementById('detail-mask');
+  function closeDetail(){
+    if(document.documentElement.classList.contains('ds-embed')){
+      try{if(window.parent!==window){window.parent.postMessage({type:'ds:close'},'*');return}}catch(e){}
+    }
+    mask.hidden=true;activeDetail=null;
+  }
+  mask.querySelectorAll('[data-close],.dialog-close').forEach(function(b){b.addEventListener('click',closeDetail)});
+  mask.addEventListener('click',function(e){if(e.target===mask)closeDetail()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mask.hidden)closeDetail()});
+
+  window.addEventListener('message',function(e){
+    var d=e.data;
+    if(!d||d.type!=='ds:todo-updated')return;
+    items=loadItems();renderCounts();LK.render();
+    ListKit.toast('已办理（'+d.status+'），记录已归入「已办记录」');
+  });
+
+  var TODO_TONE={'待审批':'warn','待执行':'run','待补充':'err','已通过':'ok','已提交':'ok','已驳回':'err'};
+  function openTodoDrawer(row){
+    if(!row)return;
+    if(!window.DSDrawer){openDetail(row);return}
+    DSDrawer.open({
+      title:row.title,
+      side:'right',
+      sub:'<span class="lk-mono">'+esc(row.id)+'</span>'+DSDrawer.st(row.status,TODO_TONE[row.status]||'mute'),
+      src:'待办中心.html?todo='+encodeURIComponent(row.id)
+    });
+  }
+  var todoId=new URLSearchParams(location.search).get('todo');
+  if(todoId){var seed=items.filter(function(x){return x.id===todoId})[0];if(seed)openDetail(seed)}
+})();
+</script>
+</body>
+</html>

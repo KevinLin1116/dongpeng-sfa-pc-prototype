@@ -1,0 +1,60 @@
+/* ─────────────────────────────────────────────────────────
+   FormKit · 自绘表单控件（东鹏 SFA）
+   提供「单选下拉 / 多选下拉」两个自绘组件，替换所有弹窗与表单里的
+   原生 <select>。视觉与 ListKit 筛选下拉保持一致：白底、圆角、红勾。
+   使用前缀 .fk- 避免污染页面其它样式。
+   ───────────────────────────────────────────────────────── */
+.fk{--fk-line:#E5E6EB;--fk-line2:#F2F4F7;--fk-tx:#303133;--fk-tx2:#606266;
+  --fk-tx3:#909399;--fk-red:#E21413;--fk-red-s:#FFF5F5;--fk-hover:#FAFBFC;
+  font-size:14px;color:var(--fk-tx)}
+
+/* 触发器：36px 高，白底圆角描边，展开时红色强调 */
+.fk-trg{display:inline-flex;align-items:center;width:100%;height:36px;padding:0 30px 0 12px;
+  border:1px solid var(--fk-line);border-radius:8px;background:#fff;font-size:14px;color:var(--fk-tx);
+  font-family:inherit;cursor:pointer;position:relative;text-align:left;
+  transition:border-color .16s,background .16s,color .16s}
+.fk-trg .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fk-trg .ph{color:var(--fk-tx3)}
+.fk-trg .cv{position:absolute;right:12px;top:50%;margin-top:-6px;display:flex;color:#B4BAC5;
+  transition:transform .16s,color .16s}
+.fk-trg:hover{border-color:#DCDFE6}
+.fk-trg:focus-visible,.fk-trg.op{outline:none;border-color:var(--fk-red)}
+.fk-trg.op .cv{transform:rotate(180deg)}
+.fk-trg.disabled{background:#FAFAFA;color:var(--fk-tx3);cursor:not-allowed}
+
+/* 已选值保持正文色，由浮层中的红字表示当前选项 */
+.fk-trg.on{color:var(--fk-tx);border-color:var(--fk-line);background:#fff}
+.fk-trg.on.op{border-color:var(--fk-red)}
+
+/* 浮层 */
+.fk-pop{position:absolute;left:0;top:calc(100% + 6px);z-index:120;min-width:100%;width:max-content;
+  max-width:300px;padding:6px;background:#fff;border:1px solid #EBEEF5;border-radius:8px;
+  box-shadow:0 12px 32px rgba(48,49,51,.14),0 2px 6px rgba(48,49,51,.05);animation:fk-in .14s ease-out}
+.fk-pop[hidden]{display:none}
+.fk-pop.single{box-sizing:border-box;width:100%;min-width:0;max-width:none;padding:4px 0;border-radius:8px}
+/* 下方空间不足时向上展开（formkit.js 的 placePop 判定） */
+.fk-pop.up{top:auto;bottom:calc(100% + 6px);animation:fk-in-up .14s ease-out}
+@keyframes fk-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes fk-in-up{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.fk-opts{max-height:268px;overflow-y:auto}
+.fk-opts::-webkit-scrollbar{width:8px}
+.fk-opts::-webkit-scrollbar-thumb{background:#DCDFE6;border-radius:4px}
+
+/* 单选选项：整行按钮，选中红字 + 右侧红勾 */
+button.fk-opt{display:flex;align-items:center;gap:8px;width:100%;height:34px;padding:0 8px;
+  border:none;border-radius:4px;background:transparent;font-size:13px;color:var(--fk-tx);
+  font-family:inherit;cursor:pointer;text-align:left;white-space:nowrap}
+button.fk-opt:hover{background:var(--fk-hover)}
+button.fk-opt .t{overflow:hidden;text-overflow:ellipsis;min-width:0}
+button.fk-opt.sel .t{color:var(--fk-red);font-weight:500}
+.fk-placeholder{display:flex;align-items:center;min-height:30px;padding:0 10px;color:var(--fk-red);font-size:13px}
+.fk-opt.empty{color:var(--fk-tx3);cursor:default}
+.fk-opt.empty:hover{background:transparent}
+
+/* 多选选项：复选框 */
+label.fk-opt{display:flex;align-items:center;gap:8px;height:34px;padding:0 8px;border-radius:4px;
+  font-size:13px;color:var(--fk-tx);cursor:pointer;white-space:nowrap}
+label.fk-opt:hover{background:var(--fk-hover)}
+label.fk-opt input{width:14px;height:14px;margin:0;accent-color:var(--fk-red);cursor:pointer;flex:none}
+label.fk-opt .t{overflow:hidden;text-overflow:ellipsis;min-width:0}
+label.fk-opt.all{border-bottom:1px solid var(--fk-line2);border-radius:4px 4px 0 0;margin-bottom:4px}

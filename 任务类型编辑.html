@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>新建任务类型 · 东鹏 SFA</title>
+<style>
+:root{
+  --brand-red:#E21413;--brand-red-subtle:#FFF5F5;--brand-blue:#3B82F6;
+  --text-primary:#303133;--text-secondary:#606266;--text-muted:#909399;--text-disabled:#C0C4CC;
+  --canvas:#F5F6F8;--workspace:#F5F7FA;--surface:#FFFFFF;--surface-subtle:#FAFAFA;
+  --border:#EBEEF5;--border-default:#E5E6EB;--border-strong:#DCDFE6;
+  --sidebar-hover:#F8F9FA;--tabs-inactive:#E5E8ED;
+  --success:#16A34A;--success-subtle:#F0FDF4;--warning:#ED6C02;--warning-subtle:#FFF4E5;
+  --processing:#4590E6;--processing-subtle:#EAF3FF;--error:#E21413;--error-subtle:#FFF1F1;
+  --neutral:#666666;--neutral-subtle:#F5F5F5;
+  --grad:linear-gradient(148.66deg,#F96766 0%,#E21413 100%);
+  --shadow-sm:0 4px 12px rgba(48,49,51,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+  font-size:14px;color:var(--text-primary);background:var(--workspace);min-width:1200px;
+  -webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.shell{height:100%;display:flex;flex-direction:column}
+
+/* Header */
+.hd{height:64px;flex:none;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:32px;padding:0 24px}
+.hd-logo{height:24px;width:auto;display:block}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.search{position:relative;width:240px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.search input{width:100%;height:36px;padding:0 12px 0 34px;border:1px solid var(--border-default);
+  border-radius:4px;font-size:14px;color:var(--text-primary);background:var(--surface)}
+.search input::placeholder{color:var(--text-muted)}
+.search input:focus{outline:none;border-color:var(--brand-red)}
+.hd-user{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-primary)}
+.avatar{width:28px;height:28px;border-radius:9999px;background:var(--brand-red-subtle);
+  color:var(--brand-red);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500}
+.dot-red{position:relative}
+.dot-red::after{content:"";position:absolute;top:7px;right:7px;width:6px;height:6px;
+  border-radius:9999px;background:var(--brand-red);border:1px solid #fff}
+
+/* Shell body */
+.bd{flex:1;display:flex;min-height:0}
+.sb{width:216px;flex:none;background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;transition:width .18s ease;overflow:hidden}
+.sb-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px;
+  scrollbar-width:none;-ms-overflow-style:none}
+.sb-nav::-webkit-scrollbar{width:0;height:0}
+.sb-tg{width:100%;height:44px;flex:none;display:flex;align-items:center;gap:8px;padding:0 20px;
+  border:none;border-top:1px solid var(--border);background:transparent;font-family:inherit;
+  font-size:13px;color:var(--text-muted);cursor:pointer;transition:background .2s,color .2s}
+.sb-tg:hover{background:var(--sidebar-hover);color:var(--text-primary)}
+.sb-tg svg{flex:none;transition:transform .18s}
+.sb.min{width:56px}
+.sb.min .sb-nav{padding:12px 8px}
+.sb.min .nav-i{font-size:0;gap:0;justify-content:center;padding:0}
+.sb.min .nav-sub{margin-left:0}
+.sb.min .nav-sub .nav-i{height:40px}
+.sb.min .nav-sub .nav-i svg{width:16px;height:16px}
+.sb.min .nav-gap{height:8px}
+.sb.min .sb-tg{padding:0;justify-content:center}
+.sb.min .sb-tg span{display:none}
+.sb.min .sb-tg svg{transform:rotate(180deg)}
+.nav-sub .nav-i svg{width:14px;height:14px}
+.sb-tip{position:fixed;transform:translateY(-50%);background:#303133;color:#fff;font-size:12px;
+  line-height:1;padding:7px 9px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;
+  z-index:300;transition:opacity .12s;box-shadow:0 4px 12px rgba(48,49,51,.18)}
+.sb-tip.on{opacity:1}
+.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;
+  color:var(--text-secondary);font-size:14px;cursor:pointer;position:relative;text-decoration:none}
+.nav-i:hover{background:var(--sidebar-hover)}
+.nav-i svg{flex:none;color:var(--text-secondary)}
+.nav-i.on{background:var(--brand-red-subtle);color:var(--brand-red);font-weight:500}
+.nav-i.on svg{color:var(--brand-red)}
+.nav-i.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;
+  border-radius:1px;background:var(--brand-red)}
+.nav-sub{margin-left:20px}
+.nav-sub .nav-i{height:36px;font-size:13px;padding-left:12px}
+.nav-gap{height:8px}
+
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{height:40px;flex:none;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-end;gap:4px;padding:0 24px}
+.tab{height:32px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-size:14px;
+  color:var(--text-secondary);background:var(--tabs-inactive);border-radius:4px 4px 0 0;cursor:pointer}
+.tab:hover{background:var(--sidebar-hover)}
+.tab.on{background:var(--surface);color:var(--brand-red);font-weight:500;height:40px}
+.ws{flex:1;overflow-y:auto;background:var(--workspace);padding:24px}
+
+/* Page container */
+.pc{background:var(--surface);border-radius:8px;padding:24px;display:flex;flex-direction:column}
+.pg-head{display:flex;align-items:flex-start;gap:16px}
+.pg-title{font-size:24px;font-weight:600;line-height:1.33}
+.pg-desc{font-size:14px;color:var(--text-secondary);margin-top:4px}
+.head-act{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px}
+.meta{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--text-muted)}
+.meta .sep{color:var(--border-strong)}
+.meta b{font-weight:500;color:var(--text-secondary)}
+
+/* Buttons */
+.btn{height:36px;padding:0 16px;border-radius:4px;font-size:14px;font-weight:500;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;border:1px solid transparent;cursor:pointer;
+  transition:opacity .2s,transform .2s,background .2s;background:var(--surface);white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--brand-red);outline-offset:2px}
+.btn-primary{background:var(--grad);color:#fff}
+.btn-primary:hover{opacity:.9}
+.btn-secondary{border-color:var(--brand-red);color:var(--brand-red)}
+.btn-secondary:hover{background:var(--brand-red-subtle)}
+.btn-tertiary{border-color:var(--border);color:var(--text-secondary)}
+.btn-tertiary:hover{background:var(--surface-subtle)}
+.btn-text{background:transparent;color:var(--text-secondary);padding:0 8px}
+.btn-text:hover{color:var(--text-primary)}
+.btn-icon{width:32px;height:32px;padding:0;justify-content:center;color:var(--text-muted);border-radius:4px}
+.btn-icon:hover{background:var(--surface-subtle);color:var(--text-primary)}
+.btn-icon:disabled{opacity:.35;cursor:not-allowed}
+.btn-sm{height:32px;padding:0 12px;font-size:13px}
+
+/* Alert */
+.alert{display:flex;gap:8px;padding:12px 16px;border-radius:4px;font-size:13px;line-height:1.54;
+  color:var(--text-primary);margin-top:12px}
+.alert svg{flex:none;margin-top:1px}
+.alert-warning{background:var(--warning-subtle)}
+.alert-error{background:var(--error-subtle)}
+.alert-info{background:var(--processing-subtle)}
+.alert b{font-weight:500}
+
+/* Layout */
+.edit-layout{display:grid;grid-template-columns:1fr 288px;gap:32px;margin-top:8px;align-items:start}
+.sec{padding-top:24px;margin-top:24px;border-top:1px solid var(--border)}
+.sec:first-child{border-top:none;margin-top:0}
+.sec-h{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.sec-h h2{font-size:16px;font-weight:600;line-height:1.5}
+.sec-h .sub{font-size:13px;color:var(--text-muted);margin-left:2px}
+.sec-h .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sec-desc{font-size:13px;color:var(--text-secondary);line-height:1.54;margin:-8px 0 16px}
+
+/* Form */
+.fld{margin-bottom:16px}
+.fld:last-child{margin-bottom:0}
+.lb{display:block;font-size:14px;font-weight:500;color:var(--text-primary);margin-bottom:8px}
+.lb .req{color:var(--error)}
+.hint{font-size:13px;color:var(--text-muted);margin-top:8px;line-height:1.54}
+.err{font-size:13px;color:var(--error);margin-top:8px;display:none}
+.err.show{display:block}
+/* 目标执行角色：多选字段（FK.multi）；部门/人员走 OrgPicker 多选组件 */
+
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* 三列栅格：适用范围的按角色 / 按部门 / 按人员同排 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+/* 编辑态多了编码，对象类别落到第二行时占满整行，不留半行空白 */
+.g2.wide-cat #cat-fld{grid-column:1/-1}
+.ctl{height:36px;width:100%;border:1px solid var(--border-default);border-radius:4px;
+  padding:0 12px;font-size:14px;color:var(--text-primary);background:var(--surface);font-family:inherit}
+.ctl::placeholder{color:var(--text-muted)}
+.ctl:hover:not(:disabled){border-color:var(--border-strong)}
+.ctl:focus{outline:none;border-color:var(--brand-red)}
+.ctl:disabled{background-color:var(--surface-subtle);color:var(--text-secondary);border-color:var(--border);cursor:not-allowed}
+select.ctl{appearance:none;padding-right:32px;background-repeat:no-repeat;background-position:right 12px center;background-size:16px 16px;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23606266" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>')}
+select.ctl:disabled{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23C0C4CC" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>')}
+textarea.ctl{height:auto;padding:8px 12px;line-height:1.5;resize:vertical;min-height:64px}
+.w240{width:240px}
+
+/* Dimension builder */
+.dim-wrap{display:grid;grid-template-columns:1fr 268px;gap:24px;align-items:start}
+.pool-h{font-size:13px;color:var(--text-secondary);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.pool-h b{font-weight:500;color:var(--text-primary)}
+.dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.dim-ck{display:flex;align-items:center;gap:8px;height:34px;font-size:14px;color:var(--text-primary);cursor:pointer}
+.dim-ck.dis{color:var(--text-disabled);cursor:not-allowed}
+.dim-ck .fz{font-size:12px;color:var(--text-muted);margin-left:auto}
+.picked{border:1px solid var(--border);border-radius:6px;background:var(--surface);overflow:hidden}
+.picked-row{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 12px;border-bottom:1px solid var(--border)}
+.picked-row:last-child{border-bottom:none}
+.picked-row .ix{width:16px;flex:none;font-size:12px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.picked-row .nm{font-size:14px;color:var(--text-primary);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.picked-empty{padding:28px 16px;text-align:center;font-size:13px;color:var(--text-muted);line-height:1.6}
+
+/* Switch */
+.sw-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0}
+.sw{width:40px;height:22px;border-radius:9999px;background:var(--border-strong);position:relative;
+  cursor:pointer;border:none;transition:background .2s;flex:none;padding:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:9999px;
+  background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.sw.on{background:var(--brand-red)}
+.sw.on::after{left:20px}
+.sw:focus-visible{outline:2px solid var(--brand-red);outline-offset:2px}
+.sw-tx{font-size:14px;color:var(--text-primary);line-height:1.5}
+.sw-tx .sd{font-size:13px;color:var(--text-muted);margin-top:2px;line-height:1.5}
+
+.numpick{display:flex;align-items:center;gap:6px}
+.np{width:40px;height:32px;border:1px solid var(--border-default);background:var(--surface);border-radius:4px;
+  font-size:14px;color:var(--text-primary);cursor:pointer;font-variant-numeric:tabular-nums;
+  transition:border-color .2s,color .2s,background .2s}
+.np:hover:not(:disabled){border-color:var(--brand-red)}
+.np.on{background:var(--brand-red-subtle);border-color:var(--brand-red);color:var(--brand-red);font-weight:500}
+.np:disabled{cursor:not-allowed;background:var(--surface-subtle);color:var(--text-muted);border-color:var(--border)}
+.np.on:disabled{background:var(--border);color:var(--text-secondary);border-color:var(--border-strong);font-weight:500}
+.npu{font-size:13px;color:var(--text-muted);margin-left:4px}
+
+/* Table */
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--text-muted);font-size:13px}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand-red);cursor:pointer;vertical-align:middle;margin:0}
+.tag{height:24px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;display:inline-flex;
+  align-items:center;border:none;font-family:inherit}
+.tag-success{background:var(--success-subtle);color:var(--success)}
+.tag-processing{background:var(--processing-subtle);color:var(--processing)}
+.tag-warning{background:var(--warning-subtle);color:var(--warning)}
+.tag-neutral{background:var(--neutral-subtle);color:var(--neutral)}
+.tag-brand{background:var(--brand-red-subtle);color:var(--brand-red)}
+.tag-line{border:1px solid var(--border-default);color:var(--text-secondary);background:transparent}
+
+/* Side summary */
+.side{position:sticky;top:0}
+.side-card{border:1px solid var(--border);border-radius:8px;padding:16px;background:var(--surface-subtle)}
+.side-t{font-size:14px;font-weight:600;margin-bottom:12px}
+.side-row{display:flex;gap:12px;padding:8px 0;font-size:13px;border-bottom:1px solid var(--border)}
+.side-row:last-of-type{border-bottom:none}
+.side-row .k{width:72px;flex:none;color:var(--text-muted)}
+.side-row .v{color:var(--text-primary);flex:1;min-width:0;line-height:1.5;word-break:break-word}
+.side-note{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);
+  font-size:12px;color:var(--text-muted);line-height:1.6}
+.side-note b{font-weight:500;color:var(--text-secondary)}
+
+/* Footer */
+.foot{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);
+  display:flex;align-items:center;gap:16px}
+.summary{font-size:13px;color:var(--text-secondary)}
+.summary b{font-weight:500;color:var(--text-primary)}
+.summary .sp{color:var(--border-strong);margin:0 8px}
+.foot .actions{margin-left:auto;display:flex;gap:8px}
+
+/* Modal */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;
+  justify-content:center;z-index:50}
+.mask[hidden]{display:none}
+.dlg{width:520px;background:var(--surface);border-radius:8px;box-shadow:var(--shadow-sm);
+  padding:24px;max-height:80vh;display:flex;flex-direction:column}
+.dlg-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
+.dlg-title{font-size:16px;font-weight:600;line-height:1.5}
+.dlg-body{font-size:14px;color:var(--text-secondary);line-height:1.6;overflow-y:auto}
+.dlg-foot{margin-top:24px;display:flex;justify-content:flex-end;gap:8px}
+.kv{display:flex;gap:16px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.kv:last-child{border-bottom:none}
+.kv span:first-child{width:96px;flex:none;color:var(--text-muted);white-space:nowrap}
+.kv span:last-child{color:var(--text-primary)}
+.dlg-note{margin-top:16px;padding:12px;border-radius:4px;background:var(--processing-subtle);
+  font-size:13px;color:var(--text-primary);line-height:1.5}
+
+
+/* Success */
+.done-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:520px;padding:56px 0 64px}
+.done-ic{width:64px;height:64px;border-radius:9999px;background:var(--success-subtle);
+  display:flex;align-items:center;justify-content:center;color:var(--success)}
+.done-t{font-size:20px;font-weight:600;margin-top:16px}
+.done-d{font-size:14px;color:var(--text-secondary);margin-top:8px;line-height:1.6;
+  text-align:center;max-width:560px;text-wrap:pretty}
+.done-a{display:flex;gap:8px;margin-top:24px}
+[hidden]{display:none!important}
+/* 抽屉里：启用/停用已在标题行，元信息条首项收掉，不留一行重复状态 */
+html.ds-embed #m-status,
+html.ds-embed #m-status+.sep,
+html.ds-embed .side-row-st{display:none!important}
+
+/* ── 执行形式 / 入口图标 / 适用范围 ─────────────────── */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode-card{position:relative;display:flex;align-items:flex-start;gap:12px;padding:14px 40px 14px 16px;
+  border:1px solid var(--border-default);border-radius:6px;background:#fff;cursor:pointer;
+  text-align:left;font-family:inherit;transition:border-color .15s,background .15s}
+.mode-card:hover{border-color:var(--brand-red)}
+.mode-card.sel{border-color:var(--brand-red);background:var(--brand-red-subtle)}
+.mode-card .mode-ic{width:32px;height:32px;flex:none;border-radius:6px;display:inline-flex;
+  align-items:center;justify-content:center;background:var(--surface-subtle);color:var(--text-secondary)}
+.mode-card.sel .mode-ic{background:#fff;color:var(--brand-red)}
+.mode-card .mt{font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4}
+.mode-card.sel .mt{color:var(--brand-red)}
+.mode-card .md{font-size:12.5px;color:var(--text-muted);margin-top:3px;line-height:1.5}
+.mode-card .mode-ck{position:absolute;top:12px;right:12px;opacity:0;color:var(--brand-red)}
+.mode-card.sel .mode-ck{opacity:1}
+.ico-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#order{max-width:160px}
+.ico{width:40px;height:40px;border:1px solid var(--border-default);border-radius:6px;background:#fff;
+  display:inline-flex;align-items:center;justify-content:center;color:var(--text-secondary);
+  cursor:pointer;padding:0;transition:all .15s}
+.ico:hover{border-color:var(--brand-red);color:var(--brand-red)}
+.ico.on{border-color:var(--brand-red);background:var(--brand-red-subtle);color:var(--brand-red)}
+.ico img{width:100%;height:100%;object-fit:cover;border-radius:5px;display:block}
+.ico.up{border-style:dashed;color:var(--text-muted)}
+.ico.up:hover{color:var(--brand-red)}
+</style>
+<link rel="stylesheet" href="_ui/formkit.css?v=20261209145831">
+<script src="_ui/shell.js?v=20261209145831" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261209145831">
+</head>
+<body>
+<div class="shell">
+
+  <header class="hd">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261209145831" alt="东鹏">
+    <div class="hd-right">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" placeholder="搜索任务、门店、单号">
+      </div>
+      <button class="btn btn-icon dot-red" aria-label="通知">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+      </button>
+      <div class="hd-user">
+        <div class="avatar">林</div>
+        <span>林文凯</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#909399" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="bd">
+    <aside class="sb" id="sb">
+      <div class="sb-nav">
+      <div id="tenant-slot"></div>
+      <div class="nav-gap"></div>
+      <a class="nav-i" href="#" data-tip="任务中心"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a>
+      <div class="nav-sub">
+        <a class="nav-i on" href="任务类型列表.html" data-tip="任务类型"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 9v12"/></svg>任务类型</a>
+        <a class="nav-i" href="任务项列表.html" data-tip="任务项"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>任务项</a>
+        <a class="nav-i" href="任务发布列表.html" data-tip="任务发布"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg>任务发布</a>
+        <a class="nav-i" href="任务清单.html" data-tip="任务清单"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>任务清单</a>
+        <a class="nav-i" href="任务项执行结果.html" data-tip="任务执行结果"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-7"/></svg>任务执行结果</a>
+        
+      </div>
+      <div class="nav-gap"></div>
+      
+      
+      <a class="nav-i" href="审批列表.html" data-tip="审批中心"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 11l3 3 6-6"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>审批中心</a>
+      <div class="nav-gap"></div>
+      <a class="nav-i" href="#" data-tip="组织与权限"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>组织与权限</a>
+      <div class="nav-sub">
+        <a class="nav-i" href="部门管理.html" data-tip="部门管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h.01"/><path d="M9 13h.01"/><path d="M9 17h.01"/><path d="M15 9h.01"/><path d="M15 13h.01"/><path d="M15 17h.01"/></svg>部门管理</a>
+        <a class="nav-i" href="人员管理.html" data-tip="人员管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>人员管理</a>
+        <a class="nav-i" href="角色权限.html" data-tip="角色权限"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>角色权限</a>
+      </div>
+      </div>
+      <button class="sb-tg" id="sb-tg" aria-label="收起菜单" aria-expanded="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        <span>收起菜单</span>
+      </button>
+    </aside>
+
+    <div class="main">
+            <div class="tabs">
+        <div class="tab">首页</div>
+        <div class="tab on">任务类型</div>
+        <div class="tab" onclick="location.href='任务项列表.html'">任务项</div>
+        <div class="tab" onclick="location.href='任务发布列表.html'">任务发布</div>
+        <div class="tab" onclick="location.href='任务清单.html'">任务清单</div>
+      </div>
+
+      <div class="ws">
+        <div class="pc" id="pc">
+
+          <div id="form-view">
+            <div class="pg-head">
+              <div>
+                <h1 class="pg-title" id="pg-title">新建任务类型</h1>
+                <div class="meta" id="meta" hidden>
+                  <span id="m-status">启用</span>
+                  <span class="sep">|</span>
+                  <span>生产 <b id="m-ver">v3</b></span>
+                  <span class="sep">|</span>
+                  <span>被 <b id="m-ref">8</b> 个发布引用（进行中 <b id="m-run">3</b>）</span>
+                  <span class="sep">|</span>
+                  <span>最近更新 <b id="m-up">2026-11-05 14:22</b></span>
+                </div>
+              </div>
+              <div class="head-act" id="head-act">
+                <button class="btn btn-tertiary" onclick="cancelEdit()">取消</button>
+                <button class="btn btn-primary" onclick="askSave()">保存</button>
+              </div>
+            </div>
+
+            <div class="edit-layout">
+              <div class="edit-main">
+
+                <!-- 1 基本信息 -->
+                <section class="sec">
+                  <div class="sec-h"><h2>基本信息</h2></div>
+
+                  <div class="g2" id="base-g2">
+                    <div class="fld">
+                      <label class="lb" for="name">类型名称 <span class="req">*</span></label>
+                      <input class="ctl" id="name" placeholder="如：产品上样-门店" autocomplete="off">
+                      <div class="err" id="e-name"></div>
+                    </div>
+                    <div class="fld" id="code-fld">
+                      <label class="lb" for="code">类型编码</label>
+                      <input class="ctl" id="code" value="" placeholder="保存后自动生成" disabled>
+                    </div>
+                    <div class="fld" id="cat-fld">
+                      <label class="lb" for="cat">对象类别 <span class="req">*</span></label>
+                      <select class="ctl" id="cat" onchange="pickCat(this.value)">
+                        <option value="">请选择对象类别</option>
+                        <option value="store">门店</option>
+                        <option value="dealer">经销商</option>
+                        <option value="staff">人员</option>
+                      </select>
+                      <div class="err" id="e-cat"></div>
+                    </div>
+                  </div>
+
+
+                  <div class="fld">
+                    <div class="lb">执行形式 <span class="req">*</span></div>
+                    <div class="mode-grid" id="mode-grid">
+                      <button type="button" class="mode-card" data-mode="assign" onclick="pickMode('assign')">
+                        <svg class="mode-ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                        <span class="mode-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/></svg></span>
+                        <div class="mode-tx">
+                          <div class="mt">下发型任务</div>
+                          <div class="md">发布后派给对象，按任务清单逐条执行</div>
+                        </div>
+                      </button>
+                      <button type="button" class="mode-card" data-mode="self" onclick="pickMode('self')">
+                        <svg class="mode-ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                        <span class="mode-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="2.2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+                        <div class="mode-tx">
+                          <div class="mt">自主填报型任务</div>
+                          <div class="md">移动端开放入口，业务员自己填报</div>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="g2">
+                    <div class="fld">
+                      <div class="lb">入口图标</div>
+                      <div class="ico-row" id="ico-pick"></div>
+                      <input type="file" id="ico-file" accept="image/png,image/jpeg,image/svg+xml" hidden onchange="pickIconFile(event)">
+                    </div>
+                    <div class="fld">
+                      <label class="lb" for="order">入口排序</label>
+                      <input class="ctl" id="order" type="number" min="1" max="99" placeholder="1">
+                    </div>
+                  </div>
+
+                  <div class="fld">
+                    <label class="lb" for="desc">说明</label>
+                    <textarea class="ctl" id="desc" rows="2" placeholder="选填"></textarea>
+                  </div>
+                </section>
+
+                <!-- 2 关联任务项 -->
+                <section class="sec" id="sec-items">
+                  <div class="sec-h">
+                    <h2>关联任务项</h2>
+                    <div class="right">
+                      <button class="btn btn-secondary btn-sm" onclick="openItemDesigner()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                        新建
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="alert alert-info" id="new-item-bar" hidden style="align-items:flex-start">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4590E6" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+                    <span id="new-item-tx"></span>
+                  </div>
+
+                  <!-- 关联任务项：多选字段（可搜索、可清空），不再用表格 -->
+                  <div class="fld">
+                    <div class="msel" id="item-msel">
+                      <button type="button" class="msel-ctl" id="item-msel-btn"
+                              aria-haspopup="listbox" aria-expanded="false" onclick="toggleMsel(event)">
+                        <span class="msel-val ph" id="item-msel-val">未选择任务项</span>
+                        <svg class="msel-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <div class="msel-pop" id="item-msel-pop" hidden>
+                        <div class="msel-sch">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                          <input type="search" id="item-kw" placeholder="搜索任务项名称" oninput="renderItemOpts()">
+                        </div>
+                        <div class="msel-list" id="item-opts" role="listbox" aria-multiselectable="true"></div>
+                        <div class="msel-ft">
+                          <span id="item-sel-cnt">已选 0 项</span>
+                          <button type="button" class="lk-a" onclick="clearItems(event)">清空</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="err" id="e-items"></div>
+                </section>
+
+                <!-- 3 适用范围 -->
+                <section class="sec" id="sec-scope">
+                  <div class="sec-h"><h2>适用范围</h2></div>
+
+                  <div class="g3">
+                    <div class="fld">
+                      <label class="lb" for="role-grid">按角色 <span class="req">*</span></label>
+                      <div id="role-grid"></div>
+                      <div class="err" id="e-roles"></div>
+                    </div>
+
+                    <div class="fld">
+                      <div class="lb">按部门</div>
+                      <div id="dept-pick"></div>
+                    </div>
+
+                    <div class="fld">
+                      <div class="lb">按人员</div>
+                      <div id="usr-pick"></div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+
+              <aside class="side">
+                <div class="side-card">
+                  <div class="side-t">类型摘要</div>
+                  <div class="side-row"><span class="k">对象类别</span><span class="v" id="s-cat">未选择</span></div>
+                  <div class="side-row"><span class="k">执行形式</span><span class="v" id="s-mode">下发</span></div>
+                  <div class="side-row"><span class="k">关联任务项</span><span class="v" id="s-items">0 项</span></div>
+                  <div class="side-row"><span class="k">适用范围</span><span class="v" id="s-scope">未设置</span></div>
+                  <div class="side-row side-row-st"><span class="k">状态</span><span class="v" id="s-status">启用</span></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <div id="done-view" hidden>
+            <div class="done-wrap">
+              <div class="done-ic">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <h2 class="done-t" id="done-t">任务类型已保存</h2>
+              <p class="done-d" id="done-d"></p>
+              <div class="done-a">
+                <button class="btn btn-tertiary" onclick="backToList()">返回列表</button>
+                <button class="btn btn-primary" onclick="openNewPubFromType()">新建</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="mask" id="m-cancel" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cn-t">
+    <div class="dlg-head">
+      <div class="dlg-title" id="cn-t">放弃这次的修改？</div>
+    </div>
+    <div class="dlg-body">还没保存的内容不会保留。</div>
+    <div class="dlg-foot">
+      <button class="btn btn-tertiary" onclick="closeM('m-cancel')">继续编辑</button>
+      <button class="btn btn-secondary" onclick="closeDrawer()">放弃并返回</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="m-save" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sv-t">
+    <div class="dlg-head">
+      <div class="dlg-title" id="sv-t">保存任务类型？</div>
+    </div>
+    <div class="dlg-body">
+      <div class="kv"><span>类型名称</span><span id="sv-name">—</span></div>
+      <div class="kv"><span>对象类别</span><span id="sv-cat">—</span></div>
+      <div class="kv"><span>关联任务项</span><span id="sv-items">—</span></div>
+      <div class="kv"><span>目标执行角色</span><span id="sv-roles">—</span></div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn btn-tertiary" onclick="closeM('m-save')">取消</button>
+      <button class="btn btn-primary" onclick="doSave()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="_ui/orgdata.js?v=20261209145831"></script>
+<script src="_ui/org-picker.js?v=20261209145831"></script>
+<script src="_ui/formkit.js?v=20261209145831"></script>
+<script src="_ui/resident.js?v=20261209145831"></script>
+<script src="_ui/task-type-roles.js?v=20261209145831"></script>
+<script src="_ui/detail-actions.js?v=20261209145831"></script>
+<script>
+/* ── 任务项池：按对象类别分，任务项本身在任务项页维护 ───────── */
+const ITEMS = {
+  store: [
+    {id:'i1', n:'卫浴物料上刊结果', f:33, flow:'物料上刊审批', t:2},
+    {id:'i2', n:'竞品任务', f:9, flow:'竞品信息审批', t:1},
+    {id:'i3', n:'竞品品牌', f:15, flow:'提交即归档', t:1},
+    {id:'i4', n:'集训任务', f:26, flow:'集训活动审批', t:1},
+    {id:'i5', n:'到店赋能工作清单', f:4, flow:'赋能材料审批', t:1}
+  ],
+  dealer: [],
+  staff: []
+};
+
+const CAT_NAME = {store:'门店', dealer:'经销商', staff:'人员'};
+const CAT_TAG = {store:'tag-brand', dealer:'tag-processing', staff:'tag-warning'};
+
+const params = new URLSearchParams(location.search);
+const MODE = params.get('mode') === 'edit' ? 'edit' : 'new';
+const EDIT_ID = params.get('id') || 'store-display';
+
+const PRESET = {
+  'store-display': {name:'产品上样-门店', code:'TT_STORE_DISPLAY', cat:'store',
+    items:['i1'], status:'on', desc:'门店卫浴物料上刊执行任务。',
+    ver:'v3', ref:8, run:3, up:'2026-11-05 14:22'},
+  'store-inspect': {name:'门店巡检', code:'TT_STORE_INSPECT', cat:'store',
+    items:['i1'], status:'on', desc:'门店巡检中的卫浴物料上刊检查。',
+    ver:'v7', ref:12, run:5, up:'2026-11-06 09:10'},
+  'store-comp': {name:'竞品信息采集', code:'TT_STORE_COMP', cat:'store',
+    items:['i2','i3'], status:'on', desc:'采集门店竞品任务及品牌信息。',
+    ver:'v1', ref:2, run:2, up:'2026-11-09 10:20'},
+  'store-training': {name:'集训活动', code:'TT_STORE_TRAINING', cat:'store',
+    items:['i4'], status:'on', desc:'记录集训活动开展前的安排、目标及业务信息。',
+    ver:'v1', ref:2, run:2, up:'2026-11-09 10:20'},
+  'store-empowerment': {name:'到店赋能', code:'TT_STORE_EMPOWERMENT', cat:'store',
+    items:['i5'], status:'on', desc:'下发到店赋能工作要求并收集材料。',
+    ver:'v1', ref:2, run:2, up:'2026-11-09 10:20'}
+};
+
+/* ── 执行形式 / 入口图标 / 入口排序 / 适用范围 ────────────
+   这四样都是任务类型的定义信息，不专属于任何一类任务，
+   所以放在基本信息里，而不是另开一个「日常填报」配置区。 */
+const S_EXT_DEF = {mode:'assign', icon:'edit', iconData:'', order:1, depts:[], users:[]};
+
+const S = {name:'', code:'', cat:null, items:[], status:'on', desc:'', roles:[], ext:null};
+
+/* 适用范围：按角色＝多选字段；按部门 / 按人员＝组织多选组件。
+   三个组件只挂载一次，渲染时用 set 回填，避免弹层重复堆积、输入焦点丢失。
+   数据层仍存名字数组（与 ResidentData / 移动端口径一致），组件用 id，进出各转一次。 */
+let fkRoles = null, opDept = null, opUser = null;
+function nameToId(name, kind){
+  const src = kind==='person' ? OrgPicker.persons({includeInactive:true})
+            : OrgPicker.departments({includeInactive:true});
+  const hit = src.find(x=>x.name===name || x.id===name);
+  return hit ? hit.id : '';
+}
+function idsToNames(ids, kind){
+  const src = kind==='person' ? OrgPicker.persons({includeInactive:true})
+            : OrgPicker.departments({includeInactive:true});
+  return (ids||[]).map(id=>{const hit=src.find(x=>x.id===id||x.name===id); return hit?hit.name:id;}).filter(Boolean);
+}
+function mountScopeFields(){
+  fkRoles = FK.multi('#role-grid', {
+    options: TaskTypeRoles.ALL.map(r=>[r,r]),
+    value: S.roles.slice(), placeholder: '请选择（可多选）',
+    onChange: v=>{ S.roles = v.length ? v.slice() : TaskTypeRoles.ALL.slice();
+      document.getElementById('e-roles').classList.remove('show'); syncExtSide(); }
+  });
+  opDept = OrgPicker.mount('#dept-pick', {
+    kind:'department', multi:true, title:'选择适用部门',
+    value: S.ext.depts.map(n=>nameToId(n,'department')).filter(Boolean),
+    onChange: ids=>{ S.ext.depts = idsToNames(ids,'department'); syncExtSide(); }
+  });
+  opUser = OrgPicker.mount('#usr-pick', {
+    kind:'person', multi:true, title:'选择适用人员',
+    value: S.ext.users.map(n=>nameToId(n,'person')).filter(Boolean),
+    onChange: ids=>{ S.ext.users = idsToNames(ids,'person'); syncExtSide(); }
+  });
+}
+function syncScopeFields(){
+  if(fkRoles) fkRoles.set(S.roles.slice());
+  if(opDept) opDept.set(S.ext.depts.map(n=>nameToId(n,'department')).filter(Boolean), true);
+  if(opUser) opUser.set(S.ext.users.map(n=>nameToId(n,'person')).filter(Boolean), true);
+}
+
+function init(){
+  if(MODE==='edit'){
+    const p = PRESET[EDIT_ID] || PRESET['store-display'];
+    Object.assign(S, JSON.parse(JSON.stringify(p)));
+    if(!S.items) S.items = [];
+    document.getElementById('pg-title').textContent = '编辑任务类型';
+    document.getElementById('meta').hidden = false;
+    document.getElementById('m-ver').textContent = p.ver;
+    document.getElementById('m-ref').textContent = p.ref;
+    document.getElementById('m-run').textContent = p.run;
+    document.getElementById('m-up').textContent = p.up;
+    document.getElementById('m-status').textContent = p.status === 'off' ? '停用' : '启用';
+    document.getElementById('name').value = S.name;
+    document.getElementById('code').value = S.code;
+    document.getElementById('desc').value = S.desc || '';
+    /* 编辑时读该任务类型已保存的执行角色 */
+    S.roles = TaskTypeRoles.get(S.name);
+    /* 执行形式 / 入口 / 适用范围挂在当前任务类型 id 上，有则回填 */
+    S.ext = readExt(EDIT_ID);
+  }else{
+    /* 新建时默认全选 7 个，用户再按需收窄 */
+    S.roles = TaskTypeRoles.ALL.slice();
+    S.ext = Object.assign({}, S_EXT_DEF, {depts:[], users:[]});
+  }
+  /* 编码保存后自动生成，新建时不出这个字段；编辑时保留只读编码 */
+  document.getElementById('code-fld').hidden = MODE==='new';
+  document.getElementById('base-g2').classList.toggle('wide-cat', MODE==='edit');
+  const catSel=document.getElementById('cat');
+  catSel.value = S.cat || '';
+  catSel.disabled = MODE==='edit';
+  mountScopeFields();
+  render();
+}
+
+/* 对象类别：建后不可改 */
+function pickCat(cat){
+  if(MODE==='edit') return;
+  if(S.cat === cat) return;
+  if(S.cat) S.items = [];        // 换类别等于换对象，任务项要重新勾
+  S.cat = cat;
+  document.getElementById('cat').value = cat;
+  render();
+}
+
+function toggleItem(id, on){
+  if(on){ if(!S.items.includes(id)) S.items.push(id); }
+  else { S.items = S.items.filter(x=>x!==id); }
+  document.getElementById('e-items').classList.remove('show');
+  renderItemOpts(); renderItemSummary();
+}
+
+/* ── 关联任务项：多选字段 ─────────────────────────────── */
+function toggleMsel(e){
+  e.stopPropagation();
+  const pop = document.getElementById('item-msel-pop');
+  const btn = document.getElementById('item-msel-btn');
+  const open = pop.hidden;
+  pop.hidden = !open;
+  btn.classList.toggle('op', open);
+  btn.setAttribute('aria-expanded', String(open));
+  if(open){
+    const kw = document.getElementById('item-kw');
+    kw.value = '';
+    renderItemOpts();
+    placeMsel();
+    /* preventScroll：面板靠视口自适应定位，不允许浏览器为聚焦而拉动页面 */
+    try{ kw.focus({preventScroll:true}); }catch(err){ kw.focus(); }
+  }
+}
+function closeMsel(){
+  const pop = document.getElementById('item-msel-pop');
+  const btn = document.getElementById('item-msel-btn');
+  if(!pop || pop.hidden) return;
+  pop.hidden = true;
+  btn.classList.remove('op');
+  btn.setAttribute('aria-expanded','false');
+}
+
+/* 面板定位：下方空间够就往下展开，不够就上翻，并把列表高度压到可见范围内，
+   避免面板撑大滚动容器 —> 页面被“拉”着跳。 */
+function placeMsel(){
+  const box = document.getElementById('item-msel');
+  const pop = document.getElementById('item-msel-pop');
+  const list = document.getElementById('item-opts');
+  if(!box || !pop || pop.hidden) return;
+
+  const sc = box.closest('.ws') || document.querySelector('.app-main') || document.body;
+  const sr = sc.getBoundingClientRect();
+  const winH = window.innerHeight;
+  const sTop = Math.max(sr.top, 0);
+  const sBot = Math.min(sr.bottom, winH);
+  const r = box.getBoundingClientRect();
+  const GAP = 6, EDGE = 10;
+
+  /* 先还原，避免上一次限高干扰测量 */
+  list.style.maxHeight = '';
+  pop.classList.remove('up');
+
+  const chrome = pop.offsetHeight - list.offsetHeight;   /* 搜索框 + 底栏 + 边框 */
+  const natural = Math.min(list.scrollHeight, 264) + chrome;
+  const below = sBot - r.bottom - GAP - EDGE;
+  const above = r.top - sTop - GAP - EDGE;
+
+  const up = below < Math.min(natural, 200) && above > below;
+  pop.classList.toggle('up', up);
+
+  const space = Math.max(132, (up ? above : below) - chrome);
+  list.style.maxHeight = Math.min(264, space) + 'px';
+}
+window.addEventListener('scroll', function(e){
+  const pop = document.getElementById('item-msel-pop');
+  if(!pop || pop.hidden) return;
+  const t = e.target;
+  if(t && t.nodeType === 1 && pop.contains(t)) return;   /* 列表内部滚动不重排 */
+  placeMsel();
+}, true);
+window.addEventListener('resize', function(){ placeMsel(); });
+document.addEventListener('click', function(e){
+  const box = document.getElementById('item-msel');
+  if(!box) return;
+  /* 选项点击后会被重新渲染，e.target 已脱离文档，contains 会误判成“点了外面”，
+     所以用 composedPath 判断原始路径 */
+  const path = e.composedPath ? e.composedPath() : [];
+  if(path.indexOf(box) >= 0 || (e.target && box.contains(e.target))) return;
+  closeMsel();
+});
+
+function renderItemOpts(){
+  const cat = S.cat;
+  const box = document.getElementById('item-opts');
+  if(!box) return;
+  const items = cat ? ITEMS[cat] : [];
+  const kw = (document.getElementById('item-kw').value || '').trim();
+  const list = kw ? items.filter(it=>it.n.indexOf(kw) >= 0) : items;
+
+  if(!items.length){
+    box.innerHTML = `<div class="msel-empty">${cat ? '该类别下还没有任务项，点右上「新建」创建' : '请先选择对象类别'}</div>`;
+  } else if(!list.length){
+    box.innerHTML = '<div class="msel-empty">没有匹配的任务项</div>';
+  } else {
+    box.innerHTML = list.map(it=>{
+      const on = S.items.includes(it.id);
+      return `<button type="button" class="msel-opt ${on?'on':''}" role="option" aria-selected="${on}"
+                onclick="event.stopPropagation();toggleItem('${it.id}',${!on})">
+          <span class="msel-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <span class="msel-nm">${it.n}</span>
+          <span class="msel-meta">${it.f} 字段 · ${it.flow}</span>
+        </button>`;
+    }).join('');
+  }
+  document.getElementById('item-sel-cnt').textContent = '已选 ' + S.items.length + ' 项';
+  placeMsel();
+}
+
+function renderItemSummary(){
+  const val = document.getElementById('item-msel-val');
+  const items = S.cat ? ITEMS[S.cat] : [];
+  const picked = S.items.map(id=>items.find(x=>x.id===id)).filter(Boolean);
+  if(!picked.length){
+    val.className = 'msel-val ph';
+    val.textContent = '未选择任务项';
+  } else {
+    val.className = 'msel-val';
+    val.innerHTML = picked.map(it=>
+      `<span class="msel-chip"><b>${it.n}</b><button type="button" class="msel-x" aria-label="移除 ${it.n}"
+        onclick="event.stopPropagation();toggleItem('${it.id}',false)">×</button></span>`
+    ).join('');
+  }
+  document.getElementById('s-items').textContent = S.items.length + ' 项';
+  const all = document.getElementById('item-opts');
+  if(all) document.getElementById('item-sel-cnt').textContent = '已选 ' + S.items.length + ' 项';
+  /* 选中项换行会让控件变高，面板要按新高度重新定位 */
+  placeMsel();
+}
+
+function clearItems(e){
+  e.stopPropagation();
+  S.items = [];
+  renderItemOpts(); renderItemSummary();
+}
+
+/* ── 页内新建任务项：嵌一层任务项设计器 ─────────────────
+   保存后设计器回传一条消息，本页把它挂进当前类别的任务项池，
+   并自动勾上引用。 */
+let itemDrawer = null;
+function openItemDesigner(){
+  if(!S.cat){
+    const e = document.getElementById('e-cat');
+    e.textContent = '请先选择对象类别';
+    e.classList.add('show');
+    document.getElementById('cat').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  /* 设计器也走右滑抽屉：本层本身就是抽屉，就在它里面再开一层，关掉原样退回 */
+  if(window.DSDrawer){
+    itemDrawer = DSDrawer.open({ title:'新建任务项', side:'right', src:'任务项设计器.html?cat=' + S.cat });
+    return;
+  }
+  location.href = '任务项设计器.html?cat=' + S.cat;
+}
+/* 类型保存完直接发一轮任务：同样开抽屉，不整页跳走 */
+function openNewPubFromType(){
+  if(window.DSDrawer){ DSDrawer.open({ title:'新建任务发布', side:'right', src:'新建发布.html' }); return; }
+  location.href = '新建发布.html';
+}
+function closeItemDesigner(){
+  if(itemDrawer){ try{ itemDrawer.close(); }catch(e){} itemDrawer = null; return; }
+}
+let newItemTimer = null;
+window.addEventListener('message', e=>{
+  const d = e.data;
+  if(!d || typeof d !== 'object' || !d.type) return;
+  if(d.type === 'close'){ closeItemDesigner(); return; }
+  if(d.type === 'created' && d.item){
+    const it = d.item;
+    if(S.cat && ITEMS[S.cat]) ITEMS[S.cat].push({id:it.id, n:it.n, f:it.f, flow:it.flow || '未配审批', t:it.t || 1, isNew:true});
+    if(!S.items.includes(it.id)) S.items.push(it.id);
+    closeItemDesigner();
+    render();
+    document.getElementById('new-item-tx').innerHTML =
+      `已新建并关联「<b>${it.n}</b>」`;
+    document.getElementById('new-item-bar').hidden = false;
+    clearTimeout(newItemTimer);
+    newItemTimer = setTimeout(()=>{ document.getElementById('new-item-bar').hidden = true; }, 3200);
+  }
+});
+
+/* ── 执行形式 / 入口 / 适用范围 ─────────────────────────
+   读改都走 ResidentData（主键＝任务类型 id），保存时一次写回。 */
+function readExt(typeId){
+  const c = window.ResidentData ? ResidentData.cfg(typeId) : null;
+  if(!c) return Object.assign({}, S_EXT_DEF, {depts:[], users:[]});
+  return {
+    mode: c.mode || 'assign',
+    icon: c.icon || 'edit',
+    iconData: c.iconData || '',
+    order: c.order || 1,
+    depts: (c.scopeDepts || []).slice(),
+    users: (c.scopeUsers || []).slice()
+  };
+}
+function pickMode(k){
+  if(S.ext.mode === k) return;
+  S.ext.mode = k;
+  renderExt();
+}
+/* 上传图标：读成 dataURL 直接预览，原型不落盘 */
+function pickIconFile(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    S.ext.iconData = String(rd.result);
+    S.ext.icon = 'custom';
+    renderExt();
+  };
+  rd.readAsDataURL(f);
+  ev.target.value = '';
+}
+function syncExtSide(){
+  const md = (window.ResidentData && ResidentData.MODE[S.ext.mode]) || {};
+  const mEl = document.getElementById('s-mode');
+  if(mEl) mEl.textContent = md.short || md.name || '—';
+
+  const sEl = document.getElementById('s-scope');
+  if(!sEl) return;
+  const head = S.roles.length ? S.roles.join('、') : '<span class="muted">未设置角色</span>';
+  const extra = [];
+  if(S.ext.depts.length) extra.push(S.ext.depts.length + ' 个部门');
+  if(S.ext.users.length) extra.push(S.ext.users.length + ' 人');
+  sEl.innerHTML = head + (extra.length
+    ? '<span style="color:var(--text-muted)"> · ' + extra.join(' · ') + '</span>' : '');
+}
+function renderExt(){
+  const e = S.ext;
+
+  document.querySelectorAll('.mode-card').forEach(c => {
+    const on = c.dataset.mode === e.mode;
+    c.classList.toggle('sel', on);
+    c.setAttribute('aria-pressed', String(on));
+  });
+
+  const od = document.getElementById('order');
+  if(od && document.activeElement !== od) od.value = e.order || 1;
+
+  /* 入口图标只有上传图片一个入口；传过的显示预览，点预览可换图 */
+  const html = (e.iconData
+    ? `<button type="button" class="ico on" title="更换图标" onclick="document.getElementById('ico-file').click()">
+        <img src="${e.iconData}" alt=""></button>` : '') +
+    `<button type="button" class="ico up" title="上传图标" onclick="document.getElementById('ico-file').click()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>`;
+  document.getElementById('ico-pick').innerHTML = html;
+
+  syncExtSide();
+}
+/* 保存时写回（主键＝任务类型 id），列表页与移动端都从这里读 */
+function saveExt(){
+  if(!window.ResidentData) return;
+  const e = S.ext;
+  /* 排序允许在输入框里改完直接保存，这里兜底同步一次 */
+  const od = document.getElementById('order');
+  if(od) e.order = +od.value || e.order;
+  const tid = MODE === 'edit' ? EDIT_ID : 'nt-' + (S.code || S.name || Date.now());
+  const pool = ITEMS[S.cat] || [];
+  const itemNames = pool.filter(x => S.items.indexOf(x.id) >= 0).map(x => x.n);
+  ResidentData.setCfg(tid, {
+    typeId: tid, typeName: S.name || '', cat: S.cat, items: itemNames,
+    mode: e.mode, icon: e.icon, iconData: e.iconData, order: +e.order || 1,
+    scopeDepts: e.depts.slice(), scopeUsers: e.users.slice()
+  });
+}
+
+/* 渲染 */
+function render(){
+  const cat = S.cat;
+
+  /* 对象类别：下拉单选，建后不可改 */
+  const catSel = document.getElementById('cat');
+  if(catSel && document.activeElement!==catSel) catSel.value = cat || '';
+
+  /* 任务项：多选字段 */
+  renderItemOpts();
+  renderItemSummary();
+
+  renderExt();
+  syncScopeFields();
+
+  /* 摘要 */
+  document.getElementById('s-cat').innerHTML = cat
+    ? `<span class="tag ${CAT_TAG[cat]}">${CAT_NAME[cat]}</span>` : '<span class="muted">未选择</span>';
+  document.getElementById('s-items').textContent = S.items.length + ' 项';
+  document.getElementById('s-status').textContent = S.status==='on' ? '启用' : '停用';
+
+  document.getElementById('e-name').classList.remove('show');
+  document.getElementById('e-cat').classList.remove('show');
+}
+
+/* 保存 */
+function extDirty(){
+  const cur = S.ext;
+  if(!cur) return false;
+  const b = MODE === 'edit' ? readExt(EDIT_ID) : Object.assign({}, S_EXT_DEF, {depts:[], users:[]});
+  const key = o => [o.mode, o.icon, o.iconData ? 'y' : 'n', o.order,
+    (o.depts || []).join('|'), (o.users || []).join('|')].join('~');
+  return key(cur) !== key(b);
+}
+function isDirty(){
+  const name = document.getElementById('name').value.trim();
+  const desc = document.getElementById('desc').value.trim();
+  const rolesDirty = MODE === 'edit'
+    ? S.roles.join() !== TaskTypeRoles.get((PRESET[EDIT_ID] || PRESET['store-display']).name).join()
+    : S.roles.join() !== TaskTypeRoles.ALL.join();
+  const rDirty = extDirty();
+  if(MODE === 'edit'){
+    const b = PRESET[EDIT_ID];
+    return name !== b.name || desc !== (b.desc || '') ||
+      S.cat !== b.cat || S.items.join() !== (b.items || []).join() || rolesDirty || rDirty;
+  }
+  return !!(name || desc || S.cat || S.items.length) || rolesDirty || rDirty;
+}
+/* 抽屉里打开时，「返回」只收抽屉，不整页跳走；单独打开时才换页 */
+function inDrawer(){
+  return !!(document.documentElement.classList.contains('ds-embed') && window.parent && window.parent !== window);
+}
+function closeDrawer(){
+  if(inDrawer()){ try{ parent.postMessage({type:'ds:close'},'*'); return; }catch(e){} }
+  location.href = '任务类型列表.html';
+}
+function backToList(){
+  if(inDrawer()){ try{ parent.postMessage({type:'ds:close'},'*'); parent.postMessage({type:'ds:reload'},'*'); return; }catch(e){} }
+  location.href = '任务类型列表.html';
+}
+function cancelEdit(){
+  if(!isDirty()){ closeDrawer(); return; }
+  document.getElementById('m-cancel').hidden = false;
+}
+
+function askSave(){
+  document.getElementById('name').value = document.getElementById('name').value.trim();
+  S.name = document.getElementById('name').value.trim();
+  S.desc = document.getElementById('desc').value.trim();
+
+  let bad = false;
+  const eName = document.getElementById('e-name');
+  if(!S.name){ eName.textContent='请填写类型名称'; eName.classList.add('show'); bad = true; }
+  else if(S.name==='门店巡检' && !(MODE==='edit' && PRESET[EDIT_ID].name==='门店巡检')){
+    eName.textContent='已存在同名任务类型「门店巡检」，请换一个名称'; eName.classList.add('show'); bad = true;
+  }
+  const eCat = document.getElementById('e-cat');
+  if(!S.cat){ eCat.textContent='请选择对象类别'; eCat.classList.add('show'); bad = true; }
+  const eRoles = document.getElementById('e-roles');
+  if(!S.roles.length){ eRoles.textContent='请至少勾选 1 个目标执行角色'; eRoles.classList.add('show'); bad = true; }
+  if(bad){ return; }
+
+  S.ext.order = +document.getElementById('order').value || 1;
+
+  document.getElementById('sv-name').textContent = S.name;
+  document.getElementById('sv-cat').textContent = CAT_NAME[S.cat];
+  document.getElementById('sv-items').textContent = S.items.length ? `${S.items.length} 项` : '0 项';
+  document.getElementById('sv-roles').textContent = S.roles.join('、');
+
+  document.getElementById('m-save').hidden = false;
+}
+function closeM(id){ document.getElementById(id).hidden = true; }
+
+function doSave(){
+  S.name = document.getElementById('name').value.trim() || S.name;
+  if(!S.code){
+    const CODE = {store:'TT_STORE_SPOT', dealer:'TT_DEALER_SPOT', staff:'TT_STAFF_SPOT'};
+    S.code = CODE[S.cat] || '';
+  }
+  closeM('m-save');
+  /* 执行角色配置写回共享层，新建任务发布页按任务类型读取 */
+  TaskTypeRoles.set(S.name, S.roles);
+  /* 日常填报配置写回数据层（主键＝任务类型 id），只在这一处落地 */
+  saveExt();
+  /* 抽屉里保存完直接收抽屉，列表会重新读一次数据；单独打开时才留在成功态页 */
+  if(inDrawer()){ backToList(); return; }
+  document.getElementById('form-view').hidden = true;
+  document.getElementById('done-view').hidden = false;
+
+  const isEdit = MODE==='edit';
+  document.getElementById('done-t').textContent = isEdit ? '任务类型已保存' : '任务类型已创建';
+  let html = isEdit ? `「${S.name}」已保存` : `「${S.name}」已创建并启用`;
+  html += '<br><span style="color:var(--text-muted)">类型编码 ' + S.code + '</span>';
+  document.getElementById('done-d').innerHTML = html;
+}
+
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Escape') return;
+  closeMsel();
+  document.querySelectorAll('.mask:not([hidden])').forEach(m=>m.hidden=true);
+  if(!document.getElementById('m-item').hidden) closeItemDesigner();
+});
+
+init();
+
+/* 取消 / 保存搬到抽屉标题行，与关闭按钮同一行 */
+if(window.DSDA) DSDA.lift('#head-act');
+</script>
+
+<script>
+/* 旧版自带侧栏的折叠逻辑已由 _ui/ds.js 统一接管（旧 .sb 会被移除），此处不再保留 */
+</script>
+<script src="_ui/tenant.js?v=20261209145831"></script>
+<script>if(document.getElementById("tenant-slot"))Tenant.renderSwitcher(document.getElementById("tenant-slot"));</script>
+<script src="_ui/ds.js?v=20261209145831"></script>
+<script src="_ui/drawer.js?v=20261209145831"></script>
+</body>
+</html>

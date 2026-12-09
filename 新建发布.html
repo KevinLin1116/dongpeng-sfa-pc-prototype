@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>新建任务发布 · 东鹏 SFA</title>
+<style>
+:root{
+  --brand-red:#E21413;--brand-red-subtle:#FFF5F5;--brand-blue:#3B82F6;
+  --text-primary:#303133;--text-secondary:#606266;--text-muted:#909399;--text-disabled:#C0C4CC;
+  --canvas:#F5F6F8;--workspace:#F5F7FA;--surface:#FFFFFF;--surface-subtle:#FAFAFA;
+  --border:#EBEEF5;--border-default:#E5E6EB;--border-strong:#DCDFE6;
+  --sidebar-hover:#F8F9FA;--tabs-inactive:#E5E8ED;
+  --success:#16A34A;--success-subtle:#F0FDF4;--warning:#ED6C02;--warning-subtle:#FFF4E5;
+  --processing:#4590E6;--processing-subtle:#EAF3FF;--error:#E21413;--error-subtle:#FFF1F1;
+  --neutral:#666666;--neutral-subtle:#F5F5F5;
+  --grad:linear-gradient(148.66deg,#F96766 0%,#E21413 100%);
+  --shadow-sm:0 4px 12px rgba(48,49,51,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+  font-size:14px;color:var(--text-primary);background:var(--workspace);min-width:1200px;
+  -webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.shell{height:100%;display:flex;flex-direction:column}
+
+/* Header */
+.hd{height:64px;flex:none;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:32px;padding:0 24px}
+.hd-logo{height:24px;width:auto;display:block}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.search{position:relative;width:240px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.search input{width:100%;height:36px;padding:0 12px 0 34px;border:1px solid var(--border-default);
+  border-radius:4px;font-size:14px;color:var(--text-primary);background:var(--surface)}
+.search input::placeholder{color:var(--text-muted)}
+.search input:focus{outline:none;border-color:var(--brand-red)}
+.hd-user{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-primary)}
+.avatar{width:28px;height:28px;border-radius:9999px;background:var(--brand-red-subtle);
+  color:var(--brand-red);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500}
+.dot-red{position:relative}
+.dot-red::after{content:"";position:absolute;top:7px;right:7px;width:6px;height:6px;
+  border-radius:9999px;background:var(--brand-red);border:1px solid #fff}
+
+/* Shell body */
+.bd{flex:1;display:flex;min-height:0}
+.sb{width:216px;flex:none;background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;transition:width .18s ease;overflow:hidden}
+.sb-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px;
+  scrollbar-width:none;-ms-overflow-style:none}
+.sb-nav::-webkit-scrollbar{width:0;height:0}
+.sb-tg{width:100%;height:44px;flex:none;display:flex;align-items:center;gap:8px;padding:0 20px;
+  border:none;border-top:1px solid var(--border);background:transparent;font-family:inherit;
+  font-size:13px;color:var(--text-muted);cursor:pointer;transition:background .2s,color .2s}
+.sb-tg:hover{background:var(--sidebar-hover);color:var(--text-primary)}
+.sb-tg svg{flex:none;transition:transform .18s}
+.sb.min{width:56px}
+.sb.min .sb-nav{padding:12px 8px}
+.sb.min .nav-i{font-size:0;gap:0;justify-content:center;padding:0}
+.sb.min .nav-sub{margin-left:0}
+.sb.min .nav-sub .nav-i{height:40px}
+.sb.min .nav-sub .nav-i svg{width:16px;height:16px}
+.sb.min .nav-gap{height:8px}
+.sb.min .sb-tg{padding:0;justify-content:center}
+.sb.min .sb-tg span{display:none}
+.sb.min .sb-tg svg{transform:rotate(180deg)}
+.nav-sub .nav-i svg{width:14px;height:14px}
+.sb-tip{position:fixed;transform:translateY(-50%);background:#303133;color:#fff;font-size:12px;
+  line-height:1;padding:7px 9px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;
+  z-index:300;transition:opacity .12s;box-shadow:0 4px 12px rgba(48,49,51,.18)}
+.sb-tip.on{opacity:1}
+.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;
+  color:var(--text-secondary);font-size:14px;cursor:pointer;position:relative;text-decoration:none}
+.nav-i:hover{background:var(--sidebar-hover)}
+.nav-i svg{flex:none;color:var(--text-secondary)}
+.nav-i.on{background:var(--brand-red-subtle);color:var(--brand-red);font-weight:500}
+.nav-i.on svg{color:var(--brand-red)}
+.nav-i.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;
+  border-radius:1px;background:var(--brand-red)}
+.nav-sub{margin-left:20px}
+.nav-sub .nav-i{height:36px;font-size:13px;padding-left:12px}
+.nav-gap{height:8px}
+
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{height:40px;flex:none;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-end;gap:4px;padding:0 24px}
+.tab{height:32px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-size:14px;
+  color:var(--text-secondary);background:var(--tabs-inactive);border-radius:4px 4px 0 0;cursor:pointer}
+.tab:hover{background:var(--sidebar-hover)}
+.tab.on{background:var(--surface);color:var(--brand-red);font-weight:500;height:40px}
+.tab i{font-style:normal;color:var(--text-muted);font-size:14px;line-height:1}
+.ws{flex:1;overflow-y:auto;background:var(--workspace);padding:24px}
+
+/* Page container */
+.pc{background:var(--surface);border-radius:8px;padding:24px;display:flex;flex-direction:column}
+.pg-head{display:flex;align-items:center;gap:16px}
+.pg-head-l{min-width:0}
+.pg-actions{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px}
+.pg-title{font-size:24px;font-weight:600;line-height:1.33}
+.pg-desc{font-size:14px;color:var(--text-secondary);margin-top:4px}
+/* Stepper */
+.stepper{display:flex;align-items:center;margin:24px 0 8px}
+.step{display:flex;align-items:center;gap:8px;flex:none}
+.step-dot{width:24px;height:24px;border-radius:9999px;border:1px solid var(--border-strong);
+  color:var(--text-muted);font-size:12px;display:flex;align-items:center;justify-content:center;background:var(--surface)}
+.step-label{font-size:14px;color:var(--text-muted);white-space:nowrap}
+.step.done .step-dot{border-color:var(--brand-red);color:var(--brand-red)}
+.step.done .step-label{color:var(--text-secondary)}
+.step.on .step-dot{background:var(--brand-red);border-color:var(--brand-red);color:#fff}
+.step.on .step-label{color:var(--text-primary);font-weight:500}
+.step-line{flex:1;height:1px;background:var(--border-default);margin:0 16px}
+.step-line.done{height:2px;background:var(--brand-red)}
+.hr{height:1px;background:var(--border);margin:16px 0 0}
+
+/* Form */
+.panel{padding-top:24px;flex:1}
+/* 分组：第一步把任务类型 / 任务时间 / 任务项收进三组，减少翻页 */
+.fgroup{margin-bottom:28px}
+.fgroup:last-child{margin-bottom:0}
+.fgroup+.fgroup{border-top:1px solid var(--border);padding-top:24px}
+.fgroup-hd{display:flex;align-items:baseline;gap:8px;margin:0 0 16px;font-size:15px;font-weight:600;color:var(--text-primary)}
+.fgroup-hd .fg-sub{font-size:13px;font-weight:400;color:var(--text-muted)}
+.fgroup-hd .fg-rt{margin-left:auto;font-size:13px;font-weight:400;color:var(--text-muted)}
+.fld{margin-bottom:16px}
+.fld:last-child{margin-bottom:0}
+.lb{display:block;font-size:14px;font-weight:500;color:var(--text-primary);margin-bottom:8px}
+.lb .req{color:var(--error)}
+.hint{font-size:13px;color:var(--text-muted);margin-top:8px;line-height:1.54}
+.err{font-size:13px;color:var(--error);margin-top:8px;display:none}
+.err.show{display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ctl{height:36px;width:100%;border:1px solid var(--border-default);border-radius:4px;
+  padding:0 12px;font-size:14px;color:var(--text-primary);background:var(--surface);font-family:inherit}
+.ctl::placeholder{color:var(--text-muted)}
+.ctl:hover{border-color:var(--border-strong)}
+.ctl:focus{outline:none;border-color:var(--brand-red)}
+.ctl:disabled{background:var(--surface-subtle);color:var(--text-disabled);border-color:var(--border);cursor:not-allowed}
+.ctl.need{border-color:var(--error)}
+select.ctl{appearance:none;padding-right:32px;background-repeat:no-repeat;background-position:right 12px center;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23606266" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>')}
+select.ctl:disabled{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23C0C4CC" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>')}
+.w360{width:360px}
+.w480{width:480px}
+
+/* Buttons */
+.btn{height:36px;padding:0 16px;border-radius:4px;font-size:14px;font-weight:500;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;border:1px solid transparent;cursor:pointer;
+  transition:opacity .2s,transform .2s,background .2s;background:var(--surface);white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--brand-red);outline-offset:2px}
+.btn-primary{background:var(--grad);color:#fff}
+.btn-primary:hover{opacity:.9}
+.btn-secondary{border-color:var(--brand-red);color:var(--brand-red)}
+.btn-secondary:hover{background:var(--brand-red-subtle)}
+.btn-tertiary{border-color:var(--border);color:var(--text-secondary)}
+.btn-tertiary:hover{background:var(--surface-subtle)}
+.btn-text{background:transparent;color:var(--text-secondary);padding:0 8px}
+.btn-text:hover{color:var(--text-primary)}
+.btn-blue{background:transparent;color:var(--brand-blue);padding:0 8px}
+.btn-icon{width:36px;height:36px;padding:0;justify-content:center;color:var(--text-primary);border-radius:4px}
+.btn-icon:hover{background:var(--surface-subtle)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+
+/* Alert */
+.alert{display:flex;gap:8px;padding:12px 16px;border-radius:4px;font-size:13px;line-height:1.54;
+  color:var(--text-primary);margin-bottom:16px}
+.alert svg{flex:none;margin-top:1px}
+.alert-warning{background:var(--warning-subtle)}
+.alert-error{background:var(--error-subtle)}
+.alert-info{background:var(--processing-subtle)}
+.alert b{font-weight:500}
+.alert .btn-blue{margin-left:auto;flex:none;height:auto;padding:0}
+
+/* Segmented */
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--surface)}
+.seg button{height:34px;padding:0 16px;border:none;background:transparent;font-size:14px;
+  color:var(--text-secondary);cursor:pointer;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:none}
+.seg button:hover{background:var(--surface-subtle)}
+.seg button.on{background:var(--brand-red-subtle);color:var(--brand-red);font-weight:500}
+/* .fld 是纵向 flex，分段控件会被拉伸成整行；收成贴合内容宽度 */
+.fld > .seg{align-self:flex-start}
+
+/* Filter builder */
+.cond-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cond-row .dim{width:220px;flex:none}
+.cond-row .op{width:96px;flex:none}
+.cond-row .val{flex:1;min-width:220px;max-width:560px}
+
+/* Table */
+.tbl-wrap{border:1px solid var(--border);border-radius:8px;overflow-x:auto;background:var(--surface)}
+table.tbl{width:100%;border-collapse:collapse;min-width:0;font-size:14px}
+.tbl th{height:44px;background:var(--surface-subtle);color:var(--text-secondary);
+  font-weight:500;text-align:left;padding:0 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{height:48px;padding:0 12px;border-bottom:1px solid var(--border);color:var(--text-primary);white-space:nowrap}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover{background:var(--surface-subtle)}
+.tbl tbody tr.sel{background:var(--brand-red-subtle)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--text-muted);font-size:13px}
+.miss{color:var(--error)}
+.tbl-foot{display:flex;align-items:center;gap:16px;height:48px;margin-top:16px;padding:0 12px}
+.tbl-foot .pager{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary)}
+.pg-btn{min-width:28px;height:28px;border:1px solid var(--border);border-radius:4px;background:var(--surface);
+  color:var(--text-secondary);font-size:13px;cursor:pointer;padding:0 6px}
+.pg-btn.on{background:var(--grad);border-color:transparent;color:#fff}
+
+/* Checkbox */
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand-red);cursor:pointer;
+  vertical-align:middle;margin:0}
+input[type=radio]{width:16px;height:16px;accent-color:var(--brand-red);cursor:pointer;vertical-align:middle;margin:0}
+.chk-lb{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text-primary);cursor:pointer}
+
+/* Tag */
+.tag{height:24px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;display:inline-flex;
+  align-items:center;border:none;font-family:inherit}
+.tag-success{background:var(--success-subtle);color:var(--success)}
+.tag-processing{background:var(--processing-subtle);color:var(--processing)}
+.tag-warning{background:var(--warning-subtle);color:var(--warning)}
+.tag-neutral{background:var(--neutral-subtle);color:var(--neutral)}
+.tag-brand{background:var(--brand-red-subtle);color:var(--brand-red)}
+.chip{height:24px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;display:inline-flex;
+  align-items:center;background:transparent;border:1px solid var(--border);color:var(--text-muted);
+  font-family:inherit;cursor:pointer;transition:border-color .2s,color .2s}
+.chip.on{border-color:var(--brand-red);color:var(--brand-red)}
+.chip:hover:not([disabled]){border-color:var(--border-strong)}
+.chip.on:hover:not([disabled]){border-color:var(--brand-red)}
+.chip[disabled]{opacity:.4;cursor:not-allowed}
+button.tag{cursor:pointer}
+button.tag[disabled]{opacity:.45;cursor:not-allowed}
+
+/* 页面头部摘要 */
+.summary{font-size:13px;color:var(--text-secondary)}
+.summary b{font-weight:500;color:var(--text-primary)}
+.summary .sp{color:var(--border-strong);margin:0 8px}
+
+/* Modal */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;
+  justify-content:center;z-index:50}
+.mask[hidden]{display:none}
+.dlg{width:480px;background:var(--surface);border-radius:8px;box-shadow:var(--shadow-sm);
+  padding:24px;max-height:80vh;display:flex;flex-direction:column}
+.dlg-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
+.dlg-title{font-size:16px;font-weight:600;line-height:1.5}
+.dlg-body{font-size:14px;color:var(--text-secondary);line-height:1.6;overflow-y:auto}
+.dlg-foot{margin-top:24px;display:flex;justify-content:flex-end;gap:8px}
+.kv{display:flex;gap:16px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.kv:last-child{border-bottom:none}
+.kv span:first-child{width:112px;flex:none;color:var(--text-muted);white-space:nowrap}
+.kv span:last-child{color:var(--text-primary)}
+.pick{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);
+  border-radius:4px;margin-bottom:8px;cursor:pointer}
+.pick:hover{border-color:var(--brand-red);background:var(--brand-red-subtle)}
+.pick.sel{border-color:var(--brand-red);background:var(--brand-red-subtle)}
+.pick .nm{font-size:14px;color:var(--text-primary)}
+.pick .dp{font-size:13px;color:var(--text-muted)}
+
+/* Success */
+.done-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 0}
+.done-ic{width:64px;height:64px;border-radius:9999px;background:var(--success-subtle);
+  display:flex;align-items:center;justify-content:center;color:var(--success)}
+.done-t{font-size:20px;font-weight:600;margin-top:16px}
+.done-d{font-size:14px;color:var(--text-secondary);margin-top:8px;line-height:1.6;text-align:center;max-width:600px;text-wrap:pretty}
+.done-a{display:flex;gap:8px;margin-top:24px}
+[hidden]{display:none!important}
+
+/* 条件构建 */
+.cond-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.seg-sm button{height:30px;padding:0 12px;font-size:13px}
+.cond-row{display:grid;grid-template-columns:236px 128px minmax(200px,1fr) 36px;gap:8px;
+  align-items:center;margin-bottom:10px}
+.cond-row .ctl{width:100%}
+.cond-empty{font-size:13px;color:var(--text-muted);padding:2px 0 6px}
+.sum-line{margin-top:2px;font-size:13px;color:var(--text-secondary)}
+.sum-line b{font-size:16px;color:var(--text-primary);font-variant-numeric:tabular-nums;margin:0 2px}
+/* 按明细 */
+.pick-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pick-count{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.pick-count b{color:var(--text-primary);font-weight:500}
+.tbl-wrap.scroll{max-height:360px;overflow:auto}
+.obj-n{font-size:14px;color:var(--text-primary);line-height:1.4}
+.obj-c{font-size:12px;color:var(--text-muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.tbl-empty{height:72px;text-align:center;color:var(--text-muted);font-size:13px}
+/* 抽样 */
+.excl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--text-secondary)}
+.excl .ctl{width:auto;min-width:136px}
+.pool-line{display:flex;align-items:center;gap:28px;border:1px solid var(--border);border-radius:8px;
+  padding:14px 16px;margin-top:4px}
+.pool-line div{font-size:13px;color:var(--text-muted)}
+.pool-line b{display:block;font-size:18px;color:var(--text-primary);font-variant-numeric:tabular-nums;
+  margin-top:2px;font-weight:600}
+.pool-line .rt{margin-left:auto;text-align:right}
+.pool-line .rt b{color:var(--brand-red)}
+/* 弹窗 */
+.dlg.wide{width:880px;max-width:calc(100vw - 64px)}
+.pick-tbl{max-height:340px;overflow:auto;border:1px solid var(--border);border-radius:6px}
+.pick-tbl table{min-width:0}
+.pick-foot{display:flex;align-items:center;gap:12px;margin-top:14px}
+.pick-foot .ctl{width:132px;height:32px}
+.pick-foot .pager{margin-left:auto;display:flex;align-items:center;gap:6px}
+.pg-btn:disabled{opacity:.35;cursor:not-allowed}
+.pick-bar .search{width:240px}
+.pick-bar .ctl{width:140px}
+.imp-step{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.imp-step:first-child{padding-top:0}
+.imp-i{width:20px;height:20px;border-radius:9999px;background:var(--neutral-subtle);color:var(--text-secondary);
+  font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.imp-main{flex:1;min-width:0}
+.imp-t{font-size:14px;color:var(--text-primary)}
+.imp-d{font-size:12px;color:var(--text-muted);margin-top:2px}
+.err-line{font-size:12px;color:var(--error);margin-top:10px;display:none}
+.err-line.show{display:block}
+.toast{position:fixed;left:50%;bottom:44px;transform:translateX(-50%) translateY(8px);
+  background:#303133;color:#fff;font-size:13px;line-height:1;padding:10px 14px;border-radius:4px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:300;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* 下一步被拦下时的原因提示：浮层自动消失，不用点确认 */
+.step-tip{position:fixed;left:50%;top:92px;z-index:400;
+  display:flex;align-items:flex-start;gap:10px;min-width:300px;max-width:min(520px,calc(100vw - 48px));
+  padding:14px 16px;background:var(--surface);border:1px solid var(--border-default);
+  border-left:3px solid var(--brand-red);border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.14);
+  transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.step-tip[hidden]{display:none}
+.step-tip.show{opacity:1;transform:translate(-50%,0)}
+.step-tip-ic{flex:none;width:18px;height:18px;color:var(--brand-red);margin-top:1px}
+.step-tip-tx{display:flex;flex-direction:column;gap:5px;min-width:0}
+.step-tip-tx b{font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.4}
+.step-tip-tx span{font-size:13px;color:var(--text-secondary);line-height:1.6}
+
+/* ── 上样打卡：产品上样规则单选字段 & 规则列表弹窗 ───────── */
+.sr-row{margin-top:16px}
+.sr-trigger{
+  display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 10px 0 12px;
+  border:1px solid var(--border-default);border-radius:4px;background:var(--surface);
+  color:var(--text-primary);font:inherit;font-size:14px;text-align:left;cursor:pointer;
+  transition:border-color .15s,box-shadow .15s;
+}
+.sr-trigger:hover{border-color:var(--border-strong)}
+.sr-trigger:focus-visible{outline:0;border-color:var(--brand-red);box-shadow:0 0 0 2px rgba(226,20,19,.08)}
+.sr-trigger.bad{border-color:var(--error);background:#FFF9F9}
+.sr-trigger-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-trigger-val.empty{color:var(--text-muted)}
+.sr-trigger-meta{
+  flex:none;height:22px;padding:0 7px;border-radius:4px;background:#F5F7FA;
+  color:var(--text-secondary);font-size:12px;display:inline-flex;align-items:center;white-space:nowrap;
+}
+.sr-trigger-clear{
+  flex:none;width:20px;height:20px;border:0;border-radius:50%;background:transparent;
+  color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:14px;line-height:1;padding:0;
+}
+.sr-trigger-clear:hover{background:#F0F2F5;color:var(--text-primary)}
+.sr-trigger-ic{flex:none;color:var(--text-muted);display:inline-flex;align-items:center}
+.sr-preset-tag{
+  display:inline-flex;align-items:center;height:20px;padding:0 6px;margin-left:6px;
+  border-radius:4px;background:#F5F7FA;border:1px solid #E5E6EB;color:#606266;font-size:11px;
+}
+.tbl tr.sr-subrow td{
+  padding:12px 16px 14px 44px;background:#FAFAFA;border-bottom:1px solid var(--border);
+}
+.sr-subbox{
+  display:flex;align-items:flex-start;gap:12px;max-width:660px;
+  padding-left:12px;border-left:2px solid var(--brand-red);
+}
+.sr-sublb{
+  flex:none;line-height:36px;font-size:13px;font-weight:500;color:var(--text-secondary);white-space:nowrap;
+}
+.sr-sublb .req{color:var(--error)}
+.sr-subctl{flex:1;min-width:0}
+.sr-subctl .err{margin-top:6px}
+.sr-st-ok{
+  display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;
+  background:#F0FDF4;color:#16A34A;font-size:12px;font-weight:500;
+}
+</style>
+<link rel="stylesheet" href="_ui/formkit.css?v=20261209145831">
+<script src="_ui/shell.js?v=20261209145831" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/list-picker.css?v=20261209145831">
+<style>
+/* 抽屉里：标题、取消/上一步/下一步都在抽屉标题行，页面从摘要与步骤条开始 */
+html.ds-embed .ws{padding:0;background:#fff}
+html.ds-embed .pc{padding:16px 24px 28px;border-radius:0}
+html.ds-embed .pg-head-l h1{display:none}
+html.ds-embed .stepper{margin:10px 0 8px}
+html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="hd">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261209145831" alt="东鹏">
+    <div class="hd-right">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" placeholder="搜索任务、门店、单号">
+      </div>
+      <button class="btn btn-icon dot-red" aria-label="通知">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+      </button>
+      <div class="hd-user">
+        <div class="avatar">林</div>
+        <span>林文凯</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#909399" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="bd">
+    <aside class="sb" id="sb">
+      <div class="sb-nav">
+      <div id="tenant-slot"></div>
+      <div class="nav-gap"></div>
+      <a class="nav-i" href="#" data-tip="任务中心"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a>
+      <div class="nav-sub">
+        <a class="nav-i" href="任务类型列表.html" data-tip="任务类型"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 9v12"/></svg>任务类型</a>
+        <a class="nav-i" href="任务项列表.html" data-tip="任务项"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>任务项</a>
+        <a class="nav-i on" href="任务发布列表.html" data-tip="任务发布"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg>任务发布</a>
+        <a class="nav-i" href="任务清单.html" data-tip="任务清单"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>任务清单</a>
+        <a class="nav-i" href="任务项执行结果.html" data-tip="任务执行结果"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-7"/></svg>任务执行结果</a>
+        
+      </div>
+      <div class="nav-gap"></div>
+      
+      
+      <a class="nav-i" href="审批列表.html" data-tip="审批中心"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 11l3 3 6-6"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>审批中心</a>
+      <div class="nav-gap"></div>
+      <a class="nav-i" href="#" data-tip="组织与权限"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>组织与权限</a>
+      <div class="nav-sub">
+        <a class="nav-i" href="部门管理.html" data-tip="部门管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h.01"/><path d="M9 13h.01"/><path d="M9 17h.01"/><path d="M15 9h.01"/><path d="M15 13h.01"/><path d="M15 17h.01"/></svg>部门管理</a>
+        <a class="nav-i" href="人员管理.html" data-tip="人员管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>人员管理</a>
+        <a class="nav-i" href="角色权限.html" data-tip="角色权限"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>角色权限</a>
+      </div>
+      </div>
+      <button class="sb-tg" id="sb-tg" aria-label="收起菜单" aria-expanded="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        <span>收起菜单</span>
+      </button>
+    </aside>
+
+    <div class="main">
+            <div class="tabs">
+        <div class="tab">首页</div>
+        <div class="tab" onclick="location.href='任务类型列表.html'">任务类型</div>
+        <div class="tab" onclick="location.href='任务项列表.html'">任务项</div>
+        <div class="tab on" onclick="location.href='任务发布列表.html'">任务发布 <i>×</i></div>
+        <div class="tab" onclick="location.href='任务清单.html'">任务清单</div>
+      </div>
+
+      <div class="ws">
+        <div class="pc" id="pc">
+
+          <div id="wizard">
+            <div class="pg-head">
+              <div class="pg-head-l">
+                <h1 class="pg-title">新建任务发布</h1>
+                <div class="summary" id="summary"></div>
+              </div>
+              <div class="pg-actions">
+                <button class="btn btn-tertiary" onclick="backToList()">取消</button>
+                <button class="btn btn-secondary" id="btn-prev" onclick="prev()" disabled>上一步</button>
+                <button class="btn btn-primary" id="btn-next" onclick="next()">下一步</button>
+              </div>
+            </div>
+
+            <div class="stepper" id="stepper">
+              <div class="step on" data-s="1"><span class="step-dot">1</span><span class="step-label">任务设置</span></div>
+              <div class="step-line"></div>
+              <div class="step" data-s="2"><span class="step-dot">2</span><span class="step-label">定任务覆盖对象</span></div>
+            </div>
+            <div class="hr"></div>
+
+            <!-- STEP 1：任务类型 + 任务时间 + 任务项（合并后分组展示） -->
+            <section class="panel" data-step="1">
+              <div class="fgroup">
+                <div class="fgroup-hd">基本信息</div>
+                <div class="g3">
+                  <div class="fld">
+                    <label class="lb" for="pname">任务名称 <span class="req">*</span></label>
+                    <input class="ctl" id="pname" placeholder="如：11 月门店巡检 · 华南" oninput="document.getElementById('e-pname').classList.remove('show')">
+                    <p class="err" id="e-pname" role="alert">请填写任务名称</p>
+                  </div>
+                  <div class="fld">
+                    <label class="lb" for="type">任务类型 <span class="req">*</span></label>
+                    <select class="ctl" id="type" onchange="setType()">
+                      <option>产品上样-门店</option>
+                      <option>门店巡检</option>
+                      <option>竞品信息采集</option>
+                      <option>集训活动</option>
+                      <option>到店赋能</option>
+                      <option>网点上样打卡</option>
+                      <option>经销商库存盘点</option>
+                    </select>
+                  </div>
+                  <div class="fld">
+                    <label class="lb" for="cat">任务覆盖对象</label>
+                    <input class="ctl" id="cat" value="门店" disabled>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fgroup">
+                <div class="fgroup-hd">任务时间<span class="fg-rt" id="period-days">共 — 天</span></div>
+                <div class="g3">
+                  <div class="fld">
+                    <label class="lb" for="t-visible">下发时间 <span class="req">*</span></label>
+                    <input class="ctl" type="datetime-local" id="t-visible" placeholder="请选择下发时间" onchange="checkTimes()">
+                    <p class="err" id="e-visible" role="alert">下发时间不得晚于开始时间</p>
+                  </div>
+                  <div class="fld">
+                    <label class="lb" for="t-start">开始时间 <span class="req">*</span></label>
+                    <input class="ctl" type="datetime-local" id="t-start" placeholder="请选择开始时间" onchange="checkTimes()">
+                    <p class="err" id="e-start" role="alert">开始时间必须早于截止时间</p>
+                  </div>
+                  <div class="fld">
+                    <label class="lb" for="t-due">截止时间 <span class="req">*</span></label>
+                    <input class="ctl" type="datetime-local" id="t-due" placeholder="请选择截止时间" onchange="checkTimes()">
+                    <p class="err" id="e-due" role="alert">截止时间不得晚于逾期补交截止</p>
+                  </div>
+                </div>
+                <div class="g3" style="margin-top:16px">
+                  <div class="fld">
+                    <label class="lb" for="support-late">是否支持延期</label>
+                    <select class="ctl" id="support-late" onchange="setLateSupport()">
+                      <option value="yes">是</option>
+                      <option value="no" selected>否</option>
+                    </select>
+                  </div>
+                  <div class="fld" id="late-field">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                      <label class="lb" for="t-late" style="margin:0">逾期补交截止</label>
+                      <button class="btn btn-text" style="height:auto;font-size:13px;color:var(--brand-blue);padding:0" onclick="fillLate()">按 +3 天</button>
+                    </div>
+                    <input class="ctl" type="datetime-local" id="t-late" placeholder="请选择补交截止时间" onchange="checkTimes()">
+                    <p class="err" id="e-late" role="alert">逾期补交截止不得早于截止时间</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fgroup">
+                <div class="fgroup-hd">任务项</div>
+                <div class="fld">
+                  <div class="tbl-wrap">
+                    <table class="tbl">
+                      <thead>
+                        <tr>
+                          <th style="width:44px"><input type="checkbox" id="item-all" aria-label="全选任务项"></th>
+                          <th>任务项</th>
+                          <th style="width:140px">是否必填</th>
+                        </tr>
+                      </thead>
+                      <tbody id="items-body"></tbody>
+                    </table>
+                  </div>
+                  <p class="err" id="e-items" role="alert">至少勾选一个任务项</p>
+                </div>
+
+                <div class="fld">
+                  <label class="lb">定位校验</label>
+                  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+                    <label class="chk-lb"><input type="checkbox" id="geo" onchange="checkGeo()"> 开启定位校验</label>
+                    <div id="tol-wrap" style="display:none;align-items:center;gap:8px">
+                      <span class="muted">允许误差</span>
+                      <input class="ctl" id="tol" type="number" value="50" min="0" style="width:100px" oninput="checkGeo()">
+                      <span class="muted">米</span>
+                    </div>
+                  </div>
+                  <p class="err" id="e-geo" role="alert">开启后需填写误差距离，且不得小于 50 米</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- STEP 2：定覆盖对象 -->
+            <section class="panel" data-step="2" hidden>
+              <div class="g2">
+                <div class="fld">
+                  <label class="lb">执行方式</label>
+                  <div class="seg" id="seg-exec">
+                    <button class="on" data-exec="assign" id="ex-assign" onclick="setExec('assign')">指定门店</button>
+                    <button data-exec="self" onclick="setExec('self')">执行人自选</button>
+                  </div>
+                </div>
+                <div class="fld" id="role-fld">
+                  <label class="lb" for="role">执行角色</label>
+                  <select class="ctl w360" id="role"></select>
+                </div>
+                <div class="fld" id="minstore-fld" hidden>
+                  <label class="lb" for="minstore">每人最少完成</label>
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <input class="ctl" id="minstore" type="number" min="1" value="1" style="width:96px" oninput="onMinStore()">
+                    <span class="muted" id="minstore-unit">家门店</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="flow-assign">
+              <div class="fld">
+                <label class="lb">任务覆盖对象来源</label>
+                <div class="seg" id="seg-scope">
+                  <button class="on" data-scope="cond" onclick="setScope('cond')">按条件筛</button>
+                  <button data-scope="detail" onclick="setScope('detail')">按明细</button>
+                  <button data-scope="sample" onclick="setScope('sample')">按抽样</button>
+                </div>
+              </div>
+
+              <!-- 按条件 -->
+              <div id="pane-cond">
+                <div class="fld">
+                  <div class="cond-head">
+                    <span class="muted">满足</span>
+                    <div class="seg seg-sm" id="seg-logic">
+                      <button class="on" data-v="and" onclick="setLogic('and')">全部条件</button>
+                      <button data-v="or" onclick="setLogic('or')">任一条件</button>
+                    </div>
+                  </div>
+                  <div id="conds"></div>
+                  <button class="btn btn-text" onclick="addCond()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    添加条件
+                  </button>
+                </div>
+                <div class="sum-line">
+                  预估覆盖 <b id="cond-hit">—</b> 个<span id="cond-unit">门店</span>
+                </div>
+              </div>
+
+              <!-- 按明细 -->
+              <div id="pane-detail" hidden>
+                <div class="pick-bar">
+                  <button class="btn btn-tertiary" onclick="openImport('assign')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 9l5-5 5 5"/><path d="M12 4v12"/></svg>
+                    导入 Excel
+                  </button>
+                  <button class="btn btn-secondary" onclick="openPicker()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    添加对象
+                  </button>
+                  <span class="pick-count">已选 <b id="detail-count">0</b> 条</span>
+                </div>
+
+                <div class="tbl-wrap scroll" id="detail-wrap">
+                  <table class="tbl">
+                    <thead>
+                      <tr>
+                        <th>任务对象</th>
+                        <th style="width:260px">任务执行人</th>
+                        <th style="width:88px">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody id="detail-body"></tbody>
+                  </table>
+                </div>
+
+                <div class="alert alert-error" id="block-bar" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E21413" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                  <span>还有 <b id="miss-n">2</b> 个对象没有执行人</span>
+                  <button class="btn btn-blue" onclick="focusMiss()">去指定</button>
+                </div>
+              </div>
+
+              <!-- 按抽样 -->
+              <div id="pane-sample" hidden>
+                <div class="g2" style="max-width:984px">
+                  <div class="fld">
+                    <label class="lb">抽样方式</label>
+                    <label class="chk-lb" style="display:flex;margin-bottom:10px">
+                      <input type="radio" name="smode" value="ratio" checked onchange="calcSample()"> 按比例
+                    </label>
+                    <label class="chk-lb" style="display:flex">
+                      <input type="radio" name="smode" value="count" onchange="calcSample()"> 按固定数量
+                    </label>
+                  </div>
+                  <div class="fld">
+                    <label class="lb" for="sval">抽样参数</label>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <input class="ctl" id="sval" type="number" value="10" min="1" oninput="calcSample()" style="width:120px">
+                      <span class="muted" id="sunit">%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fld">
+                  <label class="lb">排除规则</label>
+                  <div class="excl">
+                    <span>过去</span>
+                    <select class="ctl" id="ex-days" onchange="calcSample()">
+                      <option value="7">7 天</option>
+                      <option value="30" selected>30 天</option>
+                      <option value="90">90 天</option>
+                      <option value="180">180 天</option>
+                      <option value="0">不限定时间</option>
+                    </select>
+                    <span>内已被抽中</span>
+                    <select class="ctl" id="ex-times" onchange="calcSample()">
+                      <option value="1" selected>1 次及以上</option>
+                      <option value="2">2 次及以上</option>
+                      <option value="3">3 次及以上</option>
+                    </select>
+                    <span>的对象不再抽中</span>
+                  </div>
+                </div>
+
+                <div class="pool-line">
+                  <div><span>候选池</span><b id="pool-all">—</b></div>
+                  <div><span>按规则排除</span><b id="pool-ex">—</b></div>
+                  <div><span>可抽</span><b id="pool-left">—</b></div>
+                  <div class="rt">预计抽中 <b id="sample-hit">—</b></div>
+                </div>
+
+                <div class="alert alert-warning" id="sample-warn" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ED6C02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+                  <span id="sample-warn-t"></span>
+                </div>
+              </div>
+
+              </div><!-- /flow-assign -->
+
+              <!-- 执行人自选：先选人，再定他能选哪些对象 -->
+              <div id="flow-self" hidden>
+
+                <div class="fld">
+                  <label class="lb">执行人 <span class="req">*</span></label>
+                  <div class="pick-bar">
+                    <button class="btn btn-tertiary" onclick="openImport('people')">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 9l5-5 5 5"/><path d="M12 4v12"/></svg>
+                      导入 Excel
+                    </button>
+                    <button class="btn btn-secondary" onclick="openPersonPicker()">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                      添加执行人
+                    </button>
+                    <div id="p-org" hidden></div>
+                    <span class="pick-count">已选 <b id="p-count">0</b> 人</span>
+                  </div>
+                  <div class="tbl-wrap scroll">
+                    <table class="tbl">
+                      <thead>
+                        <tr>
+                          <th>执行人</th>
+                          <th style="width:260px">部门</th>
+                          <th style="width:88px">操作</th>
+                        </tr>
+                      </thead>
+                      <tbody id="p-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="fld" style="margin-top:24px">
+                  <label class="lb" id="target-lb">执行人可选门店</label>
+                  <div class="seg seg-sm" id="seg-target">
+                    <button class="on" data-tg="owner" id="tg-owner" onclick="setTarget('owner')">本人负责的门店</button>
+                    <button data-tg="limit" onclick="setTarget('limit')">我指定范围</button>
+                  </div>
+                </div>
+
+                <div id="t-limit" hidden>
+                  <div class="fld">
+                    <label class="lb">指定方式</label>
+                    <div class="seg seg-sm" id="seg-tscope">
+                      <button class="on" data-ts="cond" onclick="setTScope('cond')">按条件筛</button>
+                      <button data-ts="detail" onclick="setTScope('detail')">按明细</button>
+                    </div>
+                  </div>
+                  <div id="pane-tcond">
+                    <div class="fld">
+                      <div class="cond-head">
+                        <span class="muted">满足</span>
+                        <div class="seg seg-sm" id="seg-tlogic">
+                          <button class="on" data-v="and" onclick="setTLogic('and')">全部条件</button>
+                          <button data-v="or" onclick="setTLogic('or')">任一条件</button>
+                        </div>
+                      </div>
+                      <div id="tconds"></div>
+                      <button class="btn btn-text" onclick="addTCond()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                        添加条件
+                      </button>
+                    </div>
+                    <div class="sum-line">可选 <b id="t-hit">—</b> <span id="t-hit-unit">家</span></div>
+                  </div>
+                  <div id="pane-tdetail" hidden>
+                    <div class="pick-bar">
+                      <button class="btn btn-tertiary" onclick="openImport('target')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 9l5-5 5 5"/><path d="M12 4v12"/></svg>
+                        导入 Excel
+                      </button>
+                      <button class="btn btn-secondary" onclick="openTPicker()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                        <span id="t-add-tx">添加门店</span>
+                      </button>
+                      <span class="pick-count">已选 <b id="t-count">0</b> <span id="t-unit">家</span></span>
+                    </div>
+                    <div class="tbl-wrap scroll">
+                      <table class="tbl">
+                        <thead>
+                          <tr>
+                            <th id="t-th">门店</th>
+                            <th style="width:160px">大区</th>
+                            <th style="width:88px">操作</th>
+                          </tr>
+                        </thead>
+                        <tbody id="t-body"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div><!-- /flow-self -->
+            </section>
+          </div>
+
+          <!-- SUCCESS -->
+          <div id="done" class="done-wrap" hidden>
+            <div class="done-ic">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <div class="done-t">已提交，当前状态：待下发</div>
+            <p class="done-d" id="done-d"></p>
+            <div class="done-a">
+              <button class="btn btn-primary" onclick="backToList()">查看发布数据</button>
+              <button class="btn btn-tertiary" onclick="backToList()">返回列表</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 添加对象 -->
+<div class="mask" id="m-pick" hidden>
+  <div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="pk-t">
+    <div class="dlg-head">
+      <div class="dlg-title" id="pk-t">添加门店</div>
+      <button class="btn btn-icon" style="margin-left:auto" onclick="closeM('m-pick')" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="pick-bar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" id="pk-kw" placeholder="搜索名称或编码" oninput="pkPage=1;renderPicker()">
+      </div>
+      <select class="ctl" id="pk-region" onchange="pkPage=1;renderPicker()" aria-label="按大区筛选"></select>
+      <select class="ctl" id="pk-city" onchange="pkPage=1;renderPicker()" aria-label="按城市筛选"></select>
+    </div>
+    <div class="pick-tbl">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:44px"><input type="checkbox" id="pk-all" aria-label="全选本页"></th>
+            <th style="width:104px">编码</th>
+            <th>名称</th>
+            <th style="width:104px">大区</th>
+            <th style="width:84px">城市</th>
+            <th style="width:88px" id="pk-type-th">店态</th>
+          </tr>
+        </thead>
+        <tbody id="pk-body"></tbody>
+      </table>
+    </div>
+    <div class="pick-foot">
+      <span class="muted">已选 <b id="pk-n">0</b> 个</span>
+      <select class="ctl" id="pk-size" onchange="pkSize=Number(this.value);pkPage=1;renderPicker()" aria-label="每页条数">
+        <option value="10">10 条/页</option>
+        <option value="20">20 条/页</option>
+        <option value="50">50 条/页</option>
+      </select>
+      <div class="pager" id="pk-pager"></div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn btn-tertiary" onclick="closeM('m-pick')">取消</button>
+      <button class="btn btn-primary" onclick="confirmPick()">确定添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- 导入 -->
+<div class="mask" id="m-import" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="imp-t">
+    <div class="dlg-head">
+      <div class="dlg-title" id="imp-t">导入对象明细</div>
+      <button class="btn btn-icon" style="margin-left:auto" onclick="closeM('m-import')" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <div class="imp-step">
+        <span class="imp-i">1</span>
+        <div class="imp-main">
+          <div class="imp-t">下载导入模板</div>
+          <div class="imp-d" id="imp-tpl-d">模板两列：门店编码、门店名称</div>
+        </div>
+        <button class="btn btn-tertiary" onclick="dlTemplate()">下载模板</button>
+      </div>
+      <div class="imp-step">
+        <span class="imp-i">2</span>
+        <div class="imp-main">
+          <div class="imp-t">选择文件</div>
+          <div class="imp-d" id="imp-file-tx">支持 xlsx / xls / csv，单次上限 2,000 行</div>
+        </div>
+        <label class="btn btn-secondary" style="position:relative;overflow:hidden">
+          选择文件
+          <input type="file" id="imp-file" accept=".xlsx,.xls,.csv" style="position:absolute;inset:0;opacity:0;cursor:pointer" onchange="onFile(this)">
+        </label>
+      </div>
+      <div class="err-line" id="imp-err">请先选择文件</div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn btn-text" style="margin-right:auto" onclick="useDemo()">用示例数据</button>
+      <button class="btn btn-tertiary" onclick="closeM('m-import')">取消</button>
+      <button class="btn btn-primary" id="imp-ok" onclick="doImport()">开始导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- 指定责任人 -->
+<div class="mask" id="m-assign" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="assign-t">
+    <div class="dlg-head">
+      <div>
+        <div class="dlg-title" id="assign-t">指定执行人</div>
+        <p class="dlg-sub" id="assign-sub"></p>
+      </div>
+      <button class="btn btn-icon" style="margin-left:auto" onclick="closeM('m-assign')" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body" id="assign-list"></div>
+    <div class="dlg-foot">
+      <button class="btn btn-text" onclick="closeM('m-assign')">取消</button>
+      <button class="btn btn-primary" onclick="confirmAssign()">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 提交确认 -->
+<div class="mask" id="m-submit" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="submit-t">
+    <div class="dlg-head">
+      <div class="dlg-title" id="submit-t">确认发布</div>
+      <button class="btn btn-icon" style="margin-left:auto" onclick="closeM('m-submit')" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body" id="submit-body"></div>
+    <div class="dlg-foot">
+      <button class="btn btn-text" onclick="closeM('m-submit')">取消</button>
+      <button class="btn btn-primary" onclick="doSubmit()">提交发布</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 校验未通过：说明原因的轻量浮层，自动消失，没有确认按钮 -->
+<div class="step-tip" id="step-tip" hidden role="status" aria-live="polite">
+  <svg class="step-tip-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.6h.01"/></svg>
+  <div class="step-tip-tx"><b id="step-tip-t">暂不能进入下一步</b><span id="step-tip-d"></span></div>
+</div>
+
+<script src="_ui/orgdata.js?v=20261209145831"></script><script src="_ui/org-picker.js?v=20261209145831"></script><script src="_ui/task-type-roles.js?v=20261209145831"></script><script src="_ui/productdata.js?v=20261209145831"></script><script src="_ui/product-sampling-rules.js?v=20261209145831"></script><script src="_ui/list-picker.js?v=20261209145831"></script>
+<script>
+/* ── 对象档案：字段随覆盖对象变化 ─────────────────────── */
+const OBJS = {
+  '门店': {unit:'个', base:1284, fields:[
+    {k:'code', n:'门店编码', t:'text'},
+    {k:'name', n:'门店名称', t:'text'},
+    {k:'region', n:'大区', t:'enum', opts:OrgPicker.regions()},
+    {k:'city', n:'城市', t:'enum', opts:['深圳','广州','杭州','上海','成都','北京']},
+    {k:'channel', n:'渠道', t:'enum', opts:['专卖店','分销','工程']},
+    {k:'grade', n:'门店等级', t:'enum', opts:['A','B','C']},
+    {k:'type', n:'店态', t:'enum', opts:['旗舰店','标准店','店中店']},
+    {k:'open', n:'开业状态', t:'enum', opts:['在营业','装修中','已闭店']},
+    {k:'tag', n:'门店标签', t:'text'},
+    {k:'dealer', n:'所属经销商', t:'text'},
+    {k:'area', n:'营业面积', t:'number'},
+    {k:'openDate', n:'开业日期', t:'date'}
+  ]},
+  '经销商': {unit:'个', base:386, fields:[
+    {k:'code', n:'经销商编码', t:'text'},
+    {k:'name', n:'经销商名称', t:'text'},
+    {k:'region', n:'大区', t:'enum', opts:OrgPicker.regions()},
+    {k:'city', n:'城市', t:'enum', opts:['深圳','广州','杭州','上海','成都','北京']},
+    {k:'level', n:'经销商等级', t:'enum', opts:['金级','银级','普通']},
+    {k:'coop', n:'合作状态', t:'enum', opts:['合作中','暂停','已终止']},
+    {k:'cate', n:'主营品类', t:'enum', opts:['瓷砖','洁具','全品类']},
+    {k:'credit', n:'信用额度', t:'number'},
+    {k:'joinDate', n:'合作起始', t:'date'}
+  ]},
+  '网点': {unit:'个', base:186, fields:[
+    {k:'code', n:'网点编码', t:'text'},
+    {k:'name', n:'网点名称', t:'text'},
+    {k:'region', n:'大区', t:'enum', opts:OrgPicker.regions()},
+    {k:'city', n:'城市', t:'enum', opts:['深圳','广州','杭州','金华','义乌','长沙']},
+    {k:'dealer', n:'归属经销商', t:'text'},
+    {k:'coop', n:'合作状态', t:'enum', opts:['合作中','待完善','已撤店']}
+  ]},
+  '人员': {unit:'人', base:6420, fields:[
+    {k:'code', n:'工号', t:'text'},
+    {k:'name', n:'姓名', t:'text'},
+    {k:'region', n:'大区', t:'enum', opts:OrgPicker.regions()},
+    {k:'city', n:'城市', t:'enum', opts:['深圳','广州','杭州','上海','成都','北京']},
+    {k:'post', n:'岗位', t:'enum', opts:['业务员','店长','区域经理']},
+    {k:'rank', n:'职级', t:'enum', opts:['P4','P5','P6','M1']},
+    {k:'emp', n:'在职状态', t:'enum', opts:['在职','试用','离职']},
+    {k:'joinDate', n:'入职日期', t:'date'}
+  ]}
+};
+const TYPE_CAT = {
+  '产品上样-门店':'门店', '门店巡检':'门店', '竞品信息采集':'门店',
+  '集训活动':'门店', '到店赋能':'门店',
+  /* 对象类别由任务类型决定，页面里的「门店」两个字全部读它 */
+  '网点上样打卡':'网点', '经销商库存盘点':'经销商'
+};
+/* 执行角色不再按对象类别写死，改为读任务类型里配的「目标执行角色」（_ui/task-type-roles.js） */
+const OPS = {
+  text:['等于','不等于','包含','不包含','为空','不为空'],
+  enum:['等于','不等于','包含于','不包含于','为空','不为空'],
+  number:['等于','不等于','大于','大于等于','小于','小于等于'],
+  date:['早于','晚于','为空','不为空']
+};
+const COND_DEFAULT = {
+  '门店':[{k:'region', op:'等于', val:'华南大区'},{k:'open', op:'等于', val:'在营业'}],
+  '网点':[{k:'region', op:'等于', val:'华南大区'},{k:'coop', op:'等于', val:'合作中'}],
+  '经销商':[{k:'level', op:'等于', val:'金级'}],
+  '人员':[{k:'post', op:'等于', val:'业务员'},{k:'emp', op:'等于', val:'在职'}]
+};
+
+let CAT = '门店';
+let conds = JSON.parse(JSON.stringify(COND_DEFAULT[CAT]));
+let logic = 'and';
+
+const S = {step:1, scope:'cond', assignTarget:null, pickPerson:null};
+
+/* ── 任务项 ───────────────────────────────────────────── */
+const ITEMS = [
+  {id:'sampling-checkin', name:'上样打卡', fields:6, req:true, on:false, flow:'上样打卡审批', preset:true},
+  {id:'material', name:'卫浴物料上刊结果', fields:33, req:true, on:false, flow:'物料上刊审批'},
+  {id:'competitor', name:'竞品任务', fields:9, req:true, on:false, flow:'竞品信息审批'},
+  {id:'brand', name:'竞品品牌', fields:15, req:false, on:false, flow:'提交即归档'},
+  {id:'training', name:'集训任务', fields:26, req:true, on:false, flow:'集训活动审批'},
+  {id:'empowerment', name:'到店赋能工作清单', fields:4, req:true, on:false, flow:'赋能材料审批'}
+];
+
+/* ── 上样打卡：生效的产品上样规则（单选，统一走 ListPicker 公共组件） ── */
+let selectedSamplingRule = null;
+
+function isSamplingItemChecked(){
+  const it = ITEMS.find(x => x.id === 'sampling-checkin');
+  return !!(it && it.on);
+}
+function loadLatestSamplingRules(){
+  try{
+    const key = (window.ProductSamplingRuleData && ProductSamplingRuleData.STORAGE_KEY) || 'dp-sfa-product-sampling-rules-v2';
+    const raw = JSON.parse(localStorage.getItem(key) || 'null');
+    if(Array.isArray(raw)) return raw;
+  }catch(e){}
+  return window.ProductSamplingRuleData ? ProductSamplingRuleData.all() : [];
+}
+function effectiveSamplingRules(){
+  return loadLatestSamplingRules().filter(r => r && r.status === '生效');
+}
+function samplingRuleStats(r){
+  const ids = new Set();
+  let groupCount = 0;
+  let required = 0;
+  (r.groups || []).forEach(g => {
+    if(Array.isArray(g.children) && g.children.length){
+      g.children.forEach(c => {
+        groupCount += 1;
+        required += Number(c.requiredCount) || 0;
+        (c.productIds || []).forEach(id => ids.add(id));
+      });
+    } else {
+      groupCount += 1;
+      required += Number(g.requiredCount) || 0;
+      (g.productIds || []).forEach(id => ids.add(id));
+    }
+  });
+  return { groups: groupCount, products: ids.size, required };
+}
+function paintSamplingRuleField(){
+  const valEl = document.getElementById('sampling-rule-val');
+  const metaEl = document.getElementById('sampling-rule-meta');
+  const clearEl = document.getElementById('sampling-rule-clear');
+  const trig = document.getElementById('sampling-rule-trigger');
+  if(!valEl) return;
+  if(selectedSamplingRule){
+    const st = samplingRuleStats(selectedSamplingRule);
+    valEl.textContent = selectedSamplingRule.name;
+    valEl.classList.remove('empty');
+    metaEl.textContent = `${st.groups} 个分组 · 必上样 ${st.required} 款`;
+    metaEl.hidden = false;
+    clearEl.hidden = false;
+    trig.classList.remove('bad');
+    document.getElementById('e-sampling-rule').classList.remove('show');
+  } else {
+    valEl.textContent = '请选择本次上样打卡的产品上样规则（单选）';
+    valEl.classList.add('empty');
+    metaEl.hidden = true;
+    clearEl.hidden = true;
+  }
+}
+function openSamplingRulePicker(){
+  const escHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  ListPicker.open({
+    title: '选择产品上样规则',
+    subtitle: '仅展示生效中的规则 · 单选',
+    mode: 'single',
+    rows: () => effectiveSamplingRules(),
+    rowKey: r => r.id,
+    rowLabel: r => r.name,
+    value: selectedSamplingRule ? selectedSamplingRule.id : '',
+    searchPlaceholder: '搜索规则名称、编号或上样要求',
+    searchKeys: ['name', 'id', 'requirement'],
+    pageSize: 10,
+    pageSizes: [10, 20, 50],
+    emptyText: '暂无生效中的产品上样规则，请先到「产品上样规则」中启用或新建',
+    confirmText: '确定',
+    columns: [
+      { k: 'name', t: '规则名称', w: '240px',
+        cell: r => `<span class="lp-cell-tx lp-cell-main">${escHtml(r.name)}</span>`,
+        text: r => r.name },
+      { k: 'id', t: '规则编号', w: '112px',
+        cell: r => `<span class="lp-mono">${escHtml(r.id)}</span>`,
+        text: r => r.id },
+      { k: 'requirement', t: '上样要求',
+        cell: r => `<span class="lp-cell-tx lp-cell-muted">${escHtml(r.requirement || '—')}</span>`,
+        text: r => r.requirement || '' },
+      { k: 'groups', t: '分组数', w: '76px', align: 'right',
+        cell: r => samplingRuleStats(r).groups,
+        text: r => String(samplingRuleStats(r).groups) },
+      { k: 'products', t: '涉及产品数', w: '92px', align: 'right',
+        cell: r => samplingRuleStats(r).products,
+        text: r => String(samplingRuleStats(r).products) },
+      { k: 'required', t: '必上样数量', w: '92px', align: 'right',
+        cell: r => samplingRuleStats(r).required,
+        text: r => String(samplingRuleStats(r).required) },
+      { k: 'status', t: '状态', w: '72px',
+        cell: () => '<span class="sr-st-ok">生效</span>',
+        text: () => '生效' },
+      { k: 'updatedAt', t: '最后修改时间', w: '140px',
+        cell: r => `<span class="lp-cell-muted" style="font-variant-numeric:tabular-nums">${escHtml(r.updatedAt || r.createdAt || '—')}</span>`,
+        text: r => r.updatedAt || r.createdAt || '' }
+    ],
+    onConfirm: function(picked){
+      if(!picked) return;
+      selectedSamplingRule = picked;
+      paintSamplingRuleField();
+      updateSummary();
+    }
+  });
+}
+function clearSamplingRule(ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  selectedSamplingRule = null;
+  paintSamplingRuleField();
+  updateSummary();
+}
+
+/* ── 按明细：已选对象 ─────────────────────────────────── */
+let rows = [
+  {code:'SH0312', name:'东鹏瓷砖·南山旗舰店', owner:'张伟'},
+  {code:'SH0321', name:'东鹏瓷砖·龙华店',     owner:null}
+];
+
+/* ── 对象档案库（弹窗用） ─────────────────────────────── */
+const STORES = (()=>{
+  const city = {'华南大区':['深圳','广州','东莞'],'华东大区':['杭州','上海','南京'],'西南大区':['成都','重庆','昆明'],'华北大区':['北京','天津','石家庄']};
+  const shop = ['旗舰店','中心店','龙华店','城西店','滨江店','天府店','武侯店','朝阳店','南山店','宝安店','高新店','星河店'];
+  const type = ['旗舰店','标准店','店中店'];
+  const out = [];
+  let n = 0;
+  Object.keys(city).forEach(rg=>city[rg].forEach(ct=>shop.forEach((sh,si)=>{
+    if(out.length >= 48) return;
+    out.push({
+      code: String(3100 + out.length),
+      name: '东鹏瓷砖·' + ct + sh,
+      region: rg, city: ct, type: type[si % 3]
+    });
+    n++;
+  })));
+  return out;
+})();
+/* 网点 / 经销商也有自己的档案库：对象词换了，候选列表必须跟着换 */
+const WSTORES = [
+  {code:'WD032', name:'东鹏网点·金华婺城店',       region:'华东大区', city:'金华', type:'直营网点'},
+  {code:'WD047', name:'东鹏网点·义乌国际商贸城店', region:'华东大区', city:'义乌', type:'加盟网点'},
+  {code:'WD051', name:'东鹏网点·永康五金城店',     region:'华东大区', city:'金华', type:'加盟网点'},
+  {code:'WD041', name:'东鹏网点·广州番禺店',       region:'华南大区', city:'广州', type:'直营网点'},
+  {code:'WD063', name:'东鹏网点·长沙高桥店',       region:'华南大区', city:'长沙', type:'加盟网点'},
+  {code:'WD075', name:'东鹏网点·佛山乐从店',       region:'华南大区', city:'佛山', type:'加盟网点'}
+];
+const DEALERS = [
+  {code:'DL0002', name:'东鹏控股·华南运营中心',   region:'华南大区', city:'佛山', type:'金级'},
+  {code:'DL0015', name:'浙北区域总代理·杭州恒鹏', region:'华东大区', city:'杭州', type:'银级'},
+  {code:'DL0023', name:'湘赣区域代理·长沙盛世',   region:'华南大区', city:'长沙', type:'金级'},
+  {code:'DL0031', name:'粤东区域代理·汕头鸿基',   region:'华南大区', city:'汕头', type:'普通'},
+  {code:'DL0044', name:'浙南区域代理·温州华鹏',   region:'华东大区', city:'温州', type:'银级'}
+];
+function personRegion(person){
+  let dept=OrgData.DEPTS.find(d=>d.name===person.dept);
+  while(dept && dept.parent!=='—' && !/大区$/.test(dept.name)) dept=OrgData.DEPTS.find(d=>d.name===dept.parent);
+  return dept && /大区$/.test(dept.name) ? dept.name : '—';
+}
+function pickableObjects(){
+  if(CAT==='人员') return OrgPicker.persons().map(p=>({code:p.no,name:p.name,region:personRegion(p),city:'—',type:(p.roles||[]).join('、')||'人员',personId:p.id}));
+  if(CAT==='网点') return WSTORES;
+  if(CAT==='经销商') return DEALERS;
+  return STORES;
+}
+
+/* ── 弹窗选择状态 ─────────────────────────────────────── */
+let pkPage = 1, pkSize = 10;
+const pkSel = new Set();
+
+/* ══ 步骤 ══════════════════════════════════════════════ */
+function paintStepper(){
+  document.querySelectorAll('#stepper .step').forEach(el=>{
+    const n = +el.dataset.s;
+    el.classList.toggle('on', n===S.step);
+    el.classList.toggle('done', n<S.step);
+    el.querySelector('.step-dot').innerHTML = n<S.step
+      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'
+      : n;
+    el.setAttribute('aria-current', n===S.step ? 'step' : 'false');
+  });
+  document.querySelectorAll('#stepper .step-line').forEach((el,i)=>{
+    el.classList.toggle('done', i < S.step-1);
+  });
+}
+
+function showStep(n){
+  S.step = n;
+  document.querySelectorAll('.panel[data-step]').forEach(p=>{
+    p.hidden = +p.dataset.step !== n;
+  });
+  paintStepper();
+  document.getElementById('btn-prev').disabled = n===1;
+  document.getElementById('btn-next').textContent = n===2 ? '提交发布' : '下一步';
+  updateSummary();
+}
+
+/* ══ 对象类别 ══════════════════════════════════════════ */
+function setType(){
+  const t = document.getElementById('type').value;
+  const next = TYPE_CAT[t] || '门店';
+  const changed = next !== CAT;
+  CAT = next;
+  document.getElementById('cat').value = CAT;
+  if(changed){
+    rows = []; pkSel.clear(); renderDetail();
+    /* 对象换类别了，自选模式里「可选范围」也要换档案，旧的留着就是脏数据 */
+    SELF.target.rows = [];
+    SELF.target.conds = JSON.parse(JSON.stringify(COND_DEFAULT[CAT]));
+  }
+  conds = JSON.parse(JSON.stringify(COND_DEFAULT[CAT]));
+  /* 只展示该任务类型在「目标执行角色」里勾选的值 */
+  const roleOpts = TaskTypeRoles.get(t);
+  document.querySelectorAll('#role').forEach(sel=>{
+    sel.innerHTML = roleOpts.length
+      ? roleOpts.map(r=>`<option>${r}</option>`).join('')
+      : '<option value="">该任务类型未配置执行角色，请先到任务类型中设置</option>';
+    sel.disabled = !roleOpts.length;
+  });
+  renderConds();
+  renderDetail();
+  calcSample();
+  syncCatLabels();
+  renderTConds();
+  renderTDetail();
+  updateSummary();
+}
+
+/* ══ 覆盖对象来源 ══════════════════════════════════════ */
+function setScope(s){
+  S.scope = s;
+  document.querySelectorAll('#seg-scope button').forEach(b=>b.classList.toggle('on', b.dataset.scope===s));
+  document.getElementById('pane-cond').hidden = s!=='cond';
+  document.getElementById('pane-detail').hidden = s!=='detail';
+  document.getElementById('pane-sample').hidden = s!=='sample';
+  updateSummary();
+}
+
+/* ══ 执行方式：指定 / 执行人自选 ════════════════════════
+   方式只回答「谁来定对象」：指定＝发布人定，自选＝执行人定。
+   对象是门店、网点还是经销商，由任务类型对应的对象类别（CAT）决定，
+   页面里凡出现对象名称的地方都走 objWord()，不写死「门店」二字。 */
+const SELF = {
+  mode:'assign',
+  people:{rows:[]},
+  target:{mode:'owner', scope:'cond', logic:'and',
+    conds:JSON.parse(JSON.stringify(COND_DEFAULT['门店'])), rows:[]},
+  minStore:1
+};
+let pOrg = null;
+
+const UNIT_WORD = {门店:'家', 经销商:'家', 网点:'个', 人员:'人'};
+const TYPE_COL  = {门店:'店态', 网点:'网点类型', 经销商:'经销商等级', 人员:'岗位'};
+function objWord(){ return CAT; }
+function unitWord(){ return UNIT_WORD[CAT] || '个'; }
+function objFields(){ return OBJS[CAT].fields; }
+
+function setExec(v){
+  SELF.mode = v;
+  document.querySelectorAll('#seg-exec button').forEach(b=>b.classList.toggle('on', b.dataset.exec===v));
+  document.getElementById('flow-assign').hidden = v!=='assign';
+  document.getElementById('flow-self').hidden = v!=='self';
+  /* 谁执行 = 执行方式 + 执行角色；自选模式下执行人指定到人，角色收掉，右格换成「每人最少完成」 */
+  document.getElementById('role-fld').hidden = v!=='assign';
+  document.getElementById('minstore-fld').hidden = v!=='self';
+  if(v==='self'){
+    if(!pOrg) mountPeoplePicker();
+    seedSelfDemo();
+    paintTarget(); renderTConds(); renderTDetail(); renderPDetail();
+  }
+  updateSummary();
+}
+
+/* 原型演示数据：进自选模式先给几个人和几条范围，表格才看得出结构 */
+function seedSelfDemo(){
+  if(SELF.people.rows.length) return;
+  const ps = OrgPicker.persons().slice(0,4);
+  SELF.people.rows = ps.map(p=>({id:p.id, name:p.name, dept:p.dept, no:p.no}));
+  if(pOrg) pOrg.set(SELF.people.rows.map(r=>r.id), true);
+  SELF.target.rows = pickableObjects().slice(0,3).map(s=>({code:s.code, name:s.name, region:s.region}));
+}
+
+/* 任务类型换了对象，写着「门店」的文案跟着换 */
+function syncCatLabels(){
+  const w = objWord();
+  document.getElementById('ex-assign').textContent = '指定' + w;
+  document.getElementById('target-lb').textContent = '执行人可选' + w;
+  document.getElementById('tg-owner').textContent = '本人负责的' + w;
+  document.getElementById('t-add-tx').textContent = '添加' + w;
+  document.getElementById('t-th').textContent = w;
+  document.getElementById('t-unit').textContent = unitWord();
+  document.getElementById('t-hit-unit').textContent = unitWord();
+  document.getElementById('minstore-unit').textContent = unitWord() + w;
+  document.getElementById('pk-type-th').textContent = TYPE_COL[CAT] || '类型';
+}
+
+/* ── 执行人：与「指定 + 按明细」同一套，导入 / 添加 / 明细表 ── */
+function openPersonPicker(){
+  const t = document.querySelector('#p-org .op-trigger');
+  if(t) t.click();
+}
+
+
+/* 条件行是三处共用的，抽成一个函数，免得三个面板各写一遍 */
+function condRowHtml(cs, i, fields, setFn, delFn){
+  const c = cs[i], f = fields.find(x=>x.k===c.k)||fields[0], ops = OPS[f.t]||OPS.text;
+  let valCtl = '';
+  if(c.op==='为空' || c.op==='不为空'){
+    valCtl = `<input class="ctl" value="" placeholder="不需要取值" disabled>`;
+  } else if(f.t==='enum'){
+    valCtl = `<select class="ctl" onchange="${setFn}(${i},'val',this.value)">
+      <option value="">选择取值</option>
+      ${(f.opts||[]).map(o=>`<option ${o===c.val?'selected':''}>${o}</option>`).join('')}
+    </select>`;
+  } else if(f.t==='number'){
+    valCtl = `<input class="ctl" type="number" value="${c.val||''}" placeholder="输入数值" oninput="${setFn}(${i},'val',this.value)">`;
+  } else if(f.t==='date'){
+    valCtl = `<input class="ctl" type="date" value="${c.val||''}" onchange="${setFn}(${i},'val',this.value)">`;
+  } else {
+    valCtl = `<input class="ctl" value="${c.val||''}" placeholder="输入取值" oninput="${setFn}(${i},'val',this.value)">`;
+  }
+  return `<div class="cond-row">
+    <select class="ctl" onchange="${setFn}(${i},'k',this.value)">
+      ${fields.map(x=>`<option value="${x.k}" ${x.k===c.k?'selected':''}>${x.n}</option>`).join('')}
+    </select>
+    <select class="ctl" onchange="${setFn}(${i},'op',this.value)">
+      ${ops.map(o=>`<option ${o===c.op?'selected':''}>${o}</option>`).join('')}
+    </select>
+    ${valCtl}
+    <button class="btn btn-icon" aria-label="删除条件" onclick="${delFn}(${i})">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>`;
+}
+
+/* ── 可选范围：本人负责 / 我指定范围 ─────────────────── */
+function setTarget(v){
+  SELF.target.mode = v;
+  document.querySelectorAll('#seg-target button').forEach(b=>b.classList.toggle('on', b.dataset.tg===v));
+  document.getElementById('t-limit').hidden = v!=='limit';
+  if(v==='limit'){ renderTConds(); renderTDetail(); }
+  updateSummary();
+}
+
+function setTScope(s){
+  SELF.target.scope = s;
+  document.querySelectorAll('#seg-tscope button').forEach(b=>b.classList.toggle('on', b.dataset.ts===s));
+  document.getElementById('pane-tcond').hidden = s!=='cond';
+  document.getElementById('pane-tdetail').hidden = s!=='detail';
+  renderTConds(); updateSummary();
+}
+function setTLogic(v){
+  SELF.target.logic = v;
+  document.querySelectorAll('#seg-tlogic button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  renderTConds();
+}
+function renderTConds(){
+  const st = SELF.target;
+  const box = document.getElementById('tconds');
+  box.innerHTML = st.conds.map((c,i)=>condRowHtml(st.conds, i, objFields(), 'setTCond', 'delTCond')).join('')
+    || `<div class="cond-empty">没有条件时按全量${objWord()}</div>`;
+  document.getElementById('t-hit').textContent = targetCount().toLocaleString();
+  updateSummary();
+}
+function setTCond(i,k,v){
+  const st = SELF.target, c = st.conds[i];
+  if(k==='k'){ c.k = v; const f = objFields().find(x=>x.k===v)||objFields()[0]; c.op = (OPS[f.t]||OPS.text)[0]; c.val=''; }
+  else c[k] = v;
+  renderTConds();
+}
+function addTCond(){
+  const f = objFields()[0];
+  SELF.target.conds.push({k:f.k, op:(OPS[f.t]||OPS.text)[0], val:''});
+  renderTConds();
+}
+function delTCond(i){ SELF.target.conds.splice(i,1); renderTConds(); }
+
+function onMinStore(){
+  const el = document.getElementById('minstore');
+  SELF.minStore = Math.max(1, Math.floor(Number(el.value)||1));
+  updateSummary();
+}
+
+/* ── 计数：人数即统计分母；可选范围只在「我指定范围」下才需要数 ── */
+function peopleCount(){ return SELF.people.rows.length; }
+function targetCount(){
+  const st = SELF.target;
+  if(st.mode==='owner') return 0;         /* 本人负责的不预估，量在各人自己名下 */
+  if(st.scope==='detail') return st.rows.length;
+  return estFor(OBJS[CAT].base, st.conds, st.logic, objFields());
+}
+
+/* ── 明细表 ──────────────────────────────────────────── */
+function renderPDetail(){
+  const rows2 = SELF.people.rows;
+  document.getElementById('p-count').textContent = rows2.length;
+  document.getElementById('p-body').innerHTML = rows2.length
+    ? rows2.map((r,i)=>`<tr>
+        <td><div class="obj-n">${r.name}</div><div class="obj-c">${r.no||''}</div></td>
+        <td>${r.dept||'—'}</td>
+        <td><button class="btn btn-text" onclick="rmPerson(${i})">移除</button></td>
+      </tr>`).join('')
+    : `<tr><td colspan="3" class="tbl-empty">还没有执行人，用上面的「添加执行人」或「导入 Excel」</td></tr>`;
+  updateSummary();
+}
+function rmPerson(i){
+  SELF.people.rows.splice(i,1);
+  if(pOrg) pOrg.set(SELF.people.rows.map(r=>r.id), true);
+  renderPDetail();
+}
+function mountPeoplePicker(){
+  pOrg = OrgPicker.mount('#p-org', {kind:'person', multi:true, title:'选择执行人',
+    onChange:function(ids){
+      SELF.people.rows = ids.map(id=>{
+        const p = OrgPicker.persons({includeInactive:true}).find(x=>x.id===id) || {};
+        return {id:id, name:p.name||id, dept:p.dept||'—', no:p.no||''};
+      });
+      renderPDetail();
+    }});
+}
+
+function renderTDetail(){
+  const rows2 = SELF.target.rows;
+  document.getElementById('t-count').textContent = rows2.length;
+  document.getElementById('t-body').innerHTML = rows2.length
+    ? rows2.map((r,i)=>`<tr>
+        <td><div class="obj-n">${r.name}</div><div class="obj-c">${r.code}</div></td>
+        <td>${r.region||'—'}</td>
+        <td><button class="btn btn-text" onclick="rmTarget(${i})">移除</button></td>
+      </tr>`).join('')
+    : `<tr><td colspan="3" class="tbl-empty">还没有${objWord()}，用上面的「添加${objWord()}」或「导入 Excel」</td></tr>`;
+  updateSummary();
+}
+function rmTarget(i){ SELF.target.rows.splice(i,1); renderTDetail(); }
+
+function paintTarget(){
+  document.querySelectorAll('#seg-target button').forEach(b=>b.classList.toggle('on', b.dataset.tg===SELF.target.mode));
+}
+
+/* ══ 按条件筛 ══════════════════════════════════════════ */
+function fieldOf(k){ return OBJS[CAT].fields.find(f=>f.k===k) || OBJS[CAT].fields[0]; }
+
+function renderConds(){
+  const box = document.getElementById('conds');
+  box.innerHTML = conds.map((c,i)=>{
+    const f = fieldOf(c.k);
+    const ops = OPS[f.t] || OPS.text;
+    let valCtl = '';
+    if(c.op==='为空' || c.op==='不为空'){
+      valCtl = `<input class="ctl" value="" placeholder="不需要取值" disabled>`;
+    } else if(f.t==='enum'){
+      valCtl = `<select class="ctl" onchange="setCond(${i},'val',this.value)">
+        <option value="">选择取值</option>
+        ${f.opts.map(o=>`<option ${o===c.val?'selected':''}>${o}</option>`).join('')}
+      </select>`;
+    } else if(f.t==='number'){
+      valCtl = `<input class="ctl" type="number" value="${c.val||''}" placeholder="输入数值"
+        oninput="setCond(${i},'val',this.value)">`;
+    } else if(f.t==='date'){
+      valCtl = `<input class="ctl" type="date" value="${c.val||''}"
+        onchange="setCond(${i},'val',this.value)">`;
+    } else {
+      valCtl = `<input class="ctl" value="${c.val||''}" placeholder="输入取值"
+        oninput="setCond(${i},'val',this.value)">`;
+    }
+    return `<div class="cond-row">
+      <select class="ctl" onchange="setCond(${i},'k',this.value)">
+        ${OBJS[CAT].fields.map(x=>`<option value="${x.k}" ${x.k===c.k?'selected':''}>${x.n}</option>`).join('')}
+      </select>
+      <select class="ctl" onchange="setCond(${i},'op',this.value)">
+        ${ops.map(o=>`<option ${o===c.op?'selected':''}>${o}</option>`).join('')}
+      </select>
+      ${valCtl}
+      <button class="btn btn-icon" aria-label="删除条件" onclick="delCond(${i})">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>`;
+  }).join('') || `<div class="cond-empty">没有条件时按全量覆盖</div>`;
+  recalc();
+}
+
+function setCond(i, k, v){
+  const c = conds[i];
+  if(k==='k'){
+    c.k = v;
+    const f = fieldOf(v);
+    c.op = (OPS[f.t]||OPS.text)[0];
+    c.val = f.t==='enum' ? '' : '';
+  } else {
+    c[k] = v;
+  }
+  renderConds();
+}
+
+function addCond(){
+  const f = OBJS[CAT].fields[0];
+  conds.push({k:f.k, op:(OPS[f.t]||OPS.text)[0], val:''});
+  renderConds();
+}
+function delCond(i){
+  conds.splice(i,1);
+  renderConds();
+}
+function setLogic(v){
+  logic = v;
+  document.querySelectorAll('#seg-logic button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  recalc();
+}
+
+function hash(s){
+  let h = 0;
+  for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) % 9973;
+  return h;
+}
+
+/* 预估：按条件逐层收窄，纯前端模拟。三处面板（门店/人员/门店范围）共用 */
+function estFor(base, cs, lg, fields){
+  let n = base;
+  cs.forEach(c=>{
+    if(c.op==='为空' || c.op==='不为空'){ n = n*0.88; return; }
+    if(!c.val) return;
+    const f = fields.find(x=>x.k===c.k) || fields[0];
+    let fac;
+    if(f.t==='enum') fac = 0.42 + (hash(c.val) % 26) / 100;
+    else if(f.t==='number') fac = 0.55;
+    else if(f.t==='date') fac = 0.7;
+    else fac = 0.3 + (String(c.val).length % 4) / 10;
+    if(c.op.indexOf('不') >= 0) fac = 1 - fac + 0.2;
+    n = n * fac;
+  });
+  if(lg==='or') n = Math.min(base, n*1.9);
+  return Math.max(4, Math.round(n));
+}
+function estCount(){
+  return estFor(OBJS[CAT].base, conds, logic, OBJS[CAT].fields);
+}
+
+function recalc(){
+  const n = estCount();
+  document.getElementById('cond-hit').textContent = n.toLocaleString();
+  document.getElementById('cond-unit').textContent = CAT;
+  updateSummary();
+}
+
+/* ══ 按明细 ════════════════════════════════════════════ */
+function renderDetail(){
+  const tb = document.getElementById('detail-body');
+  if(!rows.length){
+    tb.innerHTML = `<tr><td colspan="3" class="tbl-empty">还没有对象，用上面的「添加对象」或「导入 Excel」</td></tr>`;
+  } else {
+    tb.innerHTML = rows.map((r,i)=>`
+      <tr>
+        <td>
+          <div class="obj-n">${r.name}</div>
+          <div class="obj-c">${r.code}${r.region?' · '+r.region:''}</div>
+        </td>
+        <td>${r.owner
+          ? r.owner
+          : `<span class="miss">未解析</span> <button class="btn btn-blue" style="height:auto" onclick="openAssign(${i})">指定</button>`}</td>
+        <td><button class="btn btn-text" onclick="rmRow(${i})">移除</button></td>
+      </tr>`).join('');
+  }
+  const miss = rows.filter(r=>!r.owner).length;
+  document.getElementById('detail-count').textContent = rows.length;
+  const bar = document.getElementById('block-bar');
+  bar.hidden = miss===0;
+  document.getElementById('miss-n').textContent = miss;
+  updateSummary();
+}
+
+function rmRow(i){ rows.splice(i,1); renderDetail(); }
+
+/* 指定执行人 */
+function openAssign(i){
+  S.assignTarget = i;
+  const r = rows[i];
+  S.pickPerson = r.owner || null;
+  document.getElementById('assign-sub').textContent = `${r.name} · ${r.code}`;
+  const host = document.getElementById('assign-list');
+  OrgPicker.mount(host, {kind:'person', value:(OrgPicker.persons().find(p=>p.name===r.owner)||{}).id||'', placeholder:'搜索并选择执行人', blockInactive:true, onChange:function(id){const p=OrgPicker.persons({includeInactive:true}).find(x=>x.id===id);S.pickPerson=p?p.name:null;}});
+  document.getElementById('m-assign').hidden = false;
+}
+function pickP(k, el){
+  el.parentNode.querySelectorAll('.pick').forEach(p=>p.classList.remove('sel'));
+  el.querySelector('input').checked = true;
+  S.pickPerson = el.dataset.n;
+}
+function confirmAssign(){
+  if(S.assignTarget === null) return;
+  if(!S.pickPerson){ toast('请选择执行人'); return; }
+  rows[S.assignTarget].owner = S.pickPerson;
+  closeM('m-assign');
+  renderDetail();
+}
+
+/* 添加对象弹窗：assign = 任务覆盖对象，target = 自选模式的可选范围 */
+let pkMode = 'assign';
+function pkRows(){ return pkMode==='target' ? SELF.target.rows : rows; }
+
+function openPicker(mode){
+  pkMode = mode || 'assign';
+  pkPage = 1;
+  pkSel.clear();
+  document.getElementById('pk-kw').value = '';
+  document.getElementById('pk-t').textContent = '添加' + objWord();
+  document.getElementById('pk-region').innerHTML =
+    '<option value="all">全部大区</option>' +
+    OrgPicker.regions().map(r=>`<option>${r}</option>`).join('');
+  /* 城市按当前档案库出现过的城市给，换对象时不会残留上一类的城市 */
+  const cities = [...new Set(['深圳','广州','东莞','杭州','上海','南京','成都','重庆','昆明','北京','天津','石家庄']
+    .concat(pickableObjects().map(o=>o.city).filter(Boolean)))];
+  document.getElementById('pk-city').innerHTML =
+    '<option value="all">全部城市</option>' + cities.map(c=>`<option>${c}</option>`).join('');
+  renderPicker();
+  document.getElementById('m-pick').hidden = false;
+}
+function openTPicker(){ openPicker('target'); }
+
+function pkFiltered(){
+  const kw = document.getElementById('pk-kw').value.trim().toLowerCase();
+  const rg = document.getElementById('pk-region').value;
+  const ct = document.getElementById('pk-city').value;
+  return pickableObjects().filter(s=>
+    (rg==='all' || s.region===rg) &&
+    (ct==='all' || s.city===ct) &&
+    (kw==='' || (s.name+s.code).toLowerCase().includes(kw))
+  );
+}
+
+function renderPicker(){
+  const all = pkFiltered();
+  const pages = Math.max(1, Math.ceil(all.length / pkSize));
+  if(pkPage > pages) pkPage = pages;
+  const start = (pkPage-1)*pkSize;
+  const page = all.slice(start, start+pkSize);
+
+  document.getElementById('pk-body').innerHTML = page.length ? page.map(s=>{
+    const on = pkSel.has(s.code) || pkRows().some(r=>r.code===s.code);
+    const added = pkRows().some(r=>r.code===s.code);
+    return `<tr class="${on?'sel':''}">
+      <td><input type="checkbox" ${on?'checked':''} ${added?'disabled':''} onchange="pkToggle('${s.code}',this.checked)" aria-label="选择 ${s.name}"></td>
+      <td class="mono">${s.code}</td>
+      <td>${s.name}${added?' <span class="tag tag-neutral" style="height:20px">已添加</span>':''}</td>
+      <td>${s.region}</td>
+      <td>${s.city}</td>
+      <td>${s.type}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="6" class="tbl-empty">没有符合条件的${objWord()}</td></tr>`;
+
+  document.getElementById('pk-n').textContent = pkSel.size;
+  document.getElementById('pk-all').checked = page.length>0 && page.every(s=>pkSel.has(s.code)||pkRows().some(r=>r.code===s.code));
+
+  let btns = '';
+  const from = Math.max(1, Math.min(pkPage-2, pages-4));
+  const to = Math.min(pages, from+4);
+  for(let i=from;i<=to;i++) btns += `<button class="pg-btn ${i===pkPage?'on':''}" onclick="pkGo(${i})">${i}</button>`;
+  document.getElementById('pk-pager').innerHTML =
+    `<button class="pg-btn" onclick="pkGo(${pkPage-1})" ${pkPage===1?'disabled':''}>‹</button>
+     ${btns}
+     <button class="pg-btn" onclick="pkGo(${pkPage+1})" ${pkPage===pages?'disabled':''}>›</button>
+     <span class="muted">共 ${all.length} 条</span>`;
+}
+
+function pkGo(p){
+  const pages = Math.max(1, Math.ceil(pkFiltered().length / pkSize));
+  pkPage = Math.min(pages, Math.max(1, p));
+  renderPicker();
+}
+function pkToggle(code, on){
+  if(on) pkSel.add(code); else pkSel.delete(code);
+  renderPicker();
+}
+document.getElementById('pk-all').addEventListener('change', function(){
+  const page = pkFiltered().slice((pkPage-1)*pkSize, (pkPage-1)*pkSize+pkSize);
+  page.forEach(s=>{
+    if(pkRows().some(r=>r.code===s.code)) return;
+    if(this.checked) pkSel.add(s.code); else pkSel.delete(s.code);
+  });
+  renderPicker();
+});
+
+function confirmPick(){
+  if(!pkSel.size){ closeM('m-pick'); return; }
+  const add = pickableObjects().filter(s=>pkSel.has(s.code)).map(s=>({code:s.code, name:s.name, region:s.region, owner:null, personId:s.personId||null}));
+  closeM('m-pick');
+  if(pkMode==='target'){
+    const fresh = add.filter(a=>!SELF.target.rows.some(r=>r.code===a.code));
+    SELF.target.rows = SELF.target.rows.concat(fresh);
+    renderTDetail();
+    toast(`已添加 ${fresh.length} 个可选${objWord()}`);
+    return;
+  }
+  rows = rows.concat(add);
+  renderDetail();
+  toast(`已添加 ${add.length} 个对象`);
+}
+
+/* 导入：执行人 / 可选范围 / 任务覆盖对象 三处共用一套弹窗 */
+let impMode = 'assign';
+function openImport(mode){
+  impMode = mode || 'assign';
+  const isP = impMode==='people';
+  document.getElementById('imp-t').textContent = isP ? '导入执行人'
+    : impMode==='target' ? `导入可选${objWord()}` : `导入${objWord()}明细`;
+  document.getElementById('imp-tpl-d').textContent = isP
+    ? '模板两列：员工工号、姓名'
+    : `模板两列：${objWord()}编码、${objWord()}名称`;
+  document.getElementById('imp-file-tx').textContent = '支持 xlsx / xls / csv，单次上限 2,000 行';
+  document.getElementById('imp-err').classList.remove('show');
+  document.getElementById('m-import').hidden = false;
+}
+function onFile(inp){
+  const f = inp.files && inp.files[0];
+  document.getElementById('imp-file-tx').textContent = f ? `${f.name} · 已就绪` : '支持 xlsx / xls / csv，单次上限 2,000 行';
+}
+function dlTemplate(){
+  const w = objWord();
+  const csv = impMode==='people'
+    ? '\uFEFF员工工号,姓名\nE1024,张伟\nE1077,李敏\n'
+    : `\uFEFF${w}编码,${w}名称\n3101,${w}·深圳旗舰店\n3102,${w}·深圳中心店\n`;
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = impMode==='people' ? '执行人导入模板.csv' : `${objWord()}导入模板.csv`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast('模板已下载');
+}
+function useDemo(){
+  let n = 0;
+  if(impMode==='people'){
+    const pool = OrgPicker.persons().filter(p=>!SELF.people.rows.some(r=>r.id===p.id)).slice(0,6);
+    SELF.people.rows = SELF.people.rows.concat(pool.map(p=>({id:p.id, name:p.name, dept:p.dept, no:p.no})));
+    if(pOrg) pOrg.set(SELF.people.rows.map(r=>r.id), true);
+    n = pool.length;
+    closeM('m-import');
+    renderPDetail();
+  } else if(impMode==='target'){
+    const add = pickableObjects().slice(0,3).map(s=>({code:s.code, name:s.name, region:s.region}));
+    const fresh = add.filter(a=>!SELF.target.rows.some(r=>r.code===a.code));
+    SELF.target.rows = SELF.target.rows.concat(fresh);
+    n = fresh.length;
+    closeM('m-import');
+    renderTDetail();
+  } else {
+    const add = pickableObjects().slice(6, 12).map(s=>({code:s.code, name:s.name, region:s.region, owner:null, personId:s.personId||null}));
+    const fresh = add.filter(a=>!rows.some(r=>r.code===a.code));
+    rows = rows.concat(fresh);
+    n = fresh.length;
+    closeM('m-import');
+    renderDetail();
+  }
+  toast(`已导入 ${n} 条`);
+}
+function doImport(){
+  const f = document.getElementById('imp-file');
+  if(!f.files || !f.files[0]){
+    document.getElementById('imp-err').classList.add('show');
+    return;
+  }
+  useDemo();
+}
+
+/* ══ 按抽样 ════════════════════════════════════════════ */
+const EX_RATE = {7:0.05, 30:0.14, 90:0.26, 180:0.37};
+
+function samplePool(){
+  const base = OBJS[CAT].base;
+  const days = Number(document.getElementById('ex-days').value);
+  const times = Number(document.getElementById('ex-times').value);
+  const ex = days
+    ? Math.round(base * EX_RATE[days] * (times===1 ? 1 : times===2 ? 0.6 : 0.35))
+    : 0;
+  return {base, ex, left: Math.max(0, base-ex)};
+}
+
+function sampleHit(){
+  const p = samplePool();
+  const mode = document.querySelector('input[name=smode]:checked').value;
+  const v = Math.max(0, Number(document.getElementById('sval').value) || 0);
+  return mode==='ratio' ? Math.round(p.left * v / 100) : Math.min(v, p.left);
+}
+
+function calcSample(){
+  const mode = document.querySelector('input[name=smode]:checked').value;
+  document.getElementById('sunit').textContent = mode==='ratio' ? '%' : '个';
+  const p = samplePool();
+  const hit = sampleHit();
+  document.getElementById('pool-all').textContent = p.base.toLocaleString();
+  document.getElementById('pool-ex').textContent = p.ex.toLocaleString();
+  document.getElementById('pool-left').textContent = p.left.toLocaleString();
+  document.getElementById('sample-hit').textContent = hit.toLocaleString();
+
+  const warn = document.getElementById('sample-warn');
+  const t = document.getElementById('sample-warn-t');
+  if(hit >= p.left && p.left > 0){
+    warn.hidden = false; t.textContent = '抽样量覆盖全部可抽对象，等同全量下发';
+  } else if(hit === 0){
+    warn.hidden = false; t.textContent = '抽样结果为 0，调大抽样参数';
+  } else {
+    warn.hidden = true;
+  }
+  updateSummary();
+}
+
+/* ══ 四时点 ════════════════════════════════════════════ */
+/* 时间统一读成「日期 空格 时间」，避免历史值里的 T 干扰比较 */
+function tv(id){
+  const el = document.getElementById(id);
+  return String(el ? el.value : '').replace('T',' ').trim();
+}
+function fmt(v){
+  if(!v) return '—';
+  const d = new Date(String(v).replace('T',' '));
+  if(isNaN(d)) return '—';
+  const p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function fillLate(){
+  const due = tv('t-due');
+  if(!due) return;
+  const d = new Date(due);
+  d.setDate(d.getDate()+3);
+  const p = n => String(n).padStart(2,'0');
+  document.getElementById('t-late').value =
+    `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  checkTimes();
+}
+/* 是否支持延期：选「否」收起补交时点并清空 */
+function setLateSupport(){
+  const yes = document.getElementById('support-late').value === 'yes';
+  const f = document.getElementById('late-field');
+  if(f) f.style.display = yes ? '' : 'none';
+  if(!yes) document.getElementById('t-late').value = '';
+  checkTimes();
+}
+function checkTimes(){
+  const v = tv('t-visible');
+  const s = tv('t-start');
+  const d = tv('t-due');
+  const l = tv('t-late');
+  const ev = document.getElementById('e-visible');
+  const es = document.getElementById('e-start');
+  const ed = document.getElementById('e-due');
+  const el = document.getElementById('e-late');
+  [ev,es,ed,el].forEach(e=>e.classList.remove('show'));
+
+  let ok = true;
+  if(v && s && v > s){ ev.classList.add('show'); ok = false; }
+  if(s && d && s >= d){ es.classList.add('show'); ok = false; }
+  if(d && l && d > l){ ed.classList.add('show'); el.classList.add('show'); ok = false; }
+
+  const days = s && d ? Math.max(0, Math.round((new Date(d) - new Date(s))/86400000)) : 0;
+  document.getElementById('period-days').textContent = days ? `共 ${days} 天` : '共 — 天';
+  updateSummary();
+  return ok;
+}
+
+/* ══ 任务项 ════════════════════════════════════════════ */
+function renderItems(){
+  const itemAll = document.getElementById('item-all');
+  if(itemAll){
+    itemAll.disabled = false;
+    itemAll.checked = ITEMS.length > 0 && ITEMS.every(it => it.on);
+  }
+  const escHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('items-body').innerHTML = ITEMS.map(it=>{
+    let row = `<tr data-id="${it.id}">
+      <td style="width:44px"><input type="checkbox" class="item-chk" ${it.on?'checked':''} aria-label="选择 ${it.name}" onchange="toggleItem('${it.id}',this.checked)"></td>
+      <td>${it.name}${it.preset?'<span class="sr-preset-tag">系统预置</span>':''}</td>
+      <td><button class="chip ${it.req?'on':''}" aria-pressed="${it.req}" onclick="toggleReq('${it.id}')" ${it.on?'':'disabled'}>${it.req?'必填':'选填'}</button></td>
+    </tr>`;
+    if(it.id === 'sampling-checkin' && it.on){
+      const st = selectedSamplingRule ? samplingRuleStats(selectedSamplingRule) : null;
+      row += `<tr class="sr-subrow" id="sampling-rule-row">
+        <td colspan="3">
+          <div class="sr-subbox">
+            <label class="sr-sublb" for="sampling-rule-trigger">产品上样规则 <span class="req">*</span></label>
+            <div class="sr-subctl">
+              <button type="button" class="sr-trigger" id="sampling-rule-trigger" onclick="openSamplingRulePicker()" aria-haspopup="dialog">
+                <span class="sr-trigger-val ${selectedSamplingRule?'':'empty'}" id="sampling-rule-val">${selectedSamplingRule ? escHtml(selectedSamplingRule.name) : '请选择本次上样打卡的产品上样规则（单选）'}</span>
+                <span class="sr-trigger-meta" id="sampling-rule-meta" ${st?'':'hidden'}>${st ? `${st.groups} 个分组 · 必上样 ${st.required} 款` : ''}</span>
+                <span class="sr-trigger-clear" id="sampling-rule-clear" role="button" tabindex="0" title="清空已选规则" aria-label="清空已选规则" ${selectedSamplingRule?'':'hidden'} onclick="clearSamplingRule(event)">×</span>
+                <span class="sr-trigger-ic" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </span>
+              </button>
+              <p class="err" id="e-sampling-rule" role="alert">请选择本次上样打卡的产品上样规则</p>
+            </div>
+          </div>
+        </td>
+      </tr>`;
+    }
+    return row;
+  }).join('');
+}
+function toggleItem(id, on){
+  const it = ITEMS.find(x=>x.id===id);
+  it.on = on;
+  renderItems();
+  if(ITEMS.some(i=>i.on!==false)) document.getElementById('e-items').classList.remove('show');
+  updateSummary();
+}
+function toggleReq(id){
+  const it = ITEMS.find(x=>x.id===id);
+  it.req = !it.req;
+  renderItems();
+  updateSummary();
+}
+function checkGeo(){
+  const on = document.getElementById('geo').checked;
+  const wrap = document.getElementById('tol-wrap');
+  if(wrap) wrap.style.display = on ? 'flex' : 'none';
+  const e = document.getElementById('e-geo');
+  if(!on){ e.classList.remove('show'); return true; }
+  const tol = Number(document.getElementById('tol').value)||0;
+  const bad = !tol || tol < 50;
+  e.classList.toggle('show', bad);
+  return !bad;
+}
+
+/* ══ 汇总 ══════════════════════════════════════════════ */
+function currentTotal(){
+  if(S.scope==='cond') return estCount();
+  if(S.scope==='detail') return rows.length;
+  return sampleHit();
+}
+function scopeName(){
+  return S.scope==='cond' ? '按条件筛' : S.scope==='detail' ? '按明细' : '按抽样';
+}
+
+function updateSummary(){
+  const total = currentTotal();
+  const unit = OBJS[CAT].unit;
+  let s = '';
+  if(S.step===1){
+    const on = ITEMS.filter(i=>i.on!==false);
+    const rulePart = isSamplingItemChecked()
+      ? `<span class="sp">|</span>上样规则 ${selectedSamplingRule ? `<b>${selectedSamplingRule.name}</b>` : '<span style="color:var(--error)">未选择</span>'}`
+      : '';
+    s = `<b>${document.getElementById('type').value}</b><span class="sp">|</span>任务项 ${on.length} 项${rulePart}`;
+  } else if(SELF.mode==='self'){
+    s = `<b>执行人自选</b><span class="sp">|</span>执行人 <b>${peopleCount()}</b> 人` +
+        `<span class="sp">|</span>每人 ≥ <b>${SELF.minStore}</b> ${unitWord()}${objWord()}` +
+        `<span class="sp">|</span>${SELF.target.mode==='owner' ? '本人负责的'+objWord() : '我指定范围'}`;
+  } else {
+    let miss = 0;
+    if(S.scope==='detail') miss = rows.filter(r=>!r.owner).length;
+    s = `<b>${scopeName()}</b><span class="sp">|</span>${CAT} <b>${total.toLocaleString()}</b> ${unit}` +
+        (miss ? `<span class="sp">|</span><span style="color:var(--error)">缺 ${miss} 个执行人</span>`
+              : `<span class="sp">|</span>执行角色 ${document.getElementById('role').value}`);
+  }
+  document.getElementById('summary').innerHTML = s;
+}
+
+/* ══ 校验 ══════════════════════════════════════════════ */
+function validate(n){
+  if(n===1){
+    if(!document.getElementById('pname').value.trim()) return '未填任务名称';
+    if(!tv('t-visible')) return '未填下发时间';
+    if(!tv('t-start')) return '未填开始时间';
+    if(!tv('t-due')) return '未填截止时间';
+    if(!checkTimes()) return '时点不合法';
+    const on = ITEMS.filter(i=>i.on!==false);
+    if(on.length===0) return '至少勾选一个任务项';
+    if(isSamplingItemChecked() && !selectedSamplingRule) return '未选产品上样规则';
+    if(!checkGeo()) return '定位误差越界';
+  }
+  if(n===2){
+    if(SELF.mode==='self'){
+      if(!SELF.people.rows.length) return '未添加执行人';
+      if(SELF.target.mode==='limit'){
+        if(targetCount()<=0) return '可选范围为空';
+        if(SELF.minStore > targetCount()) return '最少完成数超出可选范围';
+      }
+    } else {
+      if(S.scope==='detail'){
+        if(rows.length===0) return '至少添加一个对象';
+        if(rows.some(r=>!r.owner)) return '缺执行人';
+      }
+      if(S.scope==='sample' && sampleHit()<=0) return '抽样结果为 0';
+      if(S.scope==='cond' && estCount()<=0) return '条件过窄';
+    }
+  }
+  return '';
+}
+
+function next(){
+  const msg = validate(S.step);
+  if(msg){ alertBlock(msg); return; }
+  if(S.step<2) showStep(S.step+1);
+  else openSubmit();
+}
+function prev(){ if(S.step>1) showStep(S.step-1); }
+
+/* 拦下下一步时，把「为什么」写清楚：技术校验码 → 用户看得懂的一句话 */
+const BLOCK_REASON = {
+  '至少添加一个对象': '还没有添加任务覆盖对象，请到明细里添加至少 1 个对象',
+  '缺执行人': '有对象还没指定执行人，请把标红的行补齐',
+  '抽样结果为 0': '当前抽样参数没有命中对象，请调大抽样数量或比例',
+  '条件过窄': '筛选条件过窄，没有符合条件的对象，请放宽条件',
+  '时点不合法': '时间先后关系不正确，请检查标红的时间字段',
+  '至少勾选一个任务项': '还没有勾选任务项，请至少勾选 1 项',
+  '未填任务名称': '还没有填任务名称，请先给这次发布起个名字',
+  '未选产品上样规则': '勾选了「上样打卡」任务项时，必须选择一条生效中的产品上样规则',
+  '未填下发时间': '请选择下发时间，任务才会在设定的时点下发到一线',
+  '未填开始时间': '请选择开始时间，任务周期按开始到截止来算',
+  '未填截止时间': '请选择截止时间，一线才知道最晚什么时候交',
+  '定位误差越界': '允许误差不得低于定位精度下限 50 米，请调大后重试',
+  '未添加执行人': '还没有选执行人，自选模式下先确定由哪些人来做这件事',
+  '可选范围为空': '「我指定范围」里还没有对象，执行人没有可选的',
+  '最少完成数超出可选范围': '每人最少完成数超过了可选取范围的对象总数，请调小，或扩大可选范围'
+};
+/* 时间没填：输入框描红并聚焦，用户一动手就恢复 */
+function markMissing(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.add('need');
+  ['input','change'].forEach(ev=>el.addEventListener(ev,()=>el.classList.remove('need'),{once:true}));
+  el.scrollIntoView({block:'center'});
+  el.focus();
+}
+function alertBlock(msg){
+  /* 页内该高亮的照旧高亮，浮层只负责讲清原因 */
+  const map = {
+    '缺执行人': ()=>{ const b=document.getElementById('block-bar'); b.hidden=false; focusMiss(); },
+    '至少添加一个对象': ()=>{ document.getElementById('detail-count').style.color='var(--error)'; },
+    '抽样结果为 0': ()=>{ document.getElementById('sample-warn').hidden=false;
+      document.getElementById('sample-warn-t').textContent='抽样结果为 0，调大抽样参数'; },
+    '时点不合法': ()=>checkTimes(),
+    '未填任务名称': ()=>{ document.getElementById('e-pname').classList.add('show');
+      document.getElementById('pname').focus(); },
+    '未选产品上样规则': ()=>{ document.getElementById('e-sampling-rule').classList.add('show');
+      const tr = document.getElementById('sampling-rule-trigger');
+      tr.classList.add('bad'); tr.scrollIntoView({block:'center'}); tr.focus(); },
+    '未填下发时间': ()=>{ markMissing('t-visible'); },
+    '未填开始时间': ()=>{ markMissing('t-start'); },
+    '未填截止时间': ()=>{ markMissing('t-due'); },
+    '至少勾选一个任务项': ()=>document.getElementById('e-items').classList.add('show'),
+    '定位误差越界': ()=>checkGeo()
+  };
+  if(map[msg]) map[msg]();
+  let reason = BLOCK_REASON[msg] || msg;
+  /* 时间 / 定位这类有多条细则的，直接用页内标红的那一条，最准 */
+  const inline = document.querySelector('.panel:not([hidden]) .err.show');
+  if(inline && inline.textContent.trim()) reason = inline.textContent.trim();
+  showStepTip(reason);
+}
+
+/* 无需确认的提示浮层：出现 → 停留 3.2s → 自动收起 */
+let tipTimer = null, tipHideTimer = null;
+function showStepTip(reason){
+  const box = document.getElementById('step-tip');
+  document.getElementById('step-tip-t').textContent = S.step===2 ? '暂不能提交发布' : '暂不能进入下一步';
+  document.getElementById('step-tip-d').textContent = reason;
+  clearTimeout(tipTimer); clearTimeout(tipHideTimer);
+  box.hidden = false;
+  void box.offsetWidth;              /* 连续两次拦截也重新播一次过渡 */
+  box.classList.add('show');
+  tipTimer = setTimeout(()=>{
+    box.classList.remove('show');
+    tipHideTimer = setTimeout(()=>{ box.hidden = true; }, 200);
+  }, 3200);
+}
+
+function focusMiss(){
+  const idx = rows.findIndex(r=>!r.owner);
+  const tr = document.querySelectorAll('#detail-body tr')[idx];
+  if(tr) tr.scrollIntoView({block:'nearest'});
+}
+
+/* ══ 提交 ══════════════════════════════════════════════ */
+function openSubmit(){
+  const on = ITEMS.filter(i=>i.on!==false);
+  const l = tv('t-late');
+  const total = currentTotal();
+  const execRows = SELF.mode==='self'
+    ? `<div class="kv"><span>执行方式</span><span>执行人自选</span></div>
+    <div class="kv"><span>执行人</span><span>${peopleCount()} 人</span></div>
+    <div class="kv"><span>每人最少完成</span><span>${SELF.minStore} ${unitWord()}${objWord()}</span></div>
+    <div class="kv"><span>执行人可选${objWord()}</span><span>${SELF.target.mode==='owner' ? '本人负责的'+objWord() : `我指定范围 · ${targetCount()} ${unitWord()}`}</span></div>
+    <div class="kv"><span>结果份数</span><span>每个${objWord()}单独 1 份，不汇总</span></div>`
+    : `<div class="kv"><span>执行方式</span><span>指定${objWord()}</span></div>
+    <div class="kv"><span>任务覆盖对象</span><span>${scopeName()} · ${CAT} ${total.toLocaleString()} ${OBJS[CAT].unit}</span></div>
+    <div class="kv"><span>执行角色</span><span>${document.getElementById('role').value}</span></div>`;
+  const ruleRow = isSamplingItemChecked() && selectedSamplingRule
+    ? `<div class="kv"><span>产品上样规则</span><span>${selectedSamplingRule.name}（${selectedSamplingRule.id}）</span></div>`
+    : '';
+  document.getElementById('submit-body').innerHTML = `
+    <div class="kv"><span>任务类型</span><span>${document.getElementById('type').value}</span></div>
+    <div class="kv"><span>任务名称</span><span>${document.getElementById('pname').value.trim() || '未命名'}</span></div>
+    ${ruleRow}
+    ${execRows}
+    <div class="kv"><span>下发时间</span><span>${fmt(document.getElementById('t-visible').value)}</span></div>
+    <div class="kv"><span>开始时间</span><span>${fmt(document.getElementById('t-start').value)}</span></div>
+    <div class="kv"><span>截止时间</span><span>${fmt(document.getElementById('t-due').value)}</span></div>
+    <div class="kv"><span>逾期补交截止</span><span>${l?fmt(l):'不允许补交'}</span></div>
+    <div class="kv"><span>任务项</span><span>${on.map(i=>`${i.name}·${i.req?'必做':'选做'}`).join('、')}</span></div>
+    <div class="kv"><span>定位校验</span><span>${document.getElementById('geo').checked?`开启，允许误差 ${document.getElementById('tol').value} 米`:'关闭'}</span></div>`;
+  document.getElementById('m-submit').hidden = false;
+}
+function doSubmit(){
+  const total = currentTotal();
+  closeM('m-submit');
+  document.getElementById('wizard').hidden = true;
+  document.getElementById('done').hidden = false;
+  document.getElementById('done-d').innerHTML = SELF.mode==='self'
+    ? `<b>${fmt(tv('t-start'))}</b> 下发给 ${peopleCount()} 位执行人，每人从「${SELF.target.mode==='owner'?'本人负责的'+objWord():'我指定范围'}」中自选${objWord()}，至少完成 ${SELF.minStore} ${unitWord()}`
+    : `<b>${fmt(tv('t-start'))}</b> 按 ${total.toLocaleString()} 条明细生成任务清单`;
+  /* 抽屉里：完成态的主操作接替向导按钮，列表在背后静默刷新一次 */
+  if(inDrawer()){ try{ parent.postMessage({type:'ds:data'},'*'); }catch(e){} liftWait=0; liftLater('.done-a'); }
+}
+function closeM(id){ document.getElementById(id).hidden = true; }
+
+/* ══ 提示 ══════════════════════════════════════════════ */
+let tTimer = null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(tTimer);
+  tTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+/* ══ 初始化 ════════════════════════════════════════════ */
+document.getElementById('item-all').addEventListener('change', e=>{
+  ITEMS.forEach(i=>{ i.on = e.target.checked; });
+  renderItems(); updateSummary();
+});
+
+renderConds();
+renderDetail();
+calcSample();
+renderItems();
+setLateSupport();
+checkGeo();
+setType();
+setExec('assign');
+
+const q = new URLSearchParams(location.search);
+const sc = q.get('scope');
+if(sc==='detail' || sc==='sample') setScope(sc);
+if(q.get('type')){
+  const sel = document.getElementById('type');
+  if([...sel.options].some(o=>o.value===q.get('type'))){ sel.value = q.get('type'); setType(); }
+}
+if(q.get('exec')==='self') setExec('self');
+if(q.get('tg')==='limit') setTarget('limit');
+if(q.get('ts')==='detail') setTScope('detail');
+const st = Number(q.get('step'));
+showStep(st>=1 && st<=2 ? st : 1);
+</script>
+<script src="_ui/formkit.js?v=20261209145831"></script>
+<script src="_ui/date-picker.js?v=20261209145831"></script>
+<script src="_ui/tenant.js?v=20261209145831"></script>
+<script>if(document.getElementById("tenant-slot"))Tenant.renderSwitcher(document.getElementById("tenant-slot"));</script>
+<script src="_ui/ds.js?v=20261209145831"></script>
+<script src="_ui/detail-actions.js?v=20261209145831"></script>
+<script>
+/* 抽屉里打开时，「取消 / 返回列表」只收抽屉，不整页跳走；单独打开时才换页。
+   从某个发布「复制」进来（?from=单号）时，取消要回那条发布的详情页，不是回列表。 */
+/* ds.js 加 ds-embed 晚于本脚本，只认类名会判成「不在抽屉里」，
+   进而不去搬按钮、也不收层；iframe 里就一定是抽屉，先按窗口关系判 */
+function inDrawer(){
+  return window.self !== window.top ||
+    !!(document.documentElement.classList.contains('ds-embed') && window.parent && window.parent !== window);
+}
+/* detail-actions.js 比主脚本晚加载，等它就位再搬按钮 */
+var liftWait = 0;
+function liftLater(sel){
+  if(!inDrawer()) return;
+  if(window.DSDA){ window.DSDA.lift(sel); return; }
+  if(liftWait++ > 60) return;
+  setTimeout(function(){ liftLater(sel); }, 40);
+}
+function backToList(){
+  if(inDrawer()){ try{ parent.postMessage({type:'ds:close'},'*'); return; }catch(e){} }
+  var from = new URLSearchParams(location.search).get('from');
+  location.href = from ? '任务发布详情.html?no=' + encodeURIComponent(from) : '任务发布列表.html';
+}
+/* 向导打开就把「取消 / 上一步 / 下一步」交到抽屉标题行 */
+liftLater('.pg-actions');
+</script>
+</body>
+</html>

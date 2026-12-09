@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品上样规则 · 东鹏 SFA</title>
+<style>
+:root{
+  --brand-red:#E21413;--brand-red-subtle:#FFF5F5;
+  --text-primary:#303133;--text-secondary:#606266;--text-muted:#909399;--text-disabled:#C0C4CC;
+  --workspace:#F5F7FA;--surface:#FFFFFF;--surface-subtle:#FAFAFA;
+  --border:#EBEEF5;--border-default:#E5E6EB;--border-strong:#DCDFE6;
+  --sidebar-hover:#F8F9FA;--tabs-inactive:#E5E8ED;
+  --grad:linear-gradient(148.66deg,#F96766 0%,#E21413 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+  font-size:14px;color:var(--text-primary);background:var(--workspace);min-width:1200px;
+  -webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.shell{height:100%;display:flex;flex-direction:column}
+
+/* Header */
+.hd{height:64px;flex:none;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:32px;padding:0 24px}
+.hd-logo{height:24px;width:auto;display:block}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.search{position:relative;width:240px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.search input{width:100%;height:36px;padding:0 12px 0 34px;border:1px solid var(--border-default);
+  border-radius:4px;font-size:14px;color:var(--text-primary);background:var(--surface)}
+.search input::placeholder{color:var(--text-muted)}
+.search input:focus{outline:none;border-color:var(--brand-red)}
+.hd-user{display:flex;align-items:center;gap:8px;font-size:14px}
+.avatar{width:28px;height:28px;border-radius:9999px;background:var(--brand-red-subtle);
+  color:var(--brand-red);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500}
+.dot-red{position:relative}
+.dot-red::after{content:"";position:absolute;top:7px;right:7px;width:6px;height:6px;
+  border-radius:9999px;background:var(--brand-red);border:1px solid #fff}
+
+/* Shell body */
+.bd{flex:1;display:flex;min-height:0}
+.sb{width:216px;flex:none;background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;transition:width .18s ease;overflow:hidden}
+.sb-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px;
+  scrollbar-width:none;-ms-overflow-style:none}
+.sb-nav::-webkit-scrollbar{width:0;height:0}
+.sb-tg{width:100%;height:44px;flex:none;display:flex;align-items:center;gap:8px;padding:0 20px;
+  border:none;border-top:1px solid var(--border);background:transparent;font-family:inherit;
+  font-size:13px;color:var(--text-muted);cursor:pointer;transition:background .2s,color .2s}
+.sb-tg:hover{background:var(--sidebar-hover);color:var(--text-primary)}
+.sb-tg svg{flex:none;transition:transform .18s}
+.sb.min{width:56px}
+.sb.min .sb-nav{padding:12px 8px}
+.sb.min .nav-i{font-size:0;gap:0;justify-content:center;padding:0}
+.sb.min .nav-sub{margin-left:0}
+.sb.min .nav-sub .nav-i{height:40px}
+.sb.min .nav-sub .nav-i svg{width:16px;height:16px}
+.sb.min .nav-gap{height:8px}
+.sb.min .sb-tg{padding:0;justify-content:center}
+.sb.min .sb-tg span{display:none}
+.sb.min .sb-tg svg{transform:rotate(180deg)}
+.nav-sub .nav-i svg{width:14px;height:14px}
+.sb-tip{position:fixed;transform:translateY(-50%);background:#303133;color:#fff;font-size:12px;
+  line-height:1;padding:7px 9px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;
+  z-index:300;transition:opacity .12s;box-shadow:0 4px 12px rgba(48,49,51,.18)}
+.sb-tip.on{opacity:1}
+.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;
+  color:var(--text-secondary);font-size:14px;cursor:pointer;position:relative;text-decoration:none}
+.nav-i:hover{background:var(--sidebar-hover)}
+.nav-i svg{flex:none;color:var(--text-secondary)}
+.nav-i.on{background:var(--brand-red-subtle);color:var(--brand-red);font-weight:500}
+.nav-i.on svg{color:var(--brand-red)}
+.nav-i.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;
+  border-radius:1px;background:var(--brand-red)}
+.nav-sub{margin-left:20px}
+.nav-sub .nav-i{height:36px;font-size:13px;padding-left:12px}
+.nav-gap{height:8px}
+
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{height:40px;flex:none;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-end;gap:4px;padding:0 24px}
+.tab{height:32px;padding:0 16px;display:inline-flex;align-items:center;font-size:14px;
+  color:var(--text-secondary);background:var(--tabs-inactive);border-radius:4px 4px 0 0;cursor:pointer}
+.tab.on{background:var(--surface);color:var(--brand-red);font-weight:500;height:40px}
+.ws{flex:1;overflow-y:auto;background:var(--workspace);padding:24px}
+
+/* Page container */
+.pc{background:var(--surface);border-radius:8px;padding:24px;display:flex;flex-direction:column}
+.pg-head{display:flex;align-items:center;gap:16px}
+.pg-title{font-size:18px;font-weight:600;line-height:1.4}
+.head-act{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px}
+
+/* Buttons */
+.btn{height:36px;padding:0 16px;border-radius:4px;font-size:14px;font-weight:500;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;border:1px solid transparent;cursor:pointer;
+  transition:opacity .2s,background .2s;background:var(--surface);white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--brand-red);outline-offset:2px}
+.btn-primary{background:var(--grad);color:#fff}
+.btn-primary:hover{opacity:.9}
+.btn-tertiary{border-color:var(--border);color:var(--text-secondary)}
+.btn-tertiary:hover{background:var(--surface-subtle)}
+.btn-icon{width:36px;height:36px;padding:0;justify-content:center;color:var(--text-primary);border-radius:4px}
+.btn-icon:hover{background:var(--surface-subtle)}
+[hidden]{display:none!important}
+/* 列设置挂在标题栏导出右侧，按钮高度与标题栏一致 */
+#cols-slot{display:inline-flex;align-items:center}
+#cols-slot .lk-btn{height:30px;padding:0 10px;font-size:13px}
+.pg-head .head-act>.btn{height:30px;padding:0 12px;font-size:13px;gap:6px}
+.pg-head .head-act>.btn svg{width:14px;height:14px}
+#lk .lk-a{padding:0 6px}
+#lk .lk-mono{font-size:11.5px}
+#lk .lk-celltx{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;vertical-align:middle;color:var(--text-secondary)}
+#lk .lk-prog b{min-width:0;font-size:12px;color:var(--text-secondary);font-weight:500}
+#lk .lk-prog .bar{min-width:32px}
+
+
+.product-workspace{position:absolute;inset:24px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:20px 24px;overflow:auto;z-index:5}
+.product-workspace[hidden]{display:none!important}
+.detail-head,.form-head{height:48px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:14px}
+.detail-head h1,.form-head h1{font-size:20px;line-height:1.4;font-weight:600}
+.back-link{width:28px;height:32px;border:0;background:transparent;color:#606266;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:4px}
+.back-link:hover{background:#F5F7FA}.back-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.detail-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.status-toggle{color:var(--brand-red);border-color:#F3C6C5;background:#fff}
+.status-toggle:hover{color:var(--brand-red);background:var(--brand-red-subtle);border-color:#EAA09E}
+.status-toggle.enable{background:var(--grad);border-color:transparent;color:#fff}
+.status-toggle.enable:hover{opacity:.9}
+.lk-a.status-action{color:var(--brand-red)}
+.lk-a.status-action.enable{color:#18A058}
+.detail-tabs{height:46px;border-bottom:1px solid var(--border);display:flex;align-items:stretch;margin-bottom:18px}
+.detail-tabs span{display:flex;align-items:center;padding:0 16px;color:var(--text-secondary);position:relative}.detail-tabs .active{color:var(--brand-red);font-weight:500}.detail-tabs .active:after{content:"";height:2px;background:var(--brand-red);position:absolute;bottom:-1px;left:8px;right:8px}
+.detail-group{margin-bottom:16px}.group-title{height:32px;border:0;background:transparent;display:flex;align-items:center;gap:8px;font-family:inherit;font-size:16px;font-weight:600;color:var(--text-primary);cursor:pointer;margin-bottom:8px}.group-title.static{cursor:default}
+.chevron{width:20px;height:20px;border-radius:50%;background:#F0F1F3;color:#737983;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1;flex:none}
+.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;row-gap:12px;padding:0 4px}
+.detail-field{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;min-height:42px;align-items:stretch}.detail-field.full{grid-column:1/-1}.detail-label{font-size:14px;line-height:1.5;color:#909399;overflow-wrap:anywhere;padding:9px 0}.detail-value{font-size:14px;line-height:1.5;color:#303133;border-bottom:1px solid #DCDFE6;min-width:0;min-height:42px;padding:9px 0;overflow-wrap:anywhere}.status{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.status i{width:7px;height:7px;border-radius:50%;background:#18A058}.status.effective{color:#18A058}.status.inactive{color:#909399}.status.inactive i{background:#C0C4CC}
+.product-art{width:52px;height:40px;display:block;border-radius:5px;object-fit:cover;margin:0 auto}.product-art.large{width:160px;height:120px;margin:0;border:1px solid #EBEEF5}.image-caption{display:inline-block;margin-left:12px;color:#606266;vertical-align:middle}.rule-schematic{display:block;width:104px;height:104px;object-fit:contain;border:1px solid #EBEEF5;border-radius:6px;padding:4px;background:#fff}.standard-image-uploader{position:relative;display:flex;align-items:flex-start;width:100%;max-width:680px;min-height:144px;padding:10px;border:1px solid #D7D9E0;border-radius:8px;background:#fff;box-sizing:border-box}.standard-image-preview{width:96px;height:96px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #E4E6EB;border-radius:6px;background:#fff;flex:none}.standard-image-preview img{width:100%;height:100%;object-fit:contain}.standard-image-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#A5A9B2;background:#FAFAFB;font-size:30px;font-weight:300;line-height:1}.standard-image-upload{position:absolute;right:10px;top:10px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:8px;background:#F4F5FA;color:#667085;cursor:pointer}.standard-image-upload:hover{background:#ECEFF5;color:#303133}.standard-image-upload svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.standard-image-upload input{display:none}.standard-image-remove{position:absolute;right:12px;bottom:10px;border:0;background:transparent;color:#909399;font:inherit;font-size:12px;cursor:pointer}.standard-image-remove:hover{color:#E21413}
+.form-card{border:1px solid #EBEEF5;border-radius:8px;padding:16px 18px 24px}.product-form{padding:8px 4px}.edit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;row-gap:18px}.edit-grid>.edit-field.full{grid-column:1/-1}.edit-field{display:flex;flex-direction:column;gap:8px;min-width:0;border:0}.edit-field>span,.channel-field legend{font-size:14px;color:#606266}.edit-field i,.channel-field i{color:#E21413;font-style:normal}.edit-field input,.edit-field select{height:36px;width:100%;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;padding:0 10px;font:inherit;font-size:14px;outline:none}.edit-field input:focus,.edit-field select:focus{border-color:#E21413}.edit-field input::placeholder{color:#C0C4CC}.channel-field{padding:0;margin:0}.channel-options{height:36px;display:flex;align-items:center;gap:18px}.channel-options label{display:flex;align-items:center;gap:7px;color:#303133;cursor:pointer}.channel-options input{width:15px;height:15px;accent-color:#E21413}.image-edit{grid-column:1/-1}.image-uploader{display:flex;align-items:center;gap:16px;padding:12px;border:1px solid #E5E6EB;border-radius:4px;min-height:148px}.upload-btn{height:32px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid #DCDFE6;border-radius:4px;color:#606266;cursor:pointer}.upload-btn input{display:none}.upload-name{margin-top:8px;color:#909399;font-size:12px}.product-name{font-weight:500;color:#303133}
+@media(max-width:1100px){.detail-grid,.edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-field.full,.image-edit{grid-column:1/-1}}
+
+
+</style>
+<link rel="stylesheet" href="_ui/listkit.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261209145831">
+<script src="_ui/shell.js?v=20261209145831" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261209145831">
+</head>
+<body>
+<div class="shell">
+
+  <header class="hd">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261209145831" alt="东鹏">
+    <div class="hd-right">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" placeholder="搜索任务、门店、单号">
+      </div>
+      <button class="btn btn-icon dot-red" aria-label="通知">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+      </button>
+      <div class="hd-user">
+        <div class="avatar">林</div>
+        <span>林文凯</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#909399" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="bd">
+    <aside class="sb" id="sb">
+      <div class="sb-nav">
+      <div id="tenant-slot"></div>
+      <div class="nav-gap"></div>
+      <a class="nav-i" href="#" data-tip="任务中心"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a>
+      <div class="nav-sub">
+        <a class="nav-i" href="任务类型列表.html" data-tip="任务类型"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 9v12"/></svg>任务类型</a>
+        <a class="nav-i" href="任务项列表.html" data-tip="任务项"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>任务项</a>
+        <a class="nav-i" href="任务发布列表.html" data-tip="任务发布"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg>任务发布</a>
+        <a class="nav-i" href="任务清单.html" data-tip="任务清单"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>任务清单</a>
+        <a class="nav-i" href="任务项执行结果.html" data-tip="任务执行结果"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-7"/></svg>任务执行结果</a>
+        
+      </div>
+      <div class="nav-gap"></div>
+      
+      
+      <a class="nav-i" href="审批列表.html" data-tip="审批中心"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 11l3 3 6-6"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>审批中心</a>
+      <div class="nav-gap"></div>
+      <a class="nav-i" href="#" data-tip="组织与权限"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>组织与权限</a>
+      <div class="nav-sub">
+        <a class="nav-i" href="部门管理.html" data-tip="部门管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h.01"/><path d="M9 13h.01"/><path d="M9 17h.01"/><path d="M15 9h.01"/><path d="M15 13h.01"/><path d="M15 17h.01"/></svg>部门管理</a>
+        <a class="nav-i" href="人员管理.html" data-tip="人员管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>人员管理</a>
+        <a class="nav-i" href="角色权限.html" data-tip="角色权限"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>角色权限</a>
+      </div>
+      </div>
+      <button class="sb-tg" id="sb-tg" aria-label="收起菜单" aria-expanded="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        <span>收起菜单</span>
+      </button>
+    </aside>
+
+    <div class="main">
+      <div class="tabs"><a class="tab on" href="产品上样规则.html">产品上样规则</a></div>
+      <div class="ws" id="workspace">
+        <section class="pc" id="list-page">
+          <div class="pg-head"><h1 class="pg-title">产品上样规则</h1><div class="head-act"><button class="btn btn-primary" id="create-rule">＋ 新建</button><button class="btn btn-tertiary" id="export-rules">导出</button><span id="cols-slot"></span></div></div>
+          <div id="rule-list"></div>
+        </section>
+        <section class="product-workspace" id="detail-page" hidden></section>
+        <section class="product-workspace" id="form-page" hidden></section>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_ui/listkit.js?v=20261209145831"></script><script src="_ui/tenant.js?v=20261209145831"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));</script>
+
+
+<style>
+.rule-summary{display:flex;gap:8px;flex-wrap:wrap}.rule-summary span{padding:4px 8px;background:#F5F7FA;border-radius:4px;color:#606266;font-size:13px}
+.rule-group{border:1px solid #EBEEF5;border-radius:6px;margin:14px 4px 0;padding:14px 16px 10px}.rule-group-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}.rule-group-head strong{font-size:15px;font-weight:600}.rule-group-head .count{font-size:13px;color:#909399}
+.rule-group-actions{margin-left:auto;display:flex;gap:8px}.rule-product-table,.picker-table{width:100%;border-collapse:collapse;table-layout:fixed}.rule-product-table th,.rule-product-table td,.picker-table th,.picker-table td{height:42px;padding:8px 12px;border-bottom:1px solid #EBEEF5;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rule-product-table th,.picker-table th{height:40px;background:#FAFAFA;color:#606266;font-size:13px;font-weight:500}.rule-product-table td,.picker-table td{font-size:14px}.rule-product-table tr:last-child td{border-bottom:0}.rule-product-table .product-art,.picker-table .product-art{margin:0;width:44px;height:34px}
+.field-control,.group-editor input{height:36px;width:100%;padding:0 10px;background:#fff;color:#303133;border:1px solid #DCDFE6;border-radius:4px;font:inherit;font-size:14px}.field-control:focus,.group-editor input:focus{outline:0;border-color:#E21413}.requirement-control{height:auto;min-height:108px;padding:10px;resize:vertical}.editor-section{border:1px solid #EBEEF5;border-radius:8px;padding:16px;margin-top:14px}.editor-section-head{display:flex;align-items:center;margin-bottom:14px}.editor-section-head h2{font-size:16px;font-weight:600}.editor-section-head .btn{margin-left:auto}.group-editor{border:1px solid #EBEEF5;border-radius:6px;margin:12px 0 0;padding:0;overflow:hidden;background:#fff}.group-editor:first-of-type{margin-top:0}.group-editor-head{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;background:#FAFAFA;border-bottom:1px solid #EBEEF5}.group-collapse{display:flex;align-items:center;justify-content:center;flex:none;width:18px;height:28px;border:0;background:transparent;padding:0;color:#606266;font:inherit;cursor:pointer}.group-collapse .chevron{transition:transform .15s}.group-name-slot{display:flex;align-items:center;min-width:0;flex:1}.group-name{max-width:100%;padding:3px 8px;margin-left:-8px;border:1px solid transparent;border-radius:4px;background:transparent;color:#303133;font:inherit;font-size:14px;font-weight:600;line-height:20px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:text}.group-name:hover{background:#EEF0F3}.group-editor .root-editor-head .group-name:hover{background:#E9ECF0}.group-name:focus-visible{outline:0;border-color:#E21413}.group-editor .group-name-input{flex:1;width:100%;height:30px;padding:0 8px;border-color:#E21413;font-size:14px;font-weight:600}.group-collapse[aria-expanded="false"] .chevron{transform:rotate(-90deg)}.group-meta{color:#909399;font-size:13px;white-space:nowrap}.auto-sample-tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#EFF6FF;color:#3B82F6;font-size:13px;white-space:nowrap}.group-editor-body{padding:14px}.group-editor-grid{display:grid;grid-template-columns:minmax(220px,1fr) 190px;gap:16px;margin-bottom:14px}.group-editor-field{display:flex;flex-direction:column;gap:8px;color:#606266}.group-editor-products{border:1px solid #EBEEF5;border-radius:6px;padding:12px}.group-editor-products-head{display:flex;align-items:center;margin-bottom:6px}.group-editor-products-head strong{font-weight:500}.group-editor-products-head .btn{margin-left:auto}.empty-products{padding:22px;text-align:center;color:#909399;background:#FAFAFA;border-radius:4px}.remove-inline{border:0;background:none;color:#E21413;cursor:pointer;font:inherit}.image-upload-control{display:flex;align-items:center;gap:16px;min-height:136px;padding:12px;border:1px solid #E5E6EB;border-radius:4px}.image-upload-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.image-upload-actions input{display:none}.image-upload-note{font-size:12px;color:#909399}.image-upload-control.compact{min-height:60px;padding:0;border:0;gap:8px}.image-upload-actions.compact{flex-direction:row;align-items:center;gap:8px}
+.picker-mask{position:fixed;inset:0;z-index:1000;background:rgba(30,35,45,.36);display:flex;align-items:center;justify-content:center;padding:24px}.picker-dialog{width:min(1040px,calc(100vw - 48px));height:min(760px,calc(100vh - 48px));background:#fff;border-radius:8px;box-shadow:0 12px 36px rgba(48,49,51,.2);display:flex;flex-direction:column;overflow:hidden}.picker-head{height:56px;flex:none;padding:0 20px;border-bottom:1px solid #EBEEF5;display:flex;align-items:center}.picker-head h2{font-size:18px;font-weight:600}.picker-head .close-picker{margin-left:auto;border:0;background:transparent;color:#909399;font-size:22px;cursor:pointer}.picker-search{padding:14px 20px;display:flex;gap:12px;flex:none}.picker-search input{height:36px;width:320px;border:1px solid #E5E6EB;border-radius:4px;padding:0 12px;font:inherit}.picker-scroll{flex:1;overflow:auto;padding:0 20px}.picker-table{min-width:850px}.picker-table tr[data-disabled="true"]{color:#C0C4CC}.picker-foot{height:60px;flex:none;border-top:1px solid #EBEEF5;display:flex;align-items:center;padding:0 20px;gap:8px}.picker-foot .picked-count{color:#606266}.picker-foot .spacer{flex:1}.picker-product{display:flex;align-items:center;gap:10px}.picker-product .product-art{margin:0;width:46px;height:36px}.product-workspace{inset:16px!important;padding:18px 22px!important}
+.root-editor{margin-top:12px}.root-editor-head{background:#F5F7FA}.root-editor-body{padding:12px 14px 14px}.group-editor-grid.is-single{grid-template-columns:190px}.root-required-row{display:flex;align-items:flex-end;gap:12px;max-width:620px;margin:0 0 12px}.root-required-row .group-editor-field{flex:none;width:190px}.root-required-row .auto-sample-tag{margin-bottom:7px}.subgroup-editor{margin:10px 0 0 18px;border-color:#E5E6EB}.subgroup-editor-head{min-height:46px;background:#fff}.subgroup-editor .group-editor-body{padding:12px}.rule-subgroup{margin:12px 0 0 16px;border:1px solid #EBEEF5;border-radius:4px;padding:12px}.rule-subgroup-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule-subgroup-head strong{font-size:14px;font-weight:500}.rule-subgroup-head .count{font-size:13px;color:#909399}.detail-level-toggle{display:inline-flex;align-items:center;gap:8px;min-width:0;border:0;background:transparent;padding:0;color:#303133;font:inherit;cursor:pointer}.detail-level-toggle strong{font-size:14px;font-weight:600}.detail-level-toggle .chevron{width:18px;height:18px;font-size:15px;transition:transform .15s}.detail-level-toggle[aria-expanded="false"] .chevron{transform:rotate(-90deg)}.detail-level-body[hidden]{display:none}.rule-group-head>.auto-sample-tag{margin-left:auto}.picker-filters{align-items:flex-end;gap:16px}.picker-filters label{display:flex;flex-direction:column;gap:6px;color:#606266;font-size:12px}.picker-filters input{width:290px}.picker-filters select{height:36px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;padding:0 10px;font:inherit;font-size:14px;min-width:170px}.picker-selected{margin-left:auto;align-self:center;color:#909399;white-space:nowrap}.picker-selected b{color:#303133}.picker-empty{text-align:center!important;color:#909399!important;padding:32px!important}
+/* ── 设置产品分组（第 2 步）──────────────────────────── */
+.allocation-mask{position:fixed;inset:0;z-index:1001;background:rgba(30,35,45,.36);display:flex;align-items:center;justify-content:center;padding:24px}
+.allocation-dialog{width:min(720px,calc(100vw - 48px));max-height:calc(100vh - 64px);background:#fff;border-radius:8px;box-shadow:0 8px 32px rgba(48,49,51,.16);display:flex;flex-direction:column;overflow:hidden}
+.alloc-head{display:flex;align-items:flex-start;justify-content:space-between;padding:24px 24px 16px;border-bottom:1px solid #EBEEF5}
+.alloc-title{font-size:16px;font-weight:600;line-height:24px}
+.alloc-sub{margin-top:4px;font-size:13px;color:#606266}
+.alloc-close{width:32px;height:32px;flex:none;margin:-4px -6px 0 0;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:4px;color:#606266;font-size:20px;line-height:1;cursor:pointer}
+.alloc-close:hover{background:#FAFAFA;color:#303133}
+.alloc-close:focus-visible{outline:1px solid #E21413;outline-offset:2px}
+.alloc-body{padding:20px 24px;overflow:auto}
+.alloc-body .field{margin-bottom:20px}
+.alloc-body .field:last-child{margin-bottom:0}
+.alloc-body .label-row{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.alloc-body .label{font-size:13px;font-weight:500;color:#303133}
+.alloc-body .req{color:#E21413;font-size:12px;line-height:1}
+.alloc-body .hint-inline{font-size:12px;color:#909399;font-weight:400}
+.alloc-body .row{display:flex;align-items:center;gap:12px}
+.alloc-body .row>.control{flex:1;min-width:0}
+.alloc-body .err-text{display:none;margin-top:6px;font-size:12px;color:#E21413}
+.alloc-body .field.invalid .err-text{display:block}
+.alloc-body .field.invalid .control{border-color:#E21413}
+.alloc-body .seg{display:inline-flex;flex:none;padding:2px;gap:2px;background:#F0F1F4;border-radius:4px}
+.alloc-body .seg button{height:28px;padding:0 12px;border:0;border-radius:3px;background:none;color:#606266;font-size:13px;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
+.alloc-body .seg button:hover:not(.on):not(:disabled){color:#303133}
+.alloc-body .seg button.on{background:#fff;color:#303133;font-weight:500;box-shadow:0 1px 2px rgba(48,49,51,.08)}
+.alloc-body .seg button:disabled{color:#C0C4CC;cursor:not-allowed}
+.alloc-body .control{height:36px;width:100%;padding:0 12px;border:1px solid #E5E6EB;border-radius:4px;background:#fff;font:inherit;font-size:14px;color:#303133;outline:none;transition:border-color .2s}
+.alloc-body .control::placeholder{color:#909399}
+.alloc-body .control:hover{border-color:#DCDFE6}
+.alloc-body .control:focus{border-color:#E21413}
+.alloc-body .dd{position:relative;flex:1;min-width:0}
+.alloc-body .dd-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left}
+.alloc-body .dd-trigger .val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alloc-body .dd-trigger .val.ph{color:#909399}
+.alloc-body .dd-trigger svg{width:16px;height:16px;flex:none;color:#909399;transition:transform .2s}
+.alloc-body .dd.open .dd-trigger{border-color:#E21413}
+.alloc-body .dd.open .dd-trigger svg{transform:rotate(180deg)}
+.alloc-body .dd-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;padding:4px;margin:0;list-style:none;background:#fff;border:1px solid #E5E6EB;border-radius:8px;box-shadow:0 6px 18px rgba(48,49,51,.16),0 1px 3px rgba(48,49,51,.06);max-height:200px;overflow:auto;display:none}
+.alloc-body .dd.open .dd-menu{display:block}
+.alloc-body .dd-menu li{display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px;padding:0 8px;border-radius:4px;font-size:14px;color:#303133;cursor:pointer}
+.alloc-body .dd-menu li:hover{background:#FFF5F5}
+.alloc-body .dd-menu li[aria-selected="true"]{color:#E21413;font-weight:500}
+.alloc-body .dd-menu .empty{height:32px;padding:0 8px;display:flex;align-items:center;font-size:13px;color:#909399;cursor:default}
+.alloc-body .dd-menu .empty:hover{background:none}
+.alloc-sub-block{margin:0 0 20px 12px;padding-left:20px;border-left:1px solid #EBEEF5}
+.alloc-sub-block .field{margin-bottom:0}
+.alloc-count-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.alloc-body .num-box{width:104px;flex:none}
+.alloc-body .num-box::-webkit-outer-spin-button,.alloc-body .num-box::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.alloc-body .tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap}
+.alloc-body .tag-soft{background:#F5F5F5;color:#666666}
+.alloc-body .tag-strong{background:#FFF5F5;color:#E21413}
+.alloc-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-top:1px solid #EBEEF5}
+.alloc-preview{min-width:0;font-size:12px;color:#606266;line-height:1.6;overflow:hidden}
+.alloc-preview b{color:#303133;font-weight:600}
+.alloc-preview .none{color:#909399}
+.alloc-preview .pv-products{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#909399}
+.alloc-foot .actions{display:flex;gap:8px;flex:none}
+@media(max-width:1100px){.group-editor-grid{grid-template-columns:1fr}.picker-dialog{width:calc(100vw - 24px);height:calc(100vh - 24px)}}
+</style>
+<script src="_ui/productdata.js?v=20261209145831"></script><script src="_ui/product-sampling-rules.js?v=20261209145831"></script><script src="_ui/detail-actions.js?v=20261209145831"></script>
+<script>
+(function(){
+  const Data=ProductSamplingRuleData, Products=ProductArchiveData;
+  const listPage=document.getElementById('list-page'),detailPage=document.getElementById('detail-page'),formPage=document.getElementById('form-page');
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const statusTag=s=>`<span class="status ${s==='生效'?'effective':'inactive'}"><i></i>${esc(s)}</span>`;
+  const sampleMode=g=>{const n=(g.productIds||[]).length,m=Number(g.requiredCount)||0;if(!n)return '待选产品';if(m===0)return '选上';if(m>=n)return '必上';return `${n}选${m}`};
+  const normalizeGroups=groups=>(groups||[]).map((g,i)=>({id:g.id||`group-${i+1}`,name:g.name||`一级分组 ${i+1}`,collapsed:g.collapsed===true,productIds:g.productIds||[],requiredCount:Number(g.requiredCount)||0,children:(g.children||[]).map((c,j)=>Object.assign({id:`${g.id||'group'}-child-${j+1}`,name:`二级分组 ${j+1}`,productIds:[],requiredCount:0,collapsed:false},c))}));
+  const assignedProductIds=groups=>new Set((groups||[]).flatMap(g=>[...(g.productIds||[]),...(g.children||[]).flatMap(c=>c.productIds||[])]));
+  const getProducts=ids=>(ids||[]).map(id=>Products.get(id)).filter(Boolean);
+  const totals=r=>{const groups=normalizeGroups(r.groups);return {roots:groups.length,groups:groups.reduce((n,g)=>n+(g.children||[]).length,0),products:groups.reduce((n,g)=>n+(g.productIds||[]).length+(g.children||[]).reduce((m,c)=>m+(c.productIds||[]).length,0),0),required:groups.reduce((n,g)=>n+(Number(g.requiredCount)||0)+(g.children||[]).reduce((m,c)=>m+(Number(c.requiredCount)||0),0),0)}};
+  const productImage=p=>p&&p.image?`<img class="product-art" src="${esc(p.image)}" alt="${esc(p.name)}">`:`<span class="product-art" aria-label="产品图片" style="background:#F2F5F4;display:flex;align-items:center;justify-content:center;color:#9AA6A4;font-size:11px">图片</span>`;
+  function readQuery(){return new URLSearchParams(location.search)}
+  /* 抽屉里（iframe 中）不写外层地址栏，也不把抽屉「退回」成列表 */
+  const isEmbed=()=>document.documentElement.classList.contains('ds-embed');
+  function notifyHost(){if(!isEmbed())return;try{parent.postMessage({type:'ds:data'},'*')}catch(e){}}
+  /* 抽屉标题行的状态胶囊跟着数据走，不关层也不重开 */
+  function postSub(id){if(!isEmbed())return;const r=Data.get(id);if(!r)return;try{parent.postMessage({type:'ds:sub',html:'<span class="lk-mono">'+esc(r.id)+'</span>'+statusChip(r)},'*')}catch(e){}}
+  function showList(){
+    if(isEmbed()){try{parent.postMessage({type:'ds:close'},'*');return}catch(e){}}
+    listPage.hidden=false;detailPage.hidden=true;formPage.hidden=true;history.replaceState({},'','产品上样规则.html')
+  }
+  function showDetail(id){const r=Data.get(id);if(!r)return;listPage.hidden=true;formPage.hidden=true;detailPage.hidden=false;if(!isEmbed())history.replaceState({view:'detail',id},'','产品上样规则.html?detail='+encodeURIComponent(id));renderDetail(r)}
+  /* 状态跟标题行：生效绿、停用灰 */
+  const statusChip=r=>(window.DSDrawer&&window.DSDrawer.st)?window.DSDrawer.st(r&&r.status,r&&r.status==='生效'?'ok':'mute'):'';
+  /* 列表点一行：右侧滑出抽屉看详情，底下的筛选、滚动位置都不动 */
+  function openRuleDrawer(id){
+    const r=Data.get(id);
+    if(!window.DSDrawer||!r){showDetail(id);return}
+    DSDrawer.open({
+      title:r.name,
+      side:'right',
+      sub:'<span class="lk-mono">'+esc(r.id)+'</span>'+statusChip(r),
+      src:'产品上样规则.html?detail='+encodeURIComponent(id)
+    });
+  }
+  /* 字段展示走全站统一规范：Label 左、值右、三列、行间 1px 分隔（ds.css 的 .kv-grid / .kv） */
+  function field(label,value,full=false){return `<div class="kv ${full?'wide':''}"><span class="kv-label">${esc(label)}</span><span class="kv-value">${value}</span></div>`}
+  function renderDetail(r){const t=totals(r),groups=normalizeGroups(r.groups);const table=(ps)=>ps.length?`<table class="rule-product-table"><thead><tr><th style="width:64px">图片</th><th>产品名称</th><th style="width:180px">产品型号</th><th style="width:220px">产品规格</th><th style="width:140px">适用渠道</th><th style="width:90px">状态</th></tr></thead><tbody>${ps.map(p=>`<tr><td>${productImage(p)}</td><td>${esc(p.name)}</td><td>${esc(p.model)}</td><td>${esc(p.spec)}</td><td>${esc((p.channels||[]).join('、'))}</td><td>${statusTag(p.status)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty-products">暂无产品</div>';detailPage.innerHTML=`<div class="detail-head"><button class="back-link" id="detail-back" aria-label="返回列表"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h1>${esc(r.name)}</h1>${statusTag(r.status)}<div class="detail-actions"><button class="btn btn-tertiary" id="edit-rule">编辑</button><button class="btn ${r.status==='生效'?'status-toggle':'btn-primary status-toggle enable'}" id="toggle-detail">${r.status==='生效'?'停用':'启用'}</button></div></div><div class="detail-card"><section class="section"><h2 class="section-h" id="section-basic" role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>基本信息</h2><div class="kv-grid">${field('规则名称',esc(r.name))}${field('标准示意图',r.schematicImage?`<img class="rule-schematic" src="${esc(r.schematicImage)}" alt="上样示意图">`:'—')}${field('上样要求',esc(r.requirement||'—'),true)}${field('一级分组数',String(t.roots))}${field('二级分组数',String(t.groups))}${field('涉及产品数',String(t.products))}${field('必上样数量合计',String(t.required))}${field('规则编号',esc(r.id))}${field('创建时间',esc(r.createdAt||'—'))}${field('最近更新',esc(r.updatedAt||'—'))}</div></section><section class="section"><h2 class="section-h" id="section-groups" role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>产品分组</h2><div id="detail-groups">${groups.map((g,i)=>{const direct=getProducts(g.productIds);return `<section class="rule-group"><div class="rule-group-head"><button type="button" class="detail-level-toggle" aria-expanded="true"><span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><strong>${esc(g.name||'一级分组 '+(i+1))}</strong></button><span class="count">${direct.length+g.children.reduce((n,c)=>n+c.productIds.length,0)} 款产品${g.children.length?` · ${g.children.length} 个二级分组`:``}</span>${direct.length?`<span class="auto-sample-tag">${esc(sampleMode(g))}</span><span class="count">一级必上样 ${Number(g.requiredCount)||0} 款</span>`:''}</div><div class="detail-level-body">${direct.length?table(direct):''}${g.children.map((c,j)=>{const ps=getProducts(c.productIds);return `<section class="rule-subgroup"><div class="rule-subgroup-head"><button type="button" class="detail-level-toggle" aria-expanded="true"><span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><strong>${esc(c.name||'二级分组 '+(j+1))}</strong></button><span class="auto-sample-tag">${esc(sampleMode(c))}</span><span class="count">${ps.length} 款产品 · 必上样 ${Number(c.requiredCount)||0} 款</span></div><div class="detail-level-body">${table(ps)}</div></section>`}).join('')}</div></section>`}).join('')}</div></section></div>`;
+    detailPage.querySelector('#detail-back').onclick=showList;detailPage.querySelector('#edit-rule').onclick=()=>showForm(r.id);detailPage.querySelector('#toggle-detail').onclick=()=>toggleStatus(r.id);
+    detailPage.querySelectorAll('.section-h').forEach(b=>b.onclick=()=>{const sec=b.closest('.section');const folded=sec.classList.toggle('collapsed');b.setAttribute('aria-expanded',String(!folded))});
+    /* 编辑 / 停用搬到抽屉标题行，与关闭按钮同一行 */
+    if(window.DSDA)DSDA.lift('#detail-page .detail-actions');
+    detailPage.querySelectorAll('.detail-level-toggle').forEach(b=>b.onclick=()=>{const open=b.getAttribute('aria-expanded')==='true',head=b.closest('.rule-group-head')||b.closest('.rule-subgroup-head'),body=head.nextElementSibling;b.setAttribute('aria-expanded',String(!open));body.hidden=open;});
+  }
+  function toggleStatus(id){const r=Data.get(id);if(!r)return;const next=r.status==='生效'?'停用':'生效';if(!Data.save(Object.assign({},r,{status:next})))return;LK.render();if(!detailPage.hidden){showDetail(id);notifyHost();postSub(id)}else LK.toast(next==='停用'?'规则已停用':'规则已启用')}
+  function showForm(id){const r=id?Data.get(id):{id:'',name:'',requirement:'',status:'生效',groups:[]};if(!r)return;listPage.hidden=true;detailPage.hidden=true;formPage.hidden=false;history.replaceState({view:'form',id:id||''},'','产品上样规则.html?form='+(id?encodeURIComponent(id):'new'));renderForm(r,!!id)}
+  function renderForm(rule,isEdit){let groups=normalizeGroups(JSON.parse(JSON.stringify(rule.groups||[])));let pickerSet=new Set(),pendingProducts=[],basicInfoCollapsed=false;
+
+
+    function subgroupMarkup(c,gi,ci){const ps=getProducts(c.productIds),open=c.collapsed!==true;return `<section class="group-editor subgroup-editor" data-subgroup="${gi}:${ci}"><header class="group-editor-head subgroup-editor-head"><button class="group-collapse" type="button" data-collapse-subgroup="${gi}:${ci}" aria-expanded="${open}" aria-label="${open?'收起分组':'展开分组'}"><span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button><span class="group-name-slot"></span><span class="group-meta">${ps.length} 款产品</span><span class="auto-sample-tag">${esc(sampleMode(c))}</span><button class="remove-inline" type="button" data-remove-subgroup="${gi}:${ci}">删除分组</button></header><div class="group-editor-body" ${open?'':'hidden'}><div class="group-editor-grid is-single"><label class="group-editor-field">本组必须上样数量<input name="required-count" type="number" min="0" max="${ps.length}" value="${Number(c.requiredCount)||0}"></label></div><div class="group-editor-products"><div class="group-editor-products-head"><strong>组内产品（${ps.length}）</strong></div>${ps.length?`<table class="rule-product-table"><thead><tr><th style="width:64px">图片</th><th>产品名称</th><th style="width:160px">产品型号</th><th style="width:200px">产品规格</th><th style="width:130px">适用渠道</th><th style="width:76px">操作</th></tr></thead><tbody>${ps.map(p=>`<tr><td>${productImage(p)}</td><td>${esc(p.name)}</td><td>${esc(p.model)}</td><td>${esc(p.spec)}</td><td>${esc((p.channels||[]).join('、'))}</td><td><button class="remove-inline" type="button" data-remove-product="${gi}:${ci}" data-product="${esc(p.id)}">移除</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty-products">暂无产品</div>'}</div></div></section>`}
+    function groupMarkup(g,i){const direct=getProducts(g.productIds),count=direct.length+g.children.reduce((n,c)=>n+c.productIds.length,0),open=g.collapsed!==true;return `<section class="group-editor root-editor" data-root="${i}"><header class="group-editor-head root-editor-head"><button class="group-collapse" type="button" data-collapse-root="${i}" aria-expanded="${open}" aria-label="${open?'收起分组':'展开分组'}"><span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button><span class="group-name-slot"></span><span class="group-meta">${count} 款产品${g.children.length?` · ${g.children.length} 个二级分组`:``}</span>${direct.length?`<span class="auto-sample-tag" data-root-sample>${esc(sampleMode(g))}</span>`:''}<button class="remove-inline" type="button" data-remove-root="${i}">删除一级分组</button></header><div class="root-editor-body" ${open?'':'hidden'}>${direct.length?`<div class="root-required-row"><label class="group-editor-field">一级分组必上样数量<input name="root-required-count" type="number" min="0" max="${direct.length}" value="${Number(g.requiredCount)||0}"></label></div><div class="group-editor-products"><div class="group-editor-products-head"><strong>一级分组产品（${direct.length}）</strong></div><table class="rule-product-table"><thead><tr><th style="width:64px">图片</th><th>产品名称</th><th style="width:160px">产品型号</th><th style="width:200px">产品规格</th><th style="width:130px">适用渠道</th><th style="width:76px">操作</th></tr></thead><tbody>${direct.map(p=>`<tr><td>${productImage(p)}</td><td>${esc(p.name)}</td><td>${esc(p.model)}</td><td>${esc(p.spec)}</td><td>${esc((p.channels||[]).join('、'))}</td><td><button class="remove-inline" type="button" data-remove-root-product="${i}" data-product="${esc(p.id)}">移除</button></td></tr>`).join('')}</tbody></table></div>`:''}${g.children.map((c,j)=>subgroupMarkup(c,i,j)).join('')||(!direct.length?'<div class="empty-products">添加产品后可直接放入一级分组，也可新建二级分组</div>':'')}</div></section>`}
+    /* 分组名称就地编辑：点标题即变为输入框，回车/失焦保存，Esc 取消 */
+    function bindGroupName(slot,get,set,fallback){
+      if(!slot)return;
+      const paint=()=>{
+        const b=document.createElement('button');
+        b.type='button';b.className='group-name';b.title='点击修改名称';
+        b.textContent=get()||fallback;
+        b.onclick=()=>startEdit();
+        slot.replaceChildren(b);
+      };
+      const startEdit=()=>{
+        const input=document.createElement('input');
+        input.type='text';input.className='group-name-input';input.maxLength=40;
+        input.value=get()||'';input.placeholder=fallback;input.setAttribute('aria-label',fallback);
+        slot.replaceChildren(input);
+        input.focus();input.select();
+        let done=false;
+        const end=commit=>{if(done)return;done=true;if(commit)set(input.value.trim());paint();};
+        input.onblur=()=>end(true);
+        input.onkeydown=e=>{
+          if(e.key==='Enter'){e.preventDefault();end(true);}
+          else if(e.key==='Escape'){e.preventDefault();end(false);}
+        };
+      };
+      paint();
+    }
+    /* ── 设置产品分组弹窗（第 2 步）──────────────────────── */
+    const allocState={lv1Mode:'new',lv1Val:'',lv2Mode:'new',lv2Val:'',count:0};
+    const allocMask=()=>formPage.querySelector('#allocation-mask');
+    const allocEl=sel=>formPage.querySelector('#allocation-mask '+sel);
+
+    function allocationMarkup(){return `
+      <div class="allocation-mask" id="allocation-mask" hidden>
+        <section class="allocation-dialog" role="dialog" aria-modal="true" aria-labelledby="allocation-title">
+          <header class="alloc-head">
+            <div>
+              <h2 class="alloc-title" id="allocation-title">设置产品分组</h2>
+              <p class="alloc-sub" id="allocation-sub">第 2 步，共 2 步 · 为已选产品指定归入的分组</p>
+            </div>
+            <button class="alloc-close" type="button" id="close-allocation" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+          </header>
+          <div class="alloc-body">
+            <div class="field" id="alloc-f1">
+              <div class="label-row"><span class="label">一级分组</span><span class="req" aria-hidden="true">*</span></div>
+              <div class="row">
+                <div class="seg" role="group" aria-label="一级分组设置方式">
+                  <button type="button" data-lv1="new" class="on">新建</button>
+                  <button type="button" data-lv1="existing">选择已有</button>
+                </div>
+                <input class="control" id="alloc-lv1-input" type="text" maxlength="40" placeholder="如：卫生间" autocomplete="off">
+                <div class="dd" id="alloc-lv1-dd" hidden>
+                  <button class="control dd-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="val ph">请选择已有分组</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6.5 4 4 4-4"/></svg>
+                  </button>
+                  <ul class="dd-menu" role="listbox"></ul>
+                </div>
+              </div>
+              <p class="err-text">请填写一级分组名称</p>
+            </div>
+
+            <div class="alloc-sub-block">
+              <div class="field" id="alloc-f2">
+                <div class="label-row"><span class="label">二级分组</span><span class="hint-inline">可选</span></div>
+                <div class="row">
+                  <div class="seg" role="group" aria-label="二级分组设置方式">
+                    <button type="button" data-lv2="new" class="on">新建</button>
+                    <button type="button" data-lv2="none">不设置</button>
+                    <button type="button" data-lv2="existing" disabled>选择已有</button>
+                  </div>
+                  <input class="control" id="alloc-lv2-input" type="text" maxlength="40" placeholder="如：地面砖" autocomplete="off">
+                  <div class="dd" id="alloc-lv2-dd" hidden>
+                    <button class="control dd-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="val ph">请选择二级分组</span>
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6.5 4 4 4-4"/></svg>
+                    </button>
+                    <ul class="dd-menu" role="listbox"></ul>
+                  </div>
+                </div>
+                <p class="err-text">请填写二级分组名称</p>
+              </div>
+            </div>
+
+            <div class="field" id="alloc-f3">
+              <div class="label-row"><span class="label">必上样数量</span><span class="req" aria-hidden="true">*</span><span class="hint-inline" id="alloc-scope"></span></div>
+              <div class="alloc-count-row">
+                <input class="control num-box" id="alloc-required" type="number" min="0" step="1" value="0" inputmode="numeric">
+                <span class="tag tag-soft" id="allocation-tag" title="0 表示组内产品均可选">选上</span>
+              </div>
+              <p class="err-text" id="alloc-count-err">必上样数量需在 0–0 之间</p>
+            </div>
+          </div>
+          <footer class="alloc-foot">
+            <p class="alloc-preview" id="allocation-preview"></p>
+            <div class="actions">
+              <button class="btn btn-tertiary" type="button" id="back-allocation">上一步</button>
+              <button class="btn btn-primary" type="button" id="confirm-allocation">确认并生成分组</button>
+            </div>
+          </footer>
+        </section>
+      </div>`}
+
+    function allocationTarget(){
+      const lv1Name=allocState.lv1Val.trim();
+      const root=groups.find(g=>g.name.trim()===lv1Name);
+      const mode=allocState.lv2Mode;
+      const childName=mode==='new'?allocState.lv2Val.trim():'';
+      const child=mode==='existing'&&root?root.children.find(c=>c.name.trim()===allocState.lv2Val.trim())||null:null;
+      return {rootName:lv1Name,root,childName,child,direct:mode==='none',mode};
+    }
+    function allocTargetIds(){
+      const t=allocationTarget();
+      return new Set([...(t.direct?(t.root?.productIds||[]):(t.child?.productIds||[])),...pendingProducts]);
+    }
+    function closeAllocDd(){
+      formPage.querySelectorAll('#allocation-mask .dd.open').forEach(dd=>{
+        dd.classList.remove('open');
+        const tg=dd.querySelector('.dd-trigger');if(tg)tg.setAttribute('aria-expanded','false');
+      });
+    }
+    function buildAllocMenu(dd,items,emptyText,onPick){
+      const menu=dd.querySelector('.dd-menu');menu.innerHTML='';
+      if(!items.length){const li=document.createElement('li');li.className='empty';li.textContent=emptyText;menu.appendChild(li);return}
+      items.forEach(text=>{
+        const li=document.createElement('li');li.setAttribute('role','option');li.setAttribute('aria-selected','false');li.textContent=text;
+        li.onclick=()=>{onPick(text);closeAllocDd()};
+        menu.appendChild(li);
+      });
+    }
+    function setDdVal(dd,text){
+      const v=dd.querySelector('.val'),ph=dd.id==='alloc-lv1-dd'?'请选择已有分组':'请选择二级分组';
+      v.textContent=text||ph;v.classList.toggle('ph',!text);
+      dd.querySelectorAll('.dd-menu li[role="option"]').forEach(li=>li.setAttribute('aria-selected',li.textContent===text?'true':'false'));
+    }
+    function paintAllocLv1(){
+      allocEl('#alloc-lv1-input').hidden=allocState.lv1Mode!=='new';
+      allocEl('#alloc-lv1-dd').hidden=allocState.lv1Mode!=='existing';
+      allocEl('[data-lv1="new"]').classList.toggle('on',allocState.lv1Mode==='new');
+      allocEl('[data-lv1="existing"]').classList.toggle('on',allocState.lv1Mode==='existing');
+    }
+    function paintAllocLv2(){
+      allocEl('#alloc-lv2-input').hidden=allocState.lv2Mode!=='new';
+      allocEl('#alloc-lv2-dd').hidden=allocState.lv2Mode!=='existing';
+      allocEl('[data-lv2="new"]').classList.toggle('on',allocState.lv2Mode==='new');
+      allocEl('[data-lv2="none"]').classList.toggle('on',allocState.lv2Mode==='none');
+      allocEl('[data-lv2="existing"]').classList.toggle('on',allocState.lv2Mode==='existing');
+    }
+    function refreshAllocDd(){
+      const lv1Dd=allocEl('#alloc-lv1-dd'),lv2Dd=allocEl('#alloc-lv2-dd');
+      buildAllocMenu(lv1Dd,groups.map((g,i)=>g.name||`一级分组 ${i+1}`),'暂无已有分组，请新建',text=>{
+        allocState.lv1Val=text;setDdVal(lv1Dd,text);onAllocLv1Change();
+      });
+      const root=allocationTarget().root;
+      const canUse=allocState.lv1Mode==='existing'&&!!allocState.lv1Val&&!!root&&root.children.length>0;
+      const segExisting=allocEl('[data-lv2="existing"]');
+      segExisting.disabled=!canUse;
+      segExisting.title=canUse?'':'新建的一级分组下暂无已有二级分组';
+      if(!canUse&&allocState.lv2Mode==='existing'){
+        allocState.lv2Mode='new';allocState.lv2Val='';allocEl('#alloc-lv2-input').value='';setDdVal(lv2Dd,'');
+        paintAllocLv2();
+      }
+      buildAllocMenu(lv2Dd,canUse?root.children.map(c=>c.name):[],'该分组下暂无二级分组',text=>{
+        allocState.lv2Val=text;setDdVal(lv2Dd,text);syncAllocationTarget(true);
+      });
+    }
+    function setAllocLv1Mode(mode){
+      allocState.lv1Mode=mode;allocState.lv1Val='';
+      allocEl('#alloc-lv1-input').value='';setDdVal(allocEl('#alloc-lv1-dd'),'');
+      paintAllocLv1();onAllocLv1Change();
+      const target=mode==='new'?allocEl('#alloc-lv1-input'):allocEl('#alloc-lv1-dd .dd-trigger');
+      if(target)target.focus();
+    }
+    function onAllocLv1Change(){refreshAllocDd();syncAllocationTarget(true)}
+    function setAllocLv2Mode(mode){
+      if(mode==='existing'&&allocEl('[data-lv2="existing"]').disabled)return;
+      allocState.lv2Mode=mode;allocState.lv2Val='';
+      allocEl('#alloc-lv2-input').value='';setDdVal(allocEl('#alloc-lv2-dd'),'');
+      paintAllocLv2();syncAllocationTarget(true);
+      const target=mode==='new'?allocEl('#alloc-lv2-input'):mode==='existing'?allocEl('#alloc-lv2-dd .dd-trigger'):null;
+      if(target)target.focus();
+    }
+    function syncAllocationTarget(resetCount=false){
+      const t=allocationTarget(),max=allocTargetIds().size,required=allocEl('#alloc-required');
+      required.max=String(max);
+      if(resetCount){
+        const base=t.direct?(t.root?.requiredCount||0):(t.child?.requiredCount||0);
+        required.value=String(Math.min(Number(base)||0,max));
+      }else if(Number(required.value)>max){required.value=String(max)}
+      allocState.count=required.value===''?NaN:Number(required.value);
+      allocEl('#alloc-count-err').textContent=`必上样数量需在 0–${max} 之间`;
+      const scopeName=t.direct?t.rootName:(t.mode==='existing'?(t.child?.name||''):t.childName);
+      allocEl('#alloc-scope').textContent='作用于「'+(t.direct?'一级分组':'二级分组')+(scopeName?' '+scopeName:'')+'」';
+      renderAlloc();
+    }
+    function renderAlloc(){
+      const t=allocationTarget(),ids=allocTargetIds(),max=ids.size,n=allocState.count,tag=allocEl('#allocation-tag');
+      const soft='tag tag-soft',strong='tag tag-strong';
+      if(!max){tag.textContent='待选产品';tag.className=soft;tag.title='组内暂无产品'}
+      else if(!Number.isFinite(n)){tag.textContent='待填写';tag.className=soft;tag.title=`请填写 0–${max} 的整数`}
+      else if(n<=0){tag.textContent='选上';tag.className=soft;tag.title=`组内 ${max} 款产品均可选，不强制`}
+      else if(n>=max){tag.textContent='必上';tag.className=strong;tag.title=`组内 ${max} 款产品全部必上样`}
+      else{tag.textContent=`${max}选${n}`;tag.className=strong;tag.title=`组内 ${max} 款中任选 ${n} 款必上样`}
+
+      const preview=allocEl('#allocation-preview');
+      const lv1OK=!!t.rootName,lv2OK=t.direct||!(t.mode==='existing'?t.child:!t.childName);
+      const cntOK=Number.isInteger(n)&&n>=0&&n<=max;
+      if(lv1OK&&lv2OK&&cntOK){
+        let line=(allocState.lv1Mode==='new'&&!t.root?'新建一级分组 ':'归入一级分组 ')+`<b>${esc(t.rootName)}</b>`;
+        if(t.mode==='new')line+=` → 新建二级分组 <b>${esc(t.childName)}</b>`;
+        else if(t.mode==='existing')line+=` → 归入二级分组 <b>${esc(t.child?.name||'')}</b>`;
+        const cntText=n===0?'必上样 0（选上）':n>=max?`必上样 ${max}（全部必上）`:`必上样 ${n}（${max}选${n}）`;
+        line+=`，加入 ${pendingProducts.length} 款产品，`+cntText;
+        const names=pendingProducts.map(id=>{const pr=Products.get(id);return pr?pr.name:id});
+        preview.innerHTML=`<span class="pv-line">${line}</span><span class="pv-products" title="${esc(names.join('、'))}">已选：${esc(names.join('、'))}</span>`;
+      }else{
+        preview.innerHTML='<span class="none">填写完成后将在此显示生成结果</span>';
+      }
+    }
+    function openAllocation(){
+      allocState.lv1Mode='new';allocState.lv1Val='';allocState.lv2Mode='new';allocState.lv2Val='';allocState.count=0;
+      allocEl('#alloc-lv1-input').value='';allocEl('#alloc-lv2-input').value='';
+      setDdVal(allocEl('#alloc-lv1-dd'),'');setDdVal(allocEl('#alloc-lv2-dd'),'');
+      allocEl('#alloc-required').value='0';
+      ['#alloc-f1','#alloc-f2','#alloc-f3'].forEach(sel=>allocEl(sel).classList.remove('invalid'));
+      allocEl('#allocation-sub').textContent=`第 2 步，共 2 步 · 为已选 ${pendingProducts.length} 款产品指定归入的分组`;
+      paintAllocLv1();paintAllocLv2();refreshAllocDd();syncAllocationTarget(false);
+      allocMask().hidden=false;
+    }
+    function commitAllocation(){
+      const t=allocationTarget(),max=allocTargetIds().size,raw=allocEl('#alloc-required').value,required=raw===''?NaN:Number(raw);
+      ['#alloc-f1','#alloc-f2','#alloc-f3'].forEach(sel=>allocEl(sel).classList.remove('invalid'));
+      let ok=true;
+      if(!t.rootName){allocEl('#alloc-f1').classList.add('invalid');ok=false}
+      if(t.mode!=='none'&&!(t.mode==='existing'?t.child:!!t.childName)){allocEl('#alloc-f2').classList.add('invalid');ok=false}
+      if(!Number.isInteger(required)||required<0||required>max){allocEl('#alloc-f3').classList.add('invalid');ok=false}
+      if(!ok){const bad=allocEl('.field.invalid input, .field.invalid .dd-trigger');if(bad)bad.focus();return}
+      let root=t.root;
+      if(!root){root={id:'g-'+Date.now(),name:t.rootName,collapsed:false,productIds:[],requiredCount:0,children:[]};groups.push(root)}
+      if(t.direct){
+        root.productIds=root.productIds||[];
+        pendingProducts.forEach(id=>{if(!root.productIds.includes(id))root.productIds.push(id)});
+        root.requiredCount=required;
+      }else{
+        let child=t.child;
+        if(!child){
+          child={id:'sg-'+Date.now(),name:t.mode==='existing'?(t.child?.name||allocState.lv2Val.trim()):t.childName,productIds:[],requiredCount:0,collapsed:false};
+          root.children.push(child);
+        }
+        pendingProducts.forEach(id=>{if(!child.productIds.includes(id))child.productIds.push(id)});
+        child.requiredCount=required;
+      }
+      pendingProducts.forEach(id=>pickerSet.delete(id));pendingProducts=[];
+      allocMask().hidden=true;
+      refreshForm();
+    }
+    function bindAllocation(onBack){
+      allocEl('[data-lv1="new"]').onclick=()=>setAllocLv1Mode('new');
+      allocEl('[data-lv1="existing"]').onclick=()=>setAllocLv1Mode('existing');
+      allocEl('[data-lv2="new"]').onclick=()=>setAllocLv2Mode('new');
+      allocEl('[data-lv2="none"]').onclick=()=>setAllocLv2Mode('none');
+      allocEl('[data-lv2="existing"]').onclick=()=>setAllocLv2Mode('existing');
+      allocEl('#alloc-lv1-input').oninput=e=>{allocState.lv1Val=e.target.value;onAllocLv1Change()};
+      allocEl('#alloc-lv2-input').oninput=e=>{allocState.lv2Val=e.target.value;syncAllocationTarget()};
+      [['#alloc-lv1-dd'],['#alloc-lv2-dd']].forEach(([sel])=>{
+        const dd=allocEl(sel);
+        dd.querySelector('.dd-trigger').onclick=e=>{
+          e.stopPropagation();
+          const open=!dd.classList.contains('open');
+          closeAllocDd();
+          if(open){dd.classList.add('open');dd.querySelector('.dd-trigger').setAttribute('aria-expanded','true')}
+        };
+      });
+      allocEl('#alloc-required').oninput=()=>syncAllocationTarget();
+      allocEl('#close-allocation').onclick=()=>{closeAllocDd();allocMask().hidden=true};
+      allocEl('#back-allocation').onclick=()=>{closeAllocDd();allocMask().hidden=true;if(onBack)onBack()};
+      allocEl('#confirm-allocation').onclick=commitAllocation;
+      allocMask().onclick=e=>{
+        if(!e.target.closest('.dd'))closeAllocDd();
+        if(e.target.id==='allocation-mask')allocMask().hidden=true;
+      };
+      if(!window.__allocEsc){window.__allocEsc=true;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAllocDd()})}
+    }
+    function refreshForm(){if(formPage.querySelector('#rule-name')){rule.name=formPage.querySelector('#rule-name').value;rule.requirement=formPage.querySelector('#rule-requirement').value;rule.status=formPage.querySelector('#rule-status').value}formPage.innerHTML=`<div class="form-head"><button class="back-link" id="form-back" aria-label="返回列表"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><h1>${isEdit?'编辑产品上样规则':'新建产品上样规则'}</h1><span class="status ${rule.id?'effective':'inactive'}"><i></i>${rule.id?'编辑中':'新建'}</span><div class="detail-actions"><button class="btn btn-tertiary" id="cancel-rule">取消</button><button class="btn btn-primary" id="save-rule">保存</button></div></div><div class="form-card"><div class="detail-group"><button type="button" class="group-title" id="basic-info-toggle" aria-expanded="${!basicInfoCollapsed}"><span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>基本信息</button><div class="edit-grid basic-info-grid" id="basic-info-body" ${basicInfoCollapsed?'hidden':''}><label class="edit-field"><span><i>*</i>规则名称</span><input id="rule-name" required maxlength="80" placeholder="请输入规则名称" value="${esc(rule.name)}"></label><label class="edit-field"><span>规则状态</span><select id="rule-status" class="field-control"><option ${rule.status==='生效'?'selected':''}>生效</option><option ${rule.status==='停用'?'selected':''}>停用</option></select></label><div class="edit-field full schematic-field"><span>标准示意图</span><div class="standard-image-field"><div class="standard-image-uploader">${rule.schematicImage?`<button class="standard-image-preview has-image" type="button" id="preview-schematic" aria-label="预览标准示意图"><img src="${esc(rule.schematicImage)}" alt="标准示意图"><span class="image-preview-hint">预览大图</span></button>`:`<label class="standard-image-preview empty" for="schematic-upload" aria-label="上传标准示意图"><span class="standard-image-placeholder">+</span><span class="image-upload-label">上传示意图</span></label>`}</div><div class="schematic-meta"><div class="schematic-actions"><label class="btn btn-tertiary schematic-btn" for="schematic-upload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3"/></svg>${rule.schematicImage?'更换图片':'选择图片'}<input id="schematic-upload" type="file" accept="image/jpeg,image/png,image/webp"></label>${rule.schematicImage?'<button class="btn btn-tertiary schematic-btn" type="button" id="preview-schematic-btn">预览大图</button><button class="schematic-del" type="button" id="remove-schematic">移除图片</button>':''}</div><small class="image-upload-note">支持 JPG、PNG、WebP 格式，建议尺寸 800×800px，单张不超过 3MB。业务员在移动端执行上样任务时将以此图作为陈列参考。</small></div></div></div><label class="edit-field full"><span>上样要求</span><textarea id="rule-requirement" class="field-control requirement-control" rows="2" maxlength="500" placeholder="请输入上样执行要求">${esc(rule.requirement||'')}</textarea></label></div></div><div class="image-preview-mask" id="image-preview-mask" hidden><button class="image-preview-close" type="button" id="close-image-preview" aria-label="关闭预览">×</button><img id="image-preview-source" alt="标准示意图预览"></div><section class="editor-section"><div class="editor-section-head"><h2>产品分组</h2><button class="btn btn-primary" id="add-products">＋ 添加产品</button></div><div id="group-editors">${groups.map(groupMarkup).join('')||'<div class="empty-products">添加产品后可直接放入一级分组，也可新建二级分组</div>'}</div></section></div><div class="picker-mask" id="picker-mask" hidden><section class="picker-dialog" role="dialog" aria-modal="true" aria-labelledby="picker-title"><header class="picker-head"><h2 id="picker-title">选择产品档案</h2><button class="close-picker" type="button" id="close-picker" aria-label="关闭">×</button></header><div class="picker-search picker-filters"><label>产品名称 / 商品编码<input id="picker-query" placeholder="输入产品名称或商品编码"></label><label>适用渠道<select id="picker-channel"><option value="全部">全部渠道</option><option value="瓷砖">瓷砖</option><option value="卫浴">卫浴</option></select></label><label>产品状态<select id="picker-status"><option value="生效">生效</option><option value="全部">全部状态</option><option value="失效">失效</option></select></label><span class="picker-selected">已选择 <b id="picker-count">0</b> 款</span></div><div class="picker-scroll"><table class="picker-table"><thead><tr><th style="width:44px"></th><th style="width:64px">产品图片</th><th>产品名称</th><th style="width:160px">产品型号</th><th style="width:200px">产品规格</th><th style="width:140px">适用渠道</th><th style="width:90px">状态</th></tr></thead><tbody id="picker-rows"></tbody></table></div><footer class="picker-foot"><span class="picked-count" id="picker-summary">已选择 0 款产品</span><span class="spacer"></span><button class="btn btn-tertiary" id="cancel-picker">取消</button><button class="btn btn-primary" id="confirm-picker">下一步：设置分组</button></footer></section></div>${allocationMarkup()}`;
+      /* 表单整块重绘过：取消 / 保存重新报到抽屉标题行 */
+      if(window.DSDA)DSDA.lift('#form-page .detail-actions');
+      formPage.querySelector('#form-back').onclick=showList;formPage.querySelector('#cancel-rule').onclick=showList;formPage.querySelector('#basic-info-toggle').onclick=()=>{basicInfoCollapsed=!basicInfoCollapsed;const b=formPage.querySelector('#basic-info-toggle'),body=formPage.querySelector('#basic-info-body');b.setAttribute('aria-expanded',String(!basicInfoCollapsed));body.hidden=basicInfoCollapsed};
+      formPage.querySelector('#add-products').onclick=()=>openPicker(true);
+      formPage.querySelectorAll('[data-collapse-root]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.collapseRoot);groups[i].collapsed=groups[i].collapsed!==true;refreshForm()});
+      formPage.querySelectorAll('[data-collapse-subgroup]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.collapseSubgroup.split(':').map(Number);groups[i].children[j].collapsed=groups[i].children[j].collapsed!==true;refreshForm()});
+      formPage.querySelectorAll('[data-remove-root]').forEach(b=>b.onclick=()=>{groups.splice(Number(b.dataset.removeRoot),1);refreshForm()});
+      formPage.querySelectorAll('[data-remove-subgroup]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.removeSubgroup.split(':').map(Number);groups[i].children.splice(j,1);refreshForm()});
+      formPage.querySelectorAll('[data-remove-product]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.removeProduct.split(':').map(Number),c=groups[i].children[j];c.productIds=c.productIds.filter(id=>id!==b.dataset.product);c.requiredCount=Math.min(Number(c.requiredCount)||0,c.productIds.length);refreshForm()});
+      formPage.querySelectorAll('[data-remove-root-product]').forEach(b=>b.onclick=()=>{const g=groups[Number(b.dataset.removeRootProduct)];g.productIds=g.productIds.filter(id=>id!==b.dataset.product);g.requiredCount=Math.min(Number(g.requiredCount)||0,g.productIds.length);refreshForm()});
+      formPage.querySelectorAll('[data-root]').forEach(el=>{const i=Number(el.dataset.root),g=groups[i];bindGroupName(el.querySelector(':scope > .root-editor-head .group-name-slot'),()=>g.name,v=>{g.name=v},`一级分组 ${i+1}`);const required=el.querySelector('[name="root-required-count"]');if(required)required.oninput=e=>{g.requiredCount=e.target.value===''?0:Number(e.target.value);const tag=el.querySelector('[data-root-sample]');if(tag)tag.textContent=sampleMode(g)}});
+      formPage.querySelectorAll('[data-subgroup]').forEach(el=>{const [i,j]=el.dataset.subgroup.split(':').map(Number),c=groups[i].children[j];bindGroupName(el.querySelector(':scope > .subgroup-editor-head .group-name-slot'),()=>c.name,v=>{c.name=v},`二级分组 ${j+1}`);el.querySelector('[name="required-count"]').oninput=e=>{c.requiredCount=e.target.value===''?0:Number(e.target.value);el.querySelector('.auto-sample-tag').textContent=sampleMode(c)}});
+      const showFormErr=msg=>{
+        let box=formPage.querySelector('#rule-form-err');
+        if(!box){
+          box=document.createElement('div');
+          box.id='rule-form-err';
+          box.className='rule-form-err';
+          box.setAttribute('role','alert');
+          const sec=formPage.querySelector('.editor-section');
+          if(sec)sec.insertBefore(box,sec.querySelector('#group-editors'));
+        }
+        box.textContent=msg;
+        box.hidden=false;
+        box.scrollIntoView({behavior:'smooth',block:'nearest'});
+      };
+      const clearFormErr=()=>{const box=formPage.querySelector('#rule-form-err');if(box)box.hidden=true};
+      const upload=formPage.querySelector('#schematic-upload');if(upload)upload.onchange=()=>{const file=upload.files&&upload.files[0];if(!file)return;const note=formPage.querySelector('.image-upload-note');if(!['image/jpeg','image/png','image/webp'].includes(file.type)){if(note){note.textContent='格式不支持：请选择 JPG、PNG 或 WebP 图片';note.style.color='#E21413'}else if(window.DS)DS.toast('请选择 JPG、PNG 或 WebP 图片');upload.value='';return}if(file.size>3*1024*1024){if(note){note.textContent='图片体积超限：单张图片不能超过 3MB';note.style.color='#E21413'}else if(window.DS)DS.toast('图片不能超过 3MB');upload.value='';return}const reader=new FileReader();reader.onload=()=>{rule.schematicImage=String(reader.result);refreshForm()};reader.readAsDataURL(file)};
+      const removeImage=formPage.querySelector('#remove-schematic');if(removeImage)removeImage.onclick=()=>{rule.schematicImage='';refreshForm()};const previewImage=formPage.querySelector('#preview-schematic'),previewBtn=formPage.querySelector('#preview-schematic-btn'),previewMask=formPage.querySelector('#image-preview-mask');if(previewMask){const openPreview=()=>{if(!rule.schematicImage)return;formPage.querySelector('#image-preview-source').src=rule.schematicImage;previewMask.hidden=false};if(previewImage)previewImage.onclick=openPreview;if(previewBtn)previewBtn.onclick=openPreview;formPage.querySelector('#close-image-preview').onclick=()=>previewMask.hidden=true;previewMask.onclick=e=>{if(e.target===previewMask)previewMask.hidden=true}}
+      formPage.querySelector('#picker-query').oninput=drawPicker;formPage.querySelector('#picker-channel').onchange=drawPicker;formPage.querySelector('#picker-status').onchange=drawPicker;formPage.querySelector('#close-picker').onclick=closePicker;formPage.querySelector('#cancel-picker').onclick=closePicker;
+      formPage.querySelector('#confirm-picker').onclick=()=>{if(!pickerSet.size)return;pendingProducts=Array.from(pickerSet);closePicker();openAllocation()};
+      formPage.querySelector('#picker-mask').onclick=e=>{if(e.target.id==='picker-mask')closePicker()};
+      bindAllocation(()=>openPicker(true));
+      formPage.querySelector('#save-rule').onclick=()=>{clearFormErr();const name=formPage.querySelector('#rule-name').value.trim();if(!name){formPage.querySelector('#rule-name').reportValidity();return}if(!groups.length){showFormErr('请至少添加一个产品分组并加入产品');return}for(let i=0;i<groups.length;i++){const g=groups[i],direct=(g.productIds||[]).length;if(!direct&&!g.children.length){showFormErr('请为「'+(g.name||'一级分组 '+(i+1))+'」添加产品或配置二级分组');return}if(direct&&(!Number.isInteger(Number(g.requiredCount))||Number(g.requiredCount)<0||Number(g.requiredCount)>direct)){showFormErr('「'+(g.name||'一级分组 '+(i+1))+'」的必上样数量须为 0 至 '+direct+' 之间的整数');return}for(let j=0;j<g.children.length;j++){const c=g.children[j],n=(c.productIds||[]).length;if(!n){showFormErr('请为「'+(c.name||'二级分组 '+(j+1))+'」选择至少 1 款产品');return}if(!Number.isInteger(Number(c.requiredCount))||Number(c.requiredCount)<0||Number(c.requiredCount)>n){showFormErr('「'+(c.name||'二级分组 '+(j+1))+'」的必上样数量须为 0 至 '+n+' 之间的整数');return}}}const saved=Data.save({id:rule.id||undefined,name,requirement:formPage.querySelector('#rule-requirement').value.trim(),schematicImage:rule.schematicImage||'',status:formPage.querySelector('#rule-status').value,groups});if(!saved)return;LK.render();if(isEmbed()){notifyHost();showList()}else showDetail(saved.id)};
+      function openPicker(keepSelection=true){if(!keepSelection)pickerSet=new Set();formPage.querySelector('#picker-mask').hidden=false;formPage.querySelector('#picker-query').value='';formPage.querySelector('#picker-channel').value='全部';formPage.querySelector('#picker-status').value='生效';drawPicker();formPage.querySelector('#picker-query').focus()}
+      function drawPicker(){const query=formPage.querySelector('#picker-query').value.trim().toLowerCase(),channel=formPage.querySelector('#picker-channel').value,status=formPage.querySelector('#picker-status').value,assigned=assignedProductIds(groups);const rows=Products.all().filter(p=>!assigned.has(p.id)&&(status==='全部'||p.status===status)&&(channel==='全部'||(p.channels||[]).includes(channel))&&[p.name,p.code,p.model,p.id,(p.channels||[]).join(' ')].join(' ').toLowerCase().includes(query));formPage.querySelector('#picker-rows').innerHTML=rows.map(p=>`<tr data-disabled="${p.status!=='生效'}"><td><input type="checkbox" data-product-pick="${esc(p.id)}" ${pickerSet.has(p.id)?'checked':''} ${p.status!=='生效'?'disabled title="失效产品不可加入规则"':''}></td><td>${productImage(p)}</td><td>${esc(p.name)}</td><td>${esc(p.model)}</td><td>${esc(p.spec)}</td><td>${esc((p.channels||[]).join('、'))}</td><td>${statusTag(p.status)}</td></tr>`).join('')||'<tr><td colspan="7" class="picker-empty">没有可添加的生效产品</td></tr>';formPage.querySelectorAll('[data-product-pick]').forEach(c=>c.onchange=()=>{if(c.checked)pickerSet.add(c.dataset.productPick);else pickerSet.delete(c.dataset.productPick);updateCount()});updateCount()}
+      function updateCount(){formPage.querySelector('#picker-count').textContent=pickerSet.size;formPage.querySelector('#picker-summary').textContent='已选择 '+pickerSet.size+' 款产品';formPage.querySelector('#confirm-picker').disabled=pickerSet.size===0}
+      function closePicker(){formPage.querySelector('#picker-mask').hidden=true}
+
+    }
+    refreshForm();
+  }
+  function batchSetRuleStatus(rows,nextStatus,api){
+    const targets=rows.filter(r=>r.status!==nextStatus);
+    if(!targets.length){LK.toast('所选规则均已处于「'+nextStatus+'」状态');return}
+    targets.forEach(r=>Data.save(Object.assign({},r,{status:nextStatus})));
+    api.clearSel();LK.render();
+    LK.toast('已批量'+(nextStatus==='生效'?'启用 ':'停用 ')+targets.length+' 条上样规则');
+  }
+  function showTitleOps(){document.getElementById('create-rule').onclick=()=>showForm('');document.getElementById('export-rules').onclick=()=>LK.export()}
+  let LK=ListKit.mount({el:'#rule-list',key:'product-sampling-rules-v2',name:'产品上样规则',pageSize:20,rows:()=>Data.all(),select:true,rowKey:r=>r.id,onRowClick:r=>openRuleDrawer(r.id),onCreate:()=>showForm(''),exportBtn:false,colsBtn:'#cols-slot',filters:['name','status'],batch:[
+    {label:'批量启用',onClick:(rows,api)=>batchSetRuleStatus(rows,'生效',api)},
+    {label:'批量停用',onClick:(rows,api)=>batchSetRuleStatus(rows,'停用',api)},
+    {label:'导出所选',onClick:(rows,api)=>api.exportSelected()}
+  ],columns:[
+    {k:'name',t:'规则名称',w:'30%',min:220,flt:{type:'text',label:'规则名称',ph:'如：东鹏瓷砖核心系列'},cell:r=>`<span style="font-weight:500">${esc(r.name)}</span>`,text:r=>r.name},
+    {k:'groups',t:'二级分组数',w:'124px',align:'right',cell:r=>`<span class="num">${totals(r).groups}</span>`,text:r=>totals(r).groups},
+    {k:'products',t:'涉及产品数',w:'124px',align:'right',cell:r=>`<span class="num">${totals(r).products}</span>`,text:r=>totals(r).products},
+    {k:'required',t:'必上样数量',w:'124px',align:'right',cell:r=>`<span class="num">${totals(r).required}</span>`,text:r=>totals(r).required},
+    {k:'status',t:'状态',w:'104px',flt:{type:'enum',ctl:'select',label:'状态',opts:[['生效','生效'],['停用','停用']]},cell:r=>`<span class="status ${r.status==='生效'?'on':'off'}">${esc(r.status)}</span>`,text:r=>r.status},
+    {k:'updatedAt',t:'最后修改时间',w:'164px',cell:r=>ListKit.dt(r.updatedAt||'—'),text:r=>r.updatedAt||'—'},
+    {k:'ops',t:'操作',w:'76px',align:'right',pin:'last',cell:r=>`<button class="lk-a status-action ${r.status==='停用'?'enable':''}" onclick="event.stopPropagation();window.toggleRuleStatus('${esc(r.id)}')">${r.status==='生效'?'停用':'启用'}</button>`},
+    /* 审计字段：默认隐藏，可在「列设置」里放开 */
+    ...ListKit.auditCols(),
+  ]});
+  window.toggleRuleStatus=toggleStatus;showTitleOps();window.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='ds:data')LK.render()});const q=readQuery();if(q.has('detail'))showDetail(q.get('detail'));else if(q.has('form'))showForm(q.get('form')==='new'?'':q.get('form'));window.addEventListener('popstate',()=>{const p=readQuery();if(p.has('detail'))showDetail(p.get('detail'));else if(p.has('form'))showForm(p.get('form')==='new'?'':p.get('form'));else showList()});
+})();
+</script>
+<style id="rule-page-overrides">/* Product sampling rule: compact metadata, centered navigation and picture-card upload */
+.back-link{width:32px;height:32px;flex:0 0 32px;border-radius:50%;color:#606266}
+.back-link:hover{background:#F5F6F8}
+.back-link svg{width:18px;height:18px}
+.rule-schematic{width:104px;height:104px;max-width:104px;max-height:104px}
+.chevron{width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:#F0F1F3;color:#737983;display:inline-grid;place-items:center;font-size:0;line-height:0}
+.chevron svg{display:block;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s ease}
+.group-title[aria-expanded="false"] .chevron svg,.group-collapse[aria-expanded="false"] .chevron svg,.detail-level-toggle[aria-expanded="false"] .chevron svg{transform:rotate(-90deg)}
+.group-title{height:32px;min-height:32px;margin:0 0 8px;padding:0 2px}
+.form-card{padding:12px 16px 18px}
+.basic-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:16px;align-items:start;padding:4px 4px 12px!important}
+.basic-info-grid .edit-field>span{font-size:13px;line-height:20px;color:#606266;display:flex;align-items:center;gap:4px}
+.basic-info-grid .edit-field input::placeholder,.basic-info-grid .edit-field textarea::placeholder{color:#909399}
+.basic-info-grid .edit-field.full{grid-column:1 / -1}
+.basic-info-grid .schematic-field{gap:8px}
+.basic-info-grid .schematic-field .standard-image-field{display:flex;align-items:center;gap:16px;padding:12px 14px;border:1px solid #EBEEF5;border-radius:6px;background:#FAFAFA;min-width:0}
+.basic-info-grid .schematic-field .standard-image-uploader{flex:0 0 96px;width:96px;min-width:96px;height:96px;min-height:0;padding:0;display:block;border:0;background:none;overflow:hidden}
+.basic-info-grid .schematic-field .standard-image-preview{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:96px;min-width:96px;height:96px;min-height:96px;max-height:96px;padding:0;border:1px dashed #DCDFE6;border-radius:6px;background:#fff;color:#909399;cursor:pointer;overflow:hidden;transition:border-color .15s,background .15s}
+.basic-info-grid .schematic-field .standard-image-preview.empty:hover{border-color:#E21413;background:#FFF8F8;color:#E21413}
+.basic-info-grid .schematic-field .standard-image-preview.has-image{border-style:solid;border-color:#E5E6EB;background:#fff}
+.basic-info-grid .schematic-field .standard-image-preview img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.basic-info-grid .schematic-field .standard-image-placeholder{height:auto;font-size:22px;font-weight:300;line-height:1;background:transparent;color:inherit}
+.basic-info-grid .schematic-field .image-upload-label{font-size:12px;line-height:1.3;color:inherit}
+.basic-info-grid .schematic-field .standard-image-preview.has-image .image-preview-hint{position:absolute;inset:auto 0 0;padding:3px 0;background:rgba(48,49,51,.62);color:#fff;font-size:11px;text-align:center;opacity:0;transition:opacity .15s}
+.basic-info-grid .schematic-field .standard-image-preview.has-image:hover .image-preview-hint{opacity:1}
+.schematic-meta{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.schematic-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.schematic-btn{height:32px!important;padding:0 12px!important;font-size:13px!important;font-weight:400!important;gap:6px!important;background:#fff!important;border-color:#DCDFE6!important;color:#303133!important;cursor:pointer}
+.schematic-btn:hover{border-color:#C0C4CC!important;background:#F8F9FA!important}
+.schematic-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.schematic-btn input{display:none}
+.schematic-del{border:0;background:transparent;color:#909399;font-size:13px;padding:0 6px;height:32px;cursor:pointer}
+.schematic-del:hover{color:#E21413}
+.basic-info-grid .schematic-field .image-upload-note{margin:0;max-width:none;font-size:12px;line-height:1.55;color:#909399}
+.requirement-control{min-height:76px;height:76px;resize:vertical;padding:8px 10px;line-height:1.5}
+.image-preview-mask{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:32px;background:rgba(27,31,36,.72)}
+.image-preview-mask[hidden]{display:none!important}
+.image-preview-mask img{display:block;max-width:min(88vw,1200px);max-height:84vh;object-fit:contain;border-radius:6px;background:#fff;box-shadow:0 12px 36px rgba(0,0,0,.24)}
+.image-preview-close{position:absolute;top:24px;right:28px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:720px){.basic-info-grid{grid-template-columns:1fr}.basic-info-grid .schematic-field .standard-image-field{flex-direction:column;align-items:flex-start}}
+/* 抽屉里：名称、编号、状态与主操作都由抽屉头承担，页内不再重复一遍 */
+html.ds-embed .detail-head,html.ds-embed .form-head{display:none!important}
+/* 抽屉里白底由外层负责，页内两层边框收平，避免「框中框」 */
+html.ds-embed .product-workspace{position:static;inset:auto;z-index:auto;background:transparent;border:0;border-radius:0;padding:12px 24px 24px;height:auto;min-height:100%;overflow:visible}
+html.ds-embed .detail-card,html.ds-embed .form-card{border:0;border-radius:0;padding:0}
+.rule-form-err{margin:0 0 12px;padding:10px 12px;border:1px solid #F5C2C0;border-radius:4px;background:#FFF1F1;color:#E21413;font-size:13px;line-height:1.5}
+.lk-a.status-action{color:#606266!important}
+.lk-a.status-action:hover{color:#303133!important}
+</style>
+<script src="_ui/ds.js?v=20261209145831"></script>
+<script src="_ui/drawer.js?v=20261209145831"></script>
+</body></html>

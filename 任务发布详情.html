@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任务发布详情 · 东鹏 SFA</title>
+<link rel="stylesheet" href="_ui/listkit.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/ds.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261209145831">
+<style>
+/* 明细工具条 + 内嵌分页（详情页内的局部组件） */
+.d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
+.d-toolbar .grow{flex:1}
+.d-search{position:relative;width:260px}
+.d-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--c-text-3)}
+.d-search input{width:100%;height:var(--h-ctl);padding:0 10px 0 32px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
+  font:inherit;font-size:14px;color:var(--c-text);outline:none;background:var(--c-surface)}
+.d-search input:focus{border-color:var(--c-red)}
+.d-sel{font-size:13px;color:var(--c-text-3)}
+.d-sel b{color:var(--c-red);font-weight:500}
+.d-pager{display:flex;align-items:center;gap:8px;padding:12px 0 2px;font-size:13px;color:var(--c-text-3)}
+.d-pager .grow{flex:1}
+.d-pager select{height:32px;padding:0 22px 0 8px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
+  background:var(--c-surface);color:var(--c-text-2);font:inherit;font-size:13px;white-space:nowrap}
+.d-pager .pgs{display:flex;align-items:center;gap:4px}
+.d-pager .pgs button{min-width:30px;height:30px;padding:0 7px;border:1px solid transparent;border-radius:var(--r-sm);
+  background:transparent;color:var(--c-text-2);font:inherit;font-size:13px;cursor:pointer}
+.d-pager .pgs button:hover:not(:disabled):not(.on){background:var(--c-hover)}
+.d-pager .pgs button.on{border-color:var(--c-red);color:var(--c-red);font-weight:500}
+.d-pager .pgs button:disabled{color:var(--c-text-4);cursor:not-allowed}
+.related-table .mono{font-size:13px;color:var(--c-text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.related-table td .lk-a{color:#2878E5}
+/* 执行情况看板（6 项指标） */
+.stat-strip.board{margin:2px 0 6px;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr}
+.stat-strip.board .stat{padding:14px 16px;display:flex;flex-direction:column}
+.stat-strip.board .stat-foot{margin-top:auto;padding-top:8px}
+.stat-strip.board .stat-val{font-size:22px}
+.stat-bar{height:4px;border-radius:2px;background:#F0F1F4;margin:10px 0 2px;overflow:hidden}
+.stat-bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#F96766 0%,#E21413 100%)}
+@media(max-width:1320px){.stat-strip.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 多选字段（只读展示）：任务项用品牌浅红底，跟普通字段拉开层级 */
+.chips{display:inline-flex;flex-wrap:wrap;gap:6px}
+.msel-chip.ro{padding:0 9px}
+.kv-value .chips .msel-chip.ro{background:var(--c-red-soft,#FFF5F5);border-color:transparent;color:var(--c-red,#E21413)}
+/* 任务项后缀：必做 / 选做 */
+.kv-value .chips .msel-chip .chip-req{font-style:normal;font-size:11.5px;font-weight:500;color:#B4462F;
+  margin-left:5px;padding-left:6px;border-left:1px solid rgba(226,20,19,.22)}
+.kv-value .chips .msel-chip .chip-req.opt{color:#909399;border-left-color:#E5E6EB}
+/* 状态多选：下拉勾选 + 清空/确定 */
+.msel{position:relative;flex:none}
+.msel-btn{display:inline-flex;align-items:center;gap:6px;height:var(--h-ctl);padding:0 10px;
+  border:1px solid var(--c-line-2);border-radius:var(--r-sm);background:var(--c-surface);
+  font:inherit;font-size:13px;color:var(--c-text-2);cursor:pointer;white-space:nowrap}
+.msel-btn:hover{border-color:var(--c-line-3)}
+.msel-btn.on{border-color:var(--c-red);color:var(--c-red);background:var(--c-red-soft,#FFF5F5)}
+.msel-btn b{font-weight:400}
+.msel-btn.on b{font-weight:500}
+.msel-btn .n{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:8px;
+  background:var(--c-red);color:#fff;font-size:11px}
+.msel-btn .n:empty{display:none}
+.msel-btn svg{width:12px;height:12px;opacity:.7;transition:transform .15s}
+.msel-btn.on svg{transform:rotate(180deg)}
+.msel-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:60;width:180px;padding:6px;
+  background:var(--c-surface);border:1px solid var(--c-line-2);border-radius:var(--r-md);
+  box-shadow:0 12px 32px rgba(48,49,51,.14)}
+.msel-pop[hidden]{display:none!important}
+.msel-opt{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:var(--r-sm);
+  font-size:13px;color:var(--c-text);cursor:pointer}
+.msel-opt:hover{background:var(--c-hover)}
+.msel-opt input{accent-color:var(--c-red);margin:0}
+.msel-foot{display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid var(--c-line)}
+.msel-foot button{flex:1;height:28px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
+  background:var(--c-surface);font:inherit;font-size:12.5px;color:var(--c-text-2);cursor:pointer}
+.msel-foot button.primary{background:var(--c-grad);border-color:transparent;color:#fff}
+/* 列宽拖拽手柄 */
+.related-table th.rz-h{position:relative}
+.related-table th.rz-h .rz{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:2}
+.related-table th.rz-h .rz:after{content:"";position:absolute;top:9px;bottom:9px;left:3px;width:1px;background:transparent}
+.related-table th.rz-h:hover .rz:after{background:var(--c-red)}
+body.rz-on{cursor:col-resize;user-select:none}
+/* 抽屉里预览的对象，点行即开 */
+.related-table tbody tr[data-code],.related-table tbody tr[data-tl]{cursor:pointer}
+/* 分区折叠时连带隐藏表内工具条与分页 */
+.section.collapsed .d-toolbar,.section.collapsed .d-pager{display:none}
+.detail-card [data-pane="logs"] .related-wrap{padding-top:10px}
+/* 列设置挂在页签行右端，与当前页签同排；列表自带的空工具条整体消失 */
+.detail-tabs .tab-cols{margin-left:auto;align-self:center;display:inline-flex}
+.detail-tabs .tab-cols[hidden]{display:none}
+.detail-tabs .tab-cols .lk-btn{position:static;height:30px;padding:0 10px;font-size:13px;
+  border:1px solid var(--c-line-2);border-radius:var(--r-sm);background:var(--c-surface);
+  color:var(--c-text-2);display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.detail-tabs .tab-cols .lk-btn:hover{color:var(--c-text);border-color:var(--c-text-3)}
+.detail-tabs .tab-cols .lk-anchor{display:inline-flex}
+/* 抽屉里：标题、单号、状态、主操作都由抽屉头承担，页内这一条不再出现 */
+html.ds-embed .detail-head{display:none!important}
+</style>
+</head>
+<body data-page="任务发布">
+<div class="shell">
+  <div class="app-body">
+    <div class="app-main">
+      <div class="ws">
+        <div class="page flush" id="detail-root"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="_ui/pubdata.js?v=20261209145831"></script>
+<script src="_ui/orgdata.js?v=20261209145831"></script>
+<script src="_ui/org-picker.js?v=20261209145831"></script>
+<script src="_ui/listkit.js?v=20261209145831"></script>
+<script src="_ui/formkit.js?v=20261209145831"></script>
+<script src="_ui/tenant.js?v=20261209145831"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261209145831"></script>
+<script src="_ui/tasklist-results.js?v=20261209145831"></script>
+<script src="_ui/tasklist-shared.js?v=20261209145831"></script>
+<script src="_ui/ds.js?v=20261209145831"></script>
+<script src="_ui/detail-actions.js?v=20261209145831"></script>
+<script src="_ui/pubui.js?v=20261209145831"></script>
+<script src="_ui/drawer.js?v=20261209145831"></script>
+<script>
+(function () {
+  var P = window.PubData, ST = P.ST;
+  var root = document.getElementById('detail-root');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function num(n) { return Number(n || 0).toLocaleString('zh-CN'); }
+  function pct(x) { return Math.round((x || 0) * 100); }
+
+  var ST_CLS = { wait: 'wait', run: 'run', done: 'ok', cancel: 'off' };
+  var OS_TX = { done: '已通过', audit: '待审批', reject: '已驳回', todo: '未提交' };
+  var OS_CLS = { done: 'ok', audit: 'run', reject: 'err', todo: 'mute' };
+
+  var no = new URLSearchParams(location.search).get('no') || (P.all()[0] && P.all()[0].no);
+  var pub = P.get(no);
+
+  /* 在列表页的左滑抽屉里打开时：返回键只收抽屉，变更后让列表跟着刷新 */
+  function isEmbed() { return document.documentElement.classList.contains('ds-embed'); }
+  function notifyHost() {
+    if (!isEmbed()) return;
+    try { parent.postMessage({ type: 'ds:data' }, '*'); } catch (e) {}
+  }
+  /* 抽屉标题行的单号与状态跟着数据走：延期、取消之后不关层也不重开，就地换胶囊 */
+  var ST_TONE = { wait: 'warn', run: 'run', done: 'ok', cancel: 'mute' };
+  /* 任务清单那层的执行状态配色 */
+  var TL_TONE = { '已完成': 'ok', '待审批': 'run', '待补充': 'warn', '已驳回': 'err', '未开始': 'mute' };
+  function postSub() {
+    if (!isEmbed() || !pub || !window.DSDrawer) return;
+    try {
+      parent.postMessage({
+        type: 'ds:sub',
+        html: '<span class="lk-mono">' + esc(pub.no) + '</span>' + DSDrawer.st(ST[pub.st] || pub.st, ST_TONE[pub.st])
+      }, '*');
+    } catch (e) {}
+  }
+
+  if (!pub) {
+    root.innerHTML = '<div class="detail-card"><div class="detail-head">' +
+      '<a class="detail-back" href="任务发布列表.html" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>' +
+      '<h1 class="detail-title">任务发布详情</h1></div>' +
+      '<div class="empty" style="padding:56px 0;text-align:center;color:var(--c-text-3)">未找到该发布任务，可能已被取消或删除</div></div>';
+    return;
+  }
+
+  var view = { kw: '', status: [], page: 1, size: 10, sel: {}, tab: 'overview' };
+
+  function objs() {
+    return pub.objs.filter(function (o) {
+      if (view.status.length && view.status.indexOf(o.s) < 0) return false;
+      if (!view.kw) return true;
+      var k = view.kw.toLowerCase();
+      return (o.name || '').toLowerCase().indexOf(k) >= 0 || (o.code || '').toLowerCase().indexOf(k) >= 0 ||
+        (o.owner || '').indexOf(k) >= 0;
+    });
+  }
+
+  /* 执行方式决定这张表看对象还是看人：指定 → 覆盖对象；自选 → 执行人 + 达标情况 */
+  function selfMode() { return pub.exec === 'self'; }
+
+  /* 自选模式看的是人：每人认领几家、提交几家、有没有到下限 */
+  var CREW_ORDER = ['done', 'part', 'todo'];
+  var CREW_TX = { done: '已达标', part: '未达标', todo: '未提交' };
+  var CREW_CLS = { done: 'ok', part: 'warn', todo: 'mute' };
+  function unit() { return P.unitOf(pub.obj); }
+  function crewRows() {
+    return (pub.crew || []).filter(function (c) {
+      if (view.status.length && view.status.indexOf(c.s) < 0) return false;
+      if (!view.kw) return true;
+      var k = view.kw.toLowerCase();
+      return (c.name || '').toLowerCase().indexOf(k) >= 0 || (c.dept || '').toLowerCase().indexOf(k) >= 0;
+    });
+  }
+
+  function kv(label, value, cls) {
+    return '<div class="kv ' + (cls || '') + '"><span class="kv-label">' + esc(label) + '</span>' +
+      '<span class="kv-value">' + (value === '' || value == null ? '<span class="kv-empty">—</span>' : value) + '</span></div>';
+  }
+  function chev() {
+    return '<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
+  }
+  function section(title, body, extra) {
+    return '<section class="section"><h2 class="section-h">' + chev() + esc(title) +
+      (extra ? '<span class="cnt">' + extra + '</span>' : '') + '</h2>' + body + '</section>';
+  }
+  /* 看板指标卡 */
+  function stat(label, value, foot, barPct) {
+    return '<div class="stat"><div class="stat-lb">' + esc(label) + '</div>' +
+      '<div class="stat-val">' + value + '</div>' +
+      (barPct == null ? '' : '<div class="stat-bar"><i style="width:' + Math.max(0, Math.min(100, barPct)) + '%"></i></div>') +
+      (foot ? '<div class="stat-foot">' + esc(foot) + '</div>' : '') + '</div>';
+  }
+  /* 指定模式：分母是对象 */
+  function boardAssign(s) {
+    var running = s.audit + s.reject;
+    return '<div class="stat-strip board" aria-label="执行情况">' +
+      stat('任务总数', num(s.total), '覆盖 ' + num(s.total) + ' 个对象') +
+      stat('待执行任务数', num(s.todo), '尚未提交执行结果') +
+      stat('执行中任务数', num(running), '待审批 ' + num(s.audit) + ' · 已驳回 ' + num(s.reject)) +
+      stat('已执行任务数', num(s.done), '审核已通过') +
+      stat('任务执行率', pct(s.execRate) + '<small>%</small>', '已提交 ' + num(s.exec) + ' / ' + num(s.total), pct(s.execRate)) +
+      stat('任务完成率', pct(s.rate) + '<small>%</small>', '已通过 ' + num(s.done) + ' / ' + num(s.total), pct(s.rate)) +
+    '</div>';
+  }
+  /* 自选模式：分母是人数，提交数到下限即达标，没有「部分完成」这层 */
+  function boardSelf(s) {
+    var u = unit();
+    return '<div class="stat-strip board" aria-label="执行情况">' +
+      stat('执行人数', num(s.total), '认领 ' + num(s.claims) + ' ' + u + pub.obj) +
+      stat('未提交人数', num(s.todo), '未认领或未提交') +
+      stat('已提交未达标', num(s.part), '不到 ' + pub.minObj + ' ' + u + pub.obj) +
+      stat('已达标人数', num(s.done), '提交 ≥ ' + pub.minObj + ' ' + u + pub.obj) +
+      stat('提交率', pct(s.execRate) + '<small>%</small>', '已提交 ' + num(s.exec) + ' / ' + num(s.total) + ' 人', pct(s.execRate)) +
+      stat('达标率', pct(s.rate) + '<small>%</small>', '已达标 ' + num(s.done) + ' / ' + num(s.total) + ' 人', pct(s.rate)) +
+    '</div>';
+  }
+  /* 多选字段的只读展示：接受纯名称，也接受 {name, req}，后者带上必做/选做 */
+  function chips(list) {
+    if (!list || !list.length) return '<span class="kv-empty">—</span>';
+    return '<span class="chips">' + list.map(function (x) {
+      var isObj = x && typeof x === 'object';
+      var n = isObj ? x.name : x;
+      var req = isObj ? x.req : null;
+      return '<span class="msel-chip ro"><b>' + esc(n) + '</b>' +
+        (req == null ? '' : '<i class="chip-req' + (req ? '' : ' opt') + '">' + (req ? '必做' : '选做') + '</i>') +
+        '</span>';
+    }).join('') + '</span>';
+  }
+
+  /* 状态筛选改成多选：单选下拉表达不了「待审批 + 已驳回」这种组合。
+     状态词表由调用方给：对象用自己的执行状态，执行人用达标状态。 */
+  var OS_ORDER = ['done', 'audit', 'reject', 'todo'];
+  function statusFilter(id, selected, label, order, tx) {
+    order = order || OS_ORDER; tx = tx || OS_TX;
+    var n = selected.length;
+    return '<div class="msel" data-msel="' + id + '">' +
+      '<button type="button" class="msel-btn' + (n ? ' on' : '') + '" data-msbtn aria-haspopup="true" aria-expanded="false">' +
+        '<b>' + label + '</b><span class="n">' + (n || '') + '</span>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>' +
+      '</button>' +
+      '<div class="msel-pop" data-mspop hidden>' +
+        order.map(function (k) {
+          return '<label class="msel-opt"><input type="checkbox" value="' + k + '"' +
+            (selected.indexOf(k) >= 0 ? ' checked' : '') + '>' + tx[k] + '</label>';
+        }).join('') +
+        '<div class="msel-foot"><button type="button" data-msact="clear">清空</button>' +
+        '<button type="button" class="primary" data-msact="ok">确定</button></div>' +
+      '</div></div>';
+  }
+
+  /* 状态多选的行为：按钮开合 → 勾选先存草稿 → 点「确定」才生效，「清空」立即生效并收起。
+     点面板外或再点按钮都收起，绝不改变已生效的条件。 */
+  function bindStatusFilter(id, getSel, onPick) {
+    var box = root.querySelector('.msel[data-msel="' + id + '"]');
+    if (!box) return;
+    var btn = box.querySelector('[data-msbtn]');
+    var pop = box.querySelector('[data-mspop]');
+    var boxes = [].slice.call(pop.querySelectorAll('input[type="checkbox"]'));
+
+    function paint() {
+      var n = getSel().length;
+      btn.classList.toggle('on', n > 0);
+      btn.querySelector('.n').textContent = n ? String(n) : '';
+    }
+    function sync() {
+      var sel = getSel();
+      boxes.forEach(function (b) { b.checked = sel.indexOf(b.value) >= 0; });
+    }
+    function close() {
+      pop.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('mousedown', onDoc, true);
+    }
+    function onDoc(e) { if (!box.contains(e.target)) close(); }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!pop.hidden) return close();
+      sync();
+      pop.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      /* 捕获阶段监听，面板内部点击不受影响，面板外一点即收 */
+      setTimeout(function () { document.addEventListener('mousedown', onDoc, true); }, 0);
+    });
+
+    pop.addEventListener('click', function (e) {
+      var act = e.target.getAttribute('data-msact');
+      if (!act) return;
+      e.stopPropagation();
+      if (act === 'clear') {
+        boxes.forEach(function (b) { b.checked = false; });
+        close();
+        onPick([]);
+        return paint();
+      }
+      var picked = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+      close();
+      onPick(picked);
+      paint();
+    });
+  }
+
+  /* ── 覆盖对象表的列宽 ──
+     table-layout:fixed 下 colgroup 合计小于表宽时，浏览器会按比例把差额摊到每列，
+     拖一次就「自己变宽」。所以宽度统一由 JS 算成 px 写回，保证合计恒等于表宽。 */
+  var OBJ_W = [44, 120, 320, 90, 100, 96, 152];   /* 7 列权重，第 3 列（对象名称）吃余量 */
+  var objW = null;                                 /* 当前 px 宽度快照 */
+  var objDragged = false;                          /* 用户是否手动调过列宽 */
+  var objLastFit = 0;                              /* 上次排版时的容器宽度 */
+
+  function applyCols() {
+    var host = document.getElementById('obj-table');
+    if (!host) return null;
+    var t = host.querySelector('table');
+    /* 量容器而不是量表格：表格宽度本身就是 colgroup 撑出来的，越量越宽 */
+    var total = host.clientWidth;
+    if (!t || !total) return null;
+
+    var w;
+    if (objDragged && objW && objW.length === OBJ_W.length) {
+      /* 拖过之后按比例缩放：窗口变宽变窄，各列之间的比例保持不变 */
+      var cur = objW.reduce(function (a, b) { return a + b; }, 0) || total;
+      w = objW.map(function (v) { return Math.max(44, Math.round(v * total / cur)); });
+    } else {
+      var sum = OBJ_W.reduce(function (a, b) { return a + b; }, 0);
+      w = OBJ_W.map(function (v) { return Math.max(44, Math.round(v / sum * total)); });
+    }
+    var diff = total - w.reduce(function (a, b) { return a + b; }, 0);
+    w[2] = Math.max(140, w[2] + diff);                  /* 余量全部留给对象名称 */
+    /* 名称被压到下限时可能溢出，把差额从最后一列扣回来，保证合计恒等于容器 */
+    w[w.length - 1] = Math.max(88, w[w.length - 1] + total - w.reduce(function (a, b) { return a + b; }, 0));
+    t.querySelectorAll('col').forEach(function (c, i) { if (w[i]) c.style.width = w[i] + 'px'; });
+    objW = w;
+    objLastFit = total;
+    return w;
+  }
+
+  /* 详情页里自己画的表格（覆盖对象等）：表头分隔线统一挂拖拽手柄，
+     每一列都能拖，被拖的列和右邻列此消彼长，整表宽度不变 */
+  function makeResizable(host) {
+    var table = host.querySelector('table');
+    if (!table) return;
+    var ths = [].slice.call(table.querySelectorAll('thead th'));
+    var cols = [].slice.call(table.querySelectorAll('col'));
+    ths.forEach(function (th, i) {
+      if (i >= ths.length - 1) return;          /* 最后一列右边没有可拖的边界 */
+      if (th.querySelector('.rz')) return;
+      th.classList.add('rz-h');
+      var g = document.createElement('span');
+      g.className = 'rz';
+      g.setAttribute('role', 'separator');
+      g.title = '拖动调整列宽，双击恢复';
+      th.appendChild(g);
+      g.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) return;
+        e.preventDefault(); e.stopPropagation();
+        var w = [];
+        ths.forEach(function (h, j) {
+          w[j] = Math.round(h.getBoundingClientRect().width);
+          if (cols[j]) cols[j].style.width = w[j] + 'px';
+        });
+        var pair = w[i] + w[i + 1], x0 = e.clientX, base = w[i];
+        document.body.classList.add('rz-on');
+        function move(ev) {
+          var a = Math.max(72, Math.min(base + ev.clientX - x0, pair - 72));
+          cols[i].style.width = a + 'px';
+          cols[i + 1].style.width = (pair - a) + 'px';
+          w[i] = a; w[i + 1] = pair - a;
+          objW = w.slice(); objDragged = true;
+        }
+        function up() {
+          document.removeEventListener('mousemove', move);
+          document.removeEventListener('mouseup', up);
+          document.body.classList.remove('rz-on');
+        }
+        document.addEventListener('mousemove', move);
+        document.addEventListener('mouseup', up);
+      });
+      g.addEventListener('dblclick', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        objW = null; objDragged = false; applyCols();
+      });
+    });
+  }
+
+  /* 点对象 → 滑出「任务清单预览」，清单编号统一由 _ui/tasklist-shared.js 算，
+     和任务清单列表页、执行结果里的编号是同一套 */
+  function openTaskPreviewByCode(code) {
+    var tl = TaskListShared.idOfObject(pub.no, code);
+    if (!tl) return;
+    openTaskPreview(tl);
+  }
+
+  /* 点清单行 → 当前屏滑出「任务清单预览」；关掉就回这个详情页，tab 与滚动都不动 */
+  function openTaskPreview(tl) {
+    if (!tl) return;
+    var t = TaskListShared.find(tl) || {};
+    var o = t.object || {};
+    var host = (window.parent && window.parent !== window && window.parent.DSDrawer) ? window.parent.DSDrawer : window.DSDrawer;
+    if (!host) { location.href = '任务清单.html?id=' + encodeURIComponent(tl); return; }
+    /* 不传 width：叠层时宽度自动跟随已打开的那一层，保证每层完全重合 */
+    host.open({
+      title: '任务清单预览',
+      side: 'right',
+      /* 编号 + 对象名 + 执行状态：状态一律跟标题行，预览里不再单开一行。
+         这里说的是「这条清单的执行状态」，与后台那层的发布状态不是一回事，各自归属各自标题行 */
+      sub: '<span class="detail-code">' + esc(tl) + '</span>' +
+        (o.name ? '<span class="dsk-obj">' + esc(o.name) + '</span>' : '') +
+        (window.DSDrawer && DSDrawer.st ? DSDrawer.st(t.status, TL_TONE[t.status]) : ''),
+      src: '任务清单.html?id=' + encodeURIComponent(tl)
+    });
+  }
+
+  function render() {
+    var s = P.stats(pub);
+
+    var head =
+      '<div class="detail-head">' +
+        '<a class="detail-back" href="任务发布列表.html" aria-label="返回任务发布列表" title="返回列表">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>' +
+        '</a>' +
+        '<h1 class="detail-title">' + esc(pub.name) + '</h1>' +
+        '<span class="detail-code">' + esc(pub.no) + '</span>' +
+        '<span class="detail-state st-txt ' + (ST_CLS[pub.st] || 'mute') + '">' + esc(ST[pub.st]) + '</span>' +
+        '<div class="detail-actions">' +
+          '<button class="btn btn-primary" type="button" id="act-extend">任务延期</button>' +
+          (pub.st === 'cancel' ? '' : '<button class="btn btn-tertiary" type="button" id="act-cancel">任务取消</button>') +
+          '<button class="btn btn-tertiary" type="button" id="act-copy">复制任务</button>' +
+          (pub.st === 'cancel' ? '' : '<button class="btn btn-tertiary" type="button" id="act-items">更新任务项</button>') +
+        '</div>' +
+      '</div>';
+
+    var tabs =
+      '<div class="detail-tabs" id="detail-tabs">' +
+        '<button type="button" data-tab="overview">详细信息</button>' +
+        '<button type="button" data-tab="tasks">任务清单</button>' +
+        '<button type="button" data-tab="results">任务执行结果</button>' +
+        '<button type="button" data-tab="logs">变更记录</button>' +
+        '<span class="tab-cols" id="tab-cols-tasks" hidden></span>' +
+        '<span class="tab-cols" id="tab-cols-results" hidden></span>' +
+      '</div>';
+
+    /* 执行情况 → 看板（放在基本信息上面）：口径跟着执行方式走 */
+    var board = selfMode() ? boardSelf(s) : boardAssign(s);
+
+    var kvList = selfMode()
+      ? kv('任务类型', esc(pub.type)) +
+        kv('业务对象', esc(pub.obj)) +
+        kv('执行方式', P.execTx(pub)) +
+        kv('执行人', num(s.total) + ' 人') +
+        kv('每人最少完成', pub.minObj + ' ' + unit() + esc(pub.obj)) +
+        kv('执行人可选' + esc(pub.obj), esc(pub.scopeText)) +
+        kv('下发时间', esc(pub.vis)) +
+        kv('开始时间', esc(pub.start)) +
+        kv('截止时间', esc(pub.end)) +
+        kv('任务项', chips((pub.itemNames || []).map(function (n) { return { name: n, req: P.itemReq(pub, n) }; })), 'wide')
+      : kv('任务类型', esc(pub.type)) +
+        kv('业务对象', esc(pub.obj)) +
+        kv('执行方式', P.execTx(pub)) +
+        kv('执行角色', esc(pub.role)) +
+        kv('下发时间', esc(pub.vis)) +
+        kv('开始时间', esc(pub.start)) +
+        kv('截止时间', esc(pub.end)) +
+        kv('任务项', chips((pub.itemNames || []).map(function (n) { return { name: n, req: P.itemReq(pub, n) }; })), 'wide');
+
+    var searchPh = selfMode() ? '搜索执行人或部门' : '搜索对象名称、编码或执行人';
+    var tools =
+      '<div class="d-toolbar">' +
+        '<div class="d-search">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
+          '<input type="search" id="obj-kw" placeholder="' + searchPh + '" value="' + esc(view.kw) + '">' +
+        '</div>' +
+        (selfMode() ? statusFilter('obj', view.status, '完成情况', CREW_ORDER, CREW_TX)
+                    : statusFilter('obj', view.status, '执行状态')) +
+        '<span class="d-sel" id="obj-sel"></span>' +
+        '<span class="grow"></span>' +
+        (selfMode() ? '' :
+          '<button class="btn btn-tertiary" type="button" id="act-owner">变更执行人</button>' +
+          '<button class="btn btn-tertiary" type="button" id="act-remove">移除对象</button>' +
+          '<button class="btn btn-secondary" type="button" id="act-add">追加对象</button>') +
+      '</div>';
+
+    /* 详细信息 */
+    var overview =
+      '<div data-pane="overview">' +
+        board +
+        section('基本信息', '<div class="kv-grid">' + kvList + '</div>') +
+        section(selfMode() ? '执行人认领与完成' : '任务覆盖对象',
+          '<div class="related-wrap">' + tools +
+            '<div id="' + (selfMode() ? 'crew-table' : 'obj-table') + '"></div>' +
+            '<div class="d-pager" id="' + (selfMode() ? 'crew-pager' : 'obj-pager') + '"></div>' +
+          '</div>',
+          selfMode() ? '共 ' + num(s.total) + ' 人' : '共 ' + num(s.total) + ' 个') +
+      '</div>';
+
+    /* 任务清单：与「任务清单」列表页共用同一份列定义与筛选，保证两处长得一样 */
+    var tasksPane =
+      '<div data-pane="tasks" hidden>' +
+        '<div id="task-lk"></div>' +
+      '</div>';
+
+    /* 任务执行结果：这个发布下所有任务项的执行数据 */
+    var resultsPane =
+      '<div data-pane="results" hidden>' +
+        '<div id="res-lk"></div>' +
+      '</div>';
+
+    /* 变更记录 */
+    var logs =
+      '<div data-pane="logs" hidden>' +
+        '<div class="related-wrap">' +
+          (pub.logs.length
+            ? '<table class="related-table"><colgroup><col style="width:180px"><col><col style="width:140px"></colgroup>' +
+              '<thead><tr><th>时间</th><th>操作</th><th>操作人</th></tr></thead><tbody>' +
+              pub.logs.map(function (l) {
+                var p = l.split(' · ');
+                return '<tr><td class="mono">' + esc(p[0]) + '</td><td>' + esc(p[1] || '') + '</td><td>' + esc(p[2] || '—') + '</td></tr>';
+              }).join('') +
+              '</tbody></table>'
+            : '<div style="padding:44px 0;text-align:center;color:var(--c-text-3);font-size:13px">任务发布后未发生延期、取消或对象调整</div>') +
+          '<div class="d-pager"><span>共 <b style="color:var(--c-text-2);font-weight:500">' + pub.logs.length + '</b> 条</span></div>' +
+        '</div>' +
+      '</div>';
+
+    root.innerHTML = '<div class="detail-card">' + head + tabs + overview + tasksPane + resultsPane + logs + '</div>';
+
+    bindTabs();
+    renderTable();
+    ensurePaneLists();
+    bind();
+    /* 状态可能在层里被改（延期、取消），标题行胶囊跟一次 */
+    postSub();
+    /* 任务延期 / 任务取消 / 复制任务 / 更新任务项 搬到抽屉标题行，与关闭按钮同一行 */
+    if (window.DSDA) DSDA.lift('.detail-head .detail-actions');
+  }
+
+  /* 列设置插槽跟着页签走：任务清单 / 执行结果各自一个，其他页签收起来 */
+  function syncColsSlots() {
+    var t = document.getElementById('tab-cols-tasks');
+    var r = document.getElementById('tab-cols-results');
+    if (t) t.hidden = view.tab !== 'tasks';
+    if (r) r.hidden = view.tab !== 'results';
+  }
+
+  function bindTabs() {
+    var tabs = document.getElementById('detail-tabs');
+    /* 按当前 tab 回填可见区，重新渲染后（比如改完筛选）不会掉回第一个页签 */
+    root.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== view.tab; });
+    syncColsSlots();
+    tabs.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.tab === view.tab);
+      b.addEventListener('click', function () {
+        view.tab = b.dataset.tab;
+        tabs.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        root.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== view.tab; });
+        syncColsSlots();
+        /* 页签切出来才有宽度，列表的列宽得等这一刻再算 */
+        ensurePaneLists();
+      });
+    });
+    root.querySelectorAll('.section-h').forEach(function (h) {
+      var sec = h.closest('.section');
+      h.addEventListener('click', function () {
+        var folded = sec.classList.toggle('collapsed');
+        h.setAttribute('aria-expanded', String(!folded));
+      });
+    });
+  }
+
+  function renderTable() {
+    if (selfMode()) return renderCrewTable();
+    var rows = objs();
+    var maxP = Math.max(1, Math.ceil(rows.length / view.size));
+    if (view.page > maxP) view.page = maxP;
+    var pageRows = rows.slice((view.page - 1) * view.size, view.page * view.size);
+    var host = document.getElementById('obj-table');
+    if (!host) return;
+
+    host.innerHTML = '<table class="related-table"><colgroup><col style="width:44px"><col style="width:120px"><col style="width:320px"><col style="width:90px"><col style="width:100px"><col style="width:96px"><col style="width:152px"></colgroup>' +
+      '<thead><tr><th style="padding-left:14px"><input class="cb" type="checkbox" id="obj-all" aria-label="全选"></th>' +
+      '<th>对象编码</th>' +
+      '<th class="rz-h" data-rz="name">对象名称</th>' +
+      '<th>大区</th><th>执行人</th><th>执行状态</th><th>提交时间</th></tr></thead><tbody>' +
+      (pageRows.length ? pageRows.map(function (o) {
+        return '<tr data-code="' + esc(o.code) + '" tabindex="0" title="查看该对象的任务清单">' +
+          '<td style="padding-left:14px"><input class="cb obj-cb" type="checkbox" value="' + esc(o.code) + '"' + (view.sel[o.code] ? ' checked' : '') + ' aria-label="选择 ' + esc(o.name) + '"></td>' +
+          '<td class="mono">' + esc(o.code) + '</td>' +
+          '<td>' + esc(o.name) + '</td>' +
+          '<td>' + esc(o.region) + '</td>' +
+          '<td>' + esc(o.owner) + '</td>' +
+          '<td><span class="st-txt ' + (OS_CLS[o.s] || 'mute') + '">' + OS_TX[o.s] + '</span></td>' +
+          '<td class="mono">' + (o.t || '—') + '</td>' +
+          '</tr>';
+      }).join('')
+        : '<tr><td colspan="7"><div style="padding:40px 0;text-align:center;color:var(--c-text-3);font-size:13px">' +
+          (view.kw || view.status.length ? '没有符合条件的对象' : '该任务尚未下发对象') + '</div></td></tr>') +
+      '</tbody></table>';
+
+    applyCols();
+    makeResizable(host);
+
+    var total = rows.length;
+    document.getElementById('obj-pager').innerHTML =
+      '<span>共 <b style="color:var(--c-text-2);font-weight:500">' + total + '</b> 条</span>' +
+      '<span class="grow"></span>' +
+      '<span>每页</span>' +
+      '<select id="obj-size" aria-label="每页数量">' +
+        [10, 20, 50].map(function (n) { return '<option value="' + n + '"' + (view.size === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
+      '</select>' +
+      '<span>条</span>' +
+      '<span class="pgs">' +
+        '<button type="button" data-p="' + (view.page - 1) + '"' + (view.page <= 1 ? ' disabled' : '') + ' aria-label="上一页">‹</button>' +
+        pageButtons(view.page, maxP) +
+        '<button type="button" data-p="' + (view.page + 1) + '"' + (view.page >= maxP ? ' disabled' : '') + ' aria-label="下一页">›</button>' +
+      '</span>';
+
+    var selN = Object.keys(view.sel).filter(function (k) { return view.sel[k]; }).length;
+    var selEl = document.getElementById('obj-sel');
+    if (selEl) selEl.innerHTML = selN ? '已选 <b>' + selN + '</b> 项' : '';
+    var allCb = document.getElementById('obj-all');
+    if (allCb) allCb.checked = pageRows.length > 0 && pageRows.every(function (o) { return view.sel[o.code]; });
+  }
+
+  /* 自选模式的表：一行一个执行人，认领几个、提交几个、达没达标。
+     对象明细不在这里重复，去「任务清单」页签看每一条。 */
+  function renderCrewTable() {
+    var rows = crewRows();
+    var maxP = Math.max(1, Math.ceil(rows.length / view.size));
+    if (view.page > maxP) view.page = maxP;
+    var pageRows = rows.slice((view.page - 1) * view.size, view.page * view.size);
+    var host = document.getElementById('crew-table');
+    if (!host) return;
+    var u = unit();
+
+    host.innerHTML = '<table class="related-table"><colgroup>' +
+      '<col style="width:22%"><col style="width:28%"><col style="width:16%"><col style="width:16%"><col style="width:18%">' +
+      '</colgroup>' +
+      '<thead><tr><th style="padding-left:14px">执行人</th><th>部门</th>' +
+      '<th>认领' + esc(pub.obj) + '</th><th>已提交</th><th>完成情况</th></tr></thead><tbody>' +
+      (pageRows.length ? pageRows.map(function (c) {
+        return '<tr>' +
+          '<td style="padding-left:14px">' + esc(c.name) + '</td>' +
+          '<td>' + esc(c.dept) + '</td>' +
+          '<td class="mono">' + c.claims + ' ' + u + '</td>' +
+          '<td class="mono">' + c.sub + ' ' + u + '</td>' +
+          '<td><span class="st-txt ' + (CREW_CLS[c.s] || 'mute') + '">' + CREW_TX[c.s] + '</span></td>' +
+          '</tr>';
+      }).join('')
+        : '<tr><td colspan="5"><div style="padding:40px 0;text-align:center;color:var(--c-text-3);font-size:13px">' +
+          (view.kw || view.status.length ? '没有符合条件的执行人' : '该任务还没有执行人') + '</div></td></tr>') +
+      '</tbody></table>';
+
+    document.getElementById('crew-pager').innerHTML =
+      '<span>共 <b style="color:var(--c-text-2);font-weight:500">' + rows.length + '</b> 人</span>' +
+      '<span class="grow"></span>' +
+      '<span>每页</span>' +
+      '<select id="obj-size" aria-label="每页数量">' +
+        [10, 20, 50].map(function (n) { return '<option value="' + n + '"' + (view.size === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
+      '</select>' +
+      '<span>条</span>' +
+      '<span class="pgs">' +
+        '<button type="button" data-p="' + (view.page - 1) + '"' + (view.page <= 1 ? ' disabled' : '') + ' aria-label="上一页">‹</button>' +
+        pageButtons(view.page, maxP) +
+        '<button type="button" data-p="' + (view.page + 1) + '"' + (view.page >= maxP ? ' disabled' : '') + ' aria-label="下一页">›</button>' +
+      '</span>';
+
+    var selEl = document.getElementById('obj-sel');
+    if (selEl) selEl.innerHTML = '';
+  }
+
+  function pageButtons(cur, max) {
+    var out = '', list = [];
+    for (var i = 1; i <= max; i++) {
+      if (i === 1 || i === max || Math.abs(i - cur) <= 1) list.push(i);
+    }
+    var prev = 0;
+    list.forEach(function (i) {
+      if (prev && i - prev > 1) out += '<button type="button" disabled>…</button>';
+      out += '<button type="button" data-p="' + i + '" class="' + (i === cur ? 'on' : '') + '">' + i + '</button>';
+      prev = i;
+    });
+    return out;
+  }
+
+  /* ── 任务清单 / 任务执行结果两个页签 ──
+     清单页签直接用「任务清单」列表页那份列定义（_ui/tasklist-shared.js），
+     点行还是滑出同一个清单详情页，保证两处看到的是一套东西。 */
+  var taskLK = null, resLK = null;
+
+  function ensurePaneLists() {
+    if (view.tab === 'tasks') mountTaskList();
+    if (view.tab === 'results') mountResultList();
+  }
+
+  function mountTaskList() {
+    var host = document.getElementById('task-lk');
+    if (!host || taskLK) return;
+    taskLK = ListKit.mount({
+      el: '#task-lk', key: 'pubdetail-tasks', name: pub.no + '-任务清单', pageSize: 10,
+      rows: function () { return TaskListShared.rows(pub.no); },
+      select: true, rowKey: function (t) { return t.id; },
+      onRowClick: function (t) { openTaskPreview(t.id); },
+      exportBtn: false, colsBtn: '#tab-cols-tasks',
+      search: { label: '任务清单', ph: '编号、任务、对象或执行人', keys: ['id', 'name', 'pubNo', 'objectName', 'objectCode', 'owner'] },
+      filters: ['status', 'owner', 'type', 'start', 'end'],
+      batch: [{ label: '导出所选', onClick: function (rows, api) { api.exportSelected(); } }],
+      columns: TaskListShared.columns()
+    });
+  }
+
+  function mountResultList() {
+    var host = document.getElementById('res-lk');
+    if (!host || resLK) return;
+    var all = TaskListResults.all().filter(function (r) { return r.releaseId === pub.no; });
+    var itemOpts = [], statusOpts = [], regionOpts = [];
+    all.forEach(function (r) {
+      if (itemOpts.every(function (o) { return o[0] !== r.taskItemName; })) itemOpts.push([r.taskItemName, r.taskItemName]);
+      if (statusOpts.every(function (o) { return o[0] !== r.executionStatus; })) statusOpts.push([r.executionStatus, r.executionStatus]);
+      if (r.region && regionOpts.every(function (o) { return o[0] !== r.region; })) regionOpts.push([r.region, r.region]);
+    });
+    var STC = { '已完成': 'done', '待审批': 'run', '待补充': 'back', '未开始': 'wait', '已驳回': 'back' };
+
+    resLK = ListKit.mount({
+      el: '#res-lk', key: 'pubdetail-results', name: pub.no + '-执行结果', pageSize: 10,
+      rows: function () { return TaskListResults.all().filter(function (r) { return r.releaseId === pub.no; }); },
+      select: true, rowKey: function (r) { return r.resultId; },
+      onRowClick: function (r) { openResultPreview(r.resultId); },
+      exportBtn: false, colsBtn: '#tab-cols-results',
+      search: { label: '执行结果', ph: '结果编号、清单、任务项或执行人', keys: ['resultId', 'taskListId', 'taskName', 'taskItemName', 'businessObjectName', 'assignee'] },
+      filters: ['taskItemName', 'executionStatus', 'assignee', 'submittedAt'],
+      batch: [{ label: '导出所选', onClick: function (rows, api) { api.exportSelected(); } }],
+      columns: [
+        { k: 'resultId', t: '结果编号', w: '172px', min: 150, pin: 'first',
+          cell: function (r) { return '<span class="lk-mono">' + esc(r.resultId) + '</span>'; },
+          text: function (r) { return r.resultId; }, flt: { type: 'text', label: '结果编号' } },
+        { k: 'taskListId', t: '清单编号', w: '142px', min: 132,
+          cell: function (r) { return '<span class="lk-mono">' + esc(r.taskListId) + '</span>'; },
+          text: function (r) { return r.taskListId; }, flt: { type: 'text', label: '清单编号' } },
+        { k: 'taskItemName', t: '任务项', w: '160px',
+          cell: function (r) { return '<span class="lk-celltx" title="' + esc(r.taskItemName) + '">' + esc(r.taskItemName) + '</span>'; },
+          text: function (r) { return r.taskItemName; },
+          flt: { type: 'enum', ctl: 'multi', label: '任务项', opts: itemOpts } },
+        { k: 'businessObjectName', t: '任务对象', w: '190px', min: 160,
+          cell: function (r) { return '<span class="lk-celltx" title="' + esc(r.businessObjectName) + '">' + esc(r.businessObjectName) + '</span>'; },
+          text: function (r) { return r.businessObjectName; }, flt: { type: 'text', label: '任务对象' } },
+        { k: 'assignee', t: '执行人', w: '96px',
+          cell: function (r) { return esc(r.assignee); }, text: function (r) { return r.assignee; },
+          flt: { type: 'person', label: '执行人' } },
+        { k: 'submittedAt', t: '提交时间', w: '140px', min: 132,
+          cell: function (r) { return ListKit.dt(r.submittedAt || '—'); },
+          text: function (r) { return r.submittedAt || ''; },
+          flt: { type: 'date', label: '提交时间' } },
+        { k: 'executionStatus', t: '执行状态', w: '104px',
+          cell: function (r) { return '<span class="lk-st ' + (STC[r.executionStatus] || 'wait') + '"><i></i>' + esc(r.executionStatus) + '</span>'; },
+          text: function (r) { return r.executionStatus; },
+          flt: { type: 'enum', ctl: 'select', label: '执行状态', opts: statusOpts } },
+        { k: 'approvalStatus', t: '审批状态', w: '100px', hide: true,
+          cell: function (r) { return esc(r.approvalStatus); }, text: function (r) { return r.approvalStatus; } },
+        { k: 'region', t: '大区', w: '82px', hide: true,
+          cell: function (r) { return esc(r.region); }, text: function (r) { return r.region; },
+          flt: { type: 'enum', ctl: 'select', label: '大区', opts: regionOpts } },
+        ...ListKit.auditCols()
+      ]
+    });
+  }
+
+  /* 执行结果详情：跟任务清单详情里点执行结果一样，滑一层抽屉 */
+  function openResultPreview(resultId) {
+    var host = (window.parent && window.parent !== window && window.parent.DSDrawer) ? window.parent.DSDrawer : window.DSDrawer;
+    if (!host) { location.href = '任务项执行结果.html?result=' + encodeURIComponent(resultId); return; }
+    var row = TaskListResults.all().filter(function (r) { return r.resultId === resultId; })[0] || {};
+    host.open({
+      title: '任务项执行结果',
+      side: 'right',
+      sub: '<span class="lk-mono">' + esc(resultId) + '</span>' +
+        (row.taskItemName ? '<span class="detail-code">' + esc(row.taskItemName) + '</span>' : ''),
+      src: '任务项执行结果.html?result=' + encodeURIComponent(resultId)
+    });
+  }
+
+  function bind() {
+    var kw = document.getElementById('obj-kw');
+    if (kw) {
+      var timer = null;
+      kw.addEventListener('input', function () {
+        var v = this.value.trim();
+        clearTimeout(timer);
+        timer = setTimeout(function () { view.kw = v; view.page = 1; renderTable(); bindTable(); }, 180);
+      });
+    }
+    bindStatusFilter('obj', function () { return view.status; }, function (picked) {
+      view.status = picked; view.page = 1; view.sel = {};
+      renderTable(); bindTable();
+    });
+
+    /* 任务延期 / 取消后会重渲染，两个页签的列表要跟着重建 */
+    var back = document.querySelector('.detail-back');
+    if (back) back.addEventListener('click', function (e) {
+      if (!isEmbed()) return;
+      e.preventDefault();
+      try { parent.postMessage({ type: 'ds:close' }, '*'); } catch (err) {}
+    });
+    document.getElementById('act-copy').addEventListener('click', function () {
+      /* 复制也是新建：抽屉里就地再开一层，底下的详情与列表都不动 */
+      if (window.DSDrawer) {
+        DSDrawer.open({ title: '复制任务发布', side: 'right', src: '新建发布.html?from=' + encodeURIComponent(pub.no) });
+        return;
+      }
+      location.href = '新建发布.html?from=' + pub.no;
+    });
+    document.getElementById('act-extend').addEventListener('click', function () {
+      PubUI.extend([pub.no], function () {
+        pub = P.get(no);
+        taskLK = null; resLK = null;
+        render(); notifyHost();
+      });
+    });
+    var items = document.getElementById('act-items');
+    if (items) items.addEventListener('click', function () {
+      PubUI.items(pub, function () {
+        pub = P.get(no);
+        taskLK = null; resLK = null;
+        render(); notifyHost();
+      });
+    });
+    var cancel = document.getElementById('act-cancel');
+    if (cancel) cancel.addEventListener('click', function () {
+      PubUI.cancelPub([pub.no], function () {
+        pub = P.get(no);
+        taskLK = null; resLK = null;
+        render(); notifyHost();
+      });
+    });
+    var add = document.getElementById('act-add');
+    if (add) add.addEventListener('click', function () {
+      PubUI.picker({ pub: pub, onDone: function () { pub = P.get(no); taskLK = null; resLK = null; render(); notifyHost(); } });
+    });
+    var rm = document.getElementById('act-remove');
+    if (rm) rm.addEventListener('click', function () {
+      var codes = Object.keys(view.sel).filter(function (k) { return view.sel[k]; });
+      if (!codes.length) return window.DS.toast('请先勾选要移除的对象');
+      P.removeObjs(pub, codes);
+      view.sel = {}; pub = P.get(no); render(); notifyHost();
+      window.DS.toast('已移除 ' + codes.length + ' 个对象');
+    });
+    var ow = document.getElementById('act-owner');
+    if (ow) ow.addEventListener('click', function () {
+      var codes = Object.keys(view.sel).filter(function (k) { return view.sel[k]; });
+      if (!codes.length) return window.DS.toast('请先勾选要变更执行人的对象');
+      PubUI.owner(pub, codes, function () { pub = P.get(no); view.sel = {}; render(); notifyHost(); });
+    });
+    bindTable();
+  }
+
+  function bindTable() {
+    if (selfMode()) return bindCrewTable();
+    var host = document.getElementById('obj-table');
+    if (!host) return;
+    var all = document.getElementById('obj-all');
+    if (all) all.addEventListener('change', function () {
+      var on = this.checked;
+      objs().slice((view.page - 1) * view.size, view.page * view.size).forEach(function (o) { view.sel[o.code] = on; });
+      renderTable(); bindTable();
+    });
+    host.querySelectorAll('.obj-cb').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        view.sel[this.value] = this.checked;
+        renderTable(); bindTable();
+      });
+    });
+    /* 整行可点：打开「任务清单预览」抽屉；勾选框与列宽手柄的点击不触发 */
+    host.querySelectorAll('tbody tr[data-code]').forEach(function (tr) {
+      var go = function (e) {
+        if (e && e.target.closest('input,button,a,label,select,.rz')) return;
+        openTaskPreviewByCode(tr.getAttribute('data-code'));
+      };
+      tr.addEventListener('click', go);
+      tr.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.target.closest('input,button,a,label,select')) return;
+        e.preventDefault();
+        openTaskPreviewByCode(tr.getAttribute('data-code'));
+      });
+    });
+
+    /* 覆盖对象表的每一列都能拖：先冻结所有列的实际 px，
+       再让被拖的那列和右邻列此消彼长，整表宽度不变 */
+    makeResizable(host);
+
+    var size = document.getElementById('obj-size');
+    if (size) size.addEventListener('change', function () { view.size = Number(this.value); view.page = 1; renderTable(); bindTable(); });
+    document.querySelectorAll('#obj-pager .pgs button[data-p]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = Number(this.dataset.p);
+        if (!p || p < 1) return;
+        view.page = p; renderTable(); bindTable();
+      });
+    });
+  }
+
+  /* 自选模式的表没有勾选、没有列宽拖拽、行也不跳转，只需接上翻页 */
+  function bindCrewTable() {
+    var size = document.getElementById('obj-size');
+    if (size) size.addEventListener('change', function () { view.size = Number(this.value); view.page = 1; renderTable(); bindCrewTable(); });
+    document.querySelectorAll('#crew-pager .pgs button[data-p]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = Number(this.dataset.p);
+        if (!p || p < 1) return;
+        view.page = p; renderTable(); bindCrewTable();
+      });
+    });
+  }
+
+  /* 外壳 / 侧边栏排版完成后容器宽度会变，用 ResizeObserver 跟着重排一次列宽 */
+  function refit() {
+    if (selfMode()) return;                 /* 执行人表按百分比排版，不吃这套 */
+    var host = document.getElementById('obj-table');
+    if (!host) return;
+    var w = host.clientWidth;
+    if (!w || w === objLastFit) return;
+    applyCols();
+  }
+  if (window.ResizeObserver) new ResizeObserver(refit).observe(root);
+  window.addEventListener('resize', refit);
+
+  render();
+})();
+</script>
+</body>
+</html>

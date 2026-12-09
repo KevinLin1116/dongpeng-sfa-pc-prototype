@@ -1,0 +1,185 @@
+/* Shared custom date, month and date-time picker for form fields. */
+(function () {
+  'use strict';
+
+  var css = `
+  .dp-picker{position:relative;width:100%;min-width:0;display:flex;align-items:center}
+  .dp-picker>input.dp-input{box-sizing:border-box;width:100%;min-width:0;padding-right:36px;cursor:pointer}
+  .dp-picker>.dp-icon{position:absolute;right:10px;top:50%;width:14px;height:14px;transform:translateY(-50%);display:flex;align-items:center;color:#909399;pointer-events:none}
+  .dp-popup{position:fixed;z-index:3200;width:320px;padding:12px;border:1px solid #EBEEF5;border-radius:8px;background:#fff;box-shadow:0 12px 32px rgba(48,49,51,.12),0 2px 6px rgba(48,49,51,.05);color:#606266;font:14px/1.4 "HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
+  .dp-popup[hidden]{display:none!important}
+  .dp-calendar-head{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;height:28px;margin-bottom:8px}
+  .dp-calendar-head strong{text-align:center;font-size:13px;font-weight:500;color:#606266;white-space:nowrap}
+  .dp-nav-group{display:flex;align-items:center;gap:0}.dp-nav-group.right{justify-content:flex-end}
+  .dp-nav{width:24px;height:26px;padding:0;border:0;border-radius:0;background:transparent;color:#909399;font-family:inherit;font-size:18px;line-height:1;cursor:pointer}
+  .dp-nav:hover{color:#303133;background:#F5F7FA}
+  .dp-week,.dp-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+  .dp-week{padding-bottom:5px;border-bottom:1px solid #EBEEF5;color:#909399;font-size:12px;line-height:24px}
+  .dp-days{padding-top:5px;row-gap:4px}
+  .dp-day{justify-self:center;width:30px;height:30px;padding:0;border:0;border-radius:0;background:transparent;color:#606266;font-family:inherit;font-size:12px;cursor:pointer}
+  .dp-day:hover{background:#F5F7FA;color:#303133}.dp-day.other{color:#C0C4CC}.dp-day.today,.dp-day.selected{color:#E21413;font-weight:600}
+  .dp-time{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #EBEEF5;color:#909399;font-size:12px}
+  .dp-time input{margin-left:auto;width:112px;height:30px;padding:0 8px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;font:inherit}
+  .dp-time input:focus{outline:0;border-color:#E21413}
+  .dp-months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;padding:8px 0 2px}
+  .dp-month{height:34px;border:0;border-radius:0;background:transparent;color:#606266;font-family:inherit;font-size:13px;cursor:pointer}
+  .dp-month:hover{background:#F5F7FA}.dp-month.selected,.dp-month.today{color:#E21413;font-weight:600}
+  `;
+  var active = null;
+  var style = document.createElement('style');
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function dateIso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  /* 日期与时间之间统一用空格分隔，兼容历史数据里的 T */
+  function splitDT(value) {
+    var parts = String(value || '').trim().split(/[T\s]+/);
+    return [parts[0] || '', parts[1] || ''];
+  }
+  function joinDT(date, time) { return date + ' ' + (time || '00:00'); }
+  function parseDate(value) {
+    var m = String(value || '').trim().match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3] ? d : null;
+  }
+  function emit(input) {
+    input.dispatchEvent(new Event('input', {bubbles:true}));
+    input.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+  function icon() {
+    return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>';
+  }
+  function enhance(input) {
+    if (!input || input.dataset.dpEnhanced) return;
+    var type = input.type;
+    if (['date', 'month', 'datetime-local'].indexOf(type) < 0) return;
+    input.dataset.dpEnhanced = 'true';
+    input.dataset.dpType = type;
+    input.type = 'text';
+    input.classList.add('dp-input');
+    input.autocomplete = 'off';
+    if (type === 'datetime-local' && input.value) input.value = joinDT(splitDT(input.value)[0], splitDT(input.value)[1]);
+    if (!input.placeholder) input.placeholder = type === 'month' ? 'yyyy/mm' : type === 'date' ? 'yyyy/mm/dd' : 'yyyy/mm/dd --:--';
+
+    var wrapper = document.createElement('div');
+    wrapper.className = 'dp-picker';
+    input.parentNode.insertBefore(wrapper, input);
+    wrapper.appendChild(input);
+    var mark = document.createElement('span');
+    mark.className = 'dp-icon';
+    mark.innerHTML = icon();
+    wrapper.appendChild(mark);
+
+    var popup = document.createElement('div');
+    popup.className = 'dp-popup';
+    popup.hidden = true;
+    popup.setAttribute('role', 'dialog');
+    popup.setAttribute('aria-label', type === 'month' ? '选择月份' : '选择日期');
+    document.body.appendChild(popup);
+
+    var view = new Date();
+    view.setDate(1); view.setHours(0, 0, 0, 0);
+    function currentDate() {
+      if (type === 'month') {
+        var month = String(input.value || '').match(/^(\d{4})[-/](\d{1,2})$/);
+        return month ? new Date(+month[1], +month[2] - 1, 1) : null;
+      }
+      if (type === 'datetime-local') return parseDate(splitDT(input.value)[0]);
+      return parseDate(input.value);
+    }
+    function place() {
+      var rect = input.getBoundingClientRect(), width = popup.offsetWidth || 320, height = popup.offsetHeight || 350;
+      var left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+      var top = rect.bottom + 6;
+      if (top + height > window.innerHeight - 8 && rect.top > height + 6) top = rect.top - height - 6;
+      popup.style.left = left + 'px'; popup.style.top = Math.max(8, top) + 'px';
+    }
+    function setValue(value) { input.value = value; emit(input); close(); }
+    function close() { popup.hidden = true; input.setAttribute('aria-expanded', 'false'); if (active === api) active = null; }
+    function navButton(shift, label, text) { return '<button type="button" class="dp-nav" data-shift="' + shift + '" aria-label="' + label + '">' + text + '</button>'; }
+    function render() {
+      var selected = currentDate(), today = dateIso(new Date()), year = view.getFullYear();
+      if (type === 'month') {
+        popup.innerHTML = '<header class="dp-calendar-head"><div class="dp-nav-group">' + navButton(-1, '上一年', '«') + '</div><strong>' + year + ' 年</strong><div class="dp-nav-group right">' + navButton(1, '下一年', '»') + '</div></header><div class="dp-months">' + Array.from({length:12}, function (_, i) {
+          var chosen = selected && selected.getFullYear() === year && selected.getMonth() === i;
+          var thisMonth = new Date().getFullYear() === year && new Date().getMonth() === i;
+          return '<button type="button" class="dp-month' + (chosen ? ' selected' : '') + (thisMonth ? ' today' : '') + '" data-month="' + (i + 1) + '"' + (chosen ? ' aria-pressed="true"' : '') + '>' + (i + 1) + '月</button>';
+        }).join('') + '</div>';
+        return;
+      }
+      var first = new Date(year, view.getMonth(), 1), offset = (first.getDay() + 6) % 7;
+      var header = '<header class="dp-calendar-head"><div class="dp-nav-group">' + navButton(-12, '上一年', '«') + navButton(-1, '上一个月', '‹') + '</div><strong>' + year + ' 年 ' + (view.getMonth() + 1) + ' 月</strong><div class="dp-nav-group right">' + navButton(1, '下一个月', '›') + navButton(12, '下一年', '»') + '</div></header>';
+      var weeks = '<div class="dp-week">' + '一二三四五六日'.split('').map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div><div class="dp-days">';
+      var days = '';
+      for (var i = 0; i < 42; i++) {
+        var day = new Date(year, view.getMonth(), i - offset + 1), iso = dateIso(day);
+        var isSelected = selected && iso === dateIso(selected), isToday = iso === today, other = day.getMonth() !== view.getMonth();
+        days += '<button type="button" class="dp-day' + (other ? ' other' : '') + (isToday ? ' today' : '') + (isSelected ? ' selected' : '') + '" data-date="' + iso + '" aria-label="' + iso + '"' + (isToday ? ' aria-current="date"' : '') + '>' + day.getDate() + '</button>';
+      }
+      popup.innerHTML = header + weeks + days + '</div>' + (type === 'datetime-local' ? '<label class="dp-time"><span>时间</span><input type="time" value="' + ((splitDT(input.value)[1] || '00:00').slice(0,5)) + '"></label>' : '');
+    }
+    function open() {
+      if (active && active !== api) active.close();
+      var selected = currentDate();
+      view = selected ? new Date(selected.getFullYear(), selected.getMonth(), 1) : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      render(); popup.hidden = false; input.setAttribute('aria-expanded', 'true'); active = api; place();
+    }
+    var api = {close:close, input:input, popup:popup, place:place};
+    input.setAttribute('aria-haspopup', 'dialog'); input.setAttribute('aria-expanded', 'false');
+    input.addEventListener('click', function (event) { event.stopPropagation(); if (popup.hidden) open(); else place(); });
+    input.addEventListener('keydown', function (event) { if (event.key === 'ArrowDown' && popup.hidden) { event.preventDefault(); open(); } if (event.key === 'Escape') close(); });
+    input.addEventListener('input', function () { var d = currentDate(); if (d) { view = new Date(d.getFullYear(), d.getMonth(), 1); if (!popup.hidden) { render(); place(); } } });
+    popup.addEventListener('click', function (event) {
+      var nav = event.target.closest('[data-shift]');
+      if (nav) { view = new Date(view.getFullYear() + Number(nav.dataset.shift), view.getMonth(), 1); render(); place(); return; }
+      var monthButton = event.target.closest('[data-month]');
+      if (monthButton) { setValue(view.getFullYear() + '-' + pad(+monthButton.dataset.month)); return; }
+      var dayButton = event.target.closest('[data-date]');
+      if (dayButton) {
+        var value = dayButton.dataset.date;
+        if (type === 'datetime-local') { var time = popup.querySelector('.dp-time input').value || '00:00'; setValue(joinDT(value, time)); }
+        else setValue(value);
+      }
+    });
+    popup.addEventListener('change', function (event) {
+      if (!event.target.matches('.dp-time input')) return;
+      var selected = currentDate(); if (selected) { input.value = joinDT(dateIso(selected), event.target.value); emit(input); }
+    });
+    input.addEventListener('focus', open);
+    input.addEventListener('blur', function () {
+      if (type === 'month') {
+        var m = String(input.value || '').trim().match(/^(\d{4})[-/.](\d{1,2})$/);
+        if (m && +m[2] >= 1 && +m[2] <= 12) input.value = m[1] + '-' + pad(+m[2]);
+      } else if (type === 'date') {
+        var d = parseDate(input.value); if (d) input.value = dateIso(d);
+      } else if (type === 'datetime-local') {
+        var parts = splitDT(input.value), dd = parseDate(parts[0]);
+        if (dd) input.value = joinDT(dateIso(dd), (parts[1] || '00:00').slice(0, 5));
+      }
+    });
+  }
+
+  function scan(root) {
+    if (!root) return;
+    if (root.matches && root.matches('input[type="date"],input[type="month"],input[type="datetime-local"]')) enhance(root);
+    if (root.querySelectorAll) root.querySelectorAll('input[type="date"],input[type="month"],input[type="datetime-local"]').forEach(enhance);
+  }
+  function start() {
+    scan(document);
+    var observer = new MutationObserver(function (records) { records.forEach(function (record) { record.addedNodes.forEach(function (node) { if (node.nodeType === 1) scan(node); }); }); });
+    observer.observe(document.documentElement, {childList:true,subtree:true});
+    document.addEventListener('pointerdown', function (event) { if (active && !active.input.contains(event.target) && !active.popup.contains(event.target)) active.close(); });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && active) active.close(); });
+    window.addEventListener('resize', function () { if (active) active.place(); });
+    /* 页面滚动时浮层跟随输入框移动（浮层内部滚动不算页面滚动） */
+    window.addEventListener('scroll', function (event) {
+      if (!active) return;
+      var t = event.target;
+      if (t && t.nodeType === 1 && (active.popup === t || active.popup.contains(t))) return;
+      active.place();
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true}); else start();
+})();

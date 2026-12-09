@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>审批设置 · 东鹏 SFA</title>
+<style>
+:root{
+  --brand-red:#E21413;--brand-red-subtle:#FFF5F5;
+  --text-primary:#303133;--text-secondary:#606266;--text-muted:#909399;--text-disabled:#C0C4CC;
+  --workspace:#F5F7FA;--surface:#FFFFFF;--surface-subtle:#FAFAFA;
+  --border:#EBEEF5;--border-default:#E5E6EB;--border-strong:#DCDFE6;
+  --sidebar-hover:#F8F9FA;--tabs-inactive:#E5E8ED;
+  --success:#16A34A;--success-subtle:#F0FDF4;--warning:#ED6C02;--warning-subtle:#FFF4E5;
+  --processing:#4590E6;--processing-subtle:#EAF3FF;--error:#E21413;--error-subtle:#FFF1F1;
+  --neutral:#666666;--neutral-subtle:#F5F5F5;
+  --grad:linear-gradient(148.66deg,#F96766 0%,#E21413 100%);
+  --shadow-sm:0 4px 12px rgba(48,49,51,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+  font-size:14px;color:var(--text-primary);background:var(--workspace);min-width:1200px;
+  -webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.shell{height:100%;display:flex;flex-direction:column}
+
+/* Header */
+.hd{height:64px;flex:none;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:32px;padding:0 24px}
+.hd-logo{height:24px;width:auto;display:block}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.search{position:relative;width:240px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.search input{width:100%;height:36px;padding:0 12px 0 34px;border:1px solid var(--border-default);
+  border-radius:4px;font-size:14px;color:var(--text-primary);background:var(--surface)}
+.search input::placeholder{color:var(--text-muted)}
+.search input:focus{outline:none;border-color:var(--brand-red)}
+.hd-user{display:flex;align-items:center;gap:8px;font-size:14px}
+.avatar{width:28px;height:28px;border-radius:9999px;background:var(--brand-red-subtle);
+  color:var(--brand-red);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500}
+.dot-red{position:relative}
+.dot-red::after{content:"";position:absolute;top:7px;right:7px;width:6px;height:6px;
+  border-radius:9999px;background:var(--brand-red);border:1px solid #fff}
+
+/* Shell */
+.bd{flex:1;display:flex;min-height:0}
+.sb{width:216px;flex:none;background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;transition:width .18s ease;overflow:hidden}
+.sb-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px;
+  scrollbar-width:none;-ms-overflow-style:none}
+.sb-nav::-webkit-scrollbar{width:0;height:0}
+.sb-tg{width:100%;height:44px;flex:none;display:flex;align-items:center;gap:8px;padding:0 20px;
+  border:none;border-top:1px solid var(--border);background:transparent;font-family:inherit;
+  font-size:13px;color:var(--text-muted);cursor:pointer;transition:background .2s,color .2s}
+.sb-tg:hover{background:var(--sidebar-hover);color:var(--text-primary)}
+.sb-tg svg{flex:none;transition:transform .18s}
+.sb.min{width:56px}
+.sb.min .sb-nav{padding:12px 8px}
+.sb.min .nav-i{font-size:0;gap:0;justify-content:center;padding:0}
+.sb.min .nav-sub{margin-left:0}
+.sb.min .nav-sub .nav-i{height:40px}
+.sb.min .nav-sub .nav-i svg{width:16px;height:16px}
+.sb.min .nav-gap{height:8px}
+.sb.min .sb-tg{padding:0;justify-content:center}
+.sb.min .sb-tg span{display:none}
+.sb.min .sb-tg svg{transform:rotate(180deg)}
+.nav-sub .nav-i svg{width:14px;height:14px}
+.sb-tip{position:fixed;transform:translateY(-50%);background:#303133;color:#fff;font-size:12px;
+  line-height:1;padding:7px 9px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;
+  z-index:300;transition:opacity .12s;box-shadow:0 4px 12px rgba(48,49,51,.18)}
+.sb-tip.on{opacity:1}
+.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;
+  color:var(--text-secondary);font-size:14px;cursor:pointer;position:relative;text-decoration:none}
+.nav-i:hover{background:var(--sidebar-hover)}
+.nav-i svg{flex:none;color:var(--text-secondary)}
+.nav-i.on{background:var(--brand-red-subtle);color:var(--brand-red);font-weight:500}
+.nav-i.on svg{color:var(--brand-red)}
+.nav-i.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;
+  border-radius:1px;background:var(--brand-red)}
+.nav-sub{margin-left:20px}
+.nav-sub .nav-i{height:36px;font-size:13px;padding-left:12px}
+.nav-gap{height:8px}
+
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{height:40px;flex:none;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-end;gap:4px;padding:0 24px}
+.tab{height:32px;padding:0 16px;display:inline-flex;align-items:center;font-size:14px;
+  color:var(--text-secondary);background:var(--tabs-inactive);border-radius:4px 4px 0 0;cursor:pointer}
+.tab.on{background:var(--surface);color:var(--brand-red);font-weight:500;height:40px}
+.ws{flex:1;overflow-y:auto;background:var(--workspace);padding:24px}
+
+/* Page */
+.pc{background:var(--surface);border-radius:8px;padding:24px;display:flex;flex-direction:column}
+.pg-head{display:flex;align-items:flex-start;gap:16px}
+.pg-title{font-size:24px;font-weight:600;line-height:1.33}
+.pg-desc{font-size:14px;color:var(--text-secondary);margin-top:4px;max-width:720px;line-height:1.5}
+.head-act{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px}
+
+/* Buttons */
+.btn{height:36px;padding:0 16px;border-radius:4px;font-size:14px;font-weight:500;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;border:1px solid transparent;cursor:pointer;
+  transition:opacity .2s,background .2s;background:var(--surface);white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--brand-red);outline-offset:2px}
+.btn-primary{background:var(--grad);color:#fff}
+.btn-primary:hover{opacity:.9}
+.btn-secondary{border-color:var(--brand-red);color:var(--brand-red)}
+.btn-secondary:hover{background:var(--brand-red-subtle)}
+.btn-tertiary{border-color:var(--border);color:var(--text-secondary)}
+.btn-tertiary:hover{background:var(--surface-subtle)}
+.btn-text{background:transparent;color:var(--text-secondary);padding:0 8px;height:32px}
+.btn-text:hover{color:var(--text-primary)}
+.btn-text-primary{background:transparent;color:#3B82F6;padding:0 8px;height:32px}
+.btn-text-primary:hover{color:#2f6fd0}
+.btn-icon{width:36px;height:36px;padding:0;justify-content:center;color:var(--text-primary);border-radius:4px}
+.btn-icon:hover{background:var(--surface-subtle)}
+
+/* Filter */
+.fbar{display:flex;align-items:center;gap:12px;margin-top:24px;padding-bottom:16px;
+  border-bottom:1px solid var(--border)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--surface)}
+.seg button{height:34px;padding:0 16px;border:none;background:transparent;font-size:14px;
+  color:var(--text-secondary);cursor:pointer;border-right:1px solid var(--border);font-family:inherit}
+.seg button:last-child{border-right:none}
+.seg button:hover{background:var(--surface-subtle)}
+.seg button.on{background:var(--brand-red-subtle);color:var(--brand-red);font-weight:500}
+.fbar .search{width:240px}
+.fbar select{height:36px;border:1px solid var(--border-default);border-radius:4px;background:var(--surface);
+  font-size:14px;color:var(--text-secondary);padding:0 30px 0 12px;font-family:inherit;cursor:pointer;
+  appearance:none;background-repeat:no-repeat;background-position:right 10px center;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23606266" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>')}
+.fbar select:hover{border-color:var(--border-strong)}
+.fbar select:focus{outline:none;border-color:var(--brand-red)}
+.fbar .count{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.fbar .count b{font-weight:500;color:var(--text-primary)}
+
+/* Table */
+.tbl-wrap{margin-top:8px}
+table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.tbl th{height:44px;background:var(--surface-subtle);color:var(--text-secondary);
+  font-weight:500;text-align:left;padding:0 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl th:first-child{padding-left:16px}
+.tbl td{height:64px;padding:0 12px;border-bottom:1px solid var(--border);color:var(--text-primary);
+  vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl td:first-child{padding-left:16px}
+.tbl tbody tr:hover{background:var(--surface-subtle)}
+.tbl tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.nm-line{display:flex;align-items:center;gap:8px}
+.nm{font-size:14px;color:var(--text-primary);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta-line{font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.4;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta-line b{font-weight:500;color:var(--text-secondary)}
+
+/* 流程 chips */
+.flow{display:flex;align-items:center;gap:6px;overflow:hidden}
+.fnode{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;
+  background:var(--neutral-subtle);color:var(--text-secondary);font-size:12px;white-space:nowrap;
+  max-width:112px;overflow:hidden;text-overflow:ellipsis}
+.farrow{color:var(--text-disabled);flex:none;display:flex}
+.fnone{font-size:13px;color:var(--text-muted)}
+
+/* Status */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.st i{width:6px;height:6px;border-radius:9999px;flex:none}
+.st.on{color:var(--text-primary)}.st.on i{background:var(--success)}
+.st.off{color:var(--text-muted)}.st.off i{background:var(--text-disabled)}
+.zero{color:var(--text-disabled)}
+.acts{display:flex;align-items:center;gap:2px}
+
+/* Empty */
+.empty{padding:72px 0;text-align:center}
+.empty .et{font-size:14px;color:var(--text-primary)}
+.empty .ed{font-size:13px;color:var(--text-muted);margin-top:6px}
+.empty .ea{margin-top:16px}
+
+/* Modal */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;
+  justify-content:center;z-index:50}
+.mask[hidden]{display:none}
+.dlg{width:460px;background:var(--surface);border-radius:8px;box-shadow:var(--shadow-sm);padding:24px}
+.dlg.wide{width:560px}
+.dlg-title{font-size:16px;font-weight:600;line-height:1.5}
+.dlg-sub{font-size:13px;color:var(--text-muted);margin-top:4px}
+.dlg-body{font-size:14px;color:var(--text-secondary);line-height:1.6;margin-top:16px}
+.dlg-body ul{margin:0;padding-left:18px}
+.dlg-body li{margin-bottom:6px}
+.dlg-body li:last-child{margin-bottom:0}
+.dlg-foot{margin-top:24px;display:flex;justify-content:flex-end;gap:8px}
+
+/* 查看审批流 */
+.vflow{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.vnode{position:relative;padding:0 0 0 30px;min-height:56px}
+.vnode:not(:last-child)::before{content:"";position:absolute;left:9px;top:20px;bottom:-4px;width:1px;
+  background:var(--border-strong)}
+.vdot{position:absolute;left:3px;top:5px;width:13px;height:13px;border-radius:9999px;
+  border:2px solid var(--border-strong);background:var(--surface)}
+.vnode.act .vdot{border-color:var(--brand-red)}
+.vnode.fix .vdot{border-color:var(--warning);background:var(--warning-subtle)}
+.vn-t{font-size:14px;font-weight:500;line-height:1.5}
+.vn-d{font-size:12px;color:var(--text-muted);margin-top:2px;line-height:1.5}
+.vn-limit{font-size:12px;color:var(--text-secondary)}
+.vtrigger{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:13px;color:var(--text-secondary);line-height:1.7}
+.vtrigger .vt{font-size:12px;color:var(--text-muted);margin-bottom:6px}
+[hidden]{display:none!important}
+
+/* 嵌入抽屉：左业务规则/流程配置 + 右侧审批流组件，标题与操作交给抽屉标题行 */
+html.ds-embed .ws{display:none!important}
+html.ds-embed body{height:auto!important;min-height:100%!important;min-width:0!important;background:#fff!important}
+html.ds-embed .shell{height:auto!important;min-height:0!important}
+html.ds-embed .mask{position:static;inset:auto;background:transparent;display:block;padding:0;z-index:auto}
+html.ds-embed #m-view .dlg{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;padding:0;background:#fff}
+html.ds-embed #m-view .dlg-title,html.ds-embed #m-view .dlg-sub,html.ds-embed #m-view .dlg-foot{display:none!important}
+html.ds-embed #m-view .dlg-body{margin:0}
+html.ds-embed .vnode{padding-left:26px}
+.v-split-left{padding:20px 24px 28px}
+.v-sec-hd{font-size:14px;font-weight:600;color:#303133;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.v-sec-hd span{font-size:12px;font-weight:400;color:#909399}
+.v-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin-bottom:18px;padding:12px 14px;background:#FAFAFA;border:1px solid #EBEEF5;border-radius:6px}
+.v-meta-item{display:flex;flex-direction:column;gap:3px}
+.v-meta-item .k{font-size:12px;color:#909399}
+.v-meta-item .v{font-size:13px;color:#303133;font-weight:500}
+</style>
+<link rel="stylesheet" href="_ui/listkit.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261209145831">
+<script src="_ui/shell.js?v=20261209145831" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261209145831">
+</head>
+<body>
+<div class="shell">
+
+  <header class="hd">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261209145831" alt="东鹏">
+    <div class="hd-right">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" placeholder="搜索任务、门店、单号">
+      </div>
+      <button class="btn btn-icon dot-red" aria-label="通知">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+      </button>
+      <div class="hd-user">
+        <div class="avatar">林</div>
+        <span>林文凯</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#909399" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="bd">
+    <aside class="sb" id="sb">
+      <div class="sb-nav">
+      <div id="tenant-slot"></div>
+      <div class="nav-gap"></div>
+      <a class="nav-i" href="#" data-tip="任务中心"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a>
+      <div class="nav-sub">
+        <a class="nav-i" href="任务类型列表.html" data-tip="任务类型"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 9v12"/></svg>任务类型</a>
+        <a class="nav-i" href="任务项列表.html" data-tip="任务项"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>任务项</a>
+        <a class="nav-i" href="任务发布列表.html" data-tip="任务发布"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg>任务发布</a>
+        <a class="nav-i" href="任务清单.html" data-tip="任务清单"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>任务清单</a>
+        <a class="nav-i" href="任务项执行结果.html" data-tip="任务执行结果"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-7"/></svg>任务执行结果</a>
+        
+      </div>
+      <div class="nav-gap"></div>
+      
+      
+      <a class="nav-i on" href="审批列表.html" data-tip="审批设置"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 11l3 3 6-6"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>审批设置</a>
+      <div class="nav-gap"></div>
+      <a class="nav-i" href="#" data-tip="组织与权限"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>组织与权限</a>
+      <div class="nav-sub">
+        <a class="nav-i" href="部门管理.html" data-tip="部门管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h.01"/><path d="M9 13h.01"/><path d="M9 17h.01"/><path d="M15 9h.01"/><path d="M15 13h.01"/><path d="M15 17h.01"/></svg>部门管理</a>
+        <a class="nav-i" href="人员管理.html" data-tip="人员管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>人员管理</a>
+        <a class="nav-i" href="角色权限.html" data-tip="角色权限"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>角色权限</a>
+      </div>
+      </div>
+      <button class="sb-tg" id="sb-tg" aria-label="收起菜单" aria-expanded="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        <span>收起菜单</span>
+      </button>
+    </aside>
+
+    <div class="main">
+      <div class="tabs">
+        <div class="tab on">审批流</div>
+      </div>
+
+      <div class="ws">
+        <div class="pc">
+
+          <div class="pg-head">
+            <div>
+              <h1 class="pg-title">审批设置</h1>
+            </div>
+            <div class="head-act">
+              <button class="btn btn-primary" onclick="openFlow('审批编辑.html?mode=new','新建审批流')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                新建
+              </button>
+              <button class="btn btn-tertiary" onclick="LK.export()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+                导出
+              </button>
+              <span id="cols-slot"></span>
+            </div>
+          </div>
+
+          <div id="lk"></div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 查看审批流（左侧规则配置 + 右侧审批流实景组件） -->
+<div class="mask" id="m-view" hidden>
+  <div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="v-title">
+    <div class="dlg-title" id="v-title">审批流</div>
+    <div class="dlg-sub" id="v-sub"></div>
+    <div class="dlg-body">
+      <div class="ap-split">
+        <div class="ap-split-main v-split-left">
+          <div class="v-meta-grid" id="v-meta"></div>
+          <div class="v-sec-hd">审批节点配置 <span>按流转顺序展示</span></div>
+          <div class="vflow" id="v-flow"></div>
+          <div class="vtrigger">
+            <div class="vt">触发设置</div>
+            <div id="v-trigger-summary"></div>
+          </div>
+        </div>
+        <aside id="v-ap-host"></aside>
+      </div>
+    </div>
+    <div class="dlg-foot">
+              <button class="btn btn-secondary" id="v-edit">编辑此流</button>
+            </div>
+          </div>
+        </div>
+        <style>
+        /* 列设置挂在标题栏导出右侧，按钮高度与标题栏一致 */
+        #cols-slot{display:inline-flex;align-items:center}
+        #cols-slot .lk-btn{height:36px}
+        .lmode{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:3px;
+          font-size:11px;margin-left:6px;flex:none}
+        .lmode.or{background:#EAF3FF;color:#4590E6}
+        .lmode.and{background:#FFF4E5;color:#ED6C02}
+        .lcond{background:#FFF5F5;color:var(--brand-red)}
+        </style>
+
+<!-- 停用 -->
+<div class="mask" id="m-off" hidden>
+  <div class="dlg" role="dialog" aria-modal="true">
+    <div class="dlg-title">停用审批流？</div>
+    <div class="dlg-sub" id="off-name"></div>
+    <div class="dlg-body">
+      <ul>
+        <li>已下发的发布<b>按各自快照继续走原审批</b>，不会被改成别的流。</li>
+        <li>之后新建的业务数据，选择本流作为审批规则后按配置执行。</li>
+        <li>随时可重新启用，节点配置全部保留。</li>
+      </ul>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn btn-tertiary" onclick="closeM('m-off')">取消</button>
+      <button class="btn btn-secondary" id="off-ok">确认停用</button>
+    </div>
+  </div>
+</div>
+
+<script src="_ui/approvaldata.js?v=20261209145831"></script>
+<script src="_ui/listkit.js?v=20261209145831"></script>
+<script src="_ui/formkit.js?v=20261209145831"></script>
+<script src="_ui/tenant.js?v=20261209145831"></script>
+<script src="_ui/detail-actions.js?v=20261209145831"></script>
+<script src="_ui/approval-panel.js?v=20261209145831"></script>
+<script>
+/* flow 数据同源于 _ui/approvaldata.js（节点含 或签/会签、条件分支） */
+/* 审批编辑页保存时会往 sessionStorage 写一条，回到列表就能立刻看到新条目
+   （原型用；刷新浏览器即恢复种子数据） */
+const AF_SAVED_KEY = 'sfa.af.saved';
+const afSaved = (function(){
+  try { var v = JSON.parse(sessionStorage.getItem(AF_SAVED_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+  catch (e) { return []; }
+})();
+const FLOWS = afSaved.concat(AFData.FLOWS);
+
+/* 列表 → 审批流：右侧滑出抽屉，底下的列表筛选、滚动位置全部保留 */
+/* 编号与状态跟着标题行，编辑页里不再单开一行 */
+function flowSub(f){
+  if(!f||!f.code)return '';
+  return '<span class="lk-mono">'+f.code+'</span>'+
+    (window.DSDrawer&&DSDrawer.st?DSDrawer.st(f.status==='off'?'停用':'启用',f.status==='off'?'mute':'ok'):'');
+}
+function openFlow(src, title, sub){
+  /* 已经在抽屉里了：就地切页，不再叠第二层 */
+  if(isEmbeddedPage()){ location.href = src + (src.indexOf('?') < 0 ? '?' : '&') + 'embed=1'; return; }
+  DSDrawer.open({ title: title || '审批流', side: 'right', sub: sub || '', src: src });
+}
+/* 按 id 取编号与状态，避免把带引号的 HTML 塞进行内 onclick */
+function openFlowEdit(id, name){
+  const f = FLOWS.find(x => x.id === id) || {};
+  openFlow('审批编辑.html?mode=edit&id=' + id, name || f.name || '编辑审批流', flowSub(f));
+}
+Tenant.renderSwitcher(document.getElementById('tenant-slot'));
+
+
+let LK = null;
+
+const ARROW = '<span class="farrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>';
+const modeTag = n => n.mode === 'and' ? '<span class="lmode and">会签</span>'
+                   : '<span class="lmode or">或签</span>';
+/* 节点链只用一段文字描述，不再堆叠标签（标签堆叠视觉杂乱，且难扫读）
+   审批人放 title 里，列内只留「节点名（会签方式）」→ 便于一眼扫读 */
+const chainCell = f => {
+  const parts = [], tip = [];
+  (f.flow || []).forEach(it => {
+    if (it.type === 'node') {
+      parts.push(it.name + (it.mode === 'and' ? '（会签）' : '（或签）'));
+      tip.push(it.name + (it.who ? '：' + it.who : ''));
+    } else {
+      parts.push('条件分支');
+      tip.push('条件分支');
+    }
+  });
+  if (!parts.length) return '<span class="lk-zero">无节点 · 提交即通过</span>';
+  const txt = parts.join(' → ').replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+  const tt = tip.join(' → ').replace(/"/g, '&quot;');
+  return `<span class="lk-celltx" title="${tt}">${txt}</span>`;
+};
+const chainText = f => {
+  const parts = [];
+  (f.flow || []).forEach(it => {
+    if (it.type === 'node') parts.push(it.name + (it.mode === 'and' ? '(会签)' : ''));
+    else parts.push('条件分支');
+  });
+  return parts.join(' → ') || '提交即通过';
+};
+
+/* 本项目规范：看数据一律右滑抽屉，居中弹窗只用于确认类操作 */
+function isEmbeddedPage(){ return document.documentElement.classList.contains('ds-embed') && window.parent !== window; }
+function view(id){
+  const f = FLOWS.find(x=>x.id===id);
+  if(!f) return;
+  if(window.DSDrawer && !isEmbeddedPage()){
+    DSDrawer.open({
+      title: f.name,
+      side: 'right',
+      sub: '<span class="lk-mono">' + f.code + '</span>' +
+        (window.DSDrawer.st ? DSDrawer.st(f.status === 'on' ? '启用' : '停用', f.status === 'on' ? 'ok' : 'mute') : ''),
+      src: '审批列表.html?flow=' + encodeURIComponent(id)
+    });
+    return;
+  }
+  renderFlowView(f);
+  document.getElementById('m-view').hidden = false;
+  if(window.DSDA) DSDA.lift('#m-view .dlg-foot');
+}
+function renderFlowView(f){
+  document.getElementById('v-title').textContent = f.name;
+  document.getElementById('v-sub').textContent = `${f.code} · ${triggerObjectName(f)}`;
+
+  const who = n => n.who + (n.role ? ' · ' + n.role : '') + (n.person ? ' · ' + n.person : '');
+  const chain = (f.flow || []).map(it => {
+    if (it.type === 'node') {
+      return `<div class="vnode act">
+        <span class="vdot"></span>
+        <div class="vn-t">${it.name}${modeTag(it)}</div>
+        <div class="vn-d">审批人：${who(it)} · <span class="vn-limit">${it.h} 小时</span> · 超时${it.to}</div>
+      </div>`;
+    }
+    const bs = it.branches.map(b =>
+      b.default ? '默认 → ' + AFData.allNodes(b.nodes).map(n=>n.name).join('、')
+                : `${b.label} → ` + AFData.allNodes(b.nodes).map(n=>n.name + (n.mode==='and'?'(会签)':'')).join('、')
+    ).join('；');
+    return `<div class="vnode act">
+      <span class="vdot"></span>
+      <div class="vn-t">条件分支<span class="lmode or">按条件分流</span></div>
+      <div class="vn-d">${bs}</div>
+    </div>`;
+  }).join('');
+
+  const nodes = AFData.allNodes(f.flow);
+  const pass = nodes.length
+    ? `<div class="vnode">
+        <span class="vdot"></span>
+        <div class="vn-t">流程结束</div>
+        <div class="vn-d">审批通过后完成当前业务数据</div>
+      </div>`
+    : `<div class="vnode">
+        <span class="vdot"></span>
+        <div class="vn-t">提交即通过</div>
+        <div class="vn-d">没有审批节点，业务数据提交后直接完成</div>
+      </div>`;
+
+  document.getElementById('v-meta').innerHTML =
+    `<div class="v-meta-item"><span class="k">审批流编码</span><span class="v">${f.code}</span></div>` +
+    `<div class="v-meta-item"><span class="k">使用业务对象</span><span class="v">${triggerObjectName(f)}</span></div>` +
+    `<div class="v-meta-item"><span class="k">当前状态</span><span class="v">${f.status==='on'?'启用':'停用'}</span></div>` +
+    `<div class="v-meta-item"><span class="k">审批节点数</span><span class="v">${nodes.length} 个节点</span></div>`;
+
+  document.getElementById('v-flow').innerHTML = chain + pass;
+  const cfg=f.triggerConfig||{}, objectCode=cfg.objectCode||'', objectFields={
+    task_release:{task_type:'任务类型',status:'状态',region:'大区',start_at:'开始时间',end_at:'截止时间',name:'任务名称'},
+    task_result:{task_item:'任务项',executor:'执行人',execution_status:'执行状态',approval_status:'审批状态',submitted_at:'提交时间'},
+    attendance_check:{employee:'员工',attendance_date:'考勤日期',attendance_status:'考勤状态',audit_result:'抽查结论'},
+    dealer_report:{dealer_name:'经销商',dealer_level:'经销商等级',report_type:'上报类型',amount:'上报金额',report_status:'上报状态'}
+  }[objectCode]||{};
+  const eventText=(cfg.eventCodes||[]).map(e=>e==='created'?'新建':e==='field_changed'?'字段变更':e).join('、')||'—';
+  const changed=(cfg.changedFields||[]).map(code=>objectFields[code]||code);
+  const conditions=(cfg.conditions||[]).map(c=>`${c.fieldLabel||objectFields[c.fieldCode]||c.fieldCode} ${({eq:'等于',neq:'不等于',gt:'大于',gte:'大于等于',lt:'小于',lte:'小于等于',contains:'包含',not_contains:'不包含',before:'早于',after:'晚于',is_empty:'为空',not_empty:'不为空'})[c.operator]||c.operator} ${c.value||''}`.trim());
+  document.getElementById('v-trigger-summary').textContent=`触发对象：${triggerObjectName(f)}；触发时机：${eventText}${changed.length?'；变更字段：'+changed.join('、'):''}；${cfg.logic==='any'?'满足任一':'满足全部'}${conditions.length?'：'+conditions.join('；'):'；无附加条件'}。驳回自动退回业务，重新提交后自动重新发起。`;
+
+  /* 右侧移植标准审批流组件：基于当前审批流节点生成实时交互演示 */
+  const apHost = document.getElementById('v-ap-host');
+  if (apHost && window.ApprovalPanel) {
+    const sampleNodes = [
+      { role: '发起申请', name: '徐磊', dept: '华南大区', status: 'done', st: '已提交', time: '2026-11-12 09:15', opinion: '提交' + triggerObjectName(f) + '数据，请审批' }
+    ];
+    nodes.forEach((n, idx) => {
+      const approverName = n.person || (n.who === '上级审批' ? '陈仁开' : n.role || '林文凯');
+      sampleNodes.push({
+        role: n.name + (n.mode === 'and' ? '（会签）' : ''),
+        name: approverName,
+        dept: '华南大区',
+        status: idx === 0 ? 'doing' : 'pending',
+        st: idx === 0 ? '审批中' : '待流转',
+        time: '',
+        opinion: ''
+      });
+    });
+    if (!nodes.length) {
+      sampleNodes.push({ role: '自动通过', name: '系统', dept: '审批引擎', status: 'done', st: '已通过', time: '2026-11-12 09:15', opinion: '无审批节点，提交即通过' });
+    }
+    const flowState = {
+      sourceLabel: triggerObjectName(f) + '审批',
+      status: nodes.length ? '审批中' : '已通过',
+      initiator: '徐磊',
+      dept: '华南大区',
+      time: '2026-11-12 09:15',
+      subject: f.name,
+      actionLabel: '提交',
+      subjectShort: triggerObjectName(f),
+      code: f.code + '-DEMO',
+      nodes: sampleNodes,
+      readonly: !nodes.length
+    };
+    function mountDemoPanel() {
+      ApprovalPanel.mount(apHost, Object.assign({}, flowState, {
+        onDecision: function(decision, opinion, stamp) {
+          const cur = flowState.nodes.find(x => x.status === 'doing');
+          if (cur) {
+            cur.status = decision === 'approve' ? 'done' : 'reject';
+            cur.st = decision === 'approve' ? '已通过' : '已驳回';
+            cur.time = stamp;
+            cur.opinion = opinion;
+          }
+          if (decision === 'approve') {
+            const next = flowState.nodes.find(x => x.status === 'pending');
+            if (next) { next.status = 'doing'; next.st = '审批中'; }
+            else { flowState.status = '已通过'; flowState.readonly = true; }
+          } else {
+            flowState.status = '已驳回';
+            flowState.readonly = true;
+          }
+          mountDemoPanel();
+        },
+        onTransfer: function(toName, stamp) {
+          const idx = flowState.nodes.findIndex(x => x.status === 'doing');
+          if (idx >= 0) {
+            const cur = flowState.nodes[idx];
+            flowState.nodes.splice(idx, 0, { role: '转办', from: cur.name, to: toName, status: 'done', st: '转办', time: stamp, opinion: '' });
+            cur.name = toName;
+          }
+          mountDemoPanel();
+        },
+        onRecall: function() {
+          flowState.status = '已撤回';
+          flowState.readonly = true;
+          mountDemoPanel();
+        }
+      }));
+    }
+    mountDemoPanel();
+  }
+
+  document.getElementById('v-edit').onclick = ()=>{ openFlowEdit(f.id, f.name); };
+}
+
+let offTarget = null;
+function askOff(id){
+  const f = FLOWS.find(x=>x.id===id);
+  if(f.status==='off'){ f.status='on'; f.up='2026-11-09'; LK.render(); return; }
+  offTarget = id;
+  document.getElementById('off-name').textContent = f.name + ' · ' + f.code;
+  document.getElementById('m-off').hidden = false;
+}
+function closeM(id){
+  /* 抽屉里点关闭：关这一层，不换页 */
+  if(isEmbeddedPage()){ try{ window.parent.postMessage({type:'ds:close'},'*'); return; }catch(e){} }
+  document.getElementById(id).hidden = true;
+}
+document.getElementById('off-ok').onclick = ()=>{
+  const f = FLOWS.find(x=>x.id===offTarget);
+  f.status='off'; f.up='2026-11-09';
+  closeM('m-off'); LK.render();
+};
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') document.querySelectorAll('.mask:not([hidden])').forEach(m=>m.hidden=true);
+});
+
+const stCell3 = s => `<span class="lk-st ${s}"><i></i>${s==='on'?'启用':'停用'}</span>`;
+const nodeCount = f => AFData.allNodes(f.flow).length;
+const triggerObjectName = f => ({task_release:'任务发布',task_result:'任务执行结果',attendance_check:'考勤抽查',dealer_report:'经销商上报'})[f.triggerConfig?.objectCode] || f.triggerConfig?.objectCode || '—';
+
+LK = ListKit.mount({
+  el:'#lk', key:'approval2', name:'审批流', pageSize:20,
+  rows: () => Tenant.scoped(FLOWS),
+  search:{label:'审批流名称', ph:'包含审批流名称或编码', keys:['name','code']},
+  select:true,
+  rowKey:f=>f.id,
+  exportBtn:false,
+  colsBtn:'#cols-slot',
+  filters:['cond','mode','status','up'],
+  batch:[
+    {label:'导出所选', onClick:(rows, api)=>api.exportSelected()},
+    {label:'批量停用', cls:'danger', onClick:rows=>{
+      rows.forEach(r=>{ if(r.status==='on'){ r.status='off'; r.up='2026-11-09'; } });
+      LK.render();
+    }}
+  ],
+  columns:[
+    {k:'name', t:'审批流', w:'180px', min:150, pin:'first',
+     cell:f=>`<span class="lk-celltx">${f.name}</span>`,
+     text:f=>f.name},
+    {k:'object', t:'使用业务对象', w:'150px',
+     cell:f=>triggerObjectName(f), text:f=>triggerObjectName(f)},
+    {k:'chain', t:'节点链', w:'400px',
+     cell:f=>`<div style="display:flex;align-items:center">${chainCell(f)}</div>`,
+     text:f=>chainText(f),
+     flt:{type:'text', label:'节点名称',
+          match:(f,kw)=>AFData.allNodes(f.flow).some(n=>String(n.name).indexOf(kw)>=0)}},
+    {k:'cond', t:'条件分支', w:'100px', hide:true,
+     flt:{type:'enum', label:'条件分支', opts:[['1','有'],['0','无']]},
+     cell:f=>AFData.hasCond(f.flow) ? '<span class="st-txt err">有</span>' : '<span class="lk-zero">—</span>',
+     text:f=>AFData.hasCond(f.flow)?'有':'无', get:f=>AFData.hasCond(f.flow) ? 1 : 0},
+    {k:'mode', t:'会签节点', w:'100px', hide:true,
+     flt:{type:'enum', label:'会签节点', opts:[['1','有'],['0','无']]},
+     cell:f=>AFData.hasAnd(f.flow) ? '<span class="st-txt">有会签</span>' : '<span class="lk-zero">—</span>',
+     text:f=>AFData.hasAnd(f.flow)?'有':'无', get:f=>AFData.hasAnd(f.flow) ? 1 : 0},
+    {k:'nodes', t:'节点数', w:'92px', align:'right', hide:true,
+     flt:{type:'num', label:'节点数'},
+     cell:f=>nodeCount(f) ? nodeCount(f) : '<span class="lk-zero">0</span>', text:f=>nodeCount(f),
+     get:f=>nodeCount(f)},
+    {k:'code', t:'审批流编码', w:'172px',
+     flt:{type:'text', label:'审批流编码'},
+     cell:f=>`<span class="lk-mono">${f.code}</span>`, text:f=>f.code},
+    {k:'desc', t:'说明', w:'200px',
+     cell:f=>`<span class="lk-celltx">${f.desc}</span>`, text:f=>f.desc},
+    {k:'status', t:'状态', w:'88px',
+     flt:{type:'enum', label:'状态', opts:[['on','启用'],['off','停用']]},
+     cell:f=>stCell3(f.status), text:f=>f.status==='on'?'启用':'停用'},
+    {k:'up', t:'最后修改时间', w:'152px', hide:true,
+     flt:{type:'date', label:'最后修改时间'},
+     cell:f=>ListKit.dt(f.up), text:f=>f.up},
+    {k:'ops', t:'操作', w:'184px', align:'right', pin:'last',
+     cell:f=>`<div class="lk-acts">
+        <button class="lk-a pri" onclick="view('${f.id}')">查看</button>
+        <button class="lk-a" onclick="openFlowEdit('${f.id}','${f.name}')">编辑</button>
+        <button class="lk-a" onclick="askOff('${f.id}')">${f.status==='on'?'停用':'启用'}</button>
+      </div>`},
+    /* 审计字段：默认隐藏，可在「列设置」里放开 */
+    ...ListKit.auditCols({skip:['up']}),
+  ]
+});
+
+/* 抽屉里打开时按参数直达这条审批流 */
+var flowParam = new URLSearchParams(location.search).get('flow');
+if(flowParam && FLOWS.some(function(x){ return x.id === flowParam; })) view(flowParam);
+</script>
+
+<script>
+/* ── 左侧菜单折叠 ─────────────────────────────────────── */
+(function(){
+  var sb = document.getElementById('sb'), tg = document.getElementById('sb-tg');
+  if(!sb || !tg) return;
+  var KEY = 'sfa.sb.min';
+  var tip = document.createElement('div');
+  tip.className = 'sb-tip';
+  document.body.appendChild(tip);
+
+  function apply(min, save){
+    sb.classList.toggle('min', min);
+    tg.setAttribute('aria-expanded', String(!min));
+    tg.title = min ? '展开菜单' : '收起菜单';
+    var t = tg.querySelector('span');
+    if(t) t.textContent = min ? '展开菜单' : '收起菜单';
+    if(save !== false){ try{ localStorage.setItem(KEY, min ? '1' : '0'); }catch(e){} }
+    if(!min) tip.classList.remove('on');
+  }
+  var v = '0';
+  if(location.search.indexOf('sb=min') >= 0) v = '1';
+  else { try{ v = localStorage.getItem(KEY) || '0'; }catch(e){} }
+  apply(v === '1', false);
+
+  tg.addEventListener('click', function(){ apply(!sb.classList.contains('min')); });
+
+  sb.querySelectorAll('.nav-i').forEach(function(a){
+    var t = a.getAttribute('data-tip');
+    if(!t) return;
+    a.addEventListener('mouseenter', function(){
+      if(!sb.classList.contains('min')) return;
+      var r = a.getBoundingClientRect();
+      tip.textContent = t;
+      tip.style.top = (r.top + r.height / 2) + 'px';
+      tip.style.left = (r.right + 10) + 'px';
+      tip.classList.add('on');
+    });
+    a.addEventListener('mouseleave', function(){ tip.classList.remove('on'); });
+    a.addEventListener('click', function(){ tip.classList.remove('on'); });
+  });
+})();
+</script>
+<script src="_ui/ds.js?v=20261209145831"></script>
+<script src="_ui/drawer.js?v=20261209145831"></script>
+</body>
+</html>

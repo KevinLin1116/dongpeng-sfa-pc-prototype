@@ -1,0 +1,121 @@
+/* ─────────────────────────────────────────────────────────
+   业务数据右侧审批流组件 · 东鹏 SFA
+   移植自考勤中心 .approval-panel，供待办审批、考勤审批、审批详情统一复用
+   ───────────────────────────────────────────────────────── */
+.ap-split{display:flex;align-items:stretch;flex:1;min-height:0;overflow:hidden}
+.ap-split-main{flex:1;min-width:0;overflow:auto;padding:18px 24px 28px}
+.approval-panel{
+  width:356px;flex:none;border-left:1px solid #EBEEF5;background:#fff;
+  padding:20px 20px 24px;overflow-y:auto;display:flex;flex-direction:column;
+}
+.approval-panel[hidden]{display:none!important}
+.ap-head{display:flex;align-items:flex-start;gap:10px}
+.ap-avatar{
+  width:40px;height:40px;border-radius:50%;background:#FFF5F5;color:#E21413;
+  display:grid;place-items:center;font-size:15px;font-weight:500;flex:none;
+}
+.ap-who{flex:1;min-width:0}
+.ap-name{font-size:14px;font-weight:500;color:#303133;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.ap-name .ap-dept{font-size:12px;color:#909399;font-weight:400}
+.ap-sub{font-size:12px;color:#909399;margin-top:3px;font-variant-numeric:tabular-nums}
+.ap-src{flex:none;font-size:12px;color:#909399;white-space:nowrap;padding-top:2px}
+.ap-src b{color:#ED6C02;font-weight:500}
+.ap-src b.done{color:#16A34A}
+.ap-src b.reject{color:#E21413}
+
+.ap-form{margin-top:14px;background:#FFF5F5;border-radius:8px;padding:12px 14px}
+.ap-form-t{font-size:13px;font-weight:500;color:#303133;line-height:1.45}
+.ap-form-s{font-size:12px;color:#909399;margin-top:4px;line-height:1.45}
+.ap-form-s a{color:#4590E6;text-decoration:none;cursor:pointer}
+.ap-form-s a:hover{text-decoration:underline}
+
+.ap-sec{margin-top:18px}
+.ap-sec-h{font-size:12px;color:#909399;margin-bottom:14px;font-weight:500}
+.ap-n{position:relative;display:flex;gap:10px;padding-bottom:16px}
+.ap-n::before{content:"";position:absolute;left:5px;top:16px;bottom:2px;width:1px;background:#E5E6EB}
+.ap-n:last-child{padding-bottom:0}
+.ap-n:last-child::before{display:none}
+.ap-pt{width:11px;height:11px;border-radius:50%;flex:none;margin-top:4px;position:relative;z-index:1;box-sizing:border-box}
+.ap-pt.init{background:#fff;border:1.5px solid #4590E6}
+.ap-pt.doing{background:#ED6C02;box-shadow:0 0 0 3px #FFF4E5}
+.ap-pt.done{background:#16A34A;box-shadow:0 0 0 3px #E8F5EE}
+.ap-pt.reject{background:#E21413;box-shadow:0 0 0 3px #FFF1F1}
+.ap-pt.transfer{background:#fff;border:1.5px solid #C0C4CC}
+.ap-pt.wait{background:#fff;border:1.5px solid #DCDFE6}
+.ap-nb{flex:1;min-width:0}
+.ap-nh{display:flex;align-items:center;gap:6px;min-height:18px}
+.ap-nm{font-size:13px;color:#303133;font-weight:500}
+.ap-nm.link{color:#4590E6;cursor:pointer}
+.ap-st{font-size:12px;color:#ED6C02}
+.ap-st.done{color:#16A34A}
+.ap-st.reject{color:#E21413}
+.ap-st.wait{color:#909399}
+.ap-nact{margin-left:auto;display:flex;align-items:center;gap:10px}
+.ap-nact a{font-size:12px;color:#4590E6;cursor:pointer;text-decoration:none}
+.ap-nact a:hover{text-decoration:underline}
+.ap-urge{
+  height:24px;padding:0 10px;border:1px solid #E5E6EB;border-radius:4px;
+  background:#fff;color:#303133;font-size:12px;cursor:pointer;
+}
+.ap-urge:hover:not(:disabled){border-color:#C0C4CC;background:#FAFAFA}
+.ap-urge:disabled{color:#909399;cursor:default}
+
+.ap-bar{margin-top:8px;background:#F7F8FA;border-radius:6px;padding:8px 10px;font-size:12px;color:#606266;line-height:1.6}
+.ap-bar-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ap-bar-op{margin-top:4px;color:#303133}
+.ap-mini{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;flex:none}
+.ap-mini.doing{background:#FFF4E5;color:#ED6C02}
+.ap-mini.done{background:#E8F5EE;color:#16A34A}
+.ap-mini.reject{background:#FFF1F1;color:#E21413}
+.ap-mini.wait{background:#EBEEF5;color:#909399}
+
+.ap-acts{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 12px;padding-top:14px;border-top:1px solid #F0F2F5}
+.ap-act{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#606266;
+  cursor:pointer;background:none;border:0;padding:4px 6px;border-radius:4px;font-family:inherit;
+}
+.ap-act svg{color:#909399}
+.ap-act:hover{color:#303133;background:#F5F7FA}
+
+.ap-transfer-box{
+  margin:0 0 12px;padding:10px 12px;border:1px solid #E5E6EB;border-radius:6px;background:#FAFBFC;
+  display:flex;align-items:center;gap:8px;
+}
+.ap-transfer-box[hidden]{display:none!important}
+.ap-transfer-box select{
+  flex:1;min-width:0;height:32px;padding:0 8px;border:1px solid #DCDFE6;border-radius:4px;
+  background:#fff;font:inherit;font-size:12.5px;color:#303133;outline:none;
+}
+.ap-transfer-box select:focus{border-color:#E21413}
+
+.ap-editor{border:1px solid #E5E6EB;border-radius:8px;background:#fff;padding:10px 12px 8px;transition:border-color .15s}
+.ap-editor:focus-within{border-color:#E21413}
+.ap-editor.err{border-color:#E21413}
+.ap-editor textarea{
+  width:100%;border:0;outline:none;resize:none;font:inherit;font-size:13px;color:#303133;
+  min-height:54px;padding:0;box-sizing:border-box;background:transparent;line-height:1.5;
+}
+.ap-editor textarea::placeholder{color:#909399}
+.ap-editor-bar{display:flex;align-items:center;gap:14px;padding-top:8px;border-top:1px solid #F2F4F7;color:#909399}
+.ap-editor-bar button{
+  border:0;background:transparent;color:#909399;padding:2px;border-radius:4px;
+  display:inline-flex;align-items:center;cursor:pointer;
+}
+.ap-editor-bar button:hover{color:#303133;background:#F5F7FA}
+.ap-quick-phrases{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ap-quick-phrases[hidden]{display:none!important}
+.ap-phrase{
+  height:24px;padding:0 8px;border:1px solid #E5E6EB;border-radius:4px;background:#FAFAFA;
+  color:#606266;font-size:12px;cursor:pointer;
+}
+.ap-phrase:hover{border-color:#E21413;color:#E21413;background:#FFF5F5}
+.ap-err-msg{margin-top:6px;font-size:12px;color:#E21413;line-height:1.4}
+.ap-err-msg[hidden]{display:none!important}
+
+.ap-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.ap-btns .btn{height:34px;min-width:76px;font-size:13px}
+
+@media(max-width:960px){
+  .ap-split{flex-direction:column}
+  .approval-panel{width:100%;border-left:0;border-top:1px solid #EBEEF5}
+}

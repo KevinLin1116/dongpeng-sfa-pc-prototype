@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作台 · 东鹏 SFA</title>
+<link rel="stylesheet" href="_ui/listkit.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/ds.css?v=20261209145831">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261209145831">
+<style>
+/* 本页仅承载工作台内容，外壳与控件样式全部来自 ds.css */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.kpi{
+  background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-md);padding:18px 20px;
+  display:flex;flex-direction:column;gap:10px;transition:border-color .16s,box-shadow .16s;
+}
+.kpi:hover{border-color:var(--c-line-3);box-shadow:0 2px 8px rgba(48,49,51,.05)}
+.kpi-top{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--c-text-2)}
+.kpi-top .spacer{flex:1}
+.kpi-val{font-size:30px;line-height:1.1;font-weight:700;color:var(--c-text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi-val small{font-size:14px;font-weight:500;color:var(--c-text-3);margin-left:2px}
+.kpi-foot{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--c-text-3)}
+.kpi-foot .up{color:var(--c-success)}
+.kpi-foot .warn{color:var(--c-warning)}
+.dot-ic{width:8px;height:8px;border-radius:var(--r-full);flex:none}
+.dot-ic.red{background:var(--c-red)}.dot-ic.blue{background:var(--c-processing)}
+.dot-ic.green{background:var(--c-success)}.dot-ic.orange{background:var(--c-warning)}
+
+.grid-2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-top:16px}
+
+/* 柱状图 */
+.chart{display:flex;align-items:flex-end;gap:14px;height:168px;padding:8px 4px 0}
+.chart-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;height:100%}
+.chart-plot{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.chart-bar{width:100%;max-width:38px;border-radius:3px 3px 0 0;background:#F3D2D1;position:relative;transition:background .16s}
+.chart-col:hover .chart-bar{background:#EFB7B5}
+.chart-col.today .chart-bar{background:var(--c-grad)}
+.chart-val{font-size:12px;line-height:18px;color:var(--c-text-3);font-variant-numeric:tabular-nums;margin-top:8px}
+.chart-lb{font-size:12px;line-height:18px;color:var(--c-text-3);margin-top:4px}
+.chart-col.today .chart-lb{color:var(--c-text);font-weight:500}
+
+/* 待办列表 */
+.todo{display:flex;flex-direction:column}
+.todo-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--c-line)}
+.todo-item:last-child{border-bottom:0;padding-bottom:0}
+.todo-item:first-child{padding-top:0}
+.todo-main{flex:1;min-width:0}
+.todo-title{font-size:14px;color:var(--c-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;cursor:pointer}
+.todo-title:hover{color:var(--c-red)}
+.todo-sub{margin-top:3px;font-size:12px;color:var(--c-text-3)}
+
+/* 空态卡片 */
+.home-empty{padding:36px 16px;text-align:center}
+.home-empty-t{font-size:14px;color:var(--c-text-2);font-weight:500}
+.home-empty-d{margin-top:6px;font-size:12px;color:var(--c-text-3)}
+.home-empty-act{margin-top:14px}
+
+/* 快捷入口 */
+.quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.quick-item{
+  display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:var(--r-md);
+  border:1px solid transparent;transition:background .16s,border-color .16s;
+}
+.quick-item:hover{background:var(--c-hover);border-color:var(--c-line)}
+.quick-ic{
+  width:36px;height:36px;border-radius:8px;display:grid;place-items:center;
+  background:var(--c-red-soft);color:var(--c-red);
+}
+.quick-ic svg{width:18px;height:18px}
+.quick-nm{font-size:14px;color:var(--c-text);font-weight:500}
+.quick-ds{font-size:12px;color:var(--c-text-3);line-height:1.5;margin-top:-4px}
+@media(max-width:1400px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:1180px){.grid-2{grid-template-columns:minmax(0,1fr)}.quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body data-page="工作台">
+<div class="shell">
+  <div class="app-body">
+    <div class="app-main">
+      <div class="ws">
+        <div class="page">
+
+          <div class="page-hd">
+            <div class="page-hd-l">
+              <h1 class="page-title" id="home-user-title">林文凯，<span id="greeting">上午好</span></h1>
+              <div class="page-sub" id="today-line">今天是 2026 年 12 月 1 日 · 卫浴事业部</div>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-tertiary" href="待办中心.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.6 1.6L7.5 5"/><path d="m3.5 12 1.6 1.6L7.5 11"/><path d="m3.5 18 1.6 1.6L7.5 17"/></svg>
+                我的待办
+              </a>
+              <button class="btn btn-primary" type="button" id="btn-new-pub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                新建发布
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid">
+            <a class="kpi" href="待办中心.html?tab=execution">
+              <div class="kpi-top"><span class="dot-ic red"></span>我的待办任务<span class="spacer"></span>
+                <span class="tag tag-error" id="kpi-exec-badge">2 项待补充</span></div>
+              <div class="kpi-val" id="kpi-exec-val">—</div>
+              <div class="kpi-foot" id="kpi-exec-foot">待执行 — · 待补充 —</div>
+            </a>
+            <a class="kpi" href="待办中心.html?tab=approval">
+              <div class="kpi-top"><span class="dot-ic orange"></span>待我审批<span class="spacer"></span>
+                <span class="tag tag-warning" id="kpi-apr-badge">2 项今日到期</span></div>
+              <div class="kpi-val" id="kpi-apr-val">—</div>
+              <div class="kpi-foot" id="kpi-apr-foot">进入待办中心可直接审批</div>
+            </a>
+            <a class="kpi" href="任务发布列表.html?lk_st=run">
+              <div class="kpi-top"><span class="dot-ic blue"></span>执行中任务发布<span class="spacer"></span></div>
+              <div class="kpi-val" id="kpi-run-val">—</div>
+              <div class="kpi-foot" id="kpi-run-foot">覆盖业务对象 — 个</div>
+            </a>
+            <a class="kpi" href="任务项执行结果.html">
+              <div class="kpi-top"><span class="dot-ic green"></span>当前任务综合完成率<span class="spacer"></span></div>
+              <div class="kpi-val" id="kpi-rate-val">—<small>%</small></div>
+              <div class="kpi-foot" id="kpi-rate-foot">按有效发布对象通过率汇总</div>
+            </a>
+          </div>
+
+          <div class="grid-2">
+            <section class="card">
+              <div class="card-hd">
+                <h2 class="card-title">近 7 日任务完成趋势</h2>
+                <span class="card-hint">按通过审批的任务对象统计</span>
+                <span class="spacer"></span>
+                <a class="link-btn" href="任务项执行结果.html" style="font-size:13px">查看明细</a>
+              </div>
+              <div class="card-bd" id="trend-host"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-hd">
+                <h2 class="card-title">待办与提醒</h2>
+                <span class="spacer"></span>
+                <a class="link-btn" href="待办中心.html" style="font-size:13px">全部</a>
+              </div>
+              <div class="card-bd" id="todo-host"></div>
+            </section>
+          </div>
+
+          <section class="card" style="margin-top:16px">
+            <div class="card-hd">
+              <h2 class="card-title">常用功能</h2>
+              <span class="spacer"></span>
+              <span class="card-hint">高频管理模块直达</span>
+            </div>
+            <div class="card-bd" style="padding:12px 16px 16px">
+              <div class="quick">
+                <a class="quick-item" href="任务发布列表.html">
+                  <span class="quick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.6 17-3.5-6.6L4 9.9 21 3z"/></svg></span>
+                  <span class="quick-nm">任务发布</span>
+                  <span class="quick-ds">创建并下发业务任务</span>
+                </a>
+                <a class="quick-item" href="任务清单.html">
+                  <span class="quick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+                  <span class="quick-nm">任务清单</span>
+                  <span class="quick-ds">查看执行进度与对象</span>
+                </a>
+                <a class="quick-item" href="任务项执行结果.html">
+                  <span class="quick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="m8 16 3.5-4 3 3L20 8"/></svg></span>
+                  <span class="quick-nm">任务执行结果</span>
+                  <span class="quick-ds">查询业务回填与结果</span>
+                </a>
+                <a class="quick-item" href="产品上样规则.html">
+                  <span class="quick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21"/></svg></span>
+                  <span class="quick-nm">产品上样规则</span>
+                  <span class="quick-ds">配置上样分组与必上样数</span>
+                </a>
+                <a class="quick-item" href="考勤中心.html?view=daily">
+                  <span class="quick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+                  <span class="quick-nm">考勤中心</span>
+                  <span class="quick-ds">打卡、外勤与报表</span>
+                </a>
+                <a class="quick-item" href="客户资产.html">
+                  <span class="quick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5h16"/><path d="M6 10.5V7l6-3 6 3v3.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 14.5h4"/></svg></span>
+                  <span class="quick-nm">客户资产</span>
+                  <span class="quick-ds">门店、网点与商圈主档</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="_ui/pubdata.js?v=20261209145831"></script>
+<script src="_ui/tenant.js?v=20261209145831"></script>
+<script src="_ui/ds.js?v=20261209145831"></script>
+<script src="_ui/drawer.js?v=20261209145831"></script>
+<script>
+(function () {
+  var now = new Date();
+  var wk = ['日','一','二','三','四','五','六'][now.getDay()];
+  var tn = window.Tenant ? Tenant.current() : { id: 'bath', name: '卫浴事业部' };
+  var acc = (window.Tenant && Tenant.currentAccount) ? Tenant.currentAccount() : { name: '林文凯' };
+  var isTile = tn.id === 'tile';
+
+  var gText = now.getHours() < 11 ? '上午好' : (now.getHours() < 18 ? '下午好' : '晚上好');
+  var hTitle = document.getElementById('home-user-title');
+  if (hTitle) hTitle.innerHTML = acc.name + '，<span id="greeting">' + gText + '</span>';
+  var el = document.getElementById('today-line');
+  if (el) el.textContent = '今天是 ' + now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() +
+    ' 日 星期' + wk + ' · ' + tn.name;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* 优先读取待办中心处理后的实时快照，保持首页数字与待办中心完全一致 */
+  function readTodoSummary() {
+    if (isTile) return { execTotal: 0, execTodo: 0, execSup: 0, aprTotal: 0, aprUrgent: 0, preview: [] };
+    try {
+      var raw = sessionStorage.getItem('sfa.todo.state.v1');
+      if (raw) {
+        var list = JSON.parse(raw);
+        if (Array.isArray(list)) {
+          var pending = list.filter(function (x) { return !x.doneAt; });
+          var execs = pending.filter(function (x) { return x.kind === 'execution'; });
+          var aprs = pending.filter(function (x) { return x.kind === 'approval'; });
+          var sup = execs.filter(function (x) { return x.status === '待补充'; }).length;
+          var urgent = aprs.filter(function (x) { return x.priority === '紧急'; }).length;
+          return {
+            execTotal: execs.length,
+            execTodo: execs.length - sup,
+            execSup: sup,
+            aprTotal: aprs.length,
+            aprUrgent: urgent,
+            preview: pending.slice(0, 4)
+          };
+        }
+      }
+    } catch (e) {}
+    return {
+      execTotal: 12, execTodo: 10, execSup: 2, aprTotal: 6, aprUrgent: 2,
+      preview: [
+        { id: 'APR-261110-014', title: '门店材料审批 · 东鹏瓷砖惠州旗舰店', kindName: '审批待办', status: '待审批', sub: '审批待办 · 今日截止 · 周海提交' },
+        { id: 'TL-1107-001', title: '11 月门店巡检 · 华南', kindName: '任务执行', status: '待执行', sub: '任务执行 · 今日截止 · 吴敏' },
+        { id: 'TL-1108-023', title: '新品上样核查 · 华东', kindName: '任务执行', status: '待补充', sub: '任务执行 · 缺少现场全景照片' },
+        { id: 'APR-261110-012', title: '经销商库存异常审批 · 佛山区域', kindName: '审批待办', status: '待审批', sub: '审批待办 · 今日截止 · 陈文锋提交' }
+      ]
+    };
+  }
+
+  function renderDashboard() {
+    var todo = readTodoSummary();
+    var pubs = window.PubData ? Tenant.scoped(PubData.all()) : [];
+    var running = pubs.filter(function (p) { return p.st === 'run'; });
+    var validPubs = pubs.filter(function (p) { return p.st !== 'cancel' && p.st !== 'wait'; });
+    var runObjCount = running.reduce(function (acc, p) {
+      return acc + (p.exec === 'self' ? (p.crew ? p.crew.length : 0) : (p.objs ? p.objs.length : 0));
+    }, 0);
+    var totalDone = 0, totalObj = 0;
+    validPubs.forEach(function (p) {
+      var s = PubData.stats(p);
+      totalDone += s.done;
+      totalObj += s.total;
+    });
+    var avgRate = totalObj ? ((totalDone / totalObj) * 100).toFixed(1) : '0.0';
+
+    /* 1. 我的待办任务 */
+    document.getElementById('kpi-exec-val').textContent = todo.execTotal;
+    var execBadge = document.getElementById('kpi-exec-badge');
+    if (todo.execSup > 0) {
+      execBadge.hidden = false;
+      execBadge.textContent = todo.execSup + ' 项待补充';
+    } else {
+      execBadge.hidden = true;
+    }
+    document.getElementById('kpi-exec-foot').textContent = isTile
+      ? '当前租户暂无待办任务'
+      : ('待执行 ' + todo.execTodo + ' · 待补充 ' + todo.execSup);
+
+    /* 2. 待我审批 */
+    document.getElementById('kpi-apr-val').textContent = todo.aprTotal;
+    var aprBadge = document.getElementById('kpi-apr-badge');
+    if (todo.aprUrgent > 0) {
+      aprBadge.hidden = false;
+      aprBadge.textContent = todo.aprUrgent + ' 项紧急';
+    } else {
+      aprBadge.hidden = true;
+    }
+    document.getElementById('kpi-apr-foot').textContent = todo.aprTotal
+      ? '点击进入待办中心直接通过或驳回'
+      : (isTile ? '当前租户暂无审批待办' : '当前待办审批已全部清空');
+
+    /* 3. 执行中任务发布 */
+    document.getElementById('kpi-run-val').textContent = running.length;
+    document.getElementById('kpi-run-foot').textContent = running.length
+      ? ('覆盖业务对象 ' + runObjCount.toLocaleString('zh-CN') + ' 个 · 共 ' + pubs.length + ' 个发布')
+      : '当前暂无执行中的任务发布';
+
+    /* 4. 综合完成率 */
+    document.getElementById('kpi-rate-val').innerHTML = avgRate + '<small>%</small>';
+    document.getElementById('kpi-rate-foot').innerHTML = totalObj
+      ? ('<span class="up">已通过 ' + totalDone.toLocaleString('zh-CN') + '</span> / ' + totalObj.toLocaleString('zh-CN') + ' 个对象')
+      : '暂无已汇总的执行结果';
+
+    /* 同步侧栏待办角标 */
+    if (window.DS && DS.setTodoCount) DS.setTodoCount(todo.execTotal + todo.aprTotal);
+
+    /* 近 7 日趋势图 */
+    var trendHost = document.getElementById('trend-host');
+    if (isTile || !pubs.length) {
+      trendHost.innerHTML =
+        '<div class="home-empty">' +
+          '<div class="home-empty-t">瓷砖事业部暂无执行趋势数据</div>' +
+          '<div class="home-empty-d">当前原型预置卫浴事业部数据，可切换租户查看完整统计</div>' +
+          '<div class="home-empty-act"><button type="button" class="btn btn-primary btn-sm" id="btn-switch-bath">切换至东鹏卫浴SFA</button></div>' +
+        '</div>';
+      var sw = document.getElementById('btn-switch-bath');
+      if (sw) sw.addEventListener('click', function () {
+        try { localStorage.setItem('sfa.tenant', 'bath'); } catch (e) {}
+        location.reload();
+      });
+    } else {
+      var vals = [295, 228, 342, 261, 180, 314, Math.max(380, Math.round(totalDone * 0.28))];
+      var maxV = Math.max.apply(null, vals) || 1;
+      var colsHtml = vals.map(function (v, idx) {
+        var d = new Date(now.getTime() - (6 - idx) * 86400000);
+        var lb = idx === 6 ? '今天' : (pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()));
+        var pct = Math.max(12, Math.round((v / maxV) * 100));
+        return '<div class="chart-col' + (idx === 6 ? ' today' : '') + '" title="' + lb + '：完成 ' + v + ' 个任务对象">' +
+          '<div class="chart-plot"><div class="chart-bar" style="height:' + pct + '%"></div></div>' +
+          '<span class="chart-val">' + v + '</span><span class="chart-lb">' + lb + '</span>' +
+        '</div>';
+      }).join('');
+      trendHost.innerHTML = '<div class="chart" role="img" aria-label="近 7 日每日完成任务对象数趋势图">' + colsHtml + '</div>';
+    }
+
+    /* 待办与提醒卡片 */
+    var todoHost = document.getElementById('todo-host');
+    if (!todo.preview.length) {
+      todoHost.innerHTML =
+        '<div class="home-empty">' +
+          '<div class="home-empty-t">' + (isTile ? '瓷砖事业部暂无待办提醒' : '当前待办已全部处理完毕') + '</div>' +
+          '<div class="home-empty-d">' + (isTile ? '切换至卫浴事业部可体验完整待办审批流' : '可在待办中心的「已办记录」查看历史处理明细') + '</div>' +
+        '</div>';
+    } else {
+      var tagMap = { '待审批': 'tag-warning', '待执行': 'tag-processing', '待补充': 'tag-error' };
+      var toneMap = { '待审批': 'warn', '待执行': 'run', '待补充': 'err' };
+      todoHost.innerHTML = '<div class="todo">' + todo.preview.map(function (it) {
+        var sub = it.sub || ((it.kindName || '待办') + ' · 截止 ' + (it.due || '今日'));
+        return '<div class="todo-item">' +
+          '<div class="todo-main">' +
+            '<a class="todo-title" href="待办中心.html?todo=' + encodeURIComponent(it.id) + '" data-todo-id="' + esc(it.id) + '" data-todo-title="' + esc(it.title) + '" data-todo-status="' + esc(it.status) + '">' + esc(it.title) + '</a>' +
+            '<div class="todo-sub">' + esc(sub) + '</div>' +
+          '</div>' +
+          '<span class="tag ' + (tagMap[it.status] || 'tag-neutral') + '">' + esc(it.status) + '</span>' +
+        '</div>';
+      }).join('') + '</div>';
+      todoHost.querySelectorAll('[data-todo-id]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          if (!window.DSDrawer) return;
+          e.preventDefault();
+          var st = a.dataset.todoStatus;
+          DSDrawer.open({
+            title: a.dataset.todoTitle,
+            side: 'right',
+            sub: '<span class="lk-mono">' + esc(a.dataset.todoId) + '</span>' + DSDrawer.st(st, toneMap[st] || 'mute'),
+            src: '待办中心.html?todo=' + encodeURIComponent(a.dataset.todoId),
+            onClose: renderDashboard
+          });
+        });
+      });
+    }
+  }
+
+  /* 新建发布走右滑抽屉，提交后首页 KPI 即时刷新 */
+  document.getElementById('btn-new-pub').addEventListener('click', function () {
+    if (window.DSDrawer) {
+      DSDrawer.open({ title: '新建任务发布', side: 'right', src: '新建发布.html', onClose: renderDashboard });
+      return;
+    }
+    location.href = '新建发布.html';
+  });
+
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && (d.type === 'ds:todo-updated' || d.type === 'ds:data')) renderDashboard();
+  });
+
+  renderDashboard();
+})();
+</script>
+</body>
+</html>
