@@ -61,14 +61,19 @@
     '网点类型':['五金','中岛','展区','惠选店','待合作'],
     '经营类型':['瓷砖','灯具','卫浴','厨电','五金','其他'],
     '区域属性':['县城','乡镇'],
-    /* 瓷砖商圈档案 */
-    '商圈业态':['专业建材市场','综合家居卖场','沿街建材商圈','连锁家居卖场'],
-    'SABC 客户等级':['S 级','A 级','B 级','C 级'],
-    '商圈平均租金':['60 元以下','60-90','90-120','120-180','180 元以上'],
-    '马可波罗':['未进驻','已进驻'],
-    '诺贝尔':['未进驻','已进驻'],
-    '蒙娜丽莎':['未进驻','已进驻']
+    /* 瓷砖商圈档案（正式环境元数据校准口径） */
+    '市场等级':['超一级','一级','二级','三级','四级','五级','六级','未列市场'],
+    '是否主城区':['主城区','非主城区'],
+    '商圈业态':['全国连锁','区域连锁','地方头部','地方普通'],
+    'SABC 客户等级':['S','A','B','C'],
+    '商圈平均租金':['100元/㎡以下','100元/㎡～300元/㎡','300元/㎡以上'],
+    '马可波罗':['进驻','未进驻','已撤销'],
+    '诺贝尔':['进驻','未进驻','已撤销'],
+    '蒙娜丽莎':['进驻','未进驻','已撤销'],
+    '商圈关闭原因':['租期届满/租赁纠纷','运营与管理不善','商圈搬迁']
   };
+  const COMPETITOR_BRANDS=['蒙娜丽莎','马可波罗','诺贝尔','冠珠','欧神诺','简一','箭牌','九牧','恒洁','其它'];
+  const COMPETITOR_BRAND_CODES={'蒙娜丽莎':'MNL','马可波罗':'MKL','诺贝尔':'NBE','冠珠':'GZH','欧神诺':'OSN','简一':'JNY','箭牌':'ARP','九牧':'JOM','恒洁':'HEG','其它':'OTH'};
   const MULTI_OPTIONS={
     '主营卫浴品牌':['九牧','箭牌','小牧','潜水艇','其他']
   };
@@ -77,7 +82,7 @@
     if(tenantId==='tile'){
       if(label==='店面渠道')return ['瓷砖零售渠道','瓷砖家装渠道','瓷砖工程渠道','瓷砖整装渠道'];
       if(label==='客户渠道')return ['零售渠道','家装渠道','工程渠道','分销渠道'];
-      if(label==='经营状态'&&kind==='business_district')return ['经营中','筹建中','已关闭'];
+      if(label==='经营状态'&&kind==='business_district')return ['经营中','已关闭','建设中'];
     }
     return SELECT_OPTIONS[label]||[];
   }
@@ -185,10 +190,11 @@
       ],
       filters:['q','districtFormat','operate','oaStatus'],
       groups:[
-        ['基本信息',['商圈名称','经营状态','门头照','市场等级','是否主城区','商圈业态','负责人','运营中心/子公司（SFA组织）','零售组（SFA组织）','线组（SFA组织）','SABC 客户等级']],
+        ['基本信息',['商圈名称','经营状态','商圈照片（门头照）','市场等级','是否主城区','商圈业态','负责人','运营中心/子公司（SFA组织）','零售组（SFA组织）','线组（SFA组织）','SABC 客户等级']],
         ['经营信息',['商圈开始经营时间','商圈面积(㎡)','商圈平均租金','马可波罗','诺贝尔','蒙娜丽莎']],
         ['地区定位',['定位','国家','省','市','区','乡镇','详细地址']],
-        ['系统信息',['商圈编码','操作类型','归档类型','OA 审批状态']]
+        ['关闭信息',['商圈关闭原因','商圈关闭日期','商圈关闭照片','商圈存续年限']],
+        ['系统信息',['商圈编码','OA 审批状态','最后修改人','最后修改时间']]
       ]
     }
   };
@@ -224,22 +230,22 @@
         id:'BD-2611-0001',
         name:'佛山中国陶瓷城商圈',
         operate:'经营中',
-        signPhoto:'门头照_中国陶瓷城.jpg',
-        marketLevel:'二级市场',
-        isMainUrban:'是',
-        districtFormat:'专业建材市场',
+        signPhoto:'商圈照片_中国陶瓷城.jpg',
+        marketLevel:'二级',
+        isMainUrban:'主城区',
+        districtFormat:'区域连锁',
         owner:'陈志强',
         opCenter:'总部运营中心',
         retailGroup:'广东省区',
         lineGroup:'粤海线组',
-        sabc:'S 级',
+        sabc:'S',
         startDate:'2008-10-18',
         area:'125000',
-        avgRent:'120-180',
-        marcoPolo:'已进驻',
-        nabel:'已进驻',
-        monalisa:'已进驻',
-        location:'113.0954,23.0126',
+        avgRent:'100元/㎡～300元/㎡',
+        marcoPolo:'进驻',
+        nabel:'进驻',
+        monalisa:'进驻',
+        location:'广东省佛山市禅城区江湾三路2号中国陶瓷城',
         country:'中国',
         province:'广东省',
         city:'佛山市',
@@ -247,15 +253,13 @@
         town:'石湾街道',
         addr:'广东省佛山市禅城区江湾三路 2 号',
         code:'SQ2026110001',
-        opType:'新建',
-        archiveType:'新建',
         oaStatus:'已通过',
         updated:'2026-11-10 10:15',
         updatedBy:'林文凯',
         competitors:[
-          {seq:'JP-001',brand:'马可波罗瓷砖',status:'经营中',openDate:'2015-05-01',pos:'A 类',floor:'1F',isCore:'是'},
-          {seq:'JP-002',brand:'诺贝尔瓷砖',status:'经营中',openDate:'2016-08-18',pos:'A 类',floor:'1F',isCore:'是'},
-          {seq:'JP-003',brand:'蒙娜丽莎瓷砖',status:'装修中',openDate:'2026-10-01',pos:'B 类',floor:'2F',isCore:'是'}
+          {seq:'JPMKL00001',brand:'马可波罗',status:'经营中',openDate:'2015-05-01',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'广东省',city:'佛山市',district:'禅城区',town:'石湾街道',location:'113.0892,23.0084',addr:'广东省佛山市禅城区江湾三路2号A座1F'},
+          {seq:'JPNBE00002',brand:'诺贝尔',status:'经营中',openDate:'2016-08-18',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'广东省',city:'佛山市',district:'禅城区',town:'石湾街道',location:'113.0895,23.0086',addr:'广东省佛山市禅城区江湾三路2号B座1F'},
+          {seq:'JPMNL00003',brand:'蒙娜丽莎',status:'装修中',openDate:'2026-10-01',closeDate:'',pos:'B类',floor:2,isCore:'是',country:'中国',province:'广东省',city:'佛山市',district:'禅城区',town:'石湾街道',location:'113.0898,23.0081',addr:'广东省佛山市禅城区江湾三路2号C座2F'}
         ],
         relatedStores:['东鹏瓷砖·佛山中国陶瓷城旗舰店']
       },
@@ -263,22 +267,22 @@
         id:'BD-2611-0002',
         name:'南京卡子门红星美凯龙商圈',
         operate:'经营中',
-        signPhoto:'门头照_南京卡子门.jpg',
-        marketLevel:'一级市场',
-        isMainUrban:'是',
-        districtFormat:'连锁家居卖场',
+        signPhoto:'商圈照片_南京卡子门.jpg',
+        marketLevel:'一级',
+        isMainUrban:'主城区',
+        districtFormat:'全国连锁',
         owner:'徐磊',
         opCenter:'华东大区',
         retailGroup:'江苏省区',
         lineGroup:'苏南线组',
-        sabc:'A 级',
+        sabc:'A',
         startDate:'2012-09-20',
         area:'98000',
-        avgRent:'180 元以上',
-        marcoPolo:'已进驻',
-        nabel:'已进驻',
+        avgRent:'300元/㎡以上',
+        marcoPolo:'进驻',
+        nabel:'进驻',
         monalisa:'未进驻',
-        location:'118.8032,31.9971',
+        location:'江苏省南京市秦淮区卡子门大街29号红星美凯龙建材馆',
         country:'中国',
         province:'江苏省',
         city:'南京市',
@@ -286,14 +290,12 @@
         town:'双桥门街道',
         addr:'江苏省南京市秦淮区卡子门大街 29 号',
         code:'SQ2026110002',
-        opType:'修改',
-        archiveType:'变更',
         oaStatus:'审批中',
         updated:'2026-11-09 16:40',
         updatedBy:'林文凯',
         competitors:[
-          {seq:'JP-001',brand:'马可波罗岩板馆',status:'经营中',openDate:'2019-04-12',pos:'A 类',floor:'1F',isCore:'是'},
-          {seq:'JP-002',brand:'简一大理石瓷砖',status:'经营中',openDate:'2020-11-01',pos:'A 类',floor:'2F',isCore:'否'}
+          {seq:'JPMKL00001',brand:'马可波罗',status:'经营中',openDate:'2019-04-12',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'江苏省',city:'南京市',district:'秦淮区',town:'双桥门街道',location:'118.8045,31.9942',addr:'江苏省南京市秦淮区卡子门大街29号1F'},
+          {seq:'JPJNY00002',brand:'简一',status:'已闭店',openDate:'2020-11-01',closeDate:'2025-09-30',pos:'A类',floor:2,isCore:'否',country:'中国',province:'江苏省',city:'南京市',district:'秦淮区',town:'双桥门街道',location:'118.8041,31.9945',addr:'江苏省南京市秦淮区卡子门大街29号2F'}
         ],
         relatedStores:['东鹏岩板·南京卡子门红星专卖店']
       },
@@ -301,43 +303,74 @@
         id:'BD-2611-0003',
         name:'成都富森美高新南商圈',
         operate:'经营中',
-        signPhoto:'门头照_成都富森美.jpg',
-        marketLevel:'一级市场',
-        isMainUrban:'是',
-        districtFormat:'综合家居卖场',
+        signPhoto:'商圈照片_成都富森美.jpg',
+        marketLevel:'一级',
+        isMainUrban:'主城区',
+        districtFormat:'地方头部',
         owner:'韩雪',
         opCenter:'西南大区',
         retailGroup:'四川省区',
         lineGroup:'川南线组',
-        sabc:'A 级',
+        sabc:'A',
         startDate:'2016-11-11',
         area:'142000',
-        avgRent:'120-180',
-        marcoPolo:'已进驻',
+        avgRent:'100元/㎡～300元/㎡',
+        marcoPolo:'进驻',
         nabel:'未进驻',
-        monalisa:'已进驻',
-        location:'104.0581,30.5948',
+        monalisa:'进驻',
+        location:'四川省成都市高新区盛和二路18号富森美家居建材馆',
         country:'中国',
         province:'四川省',
         city:'成都市',
-        district:'武侯区',
+        district:'高新区',
         town:'桂溪街道',
-        addr:'四川省成都市武侯区盛和二路 18 号',
+        addr:'四川省成都市高新区盛和二路 18 号',
         code:'SQ2026110003',
-        opType:'新建',
-        archiveType:'新建',
         oaStatus:'已通过',
         updated:'2026-11-08 14:22',
         updatedBy:'林文凯',
         competitors:[
-          {seq:'JP-001',brand:'蒙娜丽莎旗舰店',status:'经营中',openDate:'2018-06-08',pos:'A 类',floor:'1F',isCore:'是'}
+          {seq:'JPMNL00001',brand:'蒙娜丽莎',status:'经营中',openDate:'2018-06-08',closeDate:'',pos:'A类',floor:1,isCore:'是',country:'中国',province:'四川省',city:'成都市',district:'高新区',town:'桂溪街道',location:'104.0668,30.6088',addr:'四川省成都市高新区盛和二路18号1F'}
         ],
         relatedStores:['东鹏整装选材馆·成都富森美店']
+      },
+      {
+        id:'BD-2611-0004',
+        name:'佛山绿岛湖建材家居商圈',
+        operate:'建设中',
+        signPhoto:'商圈照片_绿岛湖.jpg',
+        marketLevel:'三级',
+        isMainUrban:'非主城区',
+        districtFormat:'地方普通',
+        owner:'陈志强',
+        opCenter:'总部运营中心',
+        retailGroup:'广东省区',
+        lineGroup:'粤海线组',
+        sabc:'B',
+        startDate:'2024-03-01',
+        area:'56000',
+        avgRent:'100元/㎡以下',
+        marcoPolo:'未进驻',
+        nabel:'未进驻',
+        monalisa:'未进驻',
+        location:'广东省佛山市禅城区绿岛湖都市产业区绿岛湖国际中心',
+        country:'中国',
+        province:'广东省',
+        city:'佛山市',
+        district:'禅城区',
+        town:'南庄镇',
+        addr:'广东省佛山市禅城区南庄镇绿岛湖国际中心',
+        code:'SQ2026110004',
+        oaStatus:'待提交',
+        updated:'2026-11-10 09:05',
+        updatedBy:'林文凯',
+        competitors:[],
+        relatedStores:[]
       }
     ]
   };
 
-  const STORAGE_KEY='dp-customer-assets-v3';
+  const STORAGE_KEY='dp-customer-assets-v4';
   function loadSavedRecords(){
     try{
       const raw=sessionStorage.getItem(STORAGE_KEY);
@@ -917,6 +950,136 @@
     });
   }
 
+  function calcSurviveYears(startDate,closeDate){
+    if(!startDate||!closeDate)return '';
+    const s=new Date(startDate), e=new Date(closeDate);
+    if(isNaN(s.getTime())||isNaN(e.getTime()))return '';
+    const diff=(e.getTime()-s.getTime())/(1000*60*60*24);
+    if(diff<0)return '0.00';
+    return (diff/365).toFixed(2);
+  }
+  function parseDivisionFromText(text){
+    const s=String(text||'').trim();
+    const res={province:'',city:'',district:'',town:''};
+    const pm=s.match(/(北京市|上海市|天津市|重庆市|[^省市区县]+省|[^省市区县]+自治区)/);
+    if(pm)res.province=pm[1];
+    const rest1=pm?s.slice(s.indexOf(pm[1])+pm[1].length):s;
+    const cm=rest1.match(/([^省市区县镇]+市|[^省市区县镇]+州)/);
+    if(cm)res.city=cm[1];
+    else if(/^(北京市|上海市|天津市|重庆市)$/.test(res.province))res.city=res.province;
+    const rest2=cm?rest1.slice(rest1.indexOf(cm[1])+cm[1].length):rest1;
+    const dm=rest2.match(/([^市区县镇]+?(?:高新区|新区|区|县|市))/);
+    if(dm)res.district=dm[1];
+    const rest3=dm?rest2.slice(rest2.indexOf(dm[1])+dm[1].length):rest2;
+    const tm=rest3.match(/([^街道镇乡]+?(?:街道|镇|乡))/);
+    if(tm)res.town=tm[1];
+    return res;
+  }
+  function matchMarketConfig(prov,city,district,town){
+    const p=(prov||'').trim(), c=(city||'').trim(), d=(district||'').trim(), t=(town||'').trim();
+    if(!p&&!c&&!d&&!t)return {marketLevel:'未列市场',isMainUrban:'非主城区',source:'默认未匹配'};
+    /* 1. 乡镇/街道粒度配置优先覆盖区县/城市 */
+    const townRules=[
+      {kw:'南庄',level:'三级',urban:'非主城区'},
+      {kw:'狮山',level:'三级',urban:'非主城区'},
+      {kw:'石湾',level:'二级',urban:'主城区'},
+      {kw:'祖庙',level:'二级',urban:'主城区'},
+      {kw:'双桥门',level:'一级',urban:'主城区'},
+      {kw:'桂溪',level:'一级',urban:'主城区'},
+      {kw:'长河',level:'一级',urban:'主城区'}
+    ];
+    for(const r of townRules){
+      if(t.includes(r.kw))return {marketLevel:r.level,isMainUrban:r.urban,source:'乡镇粒度规则（'+t+'）'};
+    }
+    /* 2. 区县粒度 */
+    if(/(浦东|朝阳|海淀|天河|福田|南山)/.test(d))return {marketLevel:'超一级',isMainUrban:'主城区',source:'区县粒度规则（'+d+'）'};
+    if(/(禅城|秦淮|高新|武侯|滨江|洪山|雨花)/.test(d)){
+      const lvl=/(禅城)/.test(d)?'二级':'一级';
+      return {marketLevel:lvl,isMainUrban:'主城区',source:'区县粒度规则（'+d+'）'};
+    }
+    if(d.endsWith('县'))return {marketLevel:'四级',isMainUrban:'非主城区',source:'区县粒度规则（'+d+'）'};
+    /* 3. 城市粒度 */
+    if(/(北京|上海|广州|深圳)/.test(c||p))return {marketLevel:'超一级',isMainUrban:'主城区',source:'城市粒度规则（'+(c||p)+'）'};
+    if(/(南京|成都|杭州|武汉|重庆|苏州)/.test(c))return {marketLevel:'一级',isMainUrban:'主城区',source:'城市粒度规则（'+c+'）'};
+    if(/(佛山|东莞|无锡|宁波)/.test(c))return {marketLevel:'二级',isMainUrban:'非主城区',source:'城市粒度规则（'+c+'）'};
+    if(c)return {marketLevel:'三级',isMainUrban:t.includes('街道')?'主城区':'非主城区',source:'城市粒度规则（'+c+'）'};
+    return {marketLevel:'未列市场',isMainUrban:'非主城区',source:'默认未匹配'};
+  }
+  function linkedStoresFor(bd){
+    if(!bd)return [];
+    return records.tile_store.filter(s=>(bd.relatedStores||[]).includes(s.name));
+  }
+  function openCloseDistrictModal(bd){
+    if(!bd)return;
+    const openStores=linkedStoresFor(bd).filter(s=>s.operate!=='已关闭');
+    if(openStores.length){
+      openActionModal({
+        title:'无法关闭商圈',
+        confirmText:'知道了',
+        bodyHtml:'<div class="ca-modal-tip" style="background:#FFF1F1;border:1px solid #FADCDC;color:#303133">该商圈下仍有 <b>'+openStores.length+'</b> 家未关闭的关联门店，请先关闭全部关联门店后再执行商圈关闭：<br><br>'+
+          openStores.map(s=>'• <b>'+esc(s.name)+'</b>（'+esc(s.code)+' · 状态：'+esc(s.operate||'经营中')+'）').join('<br>')+'</div>',
+        onConfirm:()=>closeActionModal()
+      });
+      return;
+    }
+    const defCloseDate=bd.closeDate||todayStr();
+    const defYears=calcSurviveYears(bd.startDate,defCloseDate);
+    let closePhotoVal=bd.closePhoto||'';
+    openActionModal({
+      title:'关闭商圈',
+      confirmText:'确认关闭',
+      bodyHtml:
+        '<div class="ca-modal-tip">正在关闭商圈：<b>'+esc(bd.name)+'</b>（'+esc(bd.code||bd.id)+'），关闭后经营状态将变更为「已关闭」。</div>'+
+        '<div class="ca-modal-field"><label><span class="req">*</span>商圈关闭原因</label>'+
+          '<select id="ca-close-reason"><option value="">请选择商圈关闭原因</option>'+
+          SELECT_OPTIONS['商圈关闭原因'].map(r=>'<option value="'+esc(r)+'"'+(bd.closeReason===r?' selected':'')+'>'+esc(r)+'</option>').join('')+
+          '</select></div>'+
+        '<div class="ca-modal-field"><label><span class="req">*</span>商圈关闭日期</label>'+
+          '<input type="date" id="ca-close-date" value="'+esc(defCloseDate)+'" style="height:36px;padding:0 10px;border:1px solid var(--line2);border-radius:4px"></div>'+
+        '<div class="ca-modal-field"><label><span class="req">*</span>商圈关闭照片</label>'+
+          '<input type="file" id="ca-close-photo-inp" accept="image/*" style="height:36px;padding:5px 8px;border:1px solid var(--line2);border-radius:4px;font-size:13px">'+
+          '<span id="ca-close-photo-name" style="font-size:12px;color:var(--muted)">'+(closePhotoVal?'已选照片：'+esc(closePhotoVal):'请上传商圈关闭现场照片')+'</span></div>'+
+        '<div class="ca-modal-field"><label>商圈存续年限（年）</label>'+
+          '<input type="text" id="ca-close-years" readonly value="'+esc(defYears)+'" placeholder="按（关闭日期 - 开始经营时间）/ 365 自动计算" style="height:36px;padding:0 10px;border:1px solid var(--line2);border-radius:4px;background:#F5F7FA;color:var(--secondary)"></div>',
+      onConfirm:()=>{
+        const reason=($('#ca-close-reason')?.value||'').trim();
+        const cDate=($('#ca-close-date')?.value||'').trim();
+        const years=($('#ca-close-years')?.value||'').trim();
+        if(!reason){toast('请选择商圈关闭原因');return;}
+        if(!cDate){toast('请填写商圈关闭日期');return;}
+        if(!closePhotoVal){toast('请上传商圈关闭照片');return;}
+        const ts=nowStr();
+        const target=records.business_district.find(r=>r.id===bd.id)||bd;
+        target.operate='已关闭';
+        target.closeReason=reason;
+        target.closeDate=cDate;
+        target.closePhoto=closePhotoVal;
+        target.surviveYears=years||calcSurviveYears(target.startDate,cDate);
+        target.updated=ts;
+        target.updatedBy='林文凯';
+        persistRecords();
+        notifyHost('ds:data');
+        closeActionModal();
+        current=target;
+        openDetail(target.id);
+        toast('已关闭商圈：'+target.name);
+      }
+    });
+    const dInp=$('#ca-close-date'), yInp=$('#ca-close-years'), pInp=$('#ca-close-photo-inp'), pName=$('#ca-close-photo-name');
+    if(dInp&&yInp){
+      dInp.onchange=()=>{yInp.value=calcSurviveYears(bd.startDate,dInp.value);};
+    }
+    if(pInp){
+      pInp.onchange=()=>{
+        const f=pInp.files&&pInp.files[0];
+        if(f){
+          closePhotoVal=f.name;
+          if(pName)pName.textContent='已选照片：'+closePhotoVal;
+        }
+      };
+    }
+  }
+
   /* 严格映射每个对象的表单字段值 */
   function lookupFields(r){
     const k=kind;
@@ -985,10 +1148,10 @@
         }
       };
     }
-    /* business_district：商圈档案（28 主档字段） */
-    return {
+    /* business_district：商圈档案（正式环境元数据校准口径） */
+    const bdGroups={
       '基本信息':{
-        '商圈名称':r.name,'经营状态':r.operate,'门头照':r.signPhoto,'市场等级':r.marketLevel,'是否主城区':r.isMainUrban,
+        '商圈名称':r.name,'经营状态':r.operate,'商圈照片（门头照）':r.signPhoto,'市场等级':r.marketLevel,'是否主城区':r.isMainUrban,
         '商圈业态':r.districtFormat,'负责人':r.owner,'运营中心/子公司（SFA组织）':r.opCenter,
         '零售组（SFA组织）':r.retailGroup,'线组（SFA组织）':r.lineGroup,'SABC 客户等级':r.sabc
       },
@@ -998,11 +1161,17 @@
       },
       '地区定位':{
         '定位':r.location,'国家':r.country,'省':r.province,'市':r.city,'区':r.district,'乡镇':r.town,'详细地址':r.addr
-      },
-      '系统信息':{
-        '商圈编码':r.code,'操作类型':r.opType,'归档类型':r.archiveType,'OA 审批状态':r.oaStatus
       }
     };
+    if(r.operate==='已关闭'||r.closeDate||r.closeReason||r.closePhoto){
+      bdGroups['关闭信息']={
+        '商圈关闭原因':r.closeReason||'','商圈关闭日期':r.closeDate||'','商圈关闭照片':r.closePhoto||'','商圈存续年限':r.surviveYears!=null&&r.surviveYears!==''?r.surviveYears:calcSurviveYears(r.startDate,r.closeDate)
+      };
+    }
+    bdGroups['系统信息']={
+      '商圈编码':r.code,'OA 审批状态':r.oaStatus,'最后修改人':r.updatedBy,'最后修改时间':r.updated
+    };
+    return bdGroups;
   }
 
   function statusMeta(k,r){
@@ -1060,6 +1229,8 @@
     }else if(tenantId==='bath'&&kind==='network'){
       html+='<button class="btn" type="button" id="detail-transfer-btn" data-transfer-trigger="true">网点转移</button>';
       html+='<button class="btn" type="button" id="detail-exit-btn">网点退出</button>';
+    }else if(tenantId==='tile'&&kind==='business_district'&&current&&current.operate!=='已关闭'){
+      html+='<button class="btn" type="button" id="detail-close-bd-btn">关闭商圈</button>';
     }
     html+='<button class="btn" type="button" id="edit-btn">编辑</button>';
     host.innerHTML=html;
@@ -1072,6 +1243,8 @@
     if(transferBtn)transferBtn.onclick=()=>{if(current)openAgentTransferPicker([current],true);};
     const exitBtn=$('#detail-exit-btn');
     if(exitBtn)exitBtn.onclick=()=>{if(current)openNetworkExitModal(current);};
+    const closeBdBtn=$('#detail-close-bd-btn');
+    if(closeBdBtn)closeBdBtn.onclick=()=>{if(current)openCloseDistrictModal(current);};
   }
 
   function openDetail(id,keepTab){
@@ -1339,7 +1512,7 @@
       const linkLabels=['所属经销商','代理商','代理商名称','大区总','经销商业务员','渠道经理','线组业务','负责业务员','负责人','定位'];
       host.innerHTML=Object.entries(groups).map(([title,fields])=>'<section class="section"><div class="section-h" role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>'+esc(title)+'</div><div class="kv-grid">'+Object.entries(fields).map(([label,value])=>{
         const wide=String(value||'').length>48||label==='详细地址'||label==='网点变更原因';
-        const isImg=/(照片|门头照)$/.test(label)&&value&&value!=='—';
+        const isImg=/(照片|门头照)/.test(label)&&value&&value!=='—';
         const imgItems=isImg?String(value).split(/[、,，]+/).map(s=>s.trim()).filter(Boolean):[];
         const valHtml=isImg?'<div class="ca-img-thumbs">'+imgItems.map(fn=>'<button type="button" class="ca-img-thumb" data-ca-img-preview="'+esc(fn)+'" data-ca-img-label="'+esc(label)+'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>'+esc(fn)+'</span></button>').join('')+'</div>':esc(value==null||value===''?'—':value);
         return '<div class="kv '+(wide?'wide':'')+'"><span class="kv-label">'+esc(label)+'</span><span class="kv-value '+(linkLabels.includes(label)?'link':'')+'">'+valHtml+'</span></div>';
@@ -1376,15 +1549,15 @@
       const kids=current.competitors||[];
       host.innerHTML='<div class="related-bar"><b>商圈竞品明细</b><span>共 '+kids.length+' 条</span></div>'+
         (kids.length
-          ?'<table class="related-table"><thead><tr><th>编号</th><th>竞品品牌</th><th>竞品状态</th><th>开业时间</th><th>竞品位置</th><th>楼层</th><th>主要竞对</th></tr></thead><tbody>'+kids.map(c=>'<tr><td class="lk-mono">'+esc(c.seq||'—')+'</td><td>'+esc(c.brand||'—')+'</td><td>'+esc(c.status||'—')+'</td><td>'+esc(c.openDate||'—')+'</td><td>'+esc(c.pos||'—')+'</td><td>'+esc(c.floor||'—')+'</td><td>'+esc(c.isCore||'—')+'</td></tr>').join('')+'</tbody></table>'
+          ?'<table class="related-table"><thead><tr><th>编号</th><th>竞品品牌</th><th>竞品状态</th><th>开业时间</th><th>撤店日期</th><th>竞品位置</th><th>楼层</th><th>所在区/街道</th><th>主要竞对</th></tr></thead><tbody>'+kids.map(c=>'<tr><td class="lk-mono">'+esc(c.seq||'—')+'</td><td>'+esc(c.brand||'—')+'</td><td>'+esc(c.status||'—')+'</td><td>'+esc(c.openDate||'—')+'</td><td>'+esc(c.closeDate||'—')+'</td><td>'+esc(c.pos||'—')+'</td><td>'+esc(c.floor||'—')+'</td><td>'+esc([c.district,c.town].filter(Boolean).join(' · ')||'—')+'</td><td>'+esc(c.isCore||'—')+'</td></tr>').join('')+'</tbody></table>'
           :'<div class="relation-empty">暂无竞品明细记录</div>');
       return;
     }
     if(tabName==='零售门店'){
-      const stores=records.tile_store.filter(s=>(current.relatedStores||[]).includes(s.name)||s.city===current.city);
-      host.innerHTML='<div class="related-bar"><b>商圈关联门店</b><span>共 '+stores.length+' 家</span></div>'+
+      const stores=linkedStoresFor(current);
+      host.innerHTML='<div class="related-bar"><b>商圈关联门店（引用商圈信息）</b><span>共 '+stores.length+' 家</span></div>'+
         (stores.length
-          ?'<table class="related-table"><thead><tr><th>门店名称</th><th>店面编码</th><th>店态</th><th>瓷砖门店分级</th><th>状态</th></tr></thead><tbody>'+stores.map(s=>'<tr><td class="kv-value link">'+esc(s.name)+'</td><td>'+esc(s.code)+'</td><td>'+esc(s.storeType||'—')+'</td><td>'+esc(s.tileGrade||'—')+'</td><td>'+esc(s.state||'—')+'</td></tr>').join('')+'</tbody></table>'
+          ?'<table class="related-table"><thead><tr><th>门店名称</th><th>店面编码</th><th>所属商圈</th><th>市场等级</th><th>是否主城区</th><th>商圈定位</th><th>商圈业态</th><th>经营状态</th><th>状态</th></tr></thead><tbody>'+stores.map(s=>'<tr><td class="kv-value link">'+esc(s.name)+'</td><td class="lk-mono">'+esc(s.code)+'</td><td>'+esc(current.name)+'</td><td>'+esc(current.marketLevel||'—')+'</td><td>'+esc(current.isMainUrban||'—')+'</td><td title="'+esc(current.location||'')+'">'+esc(current.location||'—')+'</td><td>'+esc(current.districtFormat||'—')+'</td><td>'+esc(s.operate||'—')+'</td><td>'+esc(s.state||'—')+'</td></tr>').join('')+'</tbody></table>'
           :'<div class="relation-empty">暂无关联门店</div>');
       return;
     }
@@ -1401,7 +1574,8 @@
   }
 
   function fieldsForForm(edit){
-    const groups=lookupFields(edit&&current?current:{});
+    const cur=edit&&current?current:{};
+    const groups=lookupFields(cur);
     const out={};
     Object.entries(groups).forEach(([g,fields])=>{
       if(g==='系统信息'||g==='其他信息')return;
@@ -1417,8 +1591,9 @@
           }else if(kind==='business_district'){
             if(l==='国家')obj[l]='中国';
             else if(l==='负责人')obj[l]='林文凯';
-            else if(l==='市场等级')obj[l]='一级市场';
-            else if(l==='是否主城区')obj[l]='是';
+            else if(l==='经营状态')obj[l]='经营中';
+            else if(l==='市场等级')obj[l]='三级';
+            else if(l==='是否主城区')obj[l]='非主城区';
             else obj[l]='';
           }else{
             obj[l]=l==='状态'?'生效':l==='国家'?'中国':'';
@@ -1429,6 +1604,14 @@
       });
       if(Object.keys(obj).length)out[g]=obj;
     });
+    if(kind==='business_district'&&!out['关闭信息']){
+      out['关闭信息']={
+        '商圈关闭原因':cur.closeReason||'',
+        '商圈关闭日期':cur.closeDate||'',
+        '商圈关闭照片':cur.closePhoto||'',
+        '商圈存续年限':cur.surviveYears!=null?String(cur.surviveYears):calcSurviveYears(cur.startDate,cur.closeDate)
+      };
+    }
     return out;
   }
 
@@ -1437,7 +1620,7 @@
     if(kind==='tile_store')return new Set(['门店名称','店面编码']);
     if(kind==='business_district'){
       return new Set([
-        '商圈名称','经营状态','门头照','商圈业态','负责人','运营中心/子公司（SFA组织）','零售组（SFA组织）','线组（SFA组织）',
+        '商圈名称','经营状态','商圈照片（门头照）','商圈业态','负责人','运营中心/子公司（SFA组织）','零售组（SFA组织）','线组（SFA组织）',
         '商圈开始经营时间','商圈面积(㎡)','商圈平均租金','马可波罗','诺贝尔','蒙娜丽莎',
         '定位','国家','省','市','区','乡镇','详细地址'
       ]);
@@ -1451,27 +1634,44 @@
   }
 
   /* 商圈竞品明细子表渲染 */
-  function renderCompetitorSubRow(row,idx){
+  function genCompetitorSeq(brand,idx){
+    const bCode=COMPETITOR_BRAND_CODES[brand]||'OTH';
+    return 'JP'+bCode+String((idx||0)+1).padStart(5,'0');
+  }
+  function renderCompetitorSubRow(row,idx,parentDiv){
     row=row||{};
-    const seq=row.seq||('JP-'+String(idx+1).padStart(3,'0'));
-    const mkSel=(col,opts,val)=>'<select data-col="'+col+'">'+opts.map(o=>'<option value="'+o+'"'+(val===o?' selected':'')+'>'+o+'</option>').join('')+'</select>';
-    return '<tr>'+
+    const brand=row.brand||COMPETITOR_BRANDS[0];
+    const seq=row.seq||genCompetitorSeq(brand,idx);
+    const status=row.status||'经营中';
+    const isClosed=status==='已闭店';
+    const dCountry=row.country||(parentDiv&&parentDiv.country)||'中国';
+    const dProv=row.province||(parentDiv&&parentDiv.province)||'';
+    const dCity=row.city||(parentDiv&&parentDiv.city)||'';
+    const dDist=row.district||(parentDiv&&parentDiv.district)||'';
+    const dTown=row.town||(parentDiv&&parentDiv.town)||'';
+    const dLoc=row.location||(parentDiv&&parentDiv.location)||'';
+    const dAddr=row.addr||(parentDiv&&parentDiv.addr)||'';
+    const mkSel=(col,opts,val)=>'<select data-col="'+col+'">'+opts.map(o=>'<option value="'+esc(o)+'"'+(val===o?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>';
+    const divSummary=[dDist,dTown].filter(Boolean).join(' · ')||'继承父商圈';
+    return '<tr data-country="'+esc(dCountry)+'" data-province="'+esc(dProv)+'" data-city="'+esc(dCity)+'" data-district="'+esc(dDist)+'" data-town="'+esc(dTown)+'" data-location="'+esc(dLoc)+'" data-addr="'+esc(dAddr)+'">'+
       '<td><input type="text" data-col="seq" readonly value="'+esc(seq)+'"></td>'+
-      '<td><input type="text" data-col="brand" placeholder="请输入竞品品牌" value="'+esc(row.brand||'')+'"></td>'+
-      '<td>'+mkSel('status',['经营中','装修中','已撤店'],row.status||'经营中')+'</td>'+
+      '<td>'+mkSel('brand',COMPETITOR_BRANDS,COMPETITOR_BRANDS.includes(brand)?brand:'其它')+'</td>'+
+      '<td>'+mkSel('status',['装修中','经营中','已闭店'],status)+'</td>'+
       '<td><input type="date" data-col="openDate" value="'+esc(row.openDate||'')+'"></td>'+
-      '<td>'+mkSel('pos',['A 类','B 类'],row.pos||'A 类')+'</td>'+
-      '<td><input type="text" data-col="floor" placeholder="如 1F" value="'+esc(row.floor||'')+'"></td>'+
+      '<td><input type="date" data-col="closeDate" value="'+esc(row.closeDate||'')+'"'+(isClosed?'':' disabled title="仅状态为已闭店时填写"')+'></td>'+
+      '<td>'+mkSel('pos',['A类','B类'],String(row.pos||'A类').replace(/\s+/g,''))+'</td>'+
+      '<td><input type="number" data-col="floor" min="-3" step="1" placeholder="如 1 或 -1" value="'+esc(row.floor!=null?String(row.floor).replace(/F$/i,''):'')+'"></td>'+
       '<td>'+mkSel('isCore',['是','否'],row.isCore||'是')+'</td>'+
+      '<td><div style="display:flex;align-items:center;gap:6px"><span class="ca-subtbl-div" title="'+esc(dAddr||divSummary)+'" style="font-size:12px;color:#606266;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px">'+esc(divSummary)+'</span><button type="button" class="ca-subtbl-loc" style="border:1px solid #DCDFE6;background:#fff;border-radius:4px;padding:2px 6px;font-size:11.5px;color:#2878E5;cursor:pointer;flex:none">定位</button></div></td>'+
       '<td><button type="button" class="ca-subtbl-del">删除</button></td>'+
       '</tr>';
   }
-  function renderCompetitorSection(rows){
+  function renderCompetitorSection(rows,parentDiv){
     const list=Array.isArray(rows)?rows:[];
     return '<section class="form-section ca-subtbl-section"><h3 role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>商圈竞品明细</h3>'+
-      '<div class="form-grid"><div class="form-field wide"><div class="ca-subtbl-wrap"><table class="ca-subtbl"><thead><tr><th style="width:92px">编号</th><th>竞品品牌</th><th style="width:110px"><span class="req">*</span>竞品状态</th><th style="width:136px"><span class="req">*</span>开业时间</th><th style="width:94px"><span class="req">*</span>竞品位置</th><th style="width:92px"><span class="req">*</span>楼层</th><th style="width:92px"><span class="req">*</span>主要竞对</th><th style="width:60px">操作</th></tr></thead>'+
-      '<tbody id="ca-comp-body">'+(list.length?list.map((r,i)=>renderCompetitorSubRow(r,i)).join(''):'')+'</tbody></table>'+
-      '<div class="ca-subtbl-bar"><button type="button" class="ca-subtbl-add" id="ca-comp-add">+ 添加竞品明细</button></div>'+
+      '<div class="form-grid"><div class="form-field wide"><div class="ca-subtbl-wrap"><table class="ca-subtbl" style="min-width:980px"><thead><tr><th style="width:118px">竞品编号</th><th style="width:112px"><span class="req">*</span>竞品品牌</th><th style="width:102px"><span class="req">*</span>竞品状态</th><th style="width:132px"><span class="req">*</span>开业时间</th><th style="width:132px">撤店日期</th><th style="width:86px"><span class="req">*</span>竞品位置</th><th style="width:82px"><span class="req">*</span>楼层</th><th style="width:84px"><span class="req">*</span>主要竞对</th><th style="width:164px">区县/街道定位</th><th style="width:54px">操作</th></tr></thead>'+
+      '<tbody id="ca-comp-body">'+(list.length?list.map((r,i)=>renderCompetitorSubRow(r,i,parentDiv)).join(''):'')+'</tbody></table>'+
+      '<div class="ca-subtbl-bar"><button type="button" class="ca-subtbl-add" id="ca-comp-add">+ 添加竞品明细</button><span style="font-size:12px;color:var(--muted)">新增时自动复制父商圈省/市/区/街道；修改竞品定位将校验行政区一致性</span></div>'+
       '</div></div></div></section>';
   }
   function collectCompetitorRows(){
@@ -1482,9 +1682,17 @@
       brand:tr.querySelector('[data-col="brand"]').value.trim(),
       status:tr.querySelector('[data-col="status"]').value,
       openDate:tr.querySelector('[data-col="openDate"]').value,
+      closeDate:tr.querySelector('[data-col="closeDate"]').value,
       pos:tr.querySelector('[data-col="pos"]').value,
       floor:tr.querySelector('[data-col="floor"]').value.trim(),
-      isCore:tr.querySelector('[data-col="isCore"]').value
+      isCore:tr.querySelector('[data-col="isCore"]').value,
+      country:tr.dataset.country||'中国',
+      province:tr.dataset.province||'',
+      city:tr.dataset.city||'',
+      district:tr.dataset.district||'',
+      town:tr.dataset.town||'',
+      location:tr.dataset.location||'',
+      addr:tr.dataset.addr||''
     }));
   }
 
@@ -1499,12 +1707,13 @@
     const groups=fieldsForForm(editMode);
     const reqSet=requiredSetForKind();
 
+    const bdCloseVisible=kind==='business_district'&&((groups['基本信息']&&groups['基本信息']['经营状态']==='已关闭'));
     let formHtml=Object.entries(groups).map(([g,fields])=>
-      '<section class="form-section"><h3 role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>'+esc(g)+'</h3><div class="form-grid">'+
+      '<section class="form-section"'+(g==='关闭信息'?' data-bd-close-section="true"'+(bdCloseVisible?'':' hidden'):'')+'><h3 role="button" tabindex="0" aria-expanded="true"><span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>'+esc(g)+'</h3><div class="form-grid">'+
       Object.entries(fields).map(([label,value])=>{
         const isTextarea=label==='详细地址';
         const isMulti=Boolean(MULTI_OPTIONS[label]);
-        const isImg=/(照片|门头照)$/.test(label);
+        const isImg=/(照片|门头照)/.test(label);
         const isLocation=label==='定位';
         const isWide=isTextarea||isMulti;
         const opts=selectOptsFor(label);
@@ -1513,9 +1722,10 @@
         const isDept=['大区','所属大区','运营中心/子公司（SFA组织）','零售组（SFA组织）','线组（SFA组织）'].includes(label);
         const isObject=['所属经销商','代理商','代理商名称'].includes(label);
         const isDate=/(时间|日期)$/.test(label)&&label!=='创建时间'&&label!=='最后修改时间';
-        const isNumber=label==='设计面积（㎡）'||label==='商圈面积(㎡)'||(kind==='tile_store'&&label==='门店东鹏展示面积（㎡）');
-        const isReadonly=(kind==='network'&&label==='网点编码')||(kind==='business_district'&&(label==='市场等级'||label==='是否主城区'));
-        const reqMark=reqSet.has(label)?'<span class="req">*</span>':'';
+        const isNumber=label==='设计面积（㎡）'||label==='商圈面积(㎡)'||label==='商圈存续年限'||(kind==='tile_store'&&label==='门店东鹏展示面积（㎡）');
+        const isReadonly=(kind==='network'&&label==='网点编码')||(kind==='business_district'&&label==='商圈存续年限');
+        const isAutoReq=g==='关闭信息'&&label!=='商圈存续年限';
+        const reqMark=(reqSet.has(label)||isAutoReq)?'<span class="req">*</span>':'';
 
         const CLOUD_SVG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a5 5 0 0 1-.8-9.93A6 6 0 0 1 19.8 10.5 4.2 4.2 0 0 1 17.5 19Z"/><path d="M12 12v5"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg>';
         const imgSizeKB=name=>42+(String(name||'').split('').reduce((a,ch)=>a+ch.charCodeAt(0),0)%64);
@@ -1577,7 +1787,10 @@
     ).join('');
 
     if(kind==='business_district'){
-      formHtml+=renderCompetitorSection(editMode&&current?current.competitors:[]);
+      const dg=groups['地区定位']||{};
+      formHtml+=renderCompetitorSection(editMode&&current?current.competitors:[],{
+        country:dg['国家']||'中国',province:dg['省']||'',city:dg['市']||'',district:dg['区']||'',town:dg['乡镇']||'',location:dg['定位']||'',addr:dg['详细地址']||''
+      });
     }
     $('#form-body').innerHTML=formHtml;
 
@@ -1722,6 +1935,7 @@
             inp.value=item.addr;
             inp.dataset.lng=item.lng;
             inp.dataset.lat=item.lat;
+            inp.dispatchEvent(new Event('change',{bubbles:true}));
             const detailTa=document.querySelector('#form-body textarea');
             if(detailTa&&!detailTa.value.trim())detailTa.value=item.addr;
             sug.hidden=true;
@@ -1746,27 +1960,130 @@
       }
     }
 
-    /* 商圈档案：城市带出市场等级/主城区 + 竞品子表增删及开业时间前置校验 */
+    /* 商圈档案：四级区划联动市场等级与主城区 + 定位/乡镇同步竞品街道 + 竞品子表严格校验 + 关闭信息联动 */
     if(kind==='business_district'){
-      const cityLbl=Array.from(document.querySelectorAll('#form-body .form-field label')).find(el=>el.dataset.rawLabel==='市');
-      const mlLbl=Array.from(document.querySelectorAll('#form-body .form-field label')).find(el=>el.dataset.rawLabel==='市场等级');
-      const muLbl=Array.from(document.querySelectorAll('#form-body .form-field label')).find(el=>el.dataset.rawLabel==='是否主城区');
-      const cityInp=cityLbl&&cityLbl.parentElement?cityLbl.parentElement.querySelector('input'):null;
-      const mlInp=mlLbl&&mlLbl.parentElement?mlLbl.parentElement.querySelector('input'):null;
-      const muInp=muLbl&&muLbl.parentElement?muLbl.parentElement.querySelector('input'):null;
-      if(cityInp&&mlInp&&muInp){
-        cityInp.oninput=()=>{
-          const v=cityInp.value.trim();
-          const tier1=['北京市','上海市','广州市','深圳市','南京市','成都市','杭州市','武汉市','重庆市'];
-          mlInp.value=tier1.some(c=>v.includes(c.replace('市','')))?'一级市场':(v?'二级市场':'');
-          muInp.value=v?'是':'';
-        };
-      }
+      const ctlByLabel=lbl=>{
+        const l=Array.from(document.querySelectorAll('#form-body .form-field label')).find(el=>el.dataset.rawLabel===lbl);
+        return l&&l.parentElement?l.parentElement.querySelector('input,select,textarea'):null;
+      };
+      const locInp=ctlByLabel('定位');
+      const provInp=ctlByLabel('省');
+      const cityInp=ctlByLabel('市');
+      const distInp=ctlByLabel('区');
+      const townInp=ctlByLabel('乡镇');
+      const mlCtl=ctlByLabel('市场等级');
+      const muCtl=ctlByLabel('是否主城区');
+      const opSel=ctlByLabel('经营状态');
+      const startInp=ctlByLabel('商圈开始经营时间');
+      const closeDateInp=ctlByLabel('商圈关闭日期');
+      const yearsInp=ctlByLabel('商圈存续年限');
+      const closeSection=document.querySelector('#form-body [data-bd-close-section]');
+
+      const syncMarketAndCompetitors=(fromLocChange)=>{
+        if(fromLocChange&&locInp&&locInp.value.trim()){
+          const parsed=parseDivisionFromText(locInp.value.trim());
+          if(parsed.province&&provInp)provInp.value=parsed.province;
+          if(parsed.city&&cityInp)cityInp.value=parsed.city;
+          if(parsed.district&&distInp)distInp.value=parsed.district;
+          if(parsed.town&&townInp)townInp.value=parsed.town;
+        }
+        const m=matchMarketConfig(provInp?.value,cityInp?.value,distInp?.value,townInp?.value);
+        if(mlCtl)mlCtl.value=m.marketLevel;
+        if(muCtl)muCtl.value=m.isMainUrban;
+        /* 父商圈定位或乡镇变更时，同步联动更新竞品明细街道/区划信息 */
+        const compBody=$('#ca-comp-body');
+        if(compBody&&(fromLocChange===true||fromLocChange==='town')){
+          const p=provInp?.value.trim()||'';
+          const c=cityInp?.value.trim()||'';
+          const d=distInp?.value.trim()||'';
+          const t=townInp?.value.trim()||'';
+          compBody.querySelectorAll('tr').forEach(tr=>{
+            if(p)tr.dataset.province=p;
+            if(c)tr.dataset.city=c;
+            if(d)tr.dataset.district=d;
+            if(t)tr.dataset.town=t;
+            const divSpan=tr.querySelector('.ca-subtbl-div');
+            if(divSpan)divSpan.textContent=[tr.dataset.district,tr.dataset.town].filter(Boolean).join(' · ')||'继承父商圈';
+          });
+        }
+      };
+      /* 新建/编辑首次加载即执行一次四级区划联动回填 */
+      syncMarketAndCompetitors(false);
+      if(locInp)locInp.addEventListener('change',()=>syncMarketAndCompetitors(true));
+      if(provInp)provInp.addEventListener('change',()=>syncMarketAndCompetitors(false));
+      if(cityInp)cityInp.addEventListener('change',()=>syncMarketAndCompetitors(false));
+      if(distInp)distInp.addEventListener('change',()=>syncMarketAndCompetitors(false));
+      if(townInp)townInp.addEventListener('change',()=>syncMarketAndCompetitors('town'));
+
+      /* 经营状态为「已关闭」时显示关闭信息，并实时计算存续年限 */
+      const syncCloseSection=()=>{
+        if(!closeSection||!opSel)return;
+        const isClosed=opSel.value==='已关闭';
+        closeSection.hidden=!isClosed;
+        if(isClosed&&closeDateInp&&!closeDateInp.value)closeDateInp.value=todayStr();
+        if(yearsInp&&closeDateInp&&startInp){
+          yearsInp.value=calcSurviveYears(startInp.value,closeDateInp.value);
+        }
+      };
+      if(opSel)opSel.addEventListener('change',syncCloseSection);
+      if(startInp)startInp.addEventListener('change',syncCloseSection);
+      if(closeDateInp)closeDateInp.addEventListener('change',syncCloseSection);
+
       const compBody=$('#ca-comp-body');
       const bindCompRowEvents=()=>{
         if(!compBody)return;
-        compBody.querySelectorAll('.ca-subtbl-del').forEach(btn=>{
-          btn.onclick=()=>btn.closest('tr').remove();
+        compBody.querySelectorAll('tr').forEach((tr,rowIdx)=>{
+          const seqInp=tr.querySelector('[data-col="seq"]');
+          const brandSel=tr.querySelector('[data-col="brand"]');
+          const stSel=tr.querySelector('[data-col="status"]');
+          const closeInp=tr.querySelector('[data-col="closeDate"]');
+          const locBtn=tr.querySelector('.ca-subtbl-loc');
+          const delBtn=tr.querySelector('.ca-subtbl-del');
+          if(brandSel&&seqInp){
+            brandSel.onchange=()=>{seqInp.value=genCompetitorSeq(brandSel.value,rowIdx);};
+          }
+          if(stSel&&closeInp){
+            stSel.onchange=()=>{
+              const closed=stSel.value==='已闭店';
+              closeInp.disabled=!closed;
+              if(!closed)closeInp.value='';
+            };
+          }
+          if(locBtn){
+            locBtn.onclick=()=>{
+              const proxy=document.createElement('input');
+              proxy.value=tr.dataset.addr||tr.dataset.location||'';
+              openMapPicker(proxy);
+              /* 监听地图弹窗确定后的值回写并校验行政区一致性 */
+              const checkInt=setInterval(()=>{
+                if(!document.querySelector('.ca-map-mask')){
+                  clearInterval(checkInt);
+                  const picked=(proxy.value||'').trim();
+                  if(!picked||picked===(tr.dataset.addr||tr.dataset.location||''))return;
+                  const parsed=parseDivisionFromText(picked);
+                  const parentDist=(distInp?.value||'').trim();
+                  if(parentDist&&parsed.district&&parsed.district!==parentDist){
+                    toast('校验不通过：竞品所在区（'+parsed.district+'）与商圈所在区（'+parentDist+'）不一致');
+                    return;
+                  }
+                  if(parsed.province)tr.dataset.province=parsed.province;
+                  if(parsed.city)tr.dataset.city=parsed.city;
+                  if(parsed.district)tr.dataset.district=parsed.district;
+                  if(parsed.town)tr.dataset.town=parsed.town;
+                  tr.dataset.addr=picked;
+                  tr.dataset.location=picked;
+                  const divSpan=tr.querySelector('.ca-subtbl-div');
+                  if(divSpan){
+                    divSpan.textContent=[tr.dataset.district,tr.dataset.town].filter(Boolean).join(' · ')||'已定位';
+                    divSpan.title=picked;
+                  }
+                }
+              },180);
+            };
+          }
+          if(delBtn){
+            delBtn.onclick=()=>tr.remove();
+          }
         });
       };
       bindCompRowEvents();
@@ -1774,7 +2091,16 @@
       if(addCompBtn&&compBody){
         addCompBtn.onclick=()=>{
           const idx=compBody.querySelectorAll('tr').length;
-          compBody.insertAdjacentHTML('beforeend',renderCompetitorSubRow({},idx));
+          const parentDiv={
+            country:'中国',
+            province:provInp?.value.trim()||'',
+            city:cityInp?.value.trim()||'',
+            district:distInp?.value.trim()||'',
+            town:townInp?.value.trim()||'',
+            location:locInp?.value.trim()||'',
+            addr:ctlByLabel('详细地址')?.value.trim()||''
+          };
+          compBody.insertAdjacentHTML('beforeend',renderCompetitorSubRow({},idx,parentDiv));
           bindCompRowEvents();
         };
       }
@@ -1851,10 +2177,45 @@
 
     let compRows=[];
     if(kind==='business_district'){
+      if(values['经营状态']==='已关闭'){
+        if(editMode&&current){
+          const openStores=linkedStoresFor(current).filter(s=>s.operate!=='已关闭');
+          if(openStores.length){
+            toast('关联门店「'+openStores[0].name+'」尚未关闭，请先关闭关联门店后再关闭商圈');
+            return;
+          }
+        }
+        if(!values['商圈关闭原因']||!values['商圈关闭日期']||!values['商圈关闭照片']){
+          toast('经营状态为「已关闭」时，请完整填写关闭原因、关闭日期和关闭照片');
+          return;
+        }
+        values['商圈存续年限']=calcSurviveYears(values['商圈开始经营时间'],values['商圈关闭日期']);
+      }
       compRows=collectCompetitorRows();
-      if(compRows.some(r=>!r.status||!r.openDate||!r.pos||!r.floor||!r.isCore)){
-        toast('请完整填写商圈竞品明细必填项（竞品状态/开业时间/位置/楼层/主要竞对）');
-        return;
+      const parentDist=(values['区']||'').trim();
+      for(let i=0;i<compRows.length;i++){
+        const r=compRows[i];
+        if(!r.brand||!r.status||!r.openDate||!r.pos||!r.floor||!r.isCore){
+          toast('请完整填写第 '+(i+1)+' 行商圈竞品明细必填项（品牌/状态/开业时间/位置/楼层/主要竞对）');
+          return;
+        }
+        const flNum=Number(r.floor);
+        if(!Number.isFinite(flNum)||flNum===0||flNum<-3){
+          toast('第 '+(i+1)+' 行竞品「楼层」须为数字，不能为 0 且不能小于 -3');
+          return;
+        }
+        if(r.status==='已闭店'){
+          if(!r.closeDate){toast('第 '+(i+1)+' 行竞品状态为「已闭店」，请填写撤店日期');return;}
+          if(r.closeDate<=r.openDate){toast('第 '+(i+1)+' 行竞品「撤店日期」须晚于「开业时间」');return;}
+          if(values['经营状态']==='已关闭'&&values['商圈关闭日期']&&r.closeDate>values['商圈关闭日期']){
+            toast('第 '+(i+1)+' 行竞品「撤店日期」不能晚于商圈关闭日期');
+            return;
+          }
+        }
+        if(parentDist&&r.district&&r.district!==parentDist){
+          toast('第 '+(i+1)+' 行竞品行政区（'+r.district+'）与所属商圈行政区（'+parentDist+'）不一致');
+          return;
+        }
       }
     }
 
@@ -1876,11 +2237,12 @@
       '门头照片':'signPhoto','网点照片':'networkPhoto','上样照片':'samplePhoto',
       '代理商名称':'dealerName','所属大区':'region','渠道经理':'channelManager','线组业务':'lineSales',
       /* 瓷砖 商圈档案 */
-      '商圈名称':'name','门头照':'signPhoto','市场等级':'marketLevel','是否主城区':'isMainUrban',
+      '商圈名称':'name','商圈照片（门头照）':'signPhoto','门头照':'signPhoto','市场等级':'marketLevel','是否主城区':'isMainUrban',
       '商圈业态':'districtFormat','负责人':'owner','运营中心/子公司（SFA组织）':'opCenter',
       '零售组（SFA组织）':'retailGroup','线组（SFA组织）':'lineGroup','SABC 客户等级':'sabc',
       '商圈开始经营时间':'startDate','商圈面积(㎡)':'area','商圈平均租金':'avgRent',
-      '马可波罗':'marcoPolo','诺贝尔':'nabel','蒙娜丽莎':'monalisa'
+      '马可波罗':'marcoPolo','诺贝尔':'nabel','蒙娜丽莎':'monalisa',
+      '商圈关闭原因':'closeReason','商圈关闭日期':'closeDate','商圈关闭照片':'closePhoto','商圈存续年限':'surviveYears'
     };
 
     const target=editMode&&current?current:{};
@@ -1895,7 +2257,6 @@
     target.updatedBy='林文凯';
 
     if(editMode&&current){
-      if(kind==='business_district'){target.opType='修改';target.archiveType='变更';}
       persistRecords();
       notifyHost('ds:data');
       toast('已保存');
@@ -1916,8 +2277,6 @@
         target.changeDate='—';
       }else if(kind==='business_district'){
         target.code=target.code||genDistrictCode();
-        target.opType='新建';
-        target.archiveType='新建';
         target.oaStatus='审批中';
         target.relatedStores=[];
       }
