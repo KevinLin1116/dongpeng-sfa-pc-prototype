@@ -314,22 +314,31 @@ select.ctl:disabled{background-image:url('data:image/svg+xml;utf8,<svg xmlns="ht
   font-size:11px;color:var(--text-muted);cursor:pointer;background:var(--surface)}
 .smp-add:hover{border-color:var(--brand-red);color:var(--brand-red)}
 
-/* 显示条件 */
-.rule-top{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);
-  flex-wrap:wrap;margin-bottom:10px}
-.rule-box{background:var(--surface-subtle);border:1px solid var(--border);border-radius:6px;padding:10px 12px}
-.cond{display:flex;align-items:center;gap:6px}
+/* 显示条件 / 条件必填规则 */
+.rule-card{border:1px solid var(--border);border-radius:6px;background:var(--surface);overflow:hidden}
+.rule-top{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:10px 12px;
+  background:var(--surface-subtle);border-bottom:1px solid var(--border);font-size:13px;color:var(--text-secondary)}
+.rule-top>span{white-space:nowrap;flex:none}
+.rule-top .sp-select{width:auto;min-width:82px;flex:none}
+.rule-top .sp-trigger{height:30px;padding:0 8px 0 10px;font-size:13px}
+.rule-top .rule-rm{margin-left:auto;flex:none;height:28px;padding:0 8px;font-size:12.5px}
+.rule-box{padding:12px;background:var(--surface)}
+.cond{display:flex;align-items:center;gap:8px}
 .cond + .cond{margin-top:8px}
-.cond-op{width:20px;flex:none;font-size:12px;color:var(--text-muted);text-align:center}
-.cond .dep{flex:1;min-width:0}
-.cond .op{width:112px;flex:none}
-.cond .val{width:112px;flex:none}
-.cond .unit{font-size:12px;color:var(--text-muted);flex:none}
-.cond-del{width:26px;height:26px;flex:none;border:none;background:transparent;color:var(--text-muted);
+.cond-op{width:22px;flex:none;font-size:12px;color:var(--text-muted);text-align:center}
+.cond-dep{flex:1.3;min-width:136px}
+.cond-cmp{width:96px;flex:none}
+.cond-val{flex:1.5;min-width:136px;display:flex;align-items:center;gap:6px}
+.cond-val .ctl,.cond-val .sp-select{flex:1;min-width:0;width:100%}
+.cond .ctl,.cond .sp-trigger{height:32px;font-size:13px}
+.cond .unit{font-size:12px;color:var(--text-muted);flex:none;white-space:nowrap}
+.cond-del{width:28px;height:28px;flex:none;border:none;background:transparent;color:var(--text-muted);
   border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .cond-del:hover{background:var(--error-subtle);color:var(--error)}
-.rule-foot{display:flex;align-items:center;gap:8px;margin-top:10px}
-.rule-bad{font-size:12px;color:var(--warning);margin-top:8px;display:flex;align-items:center;gap:4px}
+.rule-foot{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px dashed var(--border);background:var(--surface)}
+.rule-add{height:28px;padding:0 8px;font-size:12.5px;color:var(--text-secondary);gap:4px}
+.rule-add:hover{color:var(--brand-red);background:var(--brand-red-subtle)}
+.rule-bad{padding:0 12px 10px;margin:0;font-size:12px;color:var(--warning);display:flex;align-items:center;gap:5px}
 .no-rule{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-secondary);
   padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface-subtle)}
 .no-rule .fx{font-size:11px;font-weight:500;color:var(--text-muted);background:var(--neutral-subtle);
@@ -578,15 +587,15 @@ select.ctl:disabled{background-image:url('data:image/svg+xml;utf8,<svg xmlns="ht
 [hidden]{display:none!important}
 @media (max-width:1300px){body:not(.embed) .d-prev{display:none}}
 </style>
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211180759">
-<script src="_ui/shell.js?v=20261211180759" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211180759">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261211181147">
+<script src="_ui/shell.js?v=20261211181147" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261211181147">
 </head>
 <body>
 <div class="shell" id="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211180759" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211181147" alt="东鹏">
     <div class="hd-right">
       <div class="search hd-search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -786,7 +795,7 @@ select.ctl:disabled{background-image:url('data:image/svg+xml;utf8,<svg xmlns="ht
 
 <div class="toast" id="toast"></div>
 
-<script src="_ui/orgdata.js?v=20261211180759"></script><script src="_ui/org-picker.js?v=20261211180759"></script><script src="_ui/detail-actions.js?v=20261211180759"></script>
+<script src="_ui/orgdata.js?v=20261211181147"></script><script src="_ui/org-picker.js?v=20261211181147"></script><script src="_ui/detail-actions.js?v=20261211181147"></script>
 <script>
 /* ── 基础数据 ─────────────────────────────────────────── */
 const TYPES = [
@@ -1602,8 +1611,11 @@ function delRequiredCond(id,i){const f=F(id);if(!f||!f.requiredRule)return;f.req
 function requiredRuleBlock(f){
   const r=f.requiredRule,others=S.fields.filter(x=>x.id!==f.id&&!x.hidden);
   if(!r||!others.length)return '';
-  const rows=r.conds.map((c,i)=>{const dep=F(c.depId),ops=opsForField(dep);return `<div class="cond"><span class="cond-op">${i?(r.logic==='and'?'且':'或'):''}</span><select class="ctl dep" aria-label="条件字段" onchange="setRequiredCond('${f.id}',${i},'depId',this.value)">${others.map(d=>`<option value="${d.id}" ${d.id===c.depId?'selected':''}>${esc(d.label)||'未命名'}</option>`).join('')}</select><select class="ctl op" aria-label="比较方式" onchange="setRequiredCond('${f.id}',${i},'op',this.value)">${ops.map(o=>`<option value="${o}" ${o===c.op?'selected':''}>${opLabel(dep?dep.type:'text',o)}</option>`).join('')}</select>${condValControl(f,c,i,'required')}<button class="cond-del" title="删除条件" aria-label="删除条件" onclick="delRequiredCond('${f.id}',${i})">×</button></div>`}).join('');
-  return `<div class="rule-top">满足 <select class="ctl ctl-mini" onchange="setRequiredLogic('${f.id}',this.value)"><option value="and" ${r.logic==='and'?'selected':''}>全部</option><option value="or" ${r.logic==='or'?'selected':''}>任一</option></select> 条件时此字段必填</div><div class="rule-box">${rows}</div><button class="btn btn-tertiary btn-sm" onclick="addRequiredCond('${f.id}')">添加条件</button>`;
+  const rows=r.conds.map((c,i)=>{
+    const dep=F(c.depId),ops=opsForField(dep),valHtml=condValControl(f,c,i,'required');
+    return `<div class="cond"><span class="cond-op">${i?(r.logic==='and'?'且':'或'):''}</span><div class="cond-dep"><select class="ctl dep" aria-label="条件字段" onchange="setRequiredCond('${f.id}',${i},'depId',this.value)">${others.map(d=>`<option value="${d.id}" ${d.id===c.depId?'selected':''}>${esc(d.label)||'未命名'}</option>`).join('')}</select></div><div class="cond-cmp"><select class="ctl op" aria-label="比较方式" onchange="setRequiredCond('${f.id}',${i},'op',this.value)">${ops.map(o=>`<option value="${o}" ${o===c.op?'selected':''}>${opLabel(dep?dep.type:'text',o)}</option>`).join('')}</select></div>${valHtml?`<div class="cond-val">${valHtml}</div>`:''}<button class="cond-del" title="删除条件" aria-label="删除条件" onclick="delRequiredCond('${f.id}',${i})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>`;
+  }).join('');
+  return `<div class="rule-card"><div class="rule-top"><span>满足</span><select class="ctl ctl-mini" onchange="setRequiredLogic('${f.id}',this.value)"><option value="and" ${r.logic==='and'?'selected':''}>全部</option><option value="or" ${r.logic==='or'?'selected':''}>任一</option></select><span>条件时，此字段必填</span></div><div class="rule-box">${rows}</div><div class="rule-foot"><button type="button" class="btn btn-text btn-sm rule-add" onclick="addRequiredCond('${f.id}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>添加条件</button></div></div>`;
 }
 
 function addRule(id){
@@ -2347,39 +2359,51 @@ function ruleBlock(f){
   const rows = r.conds.map((c,i)=>{
     const dep = F(c.depId);
     const ops = opsForField(dep);
+    const valHtml = condValControl(f,c,i);
     return `<div class="cond" data-cid="${f.id}-${i}">
       <span class="cond-op">${i>0 ? (r.logic==='and'?'且':'或') : ''}</span>
-      <select class="ctl dep" onchange="setCond('${f.id}',${i},'depId',this.value)" aria-label="条件字段">
-        ${others.map(d=>`<option value="${d.id}" ${d.id===c.depId?'selected':''}>${esc(d.label)||'未命名'}</option>`).join('')}
-      </select>
-      <select class="ctl op" onchange="setCond('${f.id}',${i},'op',this.value)" aria-label="比较方式">
-        ${ops.map(o=>`<option value="${o}" ${o===c.op?'selected':''}>${opLabel(dep?dep.type:'text',o)}</option>`).join('')}
-      </select>
-      ${condValControl(f,c,i)}
+      <div class="cond-dep">
+        <select class="ctl dep" onchange="setCond('${f.id}',${i},'depId',this.value)" aria-label="条件字段">
+          ${others.map(d=>`<option value="${d.id}" ${d.id===c.depId?'selected':''}>${esc(d.label)||'未命名'}</option>`).join('')}
+        </select>
+      </div>
+      <div class="cond-cmp">
+        <select class="ctl op" onchange="setCond('${f.id}',${i},'op',this.value)" aria-label="比较方式">
+          ${ops.map(o=>`<option value="${o}" ${o===c.op?'selected':''}>${opLabel(dep?dep.type:'text',o)}</option>`).join('')}
+        </select>
+      </div>
+      ${valHtml ? `<div class="cond-val">${valHtml}</div>` : ''}
       <button class="cond-del" title="删除这条条件" aria-label="删除这条条件" onclick="delCond('${f.id}',${i})">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
       </button>
     </div>`;
   }).join('');
 
-  return `<div class="rule-top">
-      满足 <select class="ctl ctl-mini" onchange="setRuleLogic('${f.id}',this.value)" aria-label="条件组合方式">
+  return `<div class="rule-card">
+    <div class="rule-top">
+      <span>满足</span>
+      <select class="ctl ctl-mini" onchange="setRuleLogic('${f.id}',this.value)" aria-label="条件组合方式">
         <option value="and" ${r.logic==='and'?'selected':''}>全部</option>
         <option value="or" ${r.logic==='or'?'selected':''}>任一</option>
-      </select> 条件时
+      </select>
+      <span>条件时</span>
       <select class="ctl ctl-mini" onchange="setRuleAct('${f.id}',this.value)" aria-label="满足条件后的动作">
         <option value="show" ${r.act==='show'?'selected':''}>显示此项</option>
         <option value="hide" ${r.act==='hide'?'selected':''}>隐藏此项</option>
       </select>
+      <button type="button" class="btn btn-text-danger btn-sm rule-rm" onclick="delRule('${f.id}')">移除条件</button>
     </div>
     <div class="rule-box">${rows}</div>
     ${bad ? `<div class="rule-bad">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
       有 ${bad} 条条件没填取值，保存会被拦下</div>` : ''}
     <div class="rule-foot">
-      <button class="btn btn-tertiary btn-sm" onclick="addCond('${f.id}')">添加条件</button>
-      <button class="btn btn-text-danger" onclick="delRule('${f.id}')">移除条件</button>
-    </div>`;
+      <button type="button" class="btn btn-text btn-sm rule-add" onclick="addCond('${f.id}')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        添加条件
+      </button>
+    </div>
+  </div>`;
 }
 
 /* 条件的取值控件：跟着被依赖字段的类型走 */
@@ -2748,9 +2772,9 @@ if(window.DSDA) DSDA.lift('.d-right');
   });
 })();
 </script>
-<script src="_ui/formkit.js?v=20261211180759"></script>
-<script src="_ui/tenant.js?v=20261211180759"></script>
+<script src="_ui/formkit.js?v=20261211181147"></script>
+<script src="_ui/tenant.js?v=20261211181147"></script>
 <script>if(document.getElementById("tenant-slot"))Tenant.renderSwitcher(document.getElementById("tenant-slot"));</script>
-<script src="_ui/ds.js?v=20261211180759"></script>
+<script src="_ui/ds.js?v=20261211181147"></script>
 </body>
 </html>
