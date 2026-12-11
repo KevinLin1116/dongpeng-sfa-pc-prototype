@@ -380,14 +380,24 @@ button.tag[disabled]{opacity:.45;cursor:not-allowed}
   background:#F0FDF4;color:#16A34A;font-size:12px;font-weight:500;
 }
 
-/* ── 瓷砖门店下放门店侧（随覆盖来源集成） ───────────────── */
-.sd-inline{margin-top:16px;padding-top:16px;border-top:1px dashed var(--border)}
+/* ── 第二步分区与轻量控件（对齐第一步分组规范） ───────── */
+.fgroup-hd .fg-rt b{font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.s2-radios{display:flex;align-items:center;gap:20px;min-height:36px;flex-wrap:wrap}
+.s2-radio{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--text-primary);cursor:pointer;user-select:none}
+.s2-tabs{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.s2-tab{position:relative;height:38px;padding:0 2px;border:0;background:transparent;font:inherit;font-size:14px;color:var(--text-secondary);cursor:pointer;white-space:nowrap}
+.s2-tab:hover{color:var(--text-primary)}
+.s2-tab.on{color:var(--brand-red);font-weight:500}
+.s2-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brand-red);border-radius:1px}
+.s2-mini-sel{width:auto!important;min-width:112px;height:32px;font-size:13px;padding:0 28px 0 10px}
+.s2-link-act{border:0;background:transparent;padding:0 4px;color:var(--brand-blue);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.s2-link-act:hover{text-decoration:underline}
 </style>
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211151919">
-<script src="_ui/shell.js?v=20261211151919" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211151919">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211151919">
-<link rel="stylesheet" href="_ui/list-picker.css?v=20261211151919">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261211152745">
+<script src="_ui/shell.js?v=20261211152745" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261211152745">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211152745">
+<link rel="stylesheet" href="_ui/list-picker.css?v=20261211152745">
 <style>
 /* 抽屉里：标题、取消/上一步/下一步都在抽屉标题行，页面从摘要与步骤条开始 */
 html.ds-embed .ws{padding:0;background:#fff}
@@ -401,7 +411,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
 <div class="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211151919" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211152745" alt="东鹏">
     <div class="hd-right">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -582,249 +592,169 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
               </div>
             </section>
 
-            <!-- STEP 2：定覆盖对象 -->
+            <!-- STEP 2：执行配置 + 覆盖范围 + 下放范围 -->
             <section class="panel" data-step="2" hidden>
-              <div class="g2">
-                <div class="fld">
-                  <label class="lb">执行方式</label>
-                  <div class="seg" id="seg-exec">
-                    <button class="on" data-exec="assign" id="ex-assign" onclick="setExec('assign')">指定门店</button>
-                    <button data-exec="self" onclick="setExec('self')">执行人自选</button>
-                  </div>
-                </div>
-                <div class="fld" id="role-fld">
-                  <label class="lb" for="role">执行角色</label>
-                  <select class="ctl w360" id="role"></select>
-                </div>
-                <div class="fld" id="minstore-fld" hidden>
-                  <label class="lb" for="minstore">每人最少完成</label>
-                  <div style="display:flex;align-items:center;gap:8px">
-                    <input class="ctl" id="minstore" type="number" min="1" value="1" style="width:96px" oninput="onMinStore()">
-                    <span class="muted" id="minstore-unit">家门店</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="g2" id="store-delegate-row" hidden>
-                <div class="fld">
-                  <label class="lb">下放门店侧执行</label>
-                  <div class="seg" id="seg-sd">
-                    <button type="button" class="on" data-sd="0" onclick="setStoreDelegate(false)">不开启</button>
-                    <button type="button" data-sd="1" onclick="setStoreDelegate(true)">开启</button>
-                  </div>
-                </div>
-                <div class="fld" id="sd-mode-fld" hidden>
-                  <label class="lb">下放方式</label>
-                  <div class="seg" id="seg-sd-mode">
-                    <button type="button" class="on" data-sd-mode="publisher" onclick="setStoreDelegateMode('publisher')">发布者指定</button>
-                    <button type="button" data-sd-mode="sales" onclick="setStoreDelegateMode('sales')">业务员决定</button>
-                  </div>
-                </div>
-              </div>
-
-              <div id="flow-assign">
-              <div class="fld">
-                <label class="lb">任务覆盖对象来源</label>
-                <div class="seg" id="seg-scope">
-                  <button class="on" data-scope="cond" onclick="setScope('cond')">按条件筛</button>
-                  <button data-scope="detail" onclick="setScope('detail')">按明细</button>
-                  <button data-scope="sample" onclick="setScope('sample')">按抽样</button>
-                </div>
-              </div>
-
-              <!-- 按条件 -->
-              <div id="pane-cond">
-                <div class="fld">
-                  <div class="cond-head">
-                    <span class="muted">满足</span>
-                    <div class="seg seg-sm" id="seg-logic">
-                      <button class="on" data-v="and" onclick="setLogic('and')">全部条件</button>
-                      <button data-v="or" onclick="setLogic('or')">任一条件</button>
+              <!-- 分区一：执行配置 -->
+              <div class="fgroup">
+                <div class="fgroup-hd">执行配置</div>
+                <div class="g3">
+                  <div class="fld">
+                    <label class="lb">执行方式</label>
+                    <div class="s2-radios" id="seg-exec">
+                      <label class="s2-radio"><input type="radio" name="exec-mode" value="assign" checked onchange="setExec('assign')"><span id="ex-assign">指定门店</span></label>
+                      <label class="s2-radio"><input type="radio" name="exec-mode" value="self" onchange="setExec('self')"><span>执行人自选</span></label>
                     </div>
                   </div>
-                  <div id="conds"></div>
-                  <button class="btn btn-text" onclick="addCond()">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-                    添加条件
-                  </button>
-                </div>
-                <div class="sum-line">
-                  预估覆盖 <b id="cond-hit">—</b> 个<span id="cond-unit">门店</span>
-                </div>
-
-                <div class="sd-inline" id="sd-cond-box" hidden>
-                  <div class="fld">
-                    <label class="lb">门店侧下放范围</label>
-                    <div class="seg seg-sm" id="seg-sd-cscope">
-                      <button type="button" class="on" data-sd-csc="all" onclick="setSdCondScope('all')">覆盖门店全部下放</button>
-                      <button type="button" data-sd-csc="cond" onclick="setSdCondScope('cond')">按条件指定下放</button>
-                    </div>
+                  <div class="fld" id="role-fld">
+                    <label class="lb" for="role">执行角色</label>
+                    <select class="ctl" id="role"></select>
                   </div>
-                  <div id="sd-cond-pane" hidden>
-                    <div class="fld">
-                      <div class="cond-head">
-                        <span class="muted">满足</span>
-                        <div class="seg seg-sm" id="seg-sd-clogic">
-                          <button type="button" class="on" data-v="and" onclick="setSdLogic('cond','and')">全部条件</button>
-                          <button type="button" data-v="or" onclick="setSdLogic('cond','or')">任一条件</button>
-                        </div>
-                      </div>
-                      <div id="sd-conds"></div>
-                      <button type="button" class="btn btn-text" onclick="addSdGroupCond('cond')">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-                        添加条件
-                      </button>
-                    </div>
-                    <div class="sum-line">预估下放门店侧 <b id="sd-cond-hit">—</b> 个，其余 <b id="sd-cond-rest">—</b> 个由业务员执行</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 按明细 -->
-              <div id="pane-detail" hidden>
-                <div class="pick-bar">
-                  <button class="btn btn-tertiary" onclick="openImport('assign')">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 9l5-5 5 5"/><path d="M12 4v12"/></svg>
-                    导入 Excel
-                  </button>
-                  <button class="btn btn-secondary" onclick="openPicker()">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-                    添加对象
-                  </button>
-                  <span id="detail-batch-delegate" style="display:none;align-items:center;gap:6px;margin-left:8px" hidden>
-                    <button type="button" class="btn btn-tertiary" style="height:28px;padding:0 10px;font-size:12px" onclick="batchDetailDelegate(true)">全部下放门店</button>
-                    <button type="button" class="btn btn-tertiary" style="height:28px;padding:0 10px;font-size:12px" onclick="batchDetailDelegate(false)">取消下放</button>
-                  </span>
-                  <span class="pick-count">已选 <b id="detail-count">0</b> 条<span id="detail-del-stat" hidden></span></span>
-                </div>
-
-                <div class="tbl-wrap scroll" id="detail-wrap">
-                  <table class="tbl">
-                    <thead>
-                      <tr>
-                        <th>任务对象</th>
-                        <th style="width:240px">任务执行人</th>
-                        <th id="th-delegate" style="width:136px" hidden>下放门店侧</th>
-                        <th style="width:88px">操作</th>
-                      </tr>
-                    </thead>
-                    <tbody id="detail-body"></tbody>
-                  </table>
-                </div>
-
-                <div class="alert alert-error" id="block-bar" hidden>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E21413" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
-                  <span>还有 <b id="miss-n">2</b> 个对象没有执行人</span>
-                  <button class="btn btn-blue" onclick="focusMiss()">去指定</button>
-                </div>
-              </div>
-
-              <!-- 按抽样 -->
-              <div id="pane-sample" hidden>
-                <div class="g2" style="max-width:984px">
-                  <div class="fld">
-                    <label class="lb">抽样方式</label>
-                    <label class="chk-lb" style="display:flex;margin-bottom:10px">
-                      <input type="radio" name="smode" value="ratio" checked onchange="calcSample()"> 按比例
-                    </label>
-                    <label class="chk-lb" style="display:flex">
-                      <input type="radio" name="smode" value="count" onchange="calcSample()"> 按固定数量
-                    </label>
-                  </div>
-                  <div class="fld">
-                    <label class="lb" for="sval">抽样参数</label>
+                  <div class="fld" id="minstore-fld" hidden>
+                    <label class="lb" for="minstore">每人最少完成</label>
                     <div style="display:flex;align-items:center;gap:8px">
-                      <input class="ctl" id="sval" type="number" value="10" min="1" oninput="calcSample()" style="width:120px">
-                      <span class="muted" id="sunit">%</span>
+                      <input class="ctl" id="minstore" type="number" min="1" value="1" style="width:96px" oninput="onMinStore()">
+                      <span class="muted" id="minstore-unit">家门店</span>
                     </div>
                   </div>
-                </div>
-
-                <div class="fld">
-                  <label class="lb">排除规则</label>
-                  <div class="excl">
-                    <span>过去</span>
-                    <select class="ctl" id="ex-days" onchange="calcSample()">
-                      <option value="7">7 天</option>
-                      <option value="30" selected>30 天</option>
-                      <option value="90">90 天</option>
-                      <option value="180">180 天</option>
-                      <option value="0">不限定时间</option>
+                  <div class="fld" id="sd-col" hidden>
+                    <label class="lb" for="sd-mode-sel">下放门店侧执行</label>
+                    <select class="ctl" id="sd-mode-sel" onchange="onSdSelectChange(this.value)">
+                      <option value="off">不开启（仅业务员执行）</option>
+                      <option value="publisher">开启 · 发布者指定门店下放</option>
+                      <option value="sales">开启 · 业务员自行决定下放</option>
                     </select>
-                    <span>内已被抽中</span>
-                    <select class="ctl" id="ex-times" onchange="calcSample()">
-                      <option value="1" selected>1 次及以上</option>
-                      <option value="2">2 次及以上</option>
-                      <option value="3">3 次及以上</option>
-                    </select>
-                    <span>的对象不再抽中</span>
-                  </div>
-                </div>
-
-                <div class="pool-line">
-                  <div><span>候选池</span><b id="pool-all">—</b></div>
-                  <div><span>按规则排除</span><b id="pool-ex">—</b></div>
-                  <div><span>可抽</span><b id="pool-left">—</b></div>
-                  <div class="rt">预计抽中 <b id="sample-hit">—</b></div>
-                </div>
-
-                <div class="alert alert-warning" id="sample-warn" hidden>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ED6C02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-                  <span id="sample-warn-t"></span>
-                </div>
-
-                <div class="sd-inline" id="sd-sample-box" hidden>
-                  <div class="fld">
-                    <label class="lb">抽中门店下放规则</label>
-                    <div class="seg seg-sm" id="seg-sd-sscope">
-                      <button type="button" class="on" data-sd-ssc="all" onclick="setSdSampleScope('all')">抽中全部下放</button>
-                      <button type="button" data-sd-ssc="cond" onclick="setSdSampleScope('cond')">按条件过滤下放</button>
-                      <button type="button" data-sd-ssc="ratio" onclick="setSdSampleScope('ratio')">按比例下放</button>
-                    </div>
-                  </div>
-                  <div id="sd-sample-cond" hidden>
-                    <div class="fld">
-                      <div class="cond-head">
-                        <span class="muted">满足</span>
-                        <div class="seg seg-sm" id="seg-sd-slogic">
-                          <button type="button" class="on" data-v="and" onclick="setSdLogic('sample','and')">全部条件</button>
-                          <button type="button" data-v="or" onclick="setSdLogic('sample','or')">任一条件</button>
-                        </div>
-                      </div>
-                      <div id="sd-sconds"></div>
-                      <button type="button" class="btn btn-text" onclick="addSdGroupCond('sample')">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-                        添加条件
-                      </button>
-                    </div>
-                    <div class="sum-line">预计下放门店侧 <b id="sd-scond-hit">—</b> 个，其余 <b id="sd-scond-rest">—</b> 个由业务员执行</div>
-                  </div>
-                  <div id="sd-sample-ratio" hidden>
-                    <div class="fld">
-                      <label class="lb" for="sd-sratio">门店侧下放比例</label>
-                      <div style="display:flex;align-items:center;gap:8px">
-                        <input class="ctl" id="sd-sratio" type="number" min="0" max="100" value="50" style="width:96px" oninput="syncSdEstimates()">
-                        <span class="muted">%</span>
-                      </div>
-                    </div>
-                    <div class="sum-line">预计下放门店侧 <b id="sd-sratio-hit">—</b> 个，其余 <b id="sd-sratio-rest">—</b> 个由业务员执行</div>
                   </div>
                 </div>
               </div>
 
-              </div><!-- /flow-assign -->
+              <!-- 分区二（指定对象）：覆盖范围 -->
+              <div class="fgroup" id="flow-assign">
+                <div class="fgroup-hd">覆盖范围<span class="fg-rt" id="s2-cov-rt">预估覆盖 <b id="cond-hit">—</b> 个<span id="cond-unit">门店</span></span></div>
+                <div class="s2-tabs" id="seg-scope" role="tablist">
+                  <button type="button" class="s2-tab on" data-scope="cond" onclick="setScope('cond')">按条件筛选</button>
+                  <button type="button" class="s2-tab" data-scope="detail" onclick="setScope('detail')">按明细导入</button>
+                  <button type="button" class="s2-tab" data-scope="sample" onclick="setScope('sample')">按抽样规则</button>
+                </div>
 
-              <!-- 执行人自选：先选人，再定他能选哪些对象 -->
-              <div id="flow-self" hidden>
+                <!-- 按条件 -->
+                <div id="pane-cond">
+                  <div class="fld">
+                    <div class="cond-head">
+                      <span class="muted">满足</span>
+                      <select class="ctl s2-mini-sel" id="logic-sel" onchange="setLogic(this.value)">
+                        <option value="and">全部条件</option>
+                        <option value="or">任一条件</option>
+                      </select>
+                    </div>
+                    <div id="conds"></div>
+                    <button type="button" class="btn btn-text" onclick="addCond()">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                      添加条件
+                    </button>
+                  </div>
+                </div>
 
-                <div class="fld">
-                  <label class="lb">执行人 <span class="req">*</span></label>
+                <!-- 按明细 -->
+                <div id="pane-detail" hidden>
                   <div class="pick-bar">
-                    <button class="btn btn-tertiary" onclick="openImport('people')">
+                    <button type="button" class="btn btn-tertiary" onclick="openImport('assign')">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 9l5-5 5 5"/><path d="M12 4v12"/></svg>
                       导入 Excel
                     </button>
-                    <button class="btn btn-secondary" onclick="openPersonPicker()">
+                    <button type="button" class="btn btn-secondary" onclick="openPicker()">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                      添加对象
+                    </button>
+                    <span id="detail-batch-delegate" style="display:none;align-items:center;gap:6px;margin-left:8px" hidden>
+                      <button type="button" class="s2-link-act" onclick="batchDetailDelegate(true)">全选下放</button>
+                      <span style="color:var(--border)">|</span>
+                      <button type="button" class="s2-link-act" onclick="batchDetailDelegate(false)">取消下放</button>
+                    </span>
+                    <span class="pick-count">已选 <b id="detail-count">0</b> 条<span id="detail-del-stat" hidden></span></span>
+                  </div>
+
+                  <div class="tbl-wrap scroll" id="detail-wrap">
+                    <table class="tbl">
+                      <thead>
+                        <tr>
+                          <th>任务对象</th>
+                          <th style="width:240px">任务执行人</th>
+                          <th id="th-delegate" style="width:136px" hidden>下放门店侧</th>
+                          <th style="width:88px">操作</th>
+                        </tr>
+                      </thead>
+                      <tbody id="detail-body"></tbody>
+                    </table>
+                  </div>
+
+                  <div class="alert alert-error" id="block-bar" hidden>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E21413" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                    <span>还有 <b id="miss-n">2</b> 个对象没有执行人</span>
+                    <button type="button" class="btn btn-blue" onclick="focusMiss()">去指定</button>
+                  </div>
+                </div>
+
+                <!-- 按抽样 -->
+                <div id="pane-sample" hidden>
+                  <div class="g3">
+                    <div class="fld">
+                      <label class="lb">抽样方式</label>
+                      <div class="s2-radios">
+                        <label class="s2-radio"><input type="radio" name="smode" value="ratio" checked onchange="calcSample()"><span>按比例</span></label>
+                        <label class="s2-radio"><input type="radio" name="smode" value="count" onchange="calcSample()"><span>按固定数量</span></label>
+                      </div>
+                    </div>
+                    <div class="fld">
+                      <label class="lb" for="sval">抽样参数</label>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <input class="ctl" id="sval" type="number" value="10" min="1" oninput="calcSample()" style="width:120px">
+                        <span class="muted" id="sunit">%</span>
+                      </div>
+                    </div>
+                    <div class="fld">
+                      <label class="lb">排除规则</label>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <select class="ctl" id="ex-days" onchange="calcSample()">
+                          <option value="7">近 7 天</option>
+                          <option value="30" selected>近 30 天</option>
+                          <option value="90">近 90 天</option>
+                          <option value="180">近 180 天</option>
+                          <option value="0">不限定</option>
+                        </select>
+                        <select class="ctl" id="ex-times" onchange="calcSample()">
+                          <option value="1" selected>已抽 ≥ 1 次</option>
+                          <option value="2">已抽 ≥ 2 次</option>
+                          <option value="3">已抽 ≥ 3 次</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pool-line">
+                    <div><span>候选池</span><b id="pool-all">—</b></div>
+                    <div><span>已排除</span><b id="pool-ex">—</b></div>
+                    <div><span>可抽</span><b id="pool-left">—</b></div>
+                    <div class="rt">预计抽中 <b id="sample-hit">—</b></div>
+                  </div>
+
+                  <div class="alert alert-warning" id="sample-warn" hidden style="margin-top:12px;margin-bottom:0">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ED6C02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+                    <span id="sample-warn-t"></span>
+                  </div>
+                </div>
+              </div><!-- /flow-assign -->
+
+              <!-- 分区二（执行人自选）：执行人与可选范围 -->
+              <div class="fgroup" id="flow-self" hidden>
+                <div class="fgroup-hd">执行人与可选范围</div>
+                <div class="fld">
+                  <label class="lb">执行人 <span class="req">*</span></label>
+                  <div class="pick-bar">
+                    <button type="button" class="btn btn-tertiary" onclick="openImport('people')">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 9l5-5 5 5"/><path d="M12 4v12"/></svg>
+                      导入 Excel
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="openPersonPicker()">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                       添加执行人
                     </button>
@@ -845,33 +775,30 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                   </div>
                 </div>
 
-                <div class="fld" style="margin-top:24px">
+                <div class="fld" style="margin-top:20px">
                   <label class="lb" id="target-lb">执行人可选门店</label>
-                  <div class="seg seg-sm" id="seg-target">
-                    <button class="on" data-tg="owner" id="tg-owner" onclick="setTarget('owner')">本人负责的门店</button>
-                    <button data-tg="limit" onclick="setTarget('limit')">我指定范围</button>
+                  <div class="s2-radios" id="seg-target">
+                    <label class="s2-radio"><input type="radio" name="tg-mode" value="owner" checked onchange="setTarget('owner')"><span id="tg-owner">本人负责的门店</span></label>
+                    <label class="s2-radio"><input type="radio" name="tg-mode" value="limit" onchange="setTarget('limit')"><span>指定可选范围</span></label>
                   </div>
                 </div>
 
                 <div id="t-limit" hidden>
-                  <div class="fld">
-                    <label class="lb">指定方式</label>
-                    <div class="seg seg-sm" id="seg-tscope">
-                      <button class="on" data-ts="cond" onclick="setTScope('cond')">按条件筛</button>
-                      <button data-ts="detail" onclick="setTScope('detail')">按明细</button>
-                    </div>
+                  <div class="s2-tabs" id="seg-tscope" role="tablist">
+                    <button type="button" class="s2-tab on" data-ts="cond" onclick="setTScope('cond')">按条件筛选</button>
+                    <button type="button" class="s2-tab" data-ts="detail" onclick="setTScope('detail')">按明细导入</button>
                   </div>
                   <div id="pane-tcond">
                     <div class="fld">
                       <div class="cond-head">
                         <span class="muted">满足</span>
-                        <div class="seg seg-sm" id="seg-tlogic">
-                          <button class="on" data-v="and" onclick="setTLogic('and')">全部条件</button>
-                          <button data-v="or" onclick="setTLogic('or')">任一条件</button>
-                        </div>
+                        <select class="ctl s2-mini-sel" id="tlogic-sel" onchange="setTLogic(this.value)">
+                          <option value="and">全部条件</option>
+                          <option value="or">任一条件</option>
+                        </select>
                       </div>
                       <div id="tconds"></div>
-                      <button class="btn btn-text" onclick="addTCond()">
+                      <button type="button" class="btn btn-text" onclick="addTCond()">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                         添加条件
                       </button>
@@ -880,11 +807,11 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                   </div>
                   <div id="pane-tdetail" hidden>
                     <div class="pick-bar">
-                      <button class="btn btn-tertiary" onclick="openImport('target')">
+                      <button type="button" class="btn btn-tertiary" onclick="openImport('target')">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 9l5-5 5 5"/><path d="M12 4v12"/></svg>
                         导入 Excel
                       </button>
-                      <button class="btn btn-secondary" onclick="openTPicker()">
+                      <button type="button" class="btn btn-secondary" onclick="openTPicker()">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                         <span id="t-add-tx">添加门店</span>
                       </button>
@@ -904,23 +831,87 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                     </div>
                   </div>
                 </div>
+              </div><!-- /flow-self -->
 
-                <div class="sd-inline" id="sd-self-box" hidden>
+              <!-- 分区三（发布者指定下放范围 · 按条件/抽样/自选时展示） -->
+              <div class="fgroup" id="sd-rule-group" hidden>
+                <div class="fgroup-hd">门店侧下放范围<span class="fg-rt" id="sd-rule-rt"></span></div>
+
+                <div id="sd-cond-box" hidden>
                   <div class="fld">
-                    <label class="lb">门店侧下放范围</label>
-                    <div class="seg seg-sm" id="seg-sd-fscope">
-                      <button type="button" class="on" data-sd-fsc="all" onclick="setSdSelfScope('all')">自选门店全部下放</button>
-                      <button type="button" data-sd-fsc="cond" onclick="setSdSelfScope('cond')">按条件指定下放</button>
+                    <div class="s2-radios" id="seg-sd-cscope">
+                      <label class="s2-radio"><input type="radio" name="sd-csc" value="all" checked onchange="setSdCondScope('all')"><span>覆盖门店全部下放</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-csc" value="cond" onchange="setSdCondScope('cond')"><span>按条件指定下放</span></label>
+                    </div>
+                  </div>
+                  <div id="sd-cond-pane" hidden>
+                    <div class="fld">
+                      <div class="cond-head">
+                        <span class="muted">满足</span>
+                        <select class="ctl s2-mini-sel" id="sd-clogic-sel" onchange="setSdLogic('cond',this.value)">
+                          <option value="and">全部条件</option>
+                          <option value="or">任一条件</option>
+                        </select>
+                      </div>
+                      <div id="sd-conds"></div>
+                      <button type="button" class="btn btn-text" onclick="addSdGroupCond('cond')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                        添加条件
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="sd-sample-box" hidden>
+                  <div class="fld">
+                    <div class="s2-radios" id="seg-sd-sscope">
+                      <label class="s2-radio"><input type="radio" name="sd-ssc" value="all" checked onchange="setSdSampleScope('all')"><span>抽中全部下放</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-ssc" value="cond" onchange="setSdSampleScope('cond')"><span>按条件过滤下放</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-ssc" value="ratio" onchange="setSdSampleScope('ratio')"><span>按比例下放</span></label>
+                    </div>
+                  </div>
+                  <div id="sd-sample-cond" hidden>
+                    <div class="fld">
+                      <div class="cond-head">
+                        <span class="muted">满足</span>
+                        <select class="ctl s2-mini-sel" id="sd-slogic-sel" onchange="setSdLogic('sample',this.value)">
+                          <option value="and">全部条件</option>
+                          <option value="or">任一条件</option>
+                        </select>
+                      </div>
+                      <div id="sd-sconds"></div>
+                      <button type="button" class="btn btn-text" onclick="addSdGroupCond('sample')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                        添加条件
+                      </button>
+                    </div>
+                  </div>
+                  <div id="sd-sample-ratio" hidden>
+                    <div class="fld">
+                      <label class="lb" for="sd-sratio">下放比例</label>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <input class="ctl" id="sd-sratio" type="number" min="0" max="100" value="50" style="width:96px" oninput="syncSdEstimates()">
+                        <span class="muted">%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="sd-self-box" hidden>
+                  <div class="fld">
+                    <div class="s2-radios" id="seg-sd-fscope">
+                      <label class="s2-radio"><input type="radio" name="sd-fsc" value="all" checked onchange="setSdSelfScope('all')"><span>自选门店全部下放</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-fsc" value="cond" onchange="setSdSelfScope('cond')"><span>按条件指定下放</span></label>
                     </div>
                   </div>
                   <div id="sd-self-cond" hidden>
                     <div class="fld">
                       <div class="cond-head">
                         <span class="muted">满足</span>
-                        <div class="seg seg-sm" id="seg-sd-flogic">
-                          <button type="button" class="on" data-v="and" onclick="setSdLogic('self','and')">全部条件</button>
-                          <button type="button" data-v="or" onclick="setSdLogic('self','or')">任一条件</button>
-                        </div>
+                        <select class="ctl s2-mini-sel" id="sd-flogic-sel" onchange="setSdLogic('self',this.value)">
+                          <option value="and">全部条件</option>
+                          <option value="or">任一条件</option>
+                        </select>
                       </div>
                       <div id="sd-fconds"></div>
                       <button type="button" class="btn btn-text" onclick="addSdGroupCond('self')">
@@ -930,7 +921,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                     </div>
                   </div>
                 </div>
-              </div><!-- /flow-self -->
+              </div>
             </section>
           </div>
 
@@ -1085,7 +1076,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
   <div class="step-tip-tx"><b id="step-tip-t">暂不能进入下一步</b><span id="step-tip-d"></span></div>
 </div>
 
-<script src="_ui/orgdata.js?v=20261211151919"></script><script src="_ui/org-picker.js?v=20261211151919"></script><script src="_ui/tenant.js?v=20261211151919"></script><script src="_ui/pubdata.js?v=20261211151919"></script><script src="_ui/task-type-roles.js?v=20261211151919"></script><script src="_ui/productdata.js?v=20261211151919"></script><script src="_ui/product-sampling-rules.js?v=20261211151919"></script><script src="_ui/list-picker.js?v=20261211151919"></script>
+<script src="_ui/orgdata.js?v=20261211152745"></script><script src="_ui/org-picker.js?v=20261211152745"></script><script src="_ui/tenant.js?v=20261211152745"></script><script src="_ui/pubdata.js?v=20261211152745"></script><script src="_ui/task-type-roles.js?v=20261211152745"></script><script src="_ui/productdata.js?v=20261211152745"></script><script src="_ui/product-sampling-rules.js?v=20261211152745"></script><script src="_ui/list-picker.js?v=20261211152745"></script>
 <script>
 /* ── 对象档案：字段随覆盖对象变化 ─────────────────────── */
 const OBJS = {
@@ -1400,13 +1391,28 @@ function setType(){
   updateSummary();
 }
 
-/* ══ 覆盖对象来源 ══════════════════════════════════════ */
+/* ══ 覆盖对象来源与分区头部即时汇总 ═════════════════ */
+function updateCovHeader(){
+  const rt = document.getElementById('s2-cov-rt');
+  if(!rt) return;
+  if(S.scope==='cond'){
+    rt.innerHTML = `预估覆盖 <b>${estCount().toLocaleString()}</b> ${unitWord()}${CAT}`;
+  } else if(S.scope==='detail'){
+    const stat = isTileStoreDelegationPublisher()
+      ? `（门店侧 ${rows.filter(r=>r.delegateToStore).length} · 业务员 ${rows.filter(r=>!r.delegateToStore).length}）`
+      : '';
+    rt.innerHTML = `已选 <b>${rows.length}</b> ${unitWord()}${CAT}${stat}`;
+  } else {
+    rt.innerHTML = `预计抽中 <b>${sampleHit().toLocaleString()}</b> ${unitWord()}${CAT}`;
+  }
+}
 function setScope(s){
   S.scope = s;
-  document.querySelectorAll('#seg-scope button').forEach(b=>b.classList.toggle('on', b.dataset.scope===s));
+  document.querySelectorAll('#seg-scope .s2-tab').forEach(b=>b.classList.toggle('on', b.dataset.scope===s));
   document.getElementById('pane-cond').hidden = s!=='cond';
   document.getElementById('pane-detail').hidden = s!=='detail';
   document.getElementById('pane-sample').hidden = s!=='sample';
+  updateCovHeader();
   syncStoreDelegateBox();
   updateSummary();
 }
@@ -1426,9 +1432,9 @@ const STORE_DELEGATE = {
   selfConds: [{k:'grade', op:'等于', val:'A'}]
 };
 const SD_GROUP_META = {
-  cond:   { listKey:'conds',       logicKey:'condLogic',   boxId:'sd-conds',  fnPrefix:'SdCond' },
-  sample: { listKey:'sampleConds', logicKey:'sampleLogic', boxId:'sd-sconds', fnPrefix:'SdSCond' },
-  self:   { listKey:'selfConds',   logicKey:'selfLogic',   boxId:'sd-fconds', fnPrefix:'SdFCond' }
+  cond:   { listKey:'conds',       logicKey:'condLogic',   boxId:'sd-conds',  fnPrefix:'SdCond',  selId:'sd-clogic-sel' },
+  sample: { listKey:'sampleConds', logicKey:'sampleLogic', boxId:'sd-sconds', fnPrefix:'SdSCond', selId:'sd-slogic-sel' },
+  self:   { listKey:'selfConds',   logicKey:'selfLogic',   boxId:'sd-fconds', fnPrefix:'SdFCond', selId:'sd-flogic-sel' }
 };
 function isTileStoreContext(){
   return (window.Tenant ? Tenant.current().id : 'bath') === 'tile' && CAT === '门店';
@@ -1442,36 +1448,44 @@ function sdGroupCount(baseN, list, lg){
 }
 function syncSdEstimates(){
   if(!isTileStoreDelegationPublisher()) return;
-  const condTotal = estCount();
-  const cHit = STORE_DELEGATE.condScope === 'cond'
-    ? sdGroupCount(condTotal, STORE_DELEGATE.conds, STORE_DELEGATE.condLogic)
-    : condTotal;
-  const cHitEl = document.getElementById('sd-cond-hit');
-  const cRestEl = document.getElementById('sd-cond-rest');
-  if(cHitEl) cHitEl.textContent = cHit.toLocaleString();
-  if(cRestEl) cRestEl.textContent = Math.max(0, condTotal - cHit).toLocaleString();
-
-  const smpTotal = typeof sampleHit === 'function' ? sampleHit() : 0;
-  const scHit = STORE_DELEGATE.sampleScope === 'cond'
-    ? sdGroupCount(smpTotal, STORE_DELEGATE.sampleConds, STORE_DELEGATE.sampleLogic)
-    : smpTotal;
-  const scHitEl = document.getElementById('sd-scond-hit');
-  const scRestEl = document.getElementById('sd-scond-rest');
-  if(scHitEl) scHitEl.textContent = scHit.toLocaleString();
-  if(scRestEl) scRestEl.textContent = Math.max(0, smpTotal - scHit).toLocaleString();
-
-  const ratioEl = document.getElementById('sd-sratio');
-  const ratio = Math.max(0, Math.min(100, Number(ratioEl ? ratioEl.value : 50) || 0));
-  const rHit = Math.round(smpTotal * ratio / 100);
-  const srHitEl = document.getElementById('sd-sratio-hit');
-  const srRestEl = document.getElementById('sd-sratio-rest');
-  if(srHitEl) srHitEl.textContent = rHit.toLocaleString();
-  if(srRestEl) srRestEl.textContent = Math.max(0, smpTotal - rHit).toLocaleString();
+  const rt = document.getElementById('sd-rule-rt');
+  if(!rt) return;
+  if(SELF.mode==='self'){
+    rt.innerHTML = STORE_DELEGATE.selfScope==='all'
+      ? '自选范围门店全部下放门店侧'
+      : `按条件匹配下放（已配 <b>${STORE_DELEGATE.selfConds.length}</b> 条条件）`;
+    return;
+  }
+  if(S.scope==='cond'){
+    const total = estCount();
+    const hit = STORE_DELEGATE.condScope==='cond'
+      ? sdGroupCount(total, STORE_DELEGATE.conds, STORE_DELEGATE.condLogic)
+      : total;
+    rt.innerHTML = STORE_DELEGATE.condScope==='all'
+      ? `全部 <b>${total.toLocaleString()}</b> 家门店侧执行`
+      : `门店侧 <b>${hit.toLocaleString()}</b> 家 · 业务员 <b>${Math.max(0, total-hit).toLocaleString()}</b> 家`;
+    return;
+  }
+  if(S.scope==='sample'){
+    const smpTotal = typeof sampleHit === 'function' ? sampleHit() : 0;
+    if(STORE_DELEGATE.sampleScope==='all'){
+      rt.innerHTML = `全部 <b>${smpTotal.toLocaleString()}</b> 家门店侧执行`;
+    } else if(STORE_DELEGATE.sampleScope==='cond'){
+      const hit = sdGroupCount(smpTotal, STORE_DELEGATE.sampleConds, STORE_DELEGATE.sampleLogic);
+      rt.innerHTML = `门店侧 <b>${hit.toLocaleString()}</b> 家 · 业务员 <b>${Math.max(0, smpTotal-hit).toLocaleString()}</b> 家`;
+    } else {
+      const ratio = Math.max(0, Math.min(100, Number(document.getElementById('sd-sratio')?.value||50) || 0));
+      const hit = Math.round(smpTotal * ratio / 100);
+      rt.innerHTML = `门店侧 <b>${hit.toLocaleString()}</b> 家（${ratio}%）· 业务员 <b>${Math.max(0, smpTotal-hit).toLocaleString()}</b> 家`;
+    }
+  }
 }
 function renderSdCondGroup(gk){
   const m = SD_GROUP_META[gk];
   const box = document.getElementById(m.boxId);
   if(!box) return;
+  const sel = document.getElementById(m.selId);
+  if(sel) sel.value = STORE_DELEGATE[m.logicKey];
   const list = STORE_DELEGATE[m.listKey];
   box.innerHTML = list.map((c,i)=>condRowHtml(list, i, objFields(), 'set'+m.fnPrefix, 'del'+m.fnPrefix)).join('')
     || `<div class="cond-empty">未设置条件时默认全部下放门店侧</div>`;
@@ -1508,59 +1522,60 @@ function setSdFCond(i,k,v){ setSdGroupCond('self',i,k,v); }
 function delSdFCond(i){ delSdGroupCond('self',i); }
 function setSdLogic(gk, v){
   STORE_DELEGATE[SD_GROUP_META[gk].logicKey] = v;
-  const segId = gk==='cond' ? '#seg-sd-clogic' : gk==='sample' ? '#seg-sd-slogic' : '#seg-sd-flogic';
-  document.querySelectorAll(segId+' button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
   syncSdEstimates();
 }
+function syncRadioValue(name, val){
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r=>{ r.checked = r.value === val; });
+}
+function onSdSelectChange(val){
+  if(val==='off'){
+    STORE_DELEGATE.enabled = false;
+  } else {
+    STORE_DELEGATE.enabled = true;
+    STORE_DELEGATE.mode = val === 'sales' ? 'sales' : 'publisher';
+  }
+  syncStoreDelegateBox();
+}
 function syncStoreDelegateBox(){
-  const row = document.getElementById('store-delegate-row');
-  if(!row) return;
-  const show = isTileStoreContext();
-  row.hidden = !show;
-  const pubActive = isTileStoreDelegationPublisher();
+  const col = document.getElementById('sd-col');
+  const sel = document.getElementById('sd-mode-sel');
+  const ruleGrp = document.getElementById('sd-rule-group');
   const condBox = document.getElementById('sd-cond-box');
   const sampleBox = document.getElementById('sd-sample-box');
   const selfBox = document.getElementById('sd-self-box');
+  const show = isTileStoreContext();
+  if(col) col.hidden = !show;
   if(!show){
-    if(condBox) condBox.hidden = true;
-    if(sampleBox) sampleBox.hidden = true;
-    if(selfBox) selfBox.hidden = true;
+    if(ruleGrp) ruleGrp.hidden = true;
     renderDetail();
     return;
   }
-  document.querySelectorAll('#seg-sd button').forEach(b=>b.classList.toggle('on', (b.dataset.sd==='1')===STORE_DELEGATE.enabled));
-  document.getElementById('sd-mode-fld').hidden = !STORE_DELEGATE.enabled;
-  document.querySelectorAll('#seg-sd-mode button').forEach(b=>b.classList.toggle('on', b.dataset.sdMode===STORE_DELEGATE.mode));
+  if(sel) sel.value = !STORE_DELEGATE.enabled ? 'off' : STORE_DELEGATE.mode;
+  const pubActive = isTileStoreDelegationPublisher();
+  const showRuleGroup = pubActive && (SELF.mode==='self' || S.scope!=='detail');
+  if(ruleGrp) ruleGrp.hidden = !showRuleGroup;
 
   if(condBox){
-    condBox.hidden = !(pubActive && SELF.mode==='assign' && S.scope==='cond');
-    document.querySelectorAll('#seg-sd-cscope button').forEach(b=>b.classList.toggle('on', b.dataset.sdCsc===STORE_DELEGATE.condScope));
+    condBox.hidden = !(showRuleGroup && SELF.mode==='assign' && S.scope==='cond');
+    syncRadioValue('sd-csc', STORE_DELEGATE.condScope);
     document.getElementById('sd-cond-pane').hidden = STORE_DELEGATE.condScope!=='cond';
     if(!condBox.hidden && STORE_DELEGATE.condScope==='cond') renderSdCondGroup('cond');
   }
   if(sampleBox){
-    sampleBox.hidden = !(pubActive && SELF.mode==='assign' && S.scope==='sample');
-    document.querySelectorAll('#seg-sd-sscope button').forEach(b=>b.classList.toggle('on', b.dataset.sdSsc===STORE_DELEGATE.sampleScope));
+    sampleBox.hidden = !(showRuleGroup && SELF.mode==='assign' && S.scope==='sample');
+    syncRadioValue('sd-ssc', STORE_DELEGATE.sampleScope);
     document.getElementById('sd-sample-cond').hidden = STORE_DELEGATE.sampleScope!=='cond';
     document.getElementById('sd-sample-ratio').hidden = STORE_DELEGATE.sampleScope!=='ratio';
     if(!sampleBox.hidden && STORE_DELEGATE.sampleScope==='cond') renderSdCondGroup('sample');
   }
   if(selfBox){
-    selfBox.hidden = !(pubActive && SELF.mode==='self');
-    document.querySelectorAll('#seg-sd-fscope button').forEach(b=>b.classList.toggle('on', b.dataset.sdFsc===STORE_DELEGATE.selfScope));
+    selfBox.hidden = !(showRuleGroup && SELF.mode==='self');
+    syncRadioValue('sd-fsc', STORE_DELEGATE.selfScope);
     document.getElementById('sd-self-cond').hidden = STORE_DELEGATE.selfScope!=='cond';
     if(!selfBox.hidden && STORE_DELEGATE.selfScope==='cond') renderSdCondGroup('self');
   }
   syncSdEstimates();
   renderDetail();
-}
-function setStoreDelegate(on){
-  STORE_DELEGATE.enabled = !!on;
-  syncStoreDelegateBox();
-}
-function setStoreDelegateMode(mode){
-  STORE_DELEGATE.mode = mode;
-  syncStoreDelegateBox();
 }
 function setSdCondScope(sc){
   STORE_DELEGATE.condScope = sc;
@@ -1604,7 +1619,7 @@ function objFields(){ return OBJS[CAT].fields; }
 
 function setExec(v){
   SELF.mode = v;
-  document.querySelectorAll('#seg-exec button').forEach(b=>b.classList.toggle('on', b.dataset.exec===v));
+  syncRadioValue('exec-mode', v);
   document.getElementById('flow-assign').hidden = v!=='assign';
   document.getElementById('flow-self').hidden = v!=='self';
   /* 谁执行 = 执行方式 + 执行角色；自选模式下执行人指定到人，角色收掉，右格换成「每人最少完成」 */
@@ -1684,7 +1699,7 @@ function condRowHtml(cs, i, fields, setFn, delFn){
 /* ── 可选范围：本人负责 / 我指定范围 ─────────────────── */
 function setTarget(v){
   SELF.target.mode = v;
-  document.querySelectorAll('#seg-target button').forEach(b=>b.classList.toggle('on', b.dataset.tg===v));
+  syncRadioValue('tg-mode', v);
   document.getElementById('t-limit').hidden = v!=='limit';
   if(v==='limit'){ renderTConds(); renderTDetail(); }
   updateSummary();
@@ -1692,14 +1707,15 @@ function setTarget(v){
 
 function setTScope(s){
   SELF.target.scope = s;
-  document.querySelectorAll('#seg-tscope button').forEach(b=>b.classList.toggle('on', b.dataset.ts===s));
+  document.querySelectorAll('#seg-tscope .s2-tab').forEach(b=>b.classList.toggle('on', b.dataset.ts===s));
   document.getElementById('pane-tcond').hidden = s!=='cond';
   document.getElementById('pane-tdetail').hidden = s!=='detail';
   renderTConds(); updateSummary();
 }
 function setTLogic(v){
   SELF.target.logic = v;
-  document.querySelectorAll('#seg-tlogic button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  const sel = document.getElementById('tlogic-sel');
+  if(sel) sel.value = v;
   renderTConds();
 }
 function renderTConds(){
@@ -1782,7 +1798,7 @@ function renderTDetail(){
 function rmTarget(i){ SELF.target.rows.splice(i,1); renderTDetail(); }
 
 function paintTarget(){
-  document.querySelectorAll('#seg-target button').forEach(b=>b.classList.toggle('on', b.dataset.tg===SELF.target.mode));
+  syncRadioValue('tg-mode', SELF.target.mode);
 }
 
 /* ══ 按条件筛 ══════════════════════════════════════════ */
@@ -1851,7 +1867,8 @@ function delCond(i){
 }
 function setLogic(v){
   logic = v;
-  document.querySelectorAll('#seg-logic button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  const sel = document.getElementById('logic-sel');
+  if(sel) sel.value = v;
   recalc();
 }
 
@@ -1884,9 +1901,7 @@ function estCount(){
 }
 
 function recalc(){
-  const n = estCount();
-  document.getElementById('cond-hit').textContent = n.toLocaleString();
-  document.getElementById('cond-unit').textContent = CAT;
+  updateCovHeader();
   syncSdEstimates();
   updateSummary();
 }
@@ -1933,6 +1948,7 @@ function renderDetail(){
   const bar = document.getElementById('block-bar');
   bar.hidden = miss===0;
   document.getElementById('miss-n').textContent = miss;
+  updateCovHeader();
   updateSummary();
 }
 
@@ -2172,6 +2188,7 @@ function calcSample(){
   } else {
     warn.hidden = true;
   }
+  updateCovHeader();
   syncSdEstimates();
   updateSummary();
 }
@@ -2600,11 +2617,11 @@ if(q.get('ts')==='detail') setTScope('detail');
 const st = Number(q.get('step'));
 showStep(st>=1 && st<=2 ? st : 1);
 </script>
-<script src="_ui/formkit.js?v=20261211151919"></script>
-<script src="_ui/date-picker.js?v=20261211151919"></script>
+<script src="_ui/formkit.js?v=20261211152745"></script>
+<script src="_ui/date-picker.js?v=20261211152745"></script>
 <script>if(document.getElementById("tenant-slot"))Tenant.renderSwitcher(document.getElementById("tenant-slot"));</script>
-<script src="_ui/ds.js?v=20261211151919"></script>
-<script src="_ui/detail-actions.js?v=20261211151919"></script>
+<script src="_ui/ds.js?v=20261211152745"></script>
+<script src="_ui/detail-actions.js?v=20261211152745"></script>
 <script>
 /* 抽屉里打开时，「取消 / 返回列表」只收抽屉，不整页跳走；单独打开时才换页。
    从某个发布「复制」进来（?from=单号）时，取消要回那条发布的详情页，不是回列表。 */
