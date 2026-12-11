@@ -2,10 +2,11 @@
    业务数据右侧审批流组件 · 东鹏 SFA
    移植自考勤中心 .approval-panel，供待办审批、考勤审批、审批详情统一复用
    ───────────────────────────────────────────────────────── */
-.ap-split{display:flex;align-items:stretch;flex:1;min-height:0;overflow:hidden}
-.ap-split-main{flex:1;min-width:0;overflow:auto;padding:18px 24px 28px}
+.ap-split{display:flex;align-items:stretch;flex:1;min-height:100%;overflow:hidden}
+.ap-split-main{flex:1;min-width:0;overflow:auto;padding:18px 24px 28px;background:#fff}
 .approval-panel{
-  width:356px;flex:none;border-left:1px solid #EBEEF5;background:#fff;
+  width:360px;flex:none;border-left:1px solid #E5E6EB;background:#FAFBFC;
+  box-shadow:inset 1px 0 0 #F2F4F7;
   padding:20px 20px 24px;overflow-y:auto;display:flex;flex-direction:column;
 }
 .approval-panel[hidden]{display:none!important}
@@ -61,6 +62,7 @@
 .ap-urge:disabled{color:#909399;cursor:default}
 
 .ap-bar{margin-top:8px;background:#F7F8FA;border-radius:6px;padding:8px 10px;font-size:12px;color:#606266;line-height:1.6}
+.approval-panel .ap-bar{background:#fff;border:1px solid #EBEEF5}
 .ap-bar-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ap-bar-op{margin-top:4px;color:#303133}
 .ap-mini{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;flex:none}
