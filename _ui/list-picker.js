@@ -114,7 +114,7 @@
         '<div class="lp-pager" data-lp-pager>' +
           '<div class="lp-pager-l" data-lp-total></div>' +
           '<div class="lp-pager-r">' +
-            '<select class="lp-size" data-lp-size data-sp-skip aria-label="每页条数">' +
+            '<select class="lp-size" data-lp-size data-sp-compact aria-label="每页条数">' +
               pageSizes.map(function (n) {
                 return '<option value="' + n + '"' + (n === pageSize ? ' selected' : '') + '>' + n + ' 条/页</option>';
               }).join('') +

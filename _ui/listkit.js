@@ -1849,8 +1849,8 @@
       foot.innerHTML =
         '<span>共 <b>' + num(list.length) + '</b> 条' +
         (list.length !== rows().length ? '（全部 ' + num(rows().length) + ' 条）' : '') + '</span>' +
-        /* data-sp-skip：分页条数是个纯数字下拉，不需要「请选择」占位，也不换自定义下拉壳 */
-        '<span class="lk-size"><span>每页</span><select aria-label="每页条数" data-sp-skip>' +
+        /* data-sp-compact：分页条数采用自定义紧凑下拉选择组件 */
+        '<span class="lk-size"><span>每页</span><select aria-label="每页条数" data-sp-compact>' +
         [10, 20, 50, 100, 200].map(function (s) {
           return '<option value="' + s + '"' + (s === st.size ? ' selected' : '') + '>' + s + '</option>';
         }).join('') + '</select><span>条</span></span>' +

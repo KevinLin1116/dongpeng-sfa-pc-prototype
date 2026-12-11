@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布详情 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261211181825">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261211181825">
-<link rel="stylesheet" href="_ui/ds.css?v=20261211181825">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211181825">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261211182059">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261211182059">
+<link rel="stylesheet" href="_ui/ds.css?v=20261211182059">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211182059">
 <style>
 /* 明细工具条 + 内嵌分页（详情页内的局部组件） */
 .d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
@@ -110,19 +110,19 @@ html.ds-embed .detail-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261211181825"></script>
-<script src="_ui/orgdata.js?v=20261211181825"></script>
-<script src="_ui/org-picker.js?v=20261211181825"></script>
-<script src="_ui/listkit.js?v=20261211181825"></script>
-<script src="_ui/formkit.js?v=20261211181825"></script>
-<script src="_ui/tenant.js?v=20261211181825"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261211181825"></script>
-<script src="_ui/tasklist-results.js?v=20261211181825"></script>
-<script src="_ui/tasklist-shared.js?v=20261211181825"></script>
-<script src="_ui/ds.js?v=20261211181825"></script>
-<script src="_ui/detail-actions.js?v=20261211181825"></script>
-<script src="_ui/pubui.js?v=20261211181825"></script>
-<script src="_ui/drawer.js?v=20261211181825"></script>
+<script src="_ui/pubdata.js?v=20261211182059"></script>
+<script src="_ui/orgdata.js?v=20261211182059"></script>
+<script src="_ui/org-picker.js?v=20261211182059"></script>
+<script src="_ui/listkit.js?v=20261211182059"></script>
+<script src="_ui/formkit.js?v=20261211182059"></script>
+<script src="_ui/tenant.js?v=20261211182059"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261211182059"></script>
+<script src="_ui/tasklist-results.js?v=20261211182059"></script>
+<script src="_ui/tasklist-shared.js?v=20261211182059"></script>
+<script src="_ui/ds.js?v=20261211182059"></script>
+<script src="_ui/detail-actions.js?v=20261211182059"></script>
+<script src="_ui/pubui.js?v=20261211182059"></script>
+<script src="_ui/drawer.js?v=20261211182059"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -641,7 +641,7 @@ html.ds-embed .detail-head{display:none!important}
       '<span>共 <b style="color:var(--c-text-2);font-weight:500">' + total + '</b> 条</span>' +
       '<span class="grow"></span>' +
       '<span>每页</span>' +
-      '<select id="obj-size" aria-label="每页数量">' +
+      '<select id="obj-size" data-sp-compact aria-label="每页数量">' +
         [10, 20, 50].map(function (n) { return '<option value="' + n + '"' + (view.size === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
       '</select>' +
       '<span>条</span>' +
@@ -691,7 +691,7 @@ html.ds-embed .detail-head{display:none!important}
       '<span>共 <b style="color:var(--c-text-2);font-weight:500">' + rows.length + '</b> 人</span>' +
       '<span class="grow"></span>' +
       '<span>每页</span>' +
-      '<select id="obj-size" aria-label="每页数量">' +
+      '<select id="obj-size" data-sp-compact aria-label="每页数量">' +
         [10, 20, 50].map(function (n) { return '<option value="' + n + '"' + (view.size === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
       '</select>' +
       '<span>条</span>' +
