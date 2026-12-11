@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布详情 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261211225007">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261211225007">
-<link rel="stylesheet" href="_ui/ds.css?v=20261211225007">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211225007">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261211225419">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261211225419">
+<link rel="stylesheet" href="_ui/ds.css?v=20261211225419">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211225419">
 <style>
 /* 明细工具条 + 内嵌分页（详情页内的局部组件） */
 .d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
@@ -21,7 +21,17 @@
   font:inherit;font-size:14px;color:var(--c-text);outline:none;background:var(--c-surface)}
 .d-search input:focus{border-color:var(--c-red)}
 .d-sel{font-size:13px;color:var(--c-text-3)}
+.d-sel:empty{display:none}
 .d-sel b{color:var(--c-red);font-weight:500}
+.section-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:44px;margin-bottom:6px}
+.section-head-row .section-h{height:auto;min-height:36px;flex:none}
+.section-head-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.section-head-tools .d-search{width:220px}
+.section-head-tools .d-search input{height:32px;font-size:13px}
+.section-head-tools .msel-btn{height:32px}
+.section-head-tools .msel-pop{left:auto;right:0}
+.section-head-tools .btn{height:32px;padding:0 12px;font-size:13px}
+.section.collapsed .section-head-tools{display:none}
 .d-pager{display:flex;align-items:center;gap:8px;padding:12px 0 2px;font-size:13px;color:var(--c-text-3)}
 .d-pager .grow{flex:1}
 .d-pager select{height:32px;padding:0 22px 0 8px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
@@ -120,19 +130,19 @@ html.ds-embed .detail-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261211225007"></script>
-<script src="_ui/orgdata.js?v=20261211225007"></script>
-<script src="_ui/org-picker.js?v=20261211225007"></script>
-<script src="_ui/listkit.js?v=20261211225007"></script>
-<script src="_ui/formkit.js?v=20261211225007"></script>
-<script src="_ui/tenant.js?v=20261211225007"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261211225007"></script>
-<script src="_ui/tasklist-results.js?v=20261211225007"></script>
-<script src="_ui/tasklist-shared.js?v=20261211225007"></script>
-<script src="_ui/ds.js?v=20261211225007"></script>
-<script src="_ui/detail-actions.js?v=20261211225007"></script>
-<script src="_ui/pubui.js?v=20261211225007"></script>
-<script src="_ui/drawer.js?v=20261211225007"></script>
+<script src="_ui/pubdata.js?v=20261211225419"></script>
+<script src="_ui/orgdata.js?v=20261211225419"></script>
+<script src="_ui/org-picker.js?v=20261211225419"></script>
+<script src="_ui/listkit.js?v=20261211225419"></script>
+<script src="_ui/formkit.js?v=20261211225419"></script>
+<script src="_ui/tenant.js?v=20261211225419"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261211225419"></script>
+<script src="_ui/tasklist-results.js?v=20261211225419"></script>
+<script src="_ui/tasklist-shared.js?v=20261211225419"></script>
+<script src="_ui/ds.js?v=20261211225419"></script>
+<script src="_ui/detail-actions.js?v=20261211225419"></script>
+<script src="_ui/pubui.js?v=20261211225419"></script>
+<script src="_ui/drawer.js?v=20261211225419"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -217,9 +227,13 @@ html.ds-embed .detail-head{display:none!important}
   function chev() {
     return '<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
   }
-  function section(title, body, extra) {
-    return '<section class="section"><h2 class="section-h">' + chev() + esc(title) +
-      (extra ? '<span class="cnt">' + extra + '</span>' : '') + '</h2>' + body + '</section>';
+  function section(title, body, extra, headTools) {
+    var h = '<h2 class="section-h">' + chev() + esc(title) +
+      (extra ? '<span class="cnt">' + extra + '</span>' : '') + '</h2>';
+    var head = headTools
+      ? '<div class="section-head-row">' + h + '<div class="section-head-tools">' + headTools + '</div></div>'
+      : h;
+    return '<section class="section">' + head + body + '</section>';
   }
   /* 看板指标卡 */
   function stat(label, value, foot, barPct, tone) {
@@ -508,21 +522,18 @@ html.ds-embed .detail-head{display:none!important}
         kv('任务项', chips((pub.itemNames || []).map(function (n) { return { name: n, req: P.itemReq(pub, n) }; })), 'wide');
 
     var searchPh = selfMode() ? '搜索执行人或部门' : '搜索对象名称、编码或执行人';
-    var tools =
-      '<div class="d-toolbar">' +
-        '<div class="d-search">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
-          '<input type="search" id="obj-kw" placeholder="' + searchPh + '" value="' + esc(view.kw) + '">' +
-        '</div>' +
-        (selfMode() ? statusFilter('obj', view.status, '完成情况', CREW_ORDER, CREW_TX)
-                    : statusFilter('obj', view.status, '执行状态')) +
-        '<span class="d-sel" id="obj-sel"></span>' +
-        '<span class="grow"></span>' +
-        (selfMode() ? '' :
-          '<button class="btn btn-tertiary" type="button" id="act-owner">变更执行人</button>' +
-          '<button class="btn btn-tertiary" type="button" id="act-remove">移除对象</button>' +
-          '<button class="btn btn-secondary" type="button" id="act-add">追加对象</button>') +
-      '</div>';
+    var headTools =
+      '<div class="d-search">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
+        '<input type="search" id="obj-kw" placeholder="' + searchPh + '" value="' + esc(view.kw) + '">' +
+      '</div>' +
+      (selfMode() ? statusFilter('obj', view.status, '完成情况', CREW_ORDER, CREW_TX)
+                  : statusFilter('obj', view.status, '执行状态')) +
+      '<span class="d-sel" id="obj-sel"></span>' +
+      (selfMode() ? '' :
+        '<button class="btn btn-tertiary" type="button" id="act-owner">变更执行人</button>' +
+        '<button class="btn btn-tertiary" type="button" id="act-remove">移除对象</button>' +
+        '<button class="btn btn-secondary" type="button" id="act-add">追加对象</button>');
 
     /* 详细信息 */
     var overview =
@@ -530,11 +541,12 @@ html.ds-embed .detail-head{display:none!important}
         board +
         section('基本信息', '<div class="kv-grid">' + kvList + '</div>') +
         section(selfMode() ? '执行人完成情况' : '任务覆盖对象',
-          '<div class="related-wrap">' + tools +
+          '<div class="related-wrap">' +
             '<div id="' + (selfMode() ? 'crew-table' : 'obj-table') + '"></div>' +
             '<div class="d-pager" id="' + (selfMode() ? 'crew-pager' : 'obj-pager') + '"></div>' +
           '</div>',
-          selfMode() ? '共 ' + num(s.total) + ' 人' : '共 ' + num(s.total) + ' 个') +
+          selfMode() ? '共 ' + num(s.total) + ' 人' : '共 ' + num(s.total) + ' 个',
+          headTools) +
       '</div>';
 
     /* 任务清单：与「任务清单」列表页共用同一份列定义与筛选，保证两处长得一样 */

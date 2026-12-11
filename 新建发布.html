@@ -404,11 +404,11 @@ button.tag[disabled]{opacity:.45;cursor:not-allowed}
 .s2-batch-acts{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .s2-batch .btn{height:28px;padding:0 10px;font-size:12.5px}
 </style>
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211225007">
-<script src="_ui/shell.js?v=20261211225007" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211225007">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211225007">
-<link rel="stylesheet" href="_ui/list-picker.css?v=20261211225007">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261211225419">
+<script src="_ui/shell.js?v=20261211225419" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261211225419">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211225419">
+<link rel="stylesheet" href="_ui/list-picker.css?v=20261211225419">
 <style>
 /* 抽屉里：标题、取消/上一步/下一步都在抽屉标题行，页面从摘要与步骤条开始 */
 html.ds-embed .ws{padding:0;background:#fff}
@@ -422,7 +422,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
 <div class="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211225007" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211225419" alt="东鹏">
     <div class="hd-right">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -1020,7 +1020,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
   <div class="step-tip-tx"><b id="step-tip-t">暂不能进入下一步</b><span id="step-tip-d"></span></div>
 </div>
 
-<script src="_ui/orgdata.js?v=20261211225007"></script><script src="_ui/org-picker.js?v=20261211225007"></script><script src="_ui/tenant.js?v=20261211225007"></script><script src="_ui/pubdata.js?v=20261211225007"></script><script src="_ui/task-type-roles.js?v=20261211225007"></script><script src="_ui/productdata.js?v=20261211225007"></script><script src="_ui/product-sampling-rules.js?v=20261211225007"></script><script src="_ui/list-picker.js?v=20261211225007"></script>
+<script src="_ui/orgdata.js?v=20261211225419"></script><script src="_ui/org-picker.js?v=20261211225419"></script><script src="_ui/tenant.js?v=20261211225419"></script><script src="_ui/pubdata.js?v=20261211225419"></script><script src="_ui/task-type-roles.js?v=20261211225419"></script><script src="_ui/productdata.js?v=20261211225419"></script><script src="_ui/product-sampling-rules.js?v=20261211225419"></script><script src="_ui/list-picker.js?v=20261211225419"></script>
 <script>
 /* ── 对象档案：字段随覆盖对象变化 ─────────────────────── */
 const OBJS = {
@@ -2555,11 +2555,11 @@ if(q.get('ts')==='detail') setTScope('detail');
 const st = Number(q.get('step'));
 showStep(st>=1 && st<=2 ? st : 1);
 </script>
-<script src="_ui/formkit.js?v=20261211225007"></script>
-<script src="_ui/date-picker.js?v=20261211225007"></script>
+<script src="_ui/formkit.js?v=20261211225419"></script>
+<script src="_ui/date-picker.js?v=20261211225419"></script>
 <script>if(document.getElementById("tenant-slot"))Tenant.renderSwitcher(document.getElementById("tenant-slot"));</script>
-<script src="_ui/ds.js?v=20261211225007"></script>
-<script src="_ui/detail-actions.js?v=20261211225007"></script>
+<script src="_ui/ds.js?v=20261211225419"></script>
+<script src="_ui/detail-actions.js?v=20261211225419"></script>
 <script>
 /* 抽屉里打开时，「取消 / 返回列表」只收抽屉，不整页跳走；单独打开时才换页。
    从某个发布「复制」进来（?from=单号）时，取消要回那条发布的详情页，不是回列表。 */
