@@ -159,6 +159,7 @@
         ['网点影像资料',['门头照片','网点照片','上样照片']],
         ['网点地址',['国家','省','市','区','乡镇','定位','详细地址']],
         ['网点归属',['代理商名称','代理商编码','所属大区','渠道经理','线组业务']],
+        ['审批信息',['审批状态','审批流程编号','审批人','审批时间']],
         ['其他信息',['创建人','创建时间','网点变更申请人','网点变更原因','网点变更日期','最后修改人','最后修改时间']]
       ]
     },
@@ -208,7 +209,8 @@
         ['地区定位',['定位','国家','省','市','区','乡镇','详细地址','市场等级','是否主城区']],
         ['归属信息',['负责人','运营中心','零售组','线组']],
         ['关闭信息',['商圈关闭原因','商圈关闭日期','商圈关闭照片','商圈存续年限']],
-        ['系统信息',['商圈编码','OA 审批状态','最后修改人','最后修改时间']]
+        ['审批信息',['OA 审批状态','审批流程','审批人','审批时间']],
+        ['系统信息',['商圈编码','最后修改人','最后修改时间']]
       ]
     },
     market_level_config:{
@@ -1204,6 +1206,8 @@
       };
     }
     if(k==='network'){
+      const f0=(typeof networkFlowsFor==='function'?networkFlowsFor(r):[])[0]||null;
+      const lastNode=f0&&Array.isArray(f0.nodes)?f0.nodes[f0.nodes.length-1]:null;
       return {
         '网点基础信息':{
           '网点名称':r.name,'网点编码':r.code,'网点联系人':r.contact,'网点联系电话':r.contactPhone,
@@ -1218,6 +1222,12 @@
         },
         '网点归属':{
           '代理商名称':r.dealerName,'代理商编码':r.dealerCode,'所属大区':r.region,'渠道经理':r.channelManager,'线组业务':r.lineSales
+        },
+        '审批信息':{
+          '审批状态':(f0&&f0.status)||r.networkState||'—',
+          '审批流程编号':(f0&&f0.flowNo)||'—',
+          '审批人':(lastNode&&lastNode.name)||r.channelManager||'—',
+          '审批时间':(lastNode&&lastNode.time)||'—'
         },
         '其他信息':{
           '创建人':r.creator,'创建时间':r.created,'网点变更申请人':r.changeBy,'网点变更原因':r.changeReason,
@@ -1281,8 +1291,14 @@
         '商圈关闭原因':r.closeReason||'','商圈关闭日期':r.closeDate||'','商圈关闭照片':r.closePhoto||'','商圈存续年限':r.surviveYears!=null&&r.surviveYears!==''?r.surviveYears:calcSurviveYears(r.startDate,r.closeDate)
       };
     }
+    bdGroups['审批信息']={
+      'OA 审批状态':r.oaStatus||'—',
+      '审批流程':'DTC039 商圈准入审批',
+      '审批人':r.updatedBy||'陈志远',
+      '审批时间':r.oaStatus==='已通过'?(r.updated||'—'):'—'
+    };
     bdGroups['系统信息']={
-      '商圈编码':r.code,'OA 审批状态':r.oaStatus,'最后修改人':r.updatedBy,'最后修改时间':r.updated
+      '商圈编码':r.code,'最后修改人':r.updatedBy,'最后修改时间':r.updated
     };
     return bdGroups;
   }
