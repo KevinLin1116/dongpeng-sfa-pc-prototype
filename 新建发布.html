@@ -380,34 +380,14 @@ button.tag[disabled]{opacity:.45;cursor:not-allowed}
   background:#F0FDF4;color:#16A34A;font-size:12px;font-weight:500;
 }
 
-/* ── 瓷砖门店下放门店侧配置 ─────────────────────────────── */
-.sd-card{margin-top:20px;padding:16px 20px;border:1px solid var(--border);border-radius:8px;background:#FAFBFC}
-.sd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.sd-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text-primary)}
-.sd-tag{height:20px;padding:0 6px;border-radius:4px;background:var(--brand-red-subtle);color:var(--brand-red);font-size:11px;font-weight:500;display:inline-flex;align-items:center}
-.sd-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
-.sd-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.sd-mode{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--border);border-radius:6px;background:#fff;text-align:left;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
-.sd-mode:hover{border-color:#C0C4CC}
-.sd-mode.on{border-color:var(--brand-red);background:#FFF8F8}
-.sd-mode strong{font-size:13.5px;font-weight:600;color:var(--text-primary);display:flex;align-items:center;gap:6px}
-.sd-mode.on strong{color:var(--brand-red)}
-.sd-mode span{font-size:12px;line-height:1.5;color:var(--text-secondary)}
-.sd-sub{margin-top:12px;padding:12px 14px;border:1px solid var(--border);border-radius:6px;background:#fff}
-.sd-sub-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.sd-store-grid{margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:176px;overflow:auto;padding-top:4px}
-.sd-store-chk{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:#FAFBFC;font-size:12px;color:var(--text-primary);cursor:pointer;min-width:0}
-.sd-store-chk:hover{border-color:var(--brand-red)}
-.sd-store-chk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sd-audit-note{margin-top:12px;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:6px;background:#FFF7ED;border:1px solid #FDE68A;color:#92400E;font-size:12.5px;line-height:1.5}
-.sd-audit-note svg{flex:none;margin-top:2px;color:#D97706}
-@media(max-width:920px){.sd-modes{grid-template-columns:1fr}.sd-store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ── 瓷砖门店下放门店侧（随覆盖来源集成） ───────────────── */
+.sd-inline{margin-top:16px;padding-top:16px;border-top:1px dashed var(--border)}
 </style>
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211142946">
-<script src="_ui/shell.js?v=20261211142946" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211142946">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211142946">
-<link rel="stylesheet" href="_ui/list-picker.css?v=20261211142946">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261211151919">
+<script src="_ui/shell.js?v=20261211151919" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261211151919">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211151919">
+<link rel="stylesheet" href="_ui/list-picker.css?v=20261211151919">
 <style>
 /* 抽屉里：标题、取消/上一步/下一步都在抽屉标题行，页面从摘要与步骤条开始 */
 html.ds-embed .ws{padding:0;background:#fff}
@@ -421,7 +401,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
 <div class="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211142946" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211151919" alt="东鹏">
     <div class="hd-right">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -625,6 +605,23 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                 </div>
               </div>
 
+              <div class="g2" id="store-delegate-row" hidden>
+                <div class="fld">
+                  <label class="lb">下放门店侧执行</label>
+                  <div class="seg" id="seg-sd">
+                    <button type="button" class="on" data-sd="0" onclick="setStoreDelegate(false)">不开启</button>
+                    <button type="button" data-sd="1" onclick="setStoreDelegate(true)">开启</button>
+                  </div>
+                </div>
+                <div class="fld" id="sd-mode-fld" hidden>
+                  <label class="lb">下放方式</label>
+                  <div class="seg" id="seg-sd-mode">
+                    <button type="button" class="on" data-sd-mode="publisher" onclick="setStoreDelegateMode('publisher')">发布者指定</button>
+                    <button type="button" data-sd-mode="sales" onclick="setStoreDelegateMode('sales')">业务员决定</button>
+                  </div>
+                </div>
+              </div>
+
               <div id="flow-assign">
               <div class="fld">
                 <label class="lb">任务覆盖对象来源</label>
@@ -654,6 +651,33 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                 <div class="sum-line">
                   预估覆盖 <b id="cond-hit">—</b> 个<span id="cond-unit">门店</span>
                 </div>
+
+                <div class="sd-inline" id="sd-cond-box" hidden>
+                  <div class="fld">
+                    <label class="lb">门店侧下放范围</label>
+                    <div class="seg seg-sm" id="seg-sd-cscope">
+                      <button type="button" class="on" data-sd-csc="all" onclick="setSdCondScope('all')">覆盖门店全部下放</button>
+                      <button type="button" data-sd-csc="cond" onclick="setSdCondScope('cond')">按条件指定下放</button>
+                    </div>
+                  </div>
+                  <div id="sd-cond-pane" hidden>
+                    <div class="fld">
+                      <div class="cond-head">
+                        <span class="muted">满足</span>
+                        <div class="seg seg-sm" id="seg-sd-clogic">
+                          <button type="button" class="on" data-v="and" onclick="setSdLogic('cond','and')">全部条件</button>
+                          <button type="button" data-v="or" onclick="setSdLogic('cond','or')">任一条件</button>
+                        </div>
+                      </div>
+                      <div id="sd-conds"></div>
+                      <button type="button" class="btn btn-text" onclick="addSdGroupCond('cond')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                        添加条件
+                      </button>
+                    </div>
+                    <div class="sum-line">预估下放门店侧 <b id="sd-cond-hit">—</b> 个，其余 <b id="sd-cond-rest">—</b> 个由业务员执行</div>
+                  </div>
+                </div>
               </div>
 
               <!-- 按明细 -->
@@ -669,9 +693,9 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                   </button>
                   <span id="detail-batch-delegate" style="display:none;align-items:center;gap:6px;margin-left:8px" hidden>
                     <button type="button" class="btn btn-tertiary" style="height:28px;padding:0 10px;font-size:12px" onclick="batchDetailDelegate(true)">全部下放门店</button>
-                    <button type="button" class="btn btn-tertiary" style="height:28px;padding:0 10px;font-size:12px" onclick="batchDetailDelegate(false)">全部业务员执行</button>
+                    <button type="button" class="btn btn-tertiary" style="height:28px;padding:0 10px;font-size:12px" onclick="batchDetailDelegate(false)">取消下放</button>
                   </span>
-                  <span class="pick-count">已选 <b id="detail-count">0</b> 条</span>
+                  <span class="pick-count">已选 <b id="detail-count">0</b> 条<span id="detail-del-stat" hidden></span></span>
                 </div>
 
                 <div class="tbl-wrap scroll" id="detail-wrap">
@@ -747,6 +771,44 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                 <div class="alert alert-warning" id="sample-warn" hidden>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ED6C02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
                   <span id="sample-warn-t"></span>
+                </div>
+
+                <div class="sd-inline" id="sd-sample-box" hidden>
+                  <div class="fld">
+                    <label class="lb">抽中门店下放规则</label>
+                    <div class="seg seg-sm" id="seg-sd-sscope">
+                      <button type="button" class="on" data-sd-ssc="all" onclick="setSdSampleScope('all')">抽中全部下放</button>
+                      <button type="button" data-sd-ssc="cond" onclick="setSdSampleScope('cond')">按条件过滤下放</button>
+                      <button type="button" data-sd-ssc="ratio" onclick="setSdSampleScope('ratio')">按比例下放</button>
+                    </div>
+                  </div>
+                  <div id="sd-sample-cond" hidden>
+                    <div class="fld">
+                      <div class="cond-head">
+                        <span class="muted">满足</span>
+                        <div class="seg seg-sm" id="seg-sd-slogic">
+                          <button type="button" class="on" data-v="and" onclick="setSdLogic('sample','and')">全部条件</button>
+                          <button type="button" data-v="or" onclick="setSdLogic('sample','or')">任一条件</button>
+                        </div>
+                      </div>
+                      <div id="sd-sconds"></div>
+                      <button type="button" class="btn btn-text" onclick="addSdGroupCond('sample')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                        添加条件
+                      </button>
+                    </div>
+                    <div class="sum-line">预计下放门店侧 <b id="sd-scond-hit">—</b> 个，其余 <b id="sd-scond-rest">—</b> 个由业务员执行</div>
+                  </div>
+                  <div id="sd-sample-ratio" hidden>
+                    <div class="fld">
+                      <label class="lb" for="sd-sratio">门店侧下放比例</label>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <input class="ctl" id="sd-sratio" type="number" min="0" max="100" value="50" style="width:96px" oninput="syncSdEstimates()">
+                        <span class="muted">%</span>
+                      </div>
+                    </div>
+                    <div class="sum-line">预计下放门店侧 <b id="sd-sratio-hit">—</b> 个，其余 <b id="sd-sratio-rest">—</b> 个由业务员执行</div>
+                  </div>
                 </div>
               </div>
 
@@ -842,51 +904,33 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                     </div>
                   </div>
                 </div>
-              </div><!-- /flow-self -->
 
-              <!-- 瓷砖事业部 · 门店任务下放门店侧设置 -->
-              <div class="sd-card" id="store-delegate-box" hidden>
-                <div class="sd-head">
-                  <div class="sd-title">是否下放到门店侧执行 <span class="sd-tag">瓷砖门店任务</span></div>
-                  <div class="seg" id="seg-sd">
-                    <button type="button" class="on" data-sd="0" onclick="setStoreDelegate(false)">不下放（仅业务员执行）</button>
-                    <button type="button" data-sd="1" onclick="setStoreDelegate(true)">下放到门店侧执行</button>
-                  </div>
-                </div>
-                <div class="sd-body" id="sd-body" hidden>
-                  <div class="sd-modes">
-                    <button type="button" class="sd-mode on" data-sd-mode="publisher" onclick="setStoreDelegateMode('publisher')">
-                      <strong>方式一：发布者指定下放门店</strong>
-                      <span>由发布者在发布时直接决定哪些门店的任务下放到门店侧执行，其余门店仍由业务员执行。</span>
-                    </button>
-                    <button type="button" class="sd-mode" data-sd-mode="sales" onclick="setStoreDelegateMode('sales')">
-                      <strong>方式二：下放全给业务员，由业务员自行决定</strong>
-                      <span>任务全量下发至业务员，业务员在接收任务时可自行决定是否再下放到门店侧执行。</span>
-                    </button>
-                  </div>
-
-                  <div class="sd-sub" id="sd-pub-panel">
-                    <div class="sd-sub-head" id="sd-pub-scope-bar">
-                      <span class="muted">下放门店指定范围：</span>
-                      <div class="seg seg-sm" id="seg-sd-scope">
-                        <button type="button" class="on" data-sd-sc="all" onclick="setStorePubScope('all')">覆盖门店全部下放</button>
-                        <button type="button" data-sd-sc="partial" onclick="setStorePubScope('partial')">指定部分门店下放</button>
-                      </div>
-                      <span class="muted" id="sd-pub-hint"></span>
+                <div class="sd-inline" id="sd-self-box" hidden>
+                  <div class="fld">
+                    <label class="lb">门店侧下放范围</label>
+                    <div class="seg seg-sm" id="seg-sd-fscope">
+                      <button type="button" class="on" data-sd-fsc="all" onclick="setSdSelfScope('all')">自选门店全部下放</button>
+                      <button type="button" data-sd-fsc="cond" onclick="setSdSelfScope('cond')">按条件指定下放</button>
                     </div>
-                    <div class="sd-store-grid" id="sd-store-grid" hidden></div>
                   </div>
-
-                  <div class="sd-sub" id="sd-sales-panel" hidden>
-                    <div style="font-size:13px;color:var(--text-secondary)">任务下发后全量进入业务员「任务清单」，业务员可按门店情况在单条任务中点击「下放门店侧执行」或自行完成。</div>
-                  </div>
-
-                  <div class="sd-audit-note">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
-                    <span>审核流转说明：下放到门店侧执行的任务，门店完成并提交执行结果后，须先经对应业务员审核通过，审核完成后方算作执行完成该任务。</span>
+                  <div id="sd-self-cond" hidden>
+                    <div class="fld">
+                      <div class="cond-head">
+                        <span class="muted">满足</span>
+                        <div class="seg seg-sm" id="seg-sd-flogic">
+                          <button type="button" class="on" data-v="and" onclick="setSdLogic('self','and')">全部条件</button>
+                          <button type="button" data-v="or" onclick="setSdLogic('self','or')">任一条件</button>
+                        </div>
+                      </div>
+                      <div id="sd-fconds"></div>
+                      <button type="button" class="btn btn-text" onclick="addSdGroupCond('self')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                        添加条件
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </div><!-- /flow-self -->
             </section>
           </div>
 
@@ -1041,7 +1085,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
   <div class="step-tip-tx"><b id="step-tip-t">暂不能进入下一步</b><span id="step-tip-d"></span></div>
 </div>
 
-<script src="_ui/orgdata.js?v=20261211142946"></script><script src="_ui/org-picker.js?v=20261211142946"></script><script src="_ui/tenant.js?v=20261211142946"></script><script src="_ui/pubdata.js?v=20261211142946"></script><script src="_ui/task-type-roles.js?v=20261211142946"></script><script src="_ui/productdata.js?v=20261211142946"></script><script src="_ui/product-sampling-rules.js?v=20261211142946"></script><script src="_ui/list-picker.js?v=20261211142946"></script>
+<script src="_ui/orgdata.js?v=20261211151919"></script><script src="_ui/org-picker.js?v=20261211151919"></script><script src="_ui/tenant.js?v=20261211151919"></script><script src="_ui/pubdata.js?v=20261211151919"></script><script src="_ui/task-type-roles.js?v=20261211151919"></script><script src="_ui/productdata.js?v=20261211151919"></script><script src="_ui/product-sampling-rules.js?v=20261211151919"></script><script src="_ui/list-picker.js?v=20261211151919"></script>
 <script>
 /* ── 对象档案：字段随覆盖对象变化 ─────────────────────── */
 const OBJS = {
@@ -1371,8 +1415,20 @@ function setScope(s){
 const STORE_DELEGATE = {
   enabled: false,
   mode: 'publisher',   /* 'publisher' | 'sales' */
-  pubScope: 'all',     /* 'all' | 'partial' */
-  pubCodes: new Set()
+  condScope: 'all',    /* 'all' | 'cond' */
+  condLogic: 'and',
+  conds: [{k:'grade', op:'等于', val:'A'}],
+  sampleScope: 'all',  /* 'all' | 'cond' | 'ratio' */
+  sampleLogic: 'and',
+  sampleConds: [{k:'grade', op:'等于', val:'A'}],
+  selfScope: 'all',    /* 'all' | 'cond' */
+  selfLogic: 'and',
+  selfConds: [{k:'grade', op:'等于', val:'A'}]
+};
+const SD_GROUP_META = {
+  cond:   { listKey:'conds',       logicKey:'condLogic',   boxId:'sd-conds',  fnPrefix:'SdCond' },
+  sample: { listKey:'sampleConds', logicKey:'sampleLogic', boxId:'sd-sconds', fnPrefix:'SdSCond' },
+  self:   { listKey:'selfConds',   logicKey:'selfLogic',   boxId:'sd-fconds', fnPrefix:'SdFCond' }
 };
 function isTileStoreContext(){
   return (window.Tenant ? Tenant.current().id : 'bath') === 'tile' && CAT === '门店';
@@ -1380,57 +1436,122 @@ function isTileStoreContext(){
 function isTileStoreDelegationPublisher(){
   return isTileStoreContext() && STORE_DELEGATE.enabled && STORE_DELEGATE.mode === 'publisher';
 }
-function syncStoreDelegateBox(){
-  const box = document.getElementById('store-delegate-box');
+function sdGroupCount(baseN, list, lg){
+  if(!list || !list.length) return baseN;
+  return Math.min(baseN, estFor(baseN, list, lg, objFields()));
+}
+function syncSdEstimates(){
+  if(!isTileStoreDelegationPublisher()) return;
+  const condTotal = estCount();
+  const cHit = STORE_DELEGATE.condScope === 'cond'
+    ? sdGroupCount(condTotal, STORE_DELEGATE.conds, STORE_DELEGATE.condLogic)
+    : condTotal;
+  const cHitEl = document.getElementById('sd-cond-hit');
+  const cRestEl = document.getElementById('sd-cond-rest');
+  if(cHitEl) cHitEl.textContent = cHit.toLocaleString();
+  if(cRestEl) cRestEl.textContent = Math.max(0, condTotal - cHit).toLocaleString();
+
+  const smpTotal = typeof sampleHit === 'function' ? sampleHit() : 0;
+  const scHit = STORE_DELEGATE.sampleScope === 'cond'
+    ? sdGroupCount(smpTotal, STORE_DELEGATE.sampleConds, STORE_DELEGATE.sampleLogic)
+    : smpTotal;
+  const scHitEl = document.getElementById('sd-scond-hit');
+  const scRestEl = document.getElementById('sd-scond-rest');
+  if(scHitEl) scHitEl.textContent = scHit.toLocaleString();
+  if(scRestEl) scRestEl.textContent = Math.max(0, smpTotal - scHit).toLocaleString();
+
+  const ratioEl = document.getElementById('sd-sratio');
+  const ratio = Math.max(0, Math.min(100, Number(ratioEl ? ratioEl.value : 50) || 0));
+  const rHit = Math.round(smpTotal * ratio / 100);
+  const srHitEl = document.getElementById('sd-sratio-hit');
+  const srRestEl = document.getElementById('sd-sratio-rest');
+  if(srHitEl) srHitEl.textContent = rHit.toLocaleString();
+  if(srRestEl) srRestEl.textContent = Math.max(0, smpTotal - rHit).toLocaleString();
+}
+function renderSdCondGroup(gk){
+  const m = SD_GROUP_META[gk];
+  const box = document.getElementById(m.boxId);
   if(!box) return;
+  const list = STORE_DELEGATE[m.listKey];
+  box.innerHTML = list.map((c,i)=>condRowHtml(list, i, objFields(), 'set'+m.fnPrefix, 'del'+m.fnPrefix)).join('')
+    || `<div class="cond-empty">未设置条件时默认全部下放门店侧</div>`;
+  syncSdEstimates();
+}
+function setSdGroupCond(gk, i, k, v){
+  const m = SD_GROUP_META[gk];
+  const c = STORE_DELEGATE[m.listKey][i];
+  if(!c) return;
+  if(k==='k'){
+    c.k = v;
+    const f = objFields().find(x=>x.k===v) || objFields()[0];
+    c.op = (OPS[f.t]||OPS.text)[0];
+    c.val = '';
+  } else c[k] = v;
+  renderSdCondGroup(gk);
+}
+function addSdGroupCond(gk){
+  const m = SD_GROUP_META[gk];
+  const f = objFields()[0];
+  STORE_DELEGATE[m.listKey].push({k:f.k, op:(OPS[f.t]||OPS.text)[0], val:''});
+  renderSdCondGroup(gk);
+}
+function delSdGroupCond(gk, i){
+  const m = SD_GROUP_META[gk];
+  STORE_DELEGATE[m.listKey].splice(i, 1);
+  renderSdCondGroup(gk);
+}
+function setSdCond(i,k,v){ setSdGroupCond('cond',i,k,v); }
+function delSdCond(i){ delSdGroupCond('cond',i); }
+function setSdSCond(i,k,v){ setSdGroupCond('sample',i,k,v); }
+function delSdSCond(i){ delSdGroupCond('sample',i); }
+function setSdFCond(i,k,v){ setSdGroupCond('self',i,k,v); }
+function delSdFCond(i){ delSdGroupCond('self',i); }
+function setSdLogic(gk, v){
+  STORE_DELEGATE[SD_GROUP_META[gk].logicKey] = v;
+  const segId = gk==='cond' ? '#seg-sd-clogic' : gk==='sample' ? '#seg-sd-slogic' : '#seg-sd-flogic';
+  document.querySelectorAll(segId+' button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  syncSdEstimates();
+}
+function syncStoreDelegateBox(){
+  const row = document.getElementById('store-delegate-row');
+  if(!row) return;
   const show = isTileStoreContext();
-  box.hidden = !show;
+  row.hidden = !show;
+  const pubActive = isTileStoreDelegationPublisher();
+  const condBox = document.getElementById('sd-cond-box');
+  const sampleBox = document.getElementById('sd-sample-box');
+  const selfBox = document.getElementById('sd-self-box');
   if(!show){
+    if(condBox) condBox.hidden = true;
+    if(sampleBox) sampleBox.hidden = true;
+    if(selfBox) selfBox.hidden = true;
     renderDetail();
     return;
   }
   document.querySelectorAll('#seg-sd button').forEach(b=>b.classList.toggle('on', (b.dataset.sd==='1')===STORE_DELEGATE.enabled));
-  document.getElementById('sd-body').hidden = !STORE_DELEGATE.enabled;
-  document.querySelectorAll('.sd-mode').forEach(b=>b.classList.toggle('on', b.dataset.sdMode===STORE_DELEGATE.mode));
-  const isPub = STORE_DELEGATE.mode === 'publisher';
-  document.getElementById('sd-pub-panel').hidden = !isPub;
-  document.getElementById('sd-sales-panel').hidden = isPub;
-  if(isPub){
-    const isDetailScope = SELF.mode === 'assign' && S.scope === 'detail';
-    document.getElementById('sd-pub-scope-bar').hidden = isDetailScope;
-    const grid = document.getElementById('sd-store-grid');
-    if(isDetailScope){
-      grid.hidden = true;
-      document.getElementById('sd-pub-panel').querySelector('.sd-sub-head')?.setAttribute('hidden','');
-      let tip = document.getElementById('sd-detail-tip');
-      if(!tip){
-        tip = document.createElement('div');
-        tip.id = 'sd-detail-tip';
-        tip.style.cssText = 'font-size:13px;color:var(--text-secondary)';
-        document.getElementById('sd-pub-panel').appendChild(tip);
-      }
-      const dc = rows.filter(r=>r.delegateToStore).length;
-      tip.hidden = false;
-      tip.textContent = `请在上方「按明细」表格中勾选要下放门店侧执行的门店（当前已勾选 ${dc} / ${rows.length} 家）。`;
-    } else {
-      const tip = document.getElementById('sd-detail-tip');
-      if(tip) tip.hidden = true;
-      document.getElementById('sd-pub-scope-bar').hidden = false;
-      document.querySelectorAll('#seg-sd-scope button').forEach(b=>b.classList.toggle('on', b.dataset.sdSc===STORE_DELEGATE.pubScope));
-      const partial = STORE_DELEGATE.pubScope === 'partial';
-      grid.hidden = !partial;
-      const list = (typeof pickableObjects === 'function' ? pickableObjects() : []).slice(0, 12);
-      if(partial){
-        if(!STORE_DELEGATE.pubCodes.size && list.length){
-          list.slice(0, 4).forEach(s=>STORE_DELEGATE.pubCodes.add(s.code));
-        }
-        grid.innerHTML = list.map(s=>`<label class="sd-store-chk"><input type="checkbox" ${STORE_DELEGATE.pubCodes.has(s.code)?'checked':''} onchange="toggleStorePubCode('${s.code}',this.checked)"><span title="${s.name}">${s.name}</span></label>`).join('');
-      }
-      document.getElementById('sd-pub-hint').textContent = partial
-        ? `已指定 ${STORE_DELEGATE.pubCodes.size} 家门店下放门店侧，其余由业务员执行`
-        : '符合覆盖范围的门店均下放门店侧执行';
-    }
+  document.getElementById('sd-mode-fld').hidden = !STORE_DELEGATE.enabled;
+  document.querySelectorAll('#seg-sd-mode button').forEach(b=>b.classList.toggle('on', b.dataset.sdMode===STORE_DELEGATE.mode));
+
+  if(condBox){
+    condBox.hidden = !(pubActive && SELF.mode==='assign' && S.scope==='cond');
+    document.querySelectorAll('#seg-sd-cscope button').forEach(b=>b.classList.toggle('on', b.dataset.sdCsc===STORE_DELEGATE.condScope));
+    document.getElementById('sd-cond-pane').hidden = STORE_DELEGATE.condScope!=='cond';
+    if(!condBox.hidden && STORE_DELEGATE.condScope==='cond') renderSdCondGroup('cond');
   }
+  if(sampleBox){
+    sampleBox.hidden = !(pubActive && SELF.mode==='assign' && S.scope==='sample');
+    document.querySelectorAll('#seg-sd-sscope button').forEach(b=>b.classList.toggle('on', b.dataset.sdSsc===STORE_DELEGATE.sampleScope));
+    document.getElementById('sd-sample-cond').hidden = STORE_DELEGATE.sampleScope!=='cond';
+    document.getElementById('sd-sample-ratio').hidden = STORE_DELEGATE.sampleScope!=='ratio';
+    if(!sampleBox.hidden && STORE_DELEGATE.sampleScope==='cond') renderSdCondGroup('sample');
+  }
+  if(selfBox){
+    selfBox.hidden = !(pubActive && SELF.mode==='self');
+    document.querySelectorAll('#seg-sd-fscope button').forEach(b=>b.classList.toggle('on', b.dataset.sdFsc===STORE_DELEGATE.selfScope));
+    document.getElementById('sd-self-cond').hidden = STORE_DELEGATE.selfScope!=='cond';
+    if(!selfBox.hidden && STORE_DELEGATE.selfScope==='cond') renderSdCondGroup('self');
+  }
+  syncSdEstimates();
   renderDetail();
 }
 function setStoreDelegate(on){
@@ -1441,22 +1562,25 @@ function setStoreDelegateMode(mode){
   STORE_DELEGATE.mode = mode;
   syncStoreDelegateBox();
 }
-function setStorePubScope(sc){
-  STORE_DELEGATE.pubScope = sc;
+function setSdCondScope(sc){
+  STORE_DELEGATE.condScope = sc;
   syncStoreDelegateBox();
 }
-function toggleStorePubCode(code, on){
-  if(on) STORE_DELEGATE.pubCodes.add(code);
-  else STORE_DELEGATE.pubCodes.delete(code);
+function setSdSampleScope(sc){
+  STORE_DELEGATE.sampleScope = sc;
+  syncStoreDelegateBox();
+}
+function setSdSelfScope(sc){
+  STORE_DELEGATE.selfScope = sc;
   syncStoreDelegateBox();
 }
 function batchDetailDelegate(on){
   rows.forEach(r=>{ r.delegateToStore = !!on; });
-  syncStoreDelegateBox();
+  renderDetail();
 }
 function toggleDetailDelegate(i, on){
   if(rows[i]) rows[i].delegateToStore = !!on;
-  syncStoreDelegateBox();
+  renderDetail();
 }
 
 /* ══ 执行方式：指定 / 执行人自选 ════════════════════════
@@ -1763,6 +1887,7 @@ function recalc(){
   const n = estCount();
   document.getElementById('cond-hit').textContent = n.toLocaleString();
   document.getElementById('cond-unit').textContent = CAT;
+  syncSdEstimates();
   updateSummary();
 }
 
@@ -1795,6 +1920,16 @@ function renderDetail(){
   }
   const miss = rows.filter(r=>!r.owner).length;
   document.getElementById('detail-count').textContent = rows.length;
+  const delStat = document.getElementById('detail-del-stat');
+  if(delStat){
+    if(showDel){
+      const dc = rows.filter(r=>r.delegateToStore).length;
+      delStat.hidden = false;
+      delStat.textContent = `（门店侧 ${dc} · 业务员 ${rows.length - dc}）`;
+    } else {
+      delStat.hidden = true;
+    }
+  }
   const bar = document.getElementById('block-bar');
   bar.hidden = miss===0;
   document.getElementById('miss-n').textContent = miss;
@@ -1937,7 +2072,9 @@ function openImport(mode){
     : impMode==='target' ? `导入可选${objWord()}` : `导入${objWord()}明细`;
   document.getElementById('imp-tpl-d').textContent = isP
     ? '模板两列：员工工号、姓名'
-    : `模板两列：${objWord()}编码、${objWord()}名称`;
+    : (impMode==='assign' && isTileStoreDelegationPublisher()
+        ? `模板三列：${objWord()}编码、${objWord()}名称、是否下放门店侧（是/否）`
+        : `模板两列：${objWord()}编码、${objWord()}名称`);
   document.getElementById('imp-file-tx').textContent = '支持 xlsx / xls / csv，单次上限 2,000 行';
   document.getElementById('imp-err').classList.remove('show');
   document.getElementById('m-import').hidden = false;
@@ -1977,7 +2114,8 @@ function useDemo(){
     closeM('m-import');
     renderTDetail();
   } else {
-    const add = pickableObjects().slice(6, 12).map(s=>({code:s.code, name:s.name, region:s.region, owner:null, personId:s.personId||null}));
+    const useDel = isTileStoreDelegationPublisher();
+    const add = pickableObjects().slice(6, 12).map((s,idx)=>({code:s.code, name:s.name, region:s.region, owner:null, personId:s.personId||null, delegateToStore:useDel?(idx%2===0):false}));
     const fresh = add.filter(a=>!rows.some(r=>r.code===a.code));
     rows = rows.concat(fresh);
     n = fresh.length;
@@ -2034,6 +2172,7 @@ function calcSample(){
   } else {
     warn.hidden = true;
   }
+  syncSdEstimates();
   updateSummary();
 }
 
@@ -2322,13 +2461,27 @@ function openSubmit(){
     : '';
   const delegateSummary = isTileStoreContext()
     ? (STORE_DELEGATE.enabled
-        ? `<div class="kv"><span>下放门店侧执行</span><span>${STORE_DELEGATE.mode==='publisher'
-            ? (SELF.mode==='assign'&&S.scope==='detail'
-                ? `发布者指定下放（已选 ${rows.filter(r=>r.delegateToStore).length} / ${rows.length} 家门店）`
-                : (STORE_DELEGATE.pubScope==='all' ? '发布者指定（覆盖门店全部下放）' : `发布者指定（已选 ${STORE_DELEGATE.pubCodes.size} 家门店）`))
-            : '下放全给业务员，由业务员自行决定是否下放门店侧'}</span></div>
-           <div class="kv"><span>门店结果审核</span><span>门店侧执行提交后，须先经对应业务员审核通过方算完成</span></div>`
-        : `<div class="kv"><span>下放门店侧执行</span><span>否（仅业务员执行）</span></div>`)
+        ? `<div class="kv"><span>下放门店侧执行</span><span>${(() => {
+            if(STORE_DELEGATE.mode==='sales') return '业务员决定（全量下发业务员后自行决定是否下放门店）';
+            if(SELF.mode==='self'){
+              return STORE_DELEGATE.selfScope==='all' ? '发布者指定（自选门店全部下放）' : `发布者指定（自选门店按条件指定下放 · ${STORE_DELEGATE.selfConds.length} 条）`;
+            }
+            if(S.scope==='cond'){
+              const cTotal = estCount();
+              const cHit = STORE_DELEGATE.condScope==='cond' ? sdGroupCount(cTotal, STORE_DELEGATE.conds, STORE_DELEGATE.condLogic) : cTotal;
+              return STORE_DELEGATE.condScope==='all' ? `发布者指定（覆盖 ${cTotal} 家门店全部下放）` : `发布者指定（按条件指定下放约 ${cHit} / ${cTotal} 家门店）`;
+            }
+            if(S.scope==='detail'){
+              return `发布者指定（明细已选门店侧 ${rows.filter(r=>r.delegateToStore).length} / ${rows.length} 家）`;
+            }
+            const sHit = sampleHit();
+            if(STORE_DELEGATE.sampleScope==='all') return `发布者指定（抽中 ${sHit} 家门店全部下放）`;
+            if(STORE_DELEGATE.sampleScope==='cond') return `发布者指定（抽中门店按条件过滤下放约 ${sdGroupCount(sHit, STORE_DELEGATE.sampleConds, STORE_DELEGATE.sampleLogic)} / ${sHit} 家）`;
+            const ratio = Math.max(0, Math.min(100, Number(document.getElementById('sd-sratio')?.value||50)));
+            return `发布者指定（抽中门店按 ${ratio}% 比例下放约 ${Math.round(sHit*ratio/100)} / ${sHit} 家）`;
+          })()}</span></div>
+           <div class="kv"><span>结果审核</span><span>门店侧提交结果须经业务员审核通过后完成</span></div>`
+        : `<div class="kv"><span>下放门店侧执行</span><span>不开启（仅业务员执行）</span></div>`)
     : '';
   document.getElementById('submit-body').innerHTML = `
     <div class="kv"><span>任务类型</span><span>${document.getElementById('type').value}</span></div>
@@ -2352,13 +2505,18 @@ function doSubmit(){
     const onItems = ITEMS.filter(i=>i.on!==false);
     const itemReqs = {};
     onItems.forEach(i=>{ itemReqs[i.name] = !!i.req; });
+    const delScope = SELF.mode==='self'
+      ? STORE_DELEGATE.selfScope
+      : (S.scope==='cond' ? STORE_DELEGATE.condScope
+        : S.scope==='detail' ? 'detail'
+        : ('sample_' + STORE_DELEGATE.sampleScope));
     const delCfg = isTileStoreContext()
       ? {
           enabled: STORE_DELEGATE.enabled,
           mode: STORE_DELEGATE.mode,
           reviewBySales: true,
-          delegateScope: SELF.mode==='assign'&&S.scope==='detail' ? 'partial' : STORE_DELEGATE.pubScope,
-          delegateCodes: Object.fromEntries([...STORE_DELEGATE.pubCodes].map(c=>[c,true]))
+          delegateScope: STORE_DELEGATE.mode==='sales' ? 'sales' : delScope,
+          sampleRatio: S.scope==='sample' && STORE_DELEGATE.sampleScope==='ratio' ? Number(document.getElementById('sd-sratio')?.value||50) : null
         }
       : null;
     const objRows = SELF.mode==='assign' && S.scope==='detail' && rows.length
@@ -2442,11 +2600,11 @@ if(q.get('ts')==='detail') setTScope('detail');
 const st = Number(q.get('step'));
 showStep(st>=1 && st<=2 ? st : 1);
 </script>
-<script src="_ui/formkit.js?v=20261211142946"></script>
-<script src="_ui/date-picker.js?v=20261211142946"></script>
+<script src="_ui/formkit.js?v=20261211151919"></script>
+<script src="_ui/date-picker.js?v=20261211151919"></script>
 <script>if(document.getElementById("tenant-slot"))Tenant.renderSwitcher(document.getElementById("tenant-slot"));</script>
-<script src="_ui/ds.js?v=20261211142946"></script>
-<script src="_ui/detail-actions.js?v=20261211142946"></script>
+<script src="_ui/ds.js?v=20261211151919"></script>
+<script src="_ui/detail-actions.js?v=20261211151919"></script>
 <script>
 /* 抽屉里打开时，「取消 / 返回列表」只收抽屉，不整页跳走；单独打开时才换页。
    从某个发布「复制」进来（?from=单号）时，取消要回那条发布的详情页，不是回列表。 */

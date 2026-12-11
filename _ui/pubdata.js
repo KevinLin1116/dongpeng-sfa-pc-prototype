@@ -485,15 +485,19 @@
     var totalCount = Math.max(1, Number(meta.total || objs.length || 6));
     if (!objs.length) {
       var del = meta.storeDelegation;
-      var delAll = del && del.enabled && del.mode === 'publisher' && del.delegateScope === 'all';
+      var genCount = Math.min(totalCount, 24);
+      var delAll = del && del.enabled && del.mode === 'publisher' && (del.delegateScope === 'all' || del.delegateScope === 'sample_all');
       var delMap = (del && del.delegateCodes) || {};
-      for (var i = 0; i < Math.min(totalCount, 24); i++) {
+      var ratioCut = del && del.delegateScope === 'sample_ratio' ? Math.round(genCount * Math.max(0, Math.min(100, Number(del.sampleRatio || 0))) / 100) : -1;
+      for (var i = 0; i < genCount; i++) {
         var region = regions[i % regions.length];
         var cities = REGION_CITY[region] || REGION_CITY['华南'];
         var h = hash(no + '#' + i);
         var city = cities[h % cities.length];
         var code = mkCode(meta.obj || '门店', region, 900 + list.length * 20 + i);
-        var dStore = del && del.enabled && del.mode === 'publisher' ? (delAll || !!delMap[code] || (del.delegateScope !== 'partial' && i % 2 === 0)) : false;
+        var dStore = del && del.enabled && del.mode === 'publisher'
+          ? (delAll || !!delMap[code] || (ratioCut >= 0 ? i < ratioCut : (del.delegateScope !== 'partial' && i % 2 === 0)))
+          : false;
         var row = {
           code: code,
           name: mkName(meta.obj || '门店', region, city, h, i),
