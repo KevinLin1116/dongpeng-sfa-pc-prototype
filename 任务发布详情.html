@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布详情 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261211183648">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261211183648">
-<link rel="stylesheet" href="_ui/ds.css?v=20261211183648">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211183648">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261211224733">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261211224733">
+<link rel="stylesheet" href="_ui/ds.css?v=20261211224733">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211224733">
 <style>
 /* 明细工具条 + 内嵌分页（详情页内的局部组件） */
 .d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
@@ -34,14 +34,22 @@
 .d-pager .pgs button:disabled{color:var(--c-text-4);cursor:not-allowed}
 .related-table .mono{font-size:13px;color:var(--c-text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .related-table td .lk-a{color:#2878E5}
-/* 执行情况看板（6 项指标） */
-.stat-strip.board{margin:2px 0 6px;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr}
-.stat-strip.board .stat{padding:14px 16px;display:flex;flex-direction:column}
-.stat-strip.board .stat-foot{margin-top:auto;padding-top:8px}
-.stat-strip.board .stat-val{font-size:22px}
-.stat-bar{height:4px;border-radius:2px;background:#F0F1F4;margin:10px 0 2px;overflow:hidden}
+/* 执行情况看板（单行紧凑 6 项汇总条） */
+.stat-strip.board{margin:4px 0 14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;
+  background:#FAFBFC;border:1px solid #EBEEF5;border-radius:8px;padding:12px 0}
+.stat-strip.board .stat{padding:2px 16px;border:0;border-right:1px solid #EBEEF5;border-radius:0;background:transparent;
+  display:flex;flex-direction:column;min-width:0;box-shadow:none}
+.stat-strip.board .stat:last-child{border-right:0}
+.stat-strip.board .stat-lb{font-size:12px;color:#909399;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-strip.board .stat-val{font-size:20px;font-weight:600;line-height:1.25;margin-top:4px;color:#303133;font-variant-numeric:tabular-nums}
+.stat-strip.board .stat-val.good{color:#16A34A}
+.stat-strip.board .stat-val.warn{color:#ED6C02}
+.stat-strip.board .stat-val.mute{color:#909399}
+.stat-strip.board .stat-val small{font-size:13px;font-weight:500;margin-left:1px}
+.stat-strip.board .stat-foot{margin-top:auto;padding-top:4px;font-size:11.5px;color:#909399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-bar{height:4px;border-radius:2px;background:#EAEDF2;margin:7px 0 2px;overflow:hidden}
 .stat-bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#F96766 0%,#E21413 100%)}
-@media(max-width:1320px){.stat-strip.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.stat-strip.board{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.stat-strip.board .stat:nth-child(3n){border-right:0}}
 /* 多选字段（只读展示）：任务项用品牌浅红底，跟普通字段拉开层级 */
 .chips{display:inline-flex;flex-wrap:wrap;gap:6px}
 .msel-chip.ro{padding:0 9px}
@@ -110,19 +118,19 @@ html.ds-embed .detail-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261211183648"></script>
-<script src="_ui/orgdata.js?v=20261211183648"></script>
-<script src="_ui/org-picker.js?v=20261211183648"></script>
-<script src="_ui/listkit.js?v=20261211183648"></script>
-<script src="_ui/formkit.js?v=20261211183648"></script>
-<script src="_ui/tenant.js?v=20261211183648"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261211183648"></script>
-<script src="_ui/tasklist-results.js?v=20261211183648"></script>
-<script src="_ui/tasklist-shared.js?v=20261211183648"></script>
-<script src="_ui/ds.js?v=20261211183648"></script>
-<script src="_ui/detail-actions.js?v=20261211183648"></script>
-<script src="_ui/pubui.js?v=20261211183648"></script>
-<script src="_ui/drawer.js?v=20261211183648"></script>
+<script src="_ui/pubdata.js?v=20261211224733"></script>
+<script src="_ui/orgdata.js?v=20261211224733"></script>
+<script src="_ui/org-picker.js?v=20261211224733"></script>
+<script src="_ui/listkit.js?v=20261211224733"></script>
+<script src="_ui/formkit.js?v=20261211224733"></script>
+<script src="_ui/tenant.js?v=20261211224733"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261211224733"></script>
+<script src="_ui/tasklist-results.js?v=20261211224733"></script>
+<script src="_ui/tasklist-shared.js?v=20261211224733"></script>
+<script src="_ui/ds.js?v=20261211224733"></script>
+<script src="_ui/detail-actions.js?v=20261211224733"></script>
+<script src="_ui/pubui.js?v=20261211224733"></script>
+<script src="_ui/drawer.js?v=20261211224733"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -212,9 +220,9 @@ html.ds-embed .detail-head{display:none!important}
       (extra ? '<span class="cnt">' + extra + '</span>' : '') + '</h2>' + body + '</section>';
   }
   /* 看板指标卡 */
-  function stat(label, value, foot, barPct) {
+  function stat(label, value, foot, barPct, tone) {
     return '<div class="stat"><div class="stat-lb">' + esc(label) + '</div>' +
-      '<div class="stat-val">' + value + '</div>' +
+      '<div class="stat-val' + (tone ? ' ' + tone : '') + '">' + value + '</div>' +
       (barPct == null ? '' : '<div class="stat-bar"><i style="width:' + Math.max(0, Math.min(100, barPct)) + '%"></i></div>') +
       (foot ? '<div class="stat-foot">' + esc(foot) + '</div>' : '') + '</div>';
   }
@@ -223,9 +231,9 @@ html.ds-embed .detail-head{display:none!important}
     var running = s.audit + s.reject;
     return '<div class="stat-strip board" aria-label="执行情况">' +
       stat('任务总数', num(s.total), '覆盖 ' + num(s.total) + ' 个对象') +
-      stat('待执行任务数', num(s.todo), '尚未提交执行结果') +
-      stat('执行中任务数', num(running), '待审批 ' + num(s.audit) + ' · 已驳回 ' + num(s.reject)) +
-      stat('已执行任务数', num(s.done), '审核已通过') +
+      stat('待执行任务数', num(s.todo), '尚未提交执行结果', null, s.todo ? 'mute' : '') +
+      stat('执行中任务数', num(running), '待审批 ' + num(s.audit) + ' · 已驳回 ' + num(s.reject), null, running ? 'warn' : '') +
+      stat('已执行任务数', num(s.done), '审核已通过', null, s.done ? 'good' : '') +
       stat('任务执行率', pct(s.execRate) + '<small>%</small>', '已提交 ' + num(s.exec) + ' / ' + num(s.total), pct(s.execRate)) +
       stat('任务完成率', pct(s.rate) + '<small>%</small>', '已通过 ' + num(s.done) + ' / ' + num(s.total), pct(s.rate)) +
     '</div>';
@@ -235,9 +243,9 @@ html.ds-embed .detail-head{display:none!important}
     var u = unit();
     return '<div class="stat-strip board" aria-label="执行情况">' +
       stat('执行人数', num(s.total), '已选 ' + num(s.claims) + ' ' + u + pub.obj) +
-      stat('未提交人数', num(s.todo), '未选择或未提交') +
-      stat('已提交未达标', num(s.part), '不到 ' + pub.minObj + ' ' + u + pub.obj) +
-      stat('已达标人数', num(s.done), '提交 ≥ ' + pub.minObj + ' ' + u + pub.obj) +
+      stat('未提交人数', num(s.todo), '未选择或未提交', null, s.todo ? 'mute' : '') +
+      stat('已提交未达标', num(s.part), '不到 ' + pub.minObj + ' ' + u + pub.obj, null, s.part ? 'warn' : '') +
+      stat('已达标人数', num(s.done), '提交 ≥ ' + pub.minObj + ' ' + u + pub.obj, null, s.done ? 'good' : '') +
       stat('提交率', pct(s.execRate) + '<small>%</small>', '已提交 ' + num(s.exec) + ' / ' + num(s.total) + ' 人', pct(s.execRate)) +
       stat('达标率', pct(s.rate) + '<small>%</small>', '已达标 ' + num(s.done) + ' / ' + num(s.total) + ' 人', pct(s.rate)) +
     '</div>';

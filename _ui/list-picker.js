@@ -11,7 +11,7 @@
        searchPlaceholder: '搜索规则名称、编号或上样要求',
        searchKeys: ['name', 'id', 'requirement'], // 或 searchMatch(row, kw)
        columns: [{ k, t, w, align, cell(r), text(r) }],
-       value: 'sr-001' | ['sr-001'],      // 初始选中
+       value: 'SY-261018-0001' | ['SY-261018-0001'],      // 初始选中
        pageSize: 10,                      // 默认 10，支持 10 / 20 / 50
        pageSizes: [10, 20, 50],
        emptyText: '暂无可选数据',

@@ -216,17 +216,17 @@ table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
 #cols-slot{display:inline-flex;align-items:center}
 #cols-slot .lk-btn{height:36px}
 </style>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261211183648">
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211183648">
-<script src="_ui/shell.js?v=20261211183648" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211183648">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211183648">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261211224733">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261211224733">
+<script src="_ui/shell.js?v=20261211224733" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261211224733">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211224733">
 </head>
 <body>
 <div class="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211183648" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211224733" alt="东鹏">
     <div class="hd-right">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -321,9 +321,14 @@ table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
 </div>
 
 <div class="mask" id="m-off" hidden>
-  <div class="dlg" role="dialog" aria-modal="true">
-    <div class="dlg-title">停用任务项？</div>
-    <div class="dlg-sub" id="off-name"></div>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="off-t">
+    <div class="dlg-head">
+      <div>
+        <div class="dlg-title" id="off-t">停用任务项？</div>
+        <div class="dlg-sub" id="off-name"></div>
+      </div>
+      <button type="button" class="dlg-x" onclick="closeM('m-off')" aria-label="关闭">×</button>
+    </div>
     <div class="dlg-body">
       <ul>
         <li>发布第④步<b>不再列出这一项</b>，已下发清单里已勾选的<b>照常执行</b>。</li>
@@ -332,35 +337,41 @@ table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
       </ul>
     </div>
     <div class="dlg-foot">
-      <button class="btn btn-tertiary" onclick="closeM('m-off')">取消</button>
-      <button class="btn btn-secondary" id="off-ok">确认停用</button>
+      <button type="button" class="btn btn-tertiary" onclick="closeM('m-off')">取消</button>
+      <button type="button" class="btn btn-primary" id="off-ok">确认停用</button>
     </div>
   </div>
 </div>
 
-<script src="_ui/listkit.js?v=20261211183648"></script>
-<script src="_ui/formkit.js?v=20261211183648"></script>
-<script src="_ui/tenant.js?v=20261211183648"></script>
+<script src="_ui/listkit.js?v=20261211224733"></script>
+<script src="_ui/formkit.js?v=20261211224733"></script>
+<script src="_ui/tenant.js?v=20261211224733"></script>
 <script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));</script>
 <script>
 /* 任务项依据 SFA 的卫浴物料上刊、竞品、集训和到店赋能对象配置。 */
 const ITEMS = [
   {id:'sampling-checkin', name:'上样打卡', code:'TI_SAMPLING_CHECKIN', cat:'store',
-   f:6, req:4, flow:'上样打卡审批', apply:['store-display','store-inspect','store-comp','store-training','store-empowerment'], status:'on', preset:true, up:'2026-11-09 10:00',
-   creator:'系统预置', created:'2026-08-01 00:00', editor:'—'},
+   desc:'关联产品上样规则执行门店上样盘点、拍照校验与必上样达标检查',
+   f:6, req:4, flow:'上样打卡审批', apply:['store-display','store-inspect','store-comp','store-training','store-empowerment'], status:'on', up:'2026-11-09 10:00',
+   preset:true, creator:'系统预置', created:'2026-08-01 00:00', editor:'—'},
   {id:'material', name:'卫浴物料上刊结果', code:'TI_BATH_MATERIAL', cat:'store',
+   desc:'采集门店卫浴物料上刊照片、物料数量及陈列规范情况',
    f:33, req:5, flow:'物料上刊审批', apply:['store-display','store-inspect'], status:'on', up:'2026-11-09 10:18',
    creator:'林文凯', created:'2026-08-20 15:26', editor:'林文凯'},
   {id:'competitor', name:'竞品任务', code:'TI_COMPETITOR_TASK', cat:'store',
+   desc:'收集门店周边及商圈重点竞品动态、促销活动与价格政策',
    f:9, req:4, flow:'竞品信息审批', apply:['store-comp'], status:'on', up:'2026-11-09 09:44',
    creator:'刘畅', created:'2026-09-05 11:03', editor:'吴倩'},
   {id:'brand', name:'竞品品牌', code:'TI_COMPETITOR_BRAND', cat:'store',
+   desc:'登记竞品品牌进驻状态、展区面积及主力sku分布明细',
    f:15, req:4, flow:'提交即归档', apply:['store-comp'], status:'on', up:'2026-11-09 13:27',
    creator:'刘畅', created:'2026-09-05 11:38', editor:'林文凯'},
   {id:'training', name:'集训任务', code:'TI_BATH_TRAINING', cat:'store',
+   desc:'记录门店导购集训场次、参训人员名单及考核通关情况',
    f:26, req:8, flow:'集训活动审批', apply:['store-training'], status:'on', up:'2026-11-09 16:02',
    creator:'苏婷', created:'2026-09-24 09:52', editor:'周涛'},
   {id:'empowerment', name:'到店赋能工作清单', code:'TI_STORE_EMPOWERMENT', cat:'store',
+   desc:'到店帮扶执行清单与现场辅导资料回传',
    f:4, req:2, flow:'赋能材料审批', apply:['store-empowerment'], status:'on', up:'2026-11-09 14:35',
    creator:'郑阳', created:'2026-10-09 10:15', editor:'苏婷'}
 ];
@@ -424,36 +435,43 @@ const applyCell = t => {
 const applyText = t => t.apply.map(a=>TYPE_NAME[a] || a).join('、');
 
 LK = ListKit.mount({
-  el:'#lk', key:'taskitem', name:'任务项', pageSize:20,
+  el:'#lk', key:'taskitem-v2', name:'任务项', pageSize:20,
   rows: () => Tenant.scoped(ITEMS),
-  search:{label:'任务项', ph:'包含名称或编码', keys:['name','code']},
+  search:{label:'任务项', ph:'搜索任务项名称或说明', keys:['name','desc']},
   exportBtn:false,
   colsBtn:'#cols-slot',
   filters:['apply','status'],
   columns:[
-    /* 任务项编码默认收在「列设置」里，放开后排在任务项左边 */
-    {k:'code', t:'任务项编码', w:'190px', hide:true,
-     flt:{type:'text', label:'任务项编码'},
-     cell:t=>`<span class="lk-mono">${t.code}</span>`, text:t=>t.code},
-    {k:'name', t:'任务项', w:'26%', min:150,
+    {k:'name', t:'任务项名称', w:'200px', min:160,
      cell:t=>`<div class="lk-nm"><span class="tx">${t.name}</span>${t.preset?'<span style="display:inline-flex;align-items:center;height:20px;padding:0 6px;margin-left:6px;border-radius:4px;background:#F5F7FA;border:1px solid #E5E6EB;color:#606266;font-size:11px;flex:none">系统预置</span>':''}</div>`,
      text:t=>t.name},
-    {k:'apply', t:'适用任务类型', w:'250px',
+    {k:'apply', t:'适用任务类型', w:'220px',
      flt:{type:'enum', ctl:'multi', label:'适用任务类型', opts:APPLY_OPTS,
           match:(t,arr)=>t.apply.some(a=>(TYPE_NAME[a]||a) && arr.map(String).indexOf(TYPE_NAME[a]||a)>=0)},
      cell:t=>applyCell(t), text:t=>applyText(t)},
+    {k:'status', t:'状态', w:'84px',
+     flt:{type:'enum', ctl:'select', def:'on', label:'状态', opts:[['on','启用'],['off','停用']]},
+     cell:t=>stCell2(t.status), text:t=>t.status==='on'?'启用':'停用'},
+    {k:'desc', t:'说明', w:'240px', min:160,
+     cell:t=>t.desc?`<span class="lk-celltx" title="${t.desc}">${t.desc}</span>`:'<span class="lk-zero">—</span>',
+     text:t=>t.desc||''},
+    {k:'creator', t:'创建人', w:'96px',
+     cell:t=>t.creator?`<span class="lk-celltx">${t.creator}</span>`:'<span class="lk-zero">—</span>',
+     text:t=>t.creator||''},
+    {k:'created', t:'创建时间', w:'152px',
+     cell:t=>ListKit.dt(t.created), text:t=>t.created||''},
+    {k:'editor', t:'最后修改人', w:'104px',
+     cell:t=>t.editor&&t.editor!=='—'?`<span class="lk-celltx">${t.editor}</span>`:'<span class="lk-zero">—</span>',
+     text:t=>t.editor||''},
+    {k:'up', t:'最后修改时间', w:'152px',
+     cell:t=>ListKit.dt(t.up), text:t=>t.up||''},
     {k:'cat', t:'对象类别', w:'104px', hide:true,
      flt:{type:'enum', label:'对象类别', opts:[['store','门店'],['dealer','经销商'],['staff','人员']]},
      cell:t=>`<span class="lk-celltx">${CAT_NAME[t.cat]}</span>`, text:t=>CAT_NAME[t.cat]},
     {k:'req', t:'必填字段', w:'100px', align:'right', hide:true,
      flt:{type:'num', label:'必填字段数'},
      cell:t=>t.req, text:t=>t.req},
-    {k:'status', t:'状态', w:'88px',
-     flt:{type:'enum', ctl:'select', def:'on', label:'状态', opts:[['on','启用'],['off','停用']]},
-     cell:t=>stCell2(t.status), text:t=>t.status==='on'?'启用':'停用'},
-    /* 审计字段：默认隐藏，需要时在「列设置」里放开 */
-    ...ListKit.auditCols(),
-    {k:'ops', t:'操作', w:'176px', align:'right', pin:'last',
+    {k:'ops', t:'操作', w:'164px', align:'right', pin:'last',
      cell:t=>t.preset
        ? `<div class="lk-acts" title="系统预置项，不允许编辑、复制或停用">
             <button class="lk-a" disabled>编辑</button>
@@ -553,7 +571,7 @@ renderDrafts();
   });
 })();
 </script>
-<script src="_ui/ds.js?v=20261211183648"></script>
-<script src="_ui/drawer.js?v=20261211183648"></script>
+<script src="_ui/ds.js?v=20261211224733"></script>
+<script src="_ui/drawer.js?v=20261211224733"></script>
 </body>
 </html>

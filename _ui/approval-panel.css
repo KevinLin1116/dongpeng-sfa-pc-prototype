@@ -28,7 +28,7 @@
 .ap-form-t{font-size:13px;font-weight:500;color:#303133;line-height:1.45}
 .ap-form-s{font-size:12px;color:#909399;margin-top:4px;line-height:1.45}
 .ap-form-s a{color:#4590E6;text-decoration:none;cursor:pointer}
-.ap-form-s a:hover{text-decoration:underline}
+.ap-form-s a:hover{color:#1D63C9}
 
 .ap-sec{margin-top:18px}
 .ap-sec-h{font-size:12px;color:#909399;margin-bottom:14px;font-weight:500}
@@ -53,7 +53,7 @@
 .ap-st.wait{color:#909399}
 .ap-nact{margin-left:auto;display:flex;align-items:center;gap:10px}
 .ap-nact a{font-size:12px;color:#4590E6;cursor:pointer;text-decoration:none}
-.ap-nact a:hover{text-decoration:underline}
+.ap-nact a:hover{color:#1D63C9}
 .ap-urge{
   height:24px;padding:0 10px;border:1px solid #E5E6EB;border-radius:4px;
   background:#fff;color:#303133;font-size:12px;cursor:pointer;

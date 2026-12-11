@@ -195,17 +195,17 @@ table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
 #cols-slot{display:inline-flex;align-items:center}
 #cols-slot .lk-btn{height:36px}
 </style>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261211183648">
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211183648">
-<script src="_ui/shell.js?v=20261211183648" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211183648">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211183648">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261211224733">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261211224733">
+<script src="_ui/shell.js?v=20261211224733" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261211224733">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211224733">
 </head>
 <body>
 <div class="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211183648" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211224733" alt="东鹏">
     <div class="hd-right">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -292,9 +292,14 @@ table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
 </div>
 
 <div class="mask" id="m-off" hidden>
-  <div class="dlg" role="dialog" aria-modal="true">
-    <div class="dlg-title" id="off-t">停用任务类型？</div>
-    <div class="dlg-sub" id="off-name"></div>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="off-t">
+    <div class="dlg-head">
+      <div>
+        <div class="dlg-title" id="off-t">停用任务类型？</div>
+        <div class="dlg-sub" id="off-name"></div>
+      </div>
+      <button type="button" class="dlg-x" onclick="closeM('m-off')" aria-label="关闭">×</button>
+    </div>
     <div class="dlg-body">
       <ul>
         <li>新建发布时，这个类型<b>不再出现在类型下拉</b>。</li>
@@ -303,15 +308,15 @@ table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
       </ul>
     </div>
     <div class="dlg-foot">
-      <button class="btn btn-tertiary" onclick="closeM('m-off')">取消</button>
-      <button class="btn btn-secondary" id="off-ok">确认停用</button>
+      <button type="button" class="btn btn-tertiary" onclick="closeM('m-off')">取消</button>
+      <button type="button" class="btn btn-primary" id="off-ok">确认停用</button>
     </div>
   </div>
 </div>
 
-<script src="_ui/listkit.js?v=20261211183648"></script>
-<script src="_ui/formkit.js?v=20261211183648"></script>
-<script src="_ui/tenant.js?v=20261211183648"></script><script src="_ui/resident.js?v=20261211183648"></script>
+<script src="_ui/listkit.js?v=20261211224733"></script>
+<script src="_ui/formkit.js?v=20261211224733"></script>
+<script src="_ui/tenant.js?v=20261211224733"></script><script src="_ui/resident.js?v=20261211224733"></script>
 <script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));</script>
 <script>
 const TYPES = [
@@ -483,7 +488,7 @@ LK = ListKit.mount({
   });
 })();
 </script>
-<script src="_ui/ds.js?v=20261211183648"></script>
-<script src="_ui/drawer.js?v=20261211183648"></script>
+<script src="_ui/ds.js?v=20261211224733"></script>
+<script src="_ui/drawer.js?v=20261211224733"></script>
 </body>
 </html>

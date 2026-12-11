@@ -65,7 +65,7 @@
 .lp-btn-def{background:#fff;border-color:#E5E6EB;color:#606266}
 .lp-btn-def:hover:not(:disabled){border-color:#C0C4CC;color:#303133;background:#FAFAFA}
 .lp-btn-link{height:auto;padding:0 4px;border:0;background:transparent;color:#4590E6;font-weight:400}
-.lp-btn-link:hover{text-decoration:underline}
+.lp-btn-link:hover{color:#1D63C9}
 
 /* 表格区：固定表头，内部独立滚动，适配大数据量 */
 .lp-tbl-wrap{flex:1;min-height:0;margin:12px 20px 0;border:1px solid #EBEEF5;border-radius:6px;overflow:auto;background:#fff}
