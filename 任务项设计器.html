@@ -587,15 +587,15 @@ select.ctl:disabled{background-image:url('data:image/svg+xml;utf8,<svg xmlns="ht
 [hidden]{display:none!important}
 @media (max-width:1300px){body:not(.embed) .d-prev{display:none}}
 </style>
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211181147">
-<script src="_ui/shell.js?v=20261211181147" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211181147">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261211181222">
+<script src="_ui/shell.js?v=20261211181222" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261211181222">
 </head>
 <body>
 <div class="shell" id="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211181147" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211181222" alt="东鹏">
     <div class="hd-right">
       <div class="search hd-search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -795,7 +795,7 @@ select.ctl:disabled{background-image:url('data:image/svg+xml;utf8,<svg xmlns="ht
 
 <div class="toast" id="toast"></div>
 
-<script src="_ui/orgdata.js?v=20261211181147"></script><script src="_ui/org-picker.js?v=20261211181147"></script><script src="_ui/detail-actions.js?v=20261211181147"></script>
+<script src="_ui/orgdata.js?v=20261211181222"></script><script src="_ui/org-picker.js?v=20261211181222"></script><script src="_ui/detail-actions.js?v=20261211181222"></script>
 <script>
 /* ── 基础数据 ─────────────────────────────────────────── */
 const TYPES = [
@@ -1829,8 +1829,13 @@ function relFilterOps(field){
 }
 function relFilterBlock(f,t){
   const filters=(f.cfg.filters||[]).filter(x=>t.fields.some(y=>y.k===x.field));
-  if(!filters.length) return `<div class="no-rule"><span>未设置过滤条件，默认展示全部${t.n}</span></div><button class="btn btn-tertiary btn-sm" onclick="addRelFilter('${f.id}')">添加条件</button>`;
-  return `<div class="rule-top">满足 <span class="ctl-mini">全部</span> 条件时显示可选数据</div><div class="rule-box">${filters.map((c,i)=>{const field=t.fields.find(x=>x.k===c.field)||t.fields[0];return `<div class="cond rel-cond"><span class="cond-op">且</span><select class="ctl dep" aria-label="关联对象字段" onchange="setRelFilter('${f.id}',${i},'field',this.value)">${t.fields.map(x=>`<option value="${x.k}" ${x.k===field.k?'selected':''}>${esc(x.n)}</option>`).join('')}</select><select class="ctl op" aria-label="条件运算符" onchange="setRelFilter('${f.id}',${i},'op',this.value)">${relFilterOps(field).map(o=>`<option value="${o}" ${o===(c.op||'eq')?'selected':''}>${opLabel(field.t==='date'?'date':field.t,o)}</option>`).join('')}</select>${relFilterValueControl(f.id,i,field,c)}<button class="cond-del" title="删除条件" aria-label="删除条件" onclick="delRelFilter('${f.id}',${i})">×</button></div>`}).join('')}</div><button class="btn btn-tertiary btn-sm" onclick="addRelFilter('${f.id}')">添加条件</button>`;
+  if(!filters.length) return `<div class="no-rule"><span>未设置过滤条件，默认展示全部${t.n}</span><button class="btn btn-tertiary btn-sm" onclick="addRelFilter('${f.id}')">添加条件</button></div>`;
+  const rows = filters.map((c,i)=>{
+    const field=t.fields.find(x=>x.k===c.field)||t.fields[0];
+    const valHtml=relFilterValueControl(f.id,i,field,c);
+    return `<div class="cond rel-cond"><span class="cond-op">且</span><div class="cond-dep"><select class="ctl dep" aria-label="关联对象字段" onchange="setRelFilter('${f.id}',${i},'field',this.value)">${t.fields.map(x=>`<option value="${x.k}" ${x.k===field.k?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div><div class="cond-cmp"><select class="ctl op" aria-label="条件运算符" onchange="setRelFilter('${f.id}',${i},'op',this.value)">${relFilterOps(field).map(o=>`<option value="${o}" ${o===(c.op||'eq')?'selected':''}>${opLabel(field.t==='date'?'date':field.t,o)}</option>`).join('')}</select></div>${valHtml?`<div class="cond-val">${valHtml}</div>`:''}<button class="cond-del" title="删除条件" aria-label="删除条件" onclick="delRelFilter('${f.id}',${i})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>`;
+  }).join('');
+  return `<div class="rule-card"><div class="rule-top"><span>满足 <b>全部</b> 条件时显示可选数据</span></div><div class="rule-box">${rows}</div><div class="rule-foot"><button type="button" class="btn btn-text btn-sm rule-add" onclick="addRelFilter('${f.id}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>添加条件</button></div></div>`;
 }
 function relFilterValueControl(id,i,field,c){
   if(!needsVal(c.op||'eq')) return '';
@@ -2772,9 +2777,9 @@ if(window.DSDA) DSDA.lift('.d-right');
   });
 })();
 </script>
-<script src="_ui/formkit.js?v=20261211181147"></script>
-<script src="_ui/tenant.js?v=20261211181147"></script>
+<script src="_ui/formkit.js?v=20261211181222"></script>
+<script src="_ui/tenant.js?v=20261211181222"></script>
 <script>if(document.getElementById("tenant-slot"))Tenant.renderSwitcher(document.getElementById("tenant-slot"));</script>
-<script src="_ui/ds.js?v=20261211181147"></script>
+<script src="_ui/ds.js?v=20261211181222"></script>
 </body>
 </html>
