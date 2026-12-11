@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布详情 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261211224733">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261211224733">
-<link rel="stylesheet" href="_ui/ds.css?v=20261211224733">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211224733">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261211225007">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261211225007">
+<link rel="stylesheet" href="_ui/ds.css?v=20261211225007">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211225007">
 <style>
 /* 明细工具条 + 内嵌分页（详情页内的局部组件） */
 .d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
@@ -50,14 +50,16 @@
 .stat-bar{height:4px;border-radius:2px;background:#EAEDF2;margin:7px 0 2px;overflow:hidden}
 .stat-bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#F96766 0%,#E21413 100%)}
 @media(max-width:860px){.stat-strip.board{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.stat-strip.board .stat:nth-child(3n){border-right:0}}
-/* 多选字段（只读展示）：任务项用品牌浅红底，跟普通字段拉开层级 */
-.chips{display:inline-flex;flex-wrap:wrap;gap:6px}
-.msel-chip.ro{padding:0 9px}
-.kv-value .chips .msel-chip.ro{background:var(--c-red-soft,#FFF5F5);border-color:transparent;color:var(--c-red,#E21413)}
+/* 多选字段（只读展示）：中性描边标签 + 轻量必做/选做微标 */
+.chips{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kv-value .chips .msel-chip.ro{height:26px;padding:0 8px 0 9px;gap:6px;border-radius:4px;
+  background:#F7F8FA;border:1px solid #E5E6EB;color:#303133;font-size:13px;line-height:1}
+.kv-value .chips .msel-chip.ro b{font-weight:400;color:#303133}
 /* 任务项后缀：必做 / 选做 */
-.kv-value .chips .msel-chip .chip-req{font-style:normal;font-size:11.5px;font-weight:500;color:#B4462F;
-  margin-left:5px;padding-left:6px;border-left:1px solid rgba(226,20,19,.22)}
-.kv-value .chips .msel-chip .chip-req.opt{color:#909399;border-left-color:#E5E6EB}
+.kv-value .chips .msel-chip .chip-req{display:inline-flex;align-items:center;height:18px;padding:0 5px;
+  border-radius:3px;font-style:normal;font-size:11px;font-weight:500;line-height:1;
+  background:#FFF1F0;color:#E21413;margin-left:0;border-left:0}
+.kv-value .chips .msel-chip .chip-req.opt{background:#EBEEF5;color:#606266}
 /* 状态多选：下拉勾选 + 清空/确定 */
 .msel{position:relative;flex:none}
 .msel-btn{display:inline-flex;align-items:center;gap:6px;height:var(--h-ctl);padding:0 10px;
@@ -118,19 +120,19 @@ html.ds-embed .detail-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261211224733"></script>
-<script src="_ui/orgdata.js?v=20261211224733"></script>
-<script src="_ui/org-picker.js?v=20261211224733"></script>
-<script src="_ui/listkit.js?v=20261211224733"></script>
-<script src="_ui/formkit.js?v=20261211224733"></script>
-<script src="_ui/tenant.js?v=20261211224733"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261211224733"></script>
-<script src="_ui/tasklist-results.js?v=20261211224733"></script>
-<script src="_ui/tasklist-shared.js?v=20261211224733"></script>
-<script src="_ui/ds.js?v=20261211224733"></script>
-<script src="_ui/detail-actions.js?v=20261211224733"></script>
-<script src="_ui/pubui.js?v=20261211224733"></script>
-<script src="_ui/drawer.js?v=20261211224733"></script>
+<script src="_ui/pubdata.js?v=20261211225007"></script>
+<script src="_ui/orgdata.js?v=20261211225007"></script>
+<script src="_ui/org-picker.js?v=20261211225007"></script>
+<script src="_ui/listkit.js?v=20261211225007"></script>
+<script src="_ui/formkit.js?v=20261211225007"></script>
+<script src="_ui/tenant.js?v=20261211225007"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261211225007"></script>
+<script src="_ui/tasklist-results.js?v=20261211225007"></script>
+<script src="_ui/tasklist-shared.js?v=20261211225007"></script>
+<script src="_ui/ds.js?v=20261211225007"></script>
+<script src="_ui/detail-actions.js?v=20261211225007"></script>
+<script src="_ui/pubui.js?v=20261211225007"></script>
+<script src="_ui/drawer.js?v=20261211225007"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
