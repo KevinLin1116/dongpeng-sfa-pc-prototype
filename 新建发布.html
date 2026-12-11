@@ -392,12 +392,20 @@ button.tag[disabled]{opacity:.45;cursor:not-allowed}
 .s2-mini-sel{width:auto!important;min-width:112px;height:32px;font-size:13px;padding:0 28px 0 10px}
 .s2-link-act{border:0;background:transparent;padding:0 4px;color:var(--brand-blue);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
 .s2-link-act:hover{text-decoration:underline}
+.s2-cell-sel{width:88px!important;height:30px!important;font-size:13px!important;padding:0 26px 0 10px!important}
+.s2-batch{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 12px;border-radius:6px;background:#FFF7F7;border:1px solid #FADCDC;font-size:13px;color:var(--text-secondary);flex-wrap:wrap}
+.s2-batch[hidden]{display:none!important}
+.s2-batch b{color:var(--brand-red);font-weight:600;margin:0 1px}
+.s2-batch-clear{border:0;border-left:1px solid #F0D6D6;background:none;padding:0 4px 0 10px;margin-left:2px;font:inherit;font-size:12px;color:var(--text-muted);cursor:pointer}
+.s2-batch-clear:hover{color:var(--brand-red)}
+.s2-batch-acts{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.s2-batch .btn{height:28px;padding:0 10px;font-size:12.5px}
 </style>
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211152745">
-<script src="_ui/shell.js?v=20261211152745" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211152745">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211152745">
-<link rel="stylesheet" href="_ui/list-picker.css?v=20261211152745">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261211153848">
+<script src="_ui/shell.js?v=20261211153848" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261211153848">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211153848">
+<link rel="stylesheet" href="_ui/list-picker.css?v=20261211153848">
 <style>
 /* 抽屉里：标题、取消/上一步/下一步都在抽屉标题行，页面从摘要与步骤条开始 */
 html.ds-embed .ws{padding:0;background:#fff}
@@ -411,7 +419,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
 <div class="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211152745" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211153848" alt="东鹏">
     <div class="hd-right">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -617,11 +625,11 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                     </div>
                   </div>
                   <div class="fld" id="sd-col" hidden>
-                    <label class="lb" for="sd-mode-sel">下放门店侧执行</label>
+                    <label class="lb" for="sd-mode-sel">是否下发至门店执行</label>
                     <select class="ctl" id="sd-mode-sel" onchange="onSdSelectChange(this.value)">
-                      <option value="off">不开启（仅业务员执行）</option>
-                      <option value="publisher">开启 · 发布者指定门店下放</option>
-                      <option value="sales">开启 · 业务员自行决定下放</option>
+                      <option value="off">否（仅业务员执行）</option>
+                      <option value="publisher">是 · 发布者指定门店</option>
+                      <option value="sales">是 · 业务员自行决定</option>
                     </select>
                   </div>
                 </div>
@@ -665,21 +673,28 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                       添加对象
                     </button>
-                    <span id="detail-batch-delegate" style="display:none;align-items:center;gap:6px;margin-left:8px" hidden>
-                      <button type="button" class="s2-link-act" onclick="batchDetailDelegate(true)">全选下放</button>
-                      <span style="color:var(--border)">|</span>
-                      <button type="button" class="s2-link-act" onclick="batchDetailDelegate(false)">取消下放</button>
-                    </span>
                     <span class="pick-count">已选 <b id="detail-count">0</b> 条<span id="detail-del-stat" hidden></span></span>
+                  </div>
+
+                  <div class="s2-batch" id="detail-batch-bar" hidden>
+                    <span>已选 <b id="detail-sel-n">0</b> 条</span>
+                    <button type="button" class="s2-batch-clear" onclick="clearDetailSel()">清空</button>
+                    <div class="s2-batch-acts">
+                      <button type="button" class="btn btn-tertiary" onclick="openAssign('batch')">批量设置执行人</button>
+                      <button type="button" class="btn btn-tertiary" id="detail-batch-del-yes" hidden onclick="batchDetailDelegate(true)">设为下发至门店</button>
+                      <button type="button" class="btn btn-tertiary" id="detail-batch-del-no" hidden onclick="batchDetailDelegate(false)">取消下发至门店</button>
+                      <button type="button" class="btn btn-tertiary" style="color:var(--brand-red);border-color:#F5B5B4" onclick="batchDetailRemove()">批量移除</button>
+                    </div>
                   </div>
 
                   <div class="tbl-wrap scroll" id="detail-wrap">
                     <table class="tbl">
                       <thead>
                         <tr>
+                          <th style="width:44px;text-align:center"><input type="checkbox" id="detail-sel-all" onchange="toggleDetailAll(this.checked)" aria-label="全选对象"></th>
                           <th>任务对象</th>
                           <th style="width:240px">任务执行人</th>
-                          <th id="th-delegate" style="width:136px" hidden>下放门店侧</th>
+                          <th id="th-delegate" style="width:148px" hidden>是否下发至门店执行</th>
                           <th style="width:88px">操作</th>
                         </tr>
                       </thead>
@@ -833,15 +848,15 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                 </div>
               </div><!-- /flow-self -->
 
-              <!-- 分区三（发布者指定下放范围 · 按条件/抽样/自选时展示） -->
+              <!-- 分区三（发布者指定下发门店范围 · 按条件/抽样/自选时展示） -->
               <div class="fgroup" id="sd-rule-group" hidden>
-                <div class="fgroup-hd">门店侧下放范围<span class="fg-rt" id="sd-rule-rt"></span></div>
+                <div class="fgroup-hd">门店执行范围<span class="fg-rt" id="sd-rule-rt"></span></div>
 
                 <div id="sd-cond-box" hidden>
                   <div class="fld">
                     <div class="s2-radios" id="seg-sd-cscope">
-                      <label class="s2-radio"><input type="radio" name="sd-csc" value="all" checked onchange="setSdCondScope('all')"><span>覆盖门店全部下放</span></label>
-                      <label class="s2-radio"><input type="radio" name="sd-csc" value="cond" onchange="setSdCondScope('cond')"><span>按条件指定下放</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-csc" value="all" checked onchange="setSdCondScope('all')"><span>覆盖门店全部下发至门店</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-csc" value="cond" onchange="setSdCondScope('cond')"><span>按条件指定下发至门店</span></label>
                     </div>
                   </div>
                   <div id="sd-cond-pane" hidden>
@@ -865,9 +880,9 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                 <div id="sd-sample-box" hidden>
                   <div class="fld">
                     <div class="s2-radios" id="seg-sd-sscope">
-                      <label class="s2-radio"><input type="radio" name="sd-ssc" value="all" checked onchange="setSdSampleScope('all')"><span>抽中全部下放</span></label>
-                      <label class="s2-radio"><input type="radio" name="sd-ssc" value="cond" onchange="setSdSampleScope('cond')"><span>按条件过滤下放</span></label>
-                      <label class="s2-radio"><input type="radio" name="sd-ssc" value="ratio" onchange="setSdSampleScope('ratio')"><span>按比例下放</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-ssc" value="all" checked onchange="setSdSampleScope('all')"><span>抽中全部下发至门店</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-ssc" value="cond" onchange="setSdSampleScope('cond')"><span>按条件过滤下发至门店</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-ssc" value="ratio" onchange="setSdSampleScope('ratio')"><span>按比例下发至门店</span></label>
                     </div>
                   </div>
                   <div id="sd-sample-cond" hidden>
@@ -888,7 +903,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                   </div>
                   <div id="sd-sample-ratio" hidden>
                     <div class="fld">
-                      <label class="lb" for="sd-sratio">下放比例</label>
+                      <label class="lb" for="sd-sratio">下发比例</label>
                       <div style="display:flex;align-items:center;gap:8px">
                         <input class="ctl" id="sd-sratio" type="number" min="0" max="100" value="50" style="width:96px" oninput="syncSdEstimates()">
                         <span class="muted">%</span>
@@ -900,8 +915,8 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                 <div id="sd-self-box" hidden>
                   <div class="fld">
                     <div class="s2-radios" id="seg-sd-fscope">
-                      <label class="s2-radio"><input type="radio" name="sd-fsc" value="all" checked onchange="setSdSelfScope('all')"><span>自选门店全部下放</span></label>
-                      <label class="s2-radio"><input type="radio" name="sd-fsc" value="cond" onchange="setSdSelfScope('cond')"><span>按条件指定下放</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-fsc" value="all" checked onchange="setSdSelfScope('all')"><span>自选门店全部下发至门店</span></label>
+                      <label class="s2-radio"><input type="radio" name="sd-fsc" value="cond" onchange="setSdSelfScope('cond')"><span>按条件指定下发至门店</span></label>
                     </div>
                   </div>
                   <div id="sd-self-cond" hidden>
@@ -940,54 +955,6 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
 
         </div>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- 添加对象 -->
-<div class="mask" id="m-pick" hidden>
-  <div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="pk-t">
-    <div class="dlg-head">
-      <div class="dlg-title" id="pk-t">添加门店</div>
-      <button class="btn btn-icon" style="margin-left:auto" onclick="closeM('m-pick')" aria-label="关闭">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="pick-bar">
-      <div class="search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input type="text" id="pk-kw" placeholder="搜索名称或编码" oninput="pkPage=1;renderPicker()">
-      </div>
-      <select class="ctl" id="pk-region" onchange="pkPage=1;renderPicker()" aria-label="按大区筛选"></select>
-      <select class="ctl" id="pk-city" onchange="pkPage=1;renderPicker()" aria-label="按城市筛选"></select>
-    </div>
-    <div class="pick-tbl">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th style="width:44px"><input type="checkbox" id="pk-all" aria-label="全选本页"></th>
-            <th style="width:104px">编码</th>
-            <th>名称</th>
-            <th style="width:104px">大区</th>
-            <th style="width:84px">城市</th>
-            <th style="width:88px" id="pk-type-th">店态</th>
-          </tr>
-        </thead>
-        <tbody id="pk-body"></tbody>
-      </table>
-    </div>
-    <div class="pick-foot">
-      <span class="muted">已选 <b id="pk-n">0</b> 个</span>
-      <select class="ctl" id="pk-size" onchange="pkSize=Number(this.value);pkPage=1;renderPicker()" aria-label="每页条数">
-        <option value="10">10 条/页</option>
-        <option value="20">20 条/页</option>
-        <option value="50">50 条/页</option>
-      </select>
-      <div class="pager" id="pk-pager"></div>
-    </div>
-    <div class="dlg-foot">
-      <button class="btn btn-tertiary" onclick="closeM('m-pick')">取消</button>
-      <button class="btn btn-primary" onclick="confirmPick()">确定添加</button>
     </div>
   </div>
 </div>
@@ -1076,7 +1043,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
   <div class="step-tip-tx"><b id="step-tip-t">暂不能进入下一步</b><span id="step-tip-d"></span></div>
 </div>
 
-<script src="_ui/orgdata.js?v=20261211152745"></script><script src="_ui/org-picker.js?v=20261211152745"></script><script src="_ui/tenant.js?v=20261211152745"></script><script src="_ui/pubdata.js?v=20261211152745"></script><script src="_ui/task-type-roles.js?v=20261211152745"></script><script src="_ui/productdata.js?v=20261211152745"></script><script src="_ui/product-sampling-rules.js?v=20261211152745"></script><script src="_ui/list-picker.js?v=20261211152745"></script>
+<script src="_ui/orgdata.js?v=20261211153848"></script><script src="_ui/org-picker.js?v=20261211153848"></script><script src="_ui/tenant.js?v=20261211153848"></script><script src="_ui/pubdata.js?v=20261211153848"></script><script src="_ui/task-type-roles.js?v=20261211153848"></script><script src="_ui/productdata.js?v=20261211153848"></script><script src="_ui/product-sampling-rules.js?v=20261211153848"></script><script src="_ui/list-picker.js?v=20261211153848"></script>
 <script>
 /* ── 对象档案：字段随覆盖对象变化 ─────────────────────── */
 const OBJS = {
@@ -1328,9 +1295,8 @@ function pickableObjects(){
   return STORES;
 }
 
-/* ── 弹窗选择状态 ─────────────────────────────────────── */
-let pkPage = 1, pkSize = 10;
-const pkSel = new Set();
+/* ── 明细行批量选择状态 ─────────────────────────────────── */
+const detailSel = new Set();
 
 /* ══ 步骤 ══════════════════════════════════════════════ */
 function paintStepper(){
@@ -1367,7 +1333,7 @@ function setType(){
   CAT = next;
   document.getElementById('cat').value = CAT;
   if(changed){
-    rows = []; pkSel.clear(); renderDetail();
+    rows = []; detailSel.clear(); renderDetail();
     /* 对象换类别了，自选模式里「可选范围」也要换档案，旧的留着就是脏数据 */
     SELF.target.rows = [];
     SELF.target.conds = JSON.parse(JSON.stringify(COND_DEFAULT[CAT]));
@@ -1399,7 +1365,7 @@ function updateCovHeader(){
     rt.innerHTML = `预估覆盖 <b>${estCount().toLocaleString()}</b> ${unitWord()}${CAT}`;
   } else if(S.scope==='detail'){
     const stat = isTileStoreDelegationPublisher()
-      ? `（门店侧 ${rows.filter(r=>r.delegateToStore).length} · 业务员 ${rows.filter(r=>!r.delegateToStore).length}）`
+      ? `（已设下发门店 ${rows.filter(r=>r.delegateToStore).length} 家）`
       : '';
     rt.innerHTML = `已选 <b>${rows.length}</b> ${unitWord()}${CAT}${stat}`;
   } else {
@@ -1452,8 +1418,8 @@ function syncSdEstimates(){
   if(!rt) return;
   if(SELF.mode==='self'){
     rt.innerHTML = STORE_DELEGATE.selfScope==='all'
-      ? '自选范围门店全部下放门店侧'
-      : `按条件匹配下放（已配 <b>${STORE_DELEGATE.selfConds.length}</b> 条条件）`;
+      ? '自选门店全部下发至门店执行'
+      : `按条件匹配下发至门店（已配 <b>${STORE_DELEGATE.selfConds.length}</b> 条）`;
     return;
   }
   if(S.scope==='cond'){
@@ -1462,21 +1428,21 @@ function syncSdEstimates(){
       ? sdGroupCount(total, STORE_DELEGATE.conds, STORE_DELEGATE.condLogic)
       : total;
     rt.innerHTML = STORE_DELEGATE.condScope==='all'
-      ? `全部 <b>${total.toLocaleString()}</b> 家门店侧执行`
-      : `门店侧 <b>${hit.toLocaleString()}</b> 家 · 业务员 <b>${Math.max(0, total-hit).toLocaleString()}</b> 家`;
+      ? `全部 <b>${total.toLocaleString()}</b> 家下发至门店执行`
+      : `下发门店 <b>${hit.toLocaleString()}</b> 家 · 业务员执行 <b>${Math.max(0, total-hit).toLocaleString()}</b> 家`;
     return;
   }
   if(S.scope==='sample'){
     const smpTotal = typeof sampleHit === 'function' ? sampleHit() : 0;
     if(STORE_DELEGATE.sampleScope==='all'){
-      rt.innerHTML = `全部 <b>${smpTotal.toLocaleString()}</b> 家门店侧执行`;
+      rt.innerHTML = `全部 <b>${smpTotal.toLocaleString()}</b> 家下发至门店执行`;
     } else if(STORE_DELEGATE.sampleScope==='cond'){
       const hit = sdGroupCount(smpTotal, STORE_DELEGATE.sampleConds, STORE_DELEGATE.sampleLogic);
-      rt.innerHTML = `门店侧 <b>${hit.toLocaleString()}</b> 家 · 业务员 <b>${Math.max(0, smpTotal-hit).toLocaleString()}</b> 家`;
+      rt.innerHTML = `下发门店 <b>${hit.toLocaleString()}</b> 家 · 业务员执行 <b>${Math.max(0, smpTotal-hit).toLocaleString()}</b> 家`;
     } else {
       const ratio = Math.max(0, Math.min(100, Number(document.getElementById('sd-sratio')?.value||50) || 0));
       const hit = Math.round(smpTotal * ratio / 100);
-      rt.innerHTML = `门店侧 <b>${hit.toLocaleString()}</b> 家（${ratio}%）· 业务员 <b>${Math.max(0, smpTotal-hit).toLocaleString()}</b> 家`;
+      rt.innerHTML = `下发门店 <b>${hit.toLocaleString()}</b> 家（${ratio}%）· 业务员执行 <b>${Math.max(0, smpTotal-hit).toLocaleString()}</b> 家`;
     }
   }
 }
@@ -1590,12 +1556,36 @@ function setSdSelfScope(sc){
   syncStoreDelegateBox();
 }
 function batchDetailDelegate(on){
-  rows.forEach(r=>{ r.delegateToStore = !!on; });
+  let n = 0;
+  rows.forEach(r=>{
+    if(detailSel.has(r.code)){ r.delegateToStore = !!on; n++; }
+  });
   renderDetail();
+  if(n) toast(`已将选中的 ${n} 条设为${on ? '下发至门店执行（是）' : '不下发至门店执行（否）'}`);
 }
 function toggleDetailDelegate(i, on){
   if(rows[i]) rows[i].delegateToStore = !!on;
   renderDetail();
+}
+function toggleDetailRowSel(code, on){
+  if(on) detailSel.add(code); else detailSel.delete(code);
+  renderDetail();
+}
+function toggleDetailAll(on){
+  rows.forEach(r=>{ if(on) detailSel.add(r.code); else detailSel.delete(r.code); });
+  renderDetail();
+}
+function clearDetailSel(){
+  detailSel.clear();
+  renderDetail();
+}
+function batchDetailRemove(){
+  const n = detailSel.size;
+  if(!n) return;
+  rows = rows.filter(r=>!detailSel.has(r.code));
+  detailSel.clear();
+  renderDetail();
+  toast(`已移除选中的 ${n} 条对象`);
 }
 
 /* ══ 执行方式：指定 / 执行人自选 ════════════════════════
@@ -1654,7 +1644,6 @@ function syncCatLabels(){
   document.getElementById('t-unit').textContent = unitWord();
   document.getElementById('t-hit-unit').textContent = unitWord();
   document.getElementById('minstore-unit').textContent = unitWord() + w;
-  document.getElementById('pk-type-th').textContent = TYPE_COL[CAT] || '类型';
 }
 
 /* ── 执行人：与「指定 + 按明细」同一套，导入 / 添加 / 明细表 ── */
@@ -1910,28 +1899,30 @@ function recalc(){
 function renderDetail(){
   const showDel = isTileStoreDelegationPublisher();
   const thDel = document.getElementById('th-delegate');
-  const batchDel = document.getElementById('detail-batch-delegate');
   if(thDel) thDel.hidden = !showDel;
-  if(batchDel){
-    batchDel.hidden = !showDel;
-    batchDel.style.display = showDel ? 'inline-flex' : 'none';
-  }
+
+  const validCodes = new Set(rows.map(r=>r.code));
+  Array.from(detailSel).forEach(c=>{ if(!validCodes.has(c)) detailSel.delete(c); });
+
   const tb = document.getElementById('detail-body');
   if(!rows.length){
-    tb.innerHTML = `<tr><td colspan="${showDel?4:3}" class="tbl-empty">还没有对象，用上面的「添加对象」或「导入 Excel」</td></tr>`;
+    tb.innerHTML = `<tr><td colspan="${showDel?5:4}" class="tbl-empty">还没有对象，用上面的「添加对象」或「导入 Excel」</td></tr>`;
   } else {
-    tb.innerHTML = rows.map((r,i)=>`
-      <tr>
+    tb.innerHTML = rows.map((r,i)=>{
+      const isSel = detailSel.has(r.code);
+      return `<tr class="${isSel?'sel':''}">
+        <td style="text-align:center"><input type="checkbox" ${isSel?'checked':''} onchange="toggleDetailRowSel('${r.code}',this.checked)" aria-label="选择 ${r.name}"></td>
         <td>
           <div class="obj-n">${r.name}</div>
           <div class="obj-c">${r.code}${r.region?' · '+r.region:''}</div>
         </td>
         <td>${r.owner
-          ? r.owner
-          : `<span class="miss">未解析</span> <button class="btn btn-blue" style="height:auto" onclick="openAssign(${i})">指定</button>`}</td>
-        ${showDel ? `<td><label class="chk-lb" style="font-size:13px"><input type="checkbox" ${r.delegateToStore?'checked':''} onchange="toggleDetailDelegate(${i},this.checked)"><span>${r.delegateToStore?'门店侧':'业务员'}</span></label></td>` : ''}
-        <td><button class="btn btn-text" onclick="rmRow(${i})">移除</button></td>
-      </tr>`).join('');
+          ? `<span>${r.owner}</span> <button type="button" class="s2-link-act" onclick="openAssign(${i})">变更</button>`
+          : `<span class="miss">未指定</span> <button type="button" class="btn btn-blue" style="height:auto" onclick="openAssign(${i})">指定</button>`}</td>
+        ${showDel ? `<td><select class="ctl s2-cell-sel" onchange="toggleDetailDelegate(${i},this.value==='1')"><option value="1" ${r.delegateToStore?'selected':''}>是</option><option value="0" ${!r.delegateToStore?'selected':''}>否</option></select></td>` : ''}
+        <td><button type="button" class="btn btn-text" onclick="rmRow(${i})">移除</button></td>
+      </tr>`;
+    }).join('');
   }
   const miss = rows.filter(r=>!r.owner).length;
   document.getElementById('detail-count').textContent = rows.length;
@@ -1940,10 +1931,25 @@ function renderDetail(){
     if(showDel){
       const dc = rows.filter(r=>r.delegateToStore).length;
       delStat.hidden = false;
-      delStat.textContent = `（门店侧 ${dc} · 业务员 ${rows.length - dc}）`;
+      delStat.textContent = `（已设下发门店 ${dc} 家）`;
     } else {
       delStat.hidden = true;
     }
+  }
+  const selAllCb = document.getElementById('detail-sel-all');
+  if(selAllCb){
+    selAllCb.checked = rows.length > 0 && detailSel.size === rows.length;
+    selAllCb.indeterminate = detailSel.size > 0 && detailSel.size < rows.length;
+  }
+  const batchBar = document.getElementById('detail-batch-bar');
+  if(batchBar){
+    batchBar.hidden = detailSel.size === 0;
+    const selN = document.getElementById('detail-sel-n');
+    if(selN) selN.textContent = detailSel.size;
+    const dy = document.getElementById('detail-batch-del-yes');
+    const dn = document.getElementById('detail-batch-del-no');
+    if(dy) dy.hidden = !showDel;
+    if(dn) dn.hidden = !showDel;
   }
   const bar = document.getElementById('block-bar');
   bar.hidden = miss===0;
@@ -1952,16 +1958,34 @@ function renderDetail(){
   updateSummary();
 }
 
-function rmRow(i){ rows.splice(i,1); renderDetail(); }
-
-/* 指定执行人 */
-function openAssign(i){
-  S.assignTarget = i;
+function rmRow(i){
   const r = rows[i];
-  S.pickPerson = r.owner || null;
-  document.getElementById('assign-sub').textContent = `${r.name} · ${r.code}`;
+  if(r) detailSel.delete(r.code);
+  rows.splice(i,1);
+  renderDetail();
+}
+
+/* 指定执行人（单行 / 批量） */
+function openAssign(target){
+  S.assignTarget = target;
+  const isBatch = target === 'batch';
+  if(isBatch && !detailSel.size){ toast('请先勾选需要设置的任务对象'); return; }
+  const r = isBatch ? null : rows[target];
+  S.pickPerson = r ? (r.owner || null) : null;
+  document.getElementById('assign-sub').textContent = isBatch
+    ? `批量设置执行人 · 已选 ${detailSel.size} 个任务对象`
+    : `${r.name} · ${r.code}`;
   const host = document.getElementById('assign-list');
-  OrgPicker.mount(host, {kind:'person', value:(OrgPicker.persons().find(p=>p.name===r.owner)||{}).id||'', placeholder:'搜索并选择执行人', blockInactive:true, onChange:function(id){const p=OrgPicker.persons({includeInactive:true}).find(x=>x.id===id);S.pickPerson=p?p.name:null;}});
+  OrgPicker.mount(host, {
+    kind:'person',
+    value:r ? ((OrgPicker.persons().find(p=>p.name===r.owner)||{}).id||'') : '',
+    placeholder:'搜索并选择执行人',
+    blockInactive:true,
+    onChange:function(id){
+      const p=OrgPicker.persons({includeInactive:true}).find(x=>x.id===id);
+      S.pickPerson=p?p.name:null;
+    }
+  });
   document.getElementById('m-assign').hidden = false;
 }
 function pickP(k, el){
@@ -1972,112 +1996,73 @@ function pickP(k, el){
 function confirmAssign(){
   if(S.assignTarget === null) return;
   if(!S.pickPerson){ toast('请选择执行人'); return; }
+  if(S.assignTarget === 'batch'){
+    let n = 0;
+    rows.forEach(r=>{ if(detailSel.has(r.code)){ r.owner = S.pickPerson; n++; } });
+    closeM('m-assign');
+    renderDetail();
+    toast(`已为选中的 ${n} 条对象设置执行人：${S.pickPerson}`);
+    return;
+  }
   rows[S.assignTarget].owner = S.pickPerson;
   closeM('m-assign');
   renderDetail();
 }
 
-/* 添加对象弹窗：assign = 任务覆盖对象，target = 自选模式的可选范围 */
-let pkMode = 'assign';
-function pkRows(){ return pkMode==='target' ? SELF.target.rows : rows; }
-
+/* 添加对象弹窗：统一复用 ListPicker 列表页选择规范（大图层 + 列表边框 + 标准分页） */
 function openPicker(mode){
-  pkMode = mode || 'assign';
-  pkPage = 1;
-  pkSel.clear();
-  document.getElementById('pk-kw').value = '';
-  document.getElementById('pk-t').textContent = '添加' + objWord();
-  document.getElementById('pk-region').innerHTML =
-    '<option value="all">全部大区</option>' +
-    OrgPicker.regions().map(r=>`<option>${r}</option>`).join('');
-  /* 城市按当前档案库出现过的城市给，换对象时不会残留上一类的城市 */
-  const cities = [...new Set(['深圳','广州','东莞','杭州','上海','南京','成都','重庆','昆明','北京','天津','石家庄']
-    .concat(pickableObjects().map(o=>o.city).filter(Boolean)))];
-  document.getElementById('pk-city').innerHTML =
-    '<option value="all">全部城市</option>' + cities.map(c=>`<option>${c}</option>`).join('');
-  renderPicker();
-  document.getElementById('m-pick').hidden = false;
+  const pkMode = mode || 'assign';
+  const curRows = pkMode === 'target' ? SELF.target.rows : rows;
+  const have = new Set(curRows.map(r => r.code));
+  const typeLabel = TYPE_COL[CAT] || '类型';
+  const escHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  ListPicker.open({
+    title: '添加' + objWord(),
+    subtitle: '支持多选',
+    mode: 'multi',
+    rows: () => pickableObjects(),
+    rowKey: s => s.code,
+    rowLabel: s => s.name,
+    searchPlaceholder: `搜索${objWord()}编码、名称、大区或城市`,
+    searchKeys: ['code', 'name', 'region', 'city', 'type'],
+    columns: [
+      { k: 'code', t: objWord() + '编码', w: '120px', cell: s => `<span class="lp-mono">${escHtml(s.code)}</span>` },
+      { k: 'name', t: objWord() + '名称', w: 'auto', cell: s => `<span class="lp-cell-tx lp-cell-main">${escHtml(s.name)}${have.has(s.code)?' <span class="tag tag-neutral" style="height:20px;margin-left:6px">已添加</span>':''}</span>` },
+      { k: 'region', t: '大区', w: '120px' },
+      { k: 'city', t: '城市', w: '100px' },
+      { k: 'type', t: typeLabel, w: '110px' }
+    ],
+    value: [],
+    pageSize: 10,
+    emptyText: `暂无可选${objWord()}`,
+    emptyFilterText: `没有符合条件的${objWord()}`,
+    confirmText: '确定添加',
+    onConfirm: picked => {
+      const fresh = (picked || []).filter(s => !have.has(s.code)).map(s => ({
+        code: s.code,
+        name: s.name,
+        region: s.region,
+        owner: null,
+        personId: s.personId || null,
+        delegateToStore: false
+      }));
+      if(!fresh.length){
+        toast('所选对象均已添加，无新增记录');
+        return;
+      }
+      if(pkMode === 'target'){
+        SELF.target.rows = SELF.target.rows.concat(fresh.map(s => ({ code: s.code, name: s.name, region: s.region })));
+        renderTDetail();
+        toast(`已添加 ${fresh.length} 个可选${objWord()}`);
+        return;
+      }
+      rows = rows.concat(fresh);
+      renderDetail();
+      toast(`已添加 ${fresh.length} 个${objWord()}`);
+    }
+  });
 }
 function openTPicker(){ openPicker('target'); }
-
-function pkFiltered(){
-  const kw = document.getElementById('pk-kw').value.trim().toLowerCase();
-  const rg = document.getElementById('pk-region').value;
-  const ct = document.getElementById('pk-city').value;
-  return pickableObjects().filter(s=>
-    (rg==='all' || s.region===rg) &&
-    (ct==='all' || s.city===ct) &&
-    (kw==='' || (s.name+s.code).toLowerCase().includes(kw))
-  );
-}
-
-function renderPicker(){
-  const all = pkFiltered();
-  const pages = Math.max(1, Math.ceil(all.length / pkSize));
-  if(pkPage > pages) pkPage = pages;
-  const start = (pkPage-1)*pkSize;
-  const page = all.slice(start, start+pkSize);
-
-  document.getElementById('pk-body').innerHTML = page.length ? page.map(s=>{
-    const on = pkSel.has(s.code) || pkRows().some(r=>r.code===s.code);
-    const added = pkRows().some(r=>r.code===s.code);
-    return `<tr class="${on?'sel':''}">
-      <td><input type="checkbox" ${on?'checked':''} ${added?'disabled':''} onchange="pkToggle('${s.code}',this.checked)" aria-label="选择 ${s.name}"></td>
-      <td class="mono">${s.code}</td>
-      <td>${s.name}${added?' <span class="tag tag-neutral" style="height:20px">已添加</span>':''}</td>
-      <td>${s.region}</td>
-      <td>${s.city}</td>
-      <td>${s.type}</td>
-    </tr>`;
-  }).join('') : `<tr><td colspan="6" class="tbl-empty">没有符合条件的${objWord()}</td></tr>`;
-
-  document.getElementById('pk-n').textContent = pkSel.size;
-  document.getElementById('pk-all').checked = page.length>0 && page.every(s=>pkSel.has(s.code)||pkRows().some(r=>r.code===s.code));
-
-  let btns = '';
-  const from = Math.max(1, Math.min(pkPage-2, pages-4));
-  const to = Math.min(pages, from+4);
-  for(let i=from;i<=to;i++) btns += `<button class="pg-btn ${i===pkPage?'on':''}" onclick="pkGo(${i})">${i}</button>`;
-  document.getElementById('pk-pager').innerHTML =
-    `<button class="pg-btn" onclick="pkGo(${pkPage-1})" ${pkPage===1?'disabled':''}>‹</button>
-     ${btns}
-     <button class="pg-btn" onclick="pkGo(${pkPage+1})" ${pkPage===pages?'disabled':''}>›</button>
-     <span class="muted">共 ${all.length} 条</span>`;
-}
-
-function pkGo(p){
-  const pages = Math.max(1, Math.ceil(pkFiltered().length / pkSize));
-  pkPage = Math.min(pages, Math.max(1, p));
-  renderPicker();
-}
-function pkToggle(code, on){
-  if(on) pkSel.add(code); else pkSel.delete(code);
-  renderPicker();
-}
-document.getElementById('pk-all').addEventListener('change', function(){
-  const page = pkFiltered().slice((pkPage-1)*pkSize, (pkPage-1)*pkSize+pkSize);
-  page.forEach(s=>{
-    if(pkRows().some(r=>r.code===s.code)) return;
-    if(this.checked) pkSel.add(s.code); else pkSel.delete(s.code);
-  });
-  renderPicker();
-});
-
-function confirmPick(){
-  if(!pkSel.size){ closeM('m-pick'); return; }
-  const add = pickableObjects().filter(s=>pkSel.has(s.code)).map(s=>({code:s.code, name:s.name, region:s.region, owner:null, personId:s.personId||null}));
-  closeM('m-pick');
-  if(pkMode==='target'){
-    const fresh = add.filter(a=>!SELF.target.rows.some(r=>r.code===a.code));
-    SELF.target.rows = SELF.target.rows.concat(fresh);
-    renderTDetail();
-    toast(`已添加 ${fresh.length} 个可选${objWord()}`);
-    return;
-  }
-  rows = rows.concat(add);
-  renderDetail();
-  toast(`已添加 ${add.length} 个对象`);
-}
 
 /* 导入：执行人 / 可选范围 / 任务覆盖对象 三处共用一套弹窗 */
 let impMode = 'assign';
@@ -2089,7 +2074,7 @@ function openImport(mode){
   document.getElementById('imp-tpl-d').textContent = isP
     ? '模板两列：员工工号、姓名'
     : (impMode==='assign' && isTileStoreDelegationPublisher()
-        ? `模板三列：${objWord()}编码、${objWord()}名称、是否下放门店侧（是/否）`
+        ? `模板三列：${objWord()}编码、${objWord()}名称、是否下发至门店执行（是/否）`
         : `模板两列：${objWord()}编码、${objWord()}名称`);
   document.getElementById('imp-file-tx').textContent = '支持 xlsx / xls / csv，单次上限 2,000 行';
   document.getElementById('imp-err').classList.remove('show');
@@ -2478,27 +2463,27 @@ function openSubmit(){
     : '';
   const delegateSummary = isTileStoreContext()
     ? (STORE_DELEGATE.enabled
-        ? `<div class="kv"><span>下放门店侧执行</span><span>${(() => {
-            if(STORE_DELEGATE.mode==='sales') return '业务员决定（全量下发业务员后自行决定是否下放门店）';
+        ? `<div class="kv"><span>是否下发至门店执行</span><span>${(() => {
+            if(STORE_DELEGATE.mode==='sales') return '是 · 由业务员自行决定是否下发至门店执行';
             if(SELF.mode==='self'){
-              return STORE_DELEGATE.selfScope==='all' ? '发布者指定（自选门店全部下放）' : `发布者指定（自选门店按条件指定下放 · ${STORE_DELEGATE.selfConds.length} 条）`;
+              return STORE_DELEGATE.selfScope==='all' ? '是 · 自选门店全部下发至门店执行' : `是 · 自选门店按条件指定下发（${STORE_DELEGATE.selfConds.length} 条）`;
             }
             if(S.scope==='cond'){
               const cTotal = estCount();
               const cHit = STORE_DELEGATE.condScope==='cond' ? sdGroupCount(cTotal, STORE_DELEGATE.conds, STORE_DELEGATE.condLogic) : cTotal;
-              return STORE_DELEGATE.condScope==='all' ? `发布者指定（覆盖 ${cTotal} 家门店全部下放）` : `发布者指定（按条件指定下放约 ${cHit} / ${cTotal} 家门店）`;
+              return STORE_DELEGATE.condScope==='all' ? `是 · 覆盖 ${cTotal} 家门店全部下发` : `是 · 按条件指定下发至门店约 ${cHit} / ${cTotal} 家`;
             }
             if(S.scope==='detail'){
-              return `发布者指定（明细已选门店侧 ${rows.filter(r=>r.delegateToStore).length} / ${rows.length} 家）`;
+              return `是 · 明细已设下发至门店 ${rows.filter(r=>r.delegateToStore).length} / ${rows.length} 家`;
             }
             const sHit = sampleHit();
-            if(STORE_DELEGATE.sampleScope==='all') return `发布者指定（抽中 ${sHit} 家门店全部下放）`;
-            if(STORE_DELEGATE.sampleScope==='cond') return `发布者指定（抽中门店按条件过滤下放约 ${sdGroupCount(sHit, STORE_DELEGATE.sampleConds, STORE_DELEGATE.sampleLogic)} / ${sHit} 家）`;
+            if(STORE_DELEGATE.sampleScope==='all') return `是 · 抽中 ${sHit} 家门店全部下发`;
+            if(STORE_DELEGATE.sampleScope==='cond') return `是 · 抽中门店按条件过滤下发约 ${sdGroupCount(sHit, STORE_DELEGATE.sampleConds, STORE_DELEGATE.sampleLogic)} / ${sHit} 家`;
             const ratio = Math.max(0, Math.min(100, Number(document.getElementById('sd-sratio')?.value||50)));
-            return `发布者指定（抽中门店按 ${ratio}% 比例下放约 ${Math.round(sHit*ratio/100)} / ${sHit} 家）`;
+            return `是 · 抽中门店按 ${ratio}% 比例下发约 ${Math.round(sHit*ratio/100)} / ${sHit} 家`;
           })()}</span></div>
-           <div class="kv"><span>结果审核</span><span>门店侧提交结果须经业务员审核通过后完成</span></div>`
-        : `<div class="kv"><span>下放门店侧执行</span><span>不开启（仅业务员执行）</span></div>`)
+           <div class="kv"><span>门店结果审核</span><span>门店提交结果须经业务员审核通过后完成</span></div>`
+        : `<div class="kv"><span>是否下发至门店执行</span><span>否（仅业务员执行）</span></div>`)
     : '';
   document.getElementById('submit-body').innerHTML = `
     <div class="kv"><span>任务类型</span><span>${document.getElementById('type').value}</span></div>
@@ -2617,11 +2602,11 @@ if(q.get('ts')==='detail') setTScope('detail');
 const st = Number(q.get('step'));
 showStep(st>=1 && st<=2 ? st : 1);
 </script>
-<script src="_ui/formkit.js?v=20261211152745"></script>
-<script src="_ui/date-picker.js?v=20261211152745"></script>
+<script src="_ui/formkit.js?v=20261211153848"></script>
+<script src="_ui/date-picker.js?v=20261211153848"></script>
 <script>if(document.getElementById("tenant-slot"))Tenant.renderSwitcher(document.getElementById("tenant-slot"));</script>
-<script src="_ui/ds.js?v=20261211152745"></script>
-<script src="_ui/detail-actions.js?v=20261211152745"></script>
+<script src="_ui/ds.js?v=20261211153848"></script>
+<script src="_ui/detail-actions.js?v=20261211153848"></script>
 <script>
 /* 抽屉里打开时，「取消 / 返回列表」只收抽屉，不整页跳走；单独打开时才换页。
    从某个发布「复制」进来（?from=单号）时，取消要回那条发布的详情页，不是回列表。 */
