@@ -401,11 +401,11 @@ button.tag[disabled]{opacity:.45;cursor:not-allowed}
 .s2-batch-acts{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .s2-batch .btn{height:28px;padding:0 10px;font-size:12.5px}
 </style>
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211154137">
-<script src="_ui/shell.js?v=20261211154137" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211154137">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211154137">
-<link rel="stylesheet" href="_ui/list-picker.css?v=20261211154137">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261211154352">
+<script src="_ui/shell.js?v=20261211154352" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261211154352">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211154352">
+<link rel="stylesheet" href="_ui/list-picker.css?v=20261211154352">
 <style>
 /* 抽屉里：标题、取消/上一步/下一步都在抽屉标题行，页面从摘要与步骤条开始 */
 html.ds-embed .ws{padding:0;background:#fff}
@@ -419,7 +419,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
 <div class="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211154137" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211154352" alt="东鹏">
     <div class="hd-right">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -910,31 +910,6 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
                     </div>
                   </div>
                 </div>
-
-                <div id="sd-self-box" hidden>
-                  <div class="fld">
-                    <div class="s2-radios" id="seg-sd-fscope">
-                      <label class="s2-radio"><input type="radio" name="sd-fsc" value="all" checked onchange="setSdSelfScope('all')"><span>自选门店全部下发至门店</span></label>
-                      <label class="s2-radio"><input type="radio" name="sd-fsc" value="cond" onchange="setSdSelfScope('cond')"><span>按条件指定下发至门店</span></label>
-                    </div>
-                  </div>
-                  <div id="sd-self-cond" hidden>
-                    <div class="fld">
-                      <div class="cond-head">
-                        <span class="muted">满足</span>
-                        <select class="ctl s2-mini-sel" id="sd-flogic-sel" onchange="setSdLogic('self',this.value)">
-                          <option value="and">全部条件</option>
-                          <option value="or">任一条件</option>
-                        </select>
-                      </div>
-                      <div id="sd-fconds"></div>
-                      <button type="button" class="btn btn-text" onclick="addSdGroupCond('self')">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-                        添加条件
-                      </button>
-                    </div>
-                  </div>
-                </div>
               </div>
             </section>
           </div>
@@ -1042,7 +1017,7 @@ html.ds-embed .done-wrap{min-height:0;padding:40px 0 24px}
   <div class="step-tip-tx"><b id="step-tip-t">暂不能进入下一步</b><span id="step-tip-d"></span></div>
 </div>
 
-<script src="_ui/orgdata.js?v=20261211154137"></script><script src="_ui/org-picker.js?v=20261211154137"></script><script src="_ui/tenant.js?v=20261211154137"></script><script src="_ui/pubdata.js?v=20261211154137"></script><script src="_ui/task-type-roles.js?v=20261211154137"></script><script src="_ui/productdata.js?v=20261211154137"></script><script src="_ui/product-sampling-rules.js?v=20261211154137"></script><script src="_ui/list-picker.js?v=20261211154137"></script>
+<script src="_ui/orgdata.js?v=20261211154352"></script><script src="_ui/org-picker.js?v=20261211154352"></script><script src="_ui/tenant.js?v=20261211154352"></script><script src="_ui/pubdata.js?v=20261211154352"></script><script src="_ui/task-type-roles.js?v=20261211154352"></script><script src="_ui/productdata.js?v=20261211154352"></script><script src="_ui/product-sampling-rules.js?v=20261211154352"></script><script src="_ui/list-picker.js?v=20261211154352"></script>
 <script>
 /* ── 对象档案：字段随覆盖对象变化 ─────────────────────── */
 const OBJS = {
@@ -1391,18 +1366,14 @@ const STORE_DELEGATE = {
   conds: [{k:'grade', op:'等于', val:'A'}],
   sampleScope: 'all',  /* 'all' | 'cond' | 'ratio' */
   sampleLogic: 'and',
-  sampleConds: [{k:'grade', op:'等于', val:'A'}],
-  selfScope: 'all',    /* 'all' | 'cond' */
-  selfLogic: 'and',
-  selfConds: [{k:'grade', op:'等于', val:'A'}]
+  sampleConds: [{k:'grade', op:'等于', val:'A'}]
 };
 const SD_GROUP_META = {
   cond:   { listKey:'conds',       logicKey:'condLogic',   boxId:'sd-conds',  fnPrefix:'SdCond',  selId:'sd-clogic-sel' },
-  sample: { listKey:'sampleConds', logicKey:'sampleLogic', boxId:'sd-sconds', fnPrefix:'SdSCond', selId:'sd-slogic-sel' },
-  self:   { listKey:'selfConds',   logicKey:'selfLogic',   boxId:'sd-fconds', fnPrefix:'SdFCond', selId:'sd-flogic-sel' }
+  sample: { listKey:'sampleConds', logicKey:'sampleLogic', boxId:'sd-sconds', fnPrefix:'SdSCond', selId:'sd-slogic-sel' }
 };
 function isTileStoreContext(){
-  return (window.Tenant ? Tenant.current().id : 'bath') === 'tile' && CAT === '门店';
+  return (window.Tenant ? Tenant.current().id : 'bath') === 'tile' && CAT === '门店' && SELF.mode === 'assign';
 }
 function isTileStoreDelegationPublisher(){
   return isTileStoreContext() && STORE_DELEGATE.enabled && STORE_DELEGATE.mode === 'publisher';
@@ -1415,12 +1386,6 @@ function syncSdEstimates(){
   if(!isTileStoreDelegationPublisher()) return;
   const rt = document.getElementById('sd-rule-rt');
   if(!rt) return;
-  if(SELF.mode==='self'){
-    rt.innerHTML = STORE_DELEGATE.selfScope==='all'
-      ? '自选门店全部下发至门店执行'
-      : `按条件匹配下发至门店（已配 <b>${STORE_DELEGATE.selfConds.length}</b> 条）`;
-    return;
-  }
   if(S.scope==='cond'){
     const total = estCount();
     const hit = STORE_DELEGATE.condScope==='cond'
@@ -1483,8 +1448,6 @@ function setSdCond(i,k,v){ setSdGroupCond('cond',i,k,v); }
 function delSdCond(i){ delSdGroupCond('cond',i); }
 function setSdSCond(i,k,v){ setSdGroupCond('sample',i,k,v); }
 function delSdSCond(i){ delSdGroupCond('sample',i); }
-function setSdFCond(i,k,v){ setSdGroupCond('self',i,k,v); }
-function delSdFCond(i){ delSdGroupCond('self',i); }
 function setSdLogic(gk, v){
   STORE_DELEGATE[SD_GROUP_META[gk].logicKey] = v;
   syncSdEstimates();
@@ -1507,7 +1470,6 @@ function syncStoreDelegateBox(){
   const ruleGrp = document.getElementById('sd-rule-group');
   const condBox = document.getElementById('sd-cond-box');
   const sampleBox = document.getElementById('sd-sample-box');
-  const selfBox = document.getElementById('sd-self-box');
   const show = isTileStoreContext();
   if(col) col.hidden = !show;
   if(!show){
@@ -1517,7 +1479,7 @@ function syncStoreDelegateBox(){
   }
   if(sel) sel.value = !STORE_DELEGATE.enabled ? 'off' : STORE_DELEGATE.mode;
   const pubActive = isTileStoreDelegationPublisher();
-  const showRuleGroup = pubActive && (SELF.mode==='self' || S.scope!=='detail');
+  const showRuleGroup = pubActive && S.scope!=='detail';
   if(ruleGrp) ruleGrp.hidden = !showRuleGroup;
 
   if(condBox){
@@ -1533,12 +1495,6 @@ function syncStoreDelegateBox(){
     document.getElementById('sd-sample-ratio').hidden = STORE_DELEGATE.sampleScope!=='ratio';
     if(!sampleBox.hidden && STORE_DELEGATE.sampleScope==='cond') renderSdCondGroup('sample');
   }
-  if(selfBox){
-    selfBox.hidden = !(showRuleGroup && SELF.mode==='self');
-    syncRadioValue('sd-fsc', STORE_DELEGATE.selfScope);
-    document.getElementById('sd-self-cond').hidden = STORE_DELEGATE.selfScope!=='cond';
-    if(!selfBox.hidden && STORE_DELEGATE.selfScope==='cond') renderSdCondGroup('self');
-  }
   syncSdEstimates();
   renderDetail();
 }
@@ -1548,10 +1504,6 @@ function setSdCondScope(sc){
 }
 function setSdSampleScope(sc){
   STORE_DELEGATE.sampleScope = sc;
-  syncStoreDelegateBox();
-}
-function setSdSelfScope(sc){
-  STORE_DELEGATE.selfScope = sc;
   syncStoreDelegateBox();
 }
 function batchDetailDelegate(on){
@@ -1615,6 +1567,10 @@ function setExec(v){
   document.getElementById('role-fld').hidden = v!=='assign';
   document.getElementById('minstore-fld').hidden = v!=='self';
   if(v==='self'){
+    if(STORE_DELEGATE.enabled){
+      STORE_DELEGATE.enabled = false;
+      toast('执行人自选与下发至门店执行互斥，已关闭下发至门店执行');
+    }
     if(!pOrg) mountPeoplePicker();
     seedSelfDemo();
     paintTarget(); renderTConds(); renderTDetail(); renderPDetail();
@@ -2464,9 +2420,6 @@ function openSubmit(){
     ? (STORE_DELEGATE.enabled
         ? `<div class="kv"><span>是否下发至门店执行</span><span>${(() => {
             if(STORE_DELEGATE.mode==='sales') return '是 · 由业务员自行决定是否下发至门店执行';
-            if(SELF.mode==='self'){
-              return STORE_DELEGATE.selfScope==='all' ? '是 · 自选门店全部下发至门店执行' : `是 · 自选门店按条件指定下发（${STORE_DELEGATE.selfConds.length} 条）`;
-            }
             if(S.scope==='cond'){
               const cTotal = estCount();
               const cHit = STORE_DELEGATE.condScope==='cond' ? sdGroupCount(cTotal, STORE_DELEGATE.conds, STORE_DELEGATE.condLogic) : cTotal;
@@ -2506,11 +2459,9 @@ function doSubmit(){
     const onItems = ITEMS.filter(i=>i.on!==false);
     const itemReqs = {};
     onItems.forEach(i=>{ itemReqs[i.name] = !!i.req; });
-    const delScope = SELF.mode==='self'
-      ? STORE_DELEGATE.selfScope
-      : (S.scope==='cond' ? STORE_DELEGATE.condScope
-        : S.scope==='detail' ? 'detail'
-        : ('sample_' + STORE_DELEGATE.sampleScope));
+    const delScope = S.scope==='cond' ? STORE_DELEGATE.condScope
+      : S.scope==='detail' ? 'detail'
+      : ('sample_' + STORE_DELEGATE.sampleScope);
     const delCfg = isTileStoreContext()
       ? {
           enabled: STORE_DELEGATE.enabled,
@@ -2601,11 +2552,11 @@ if(q.get('ts')==='detail') setTScope('detail');
 const st = Number(q.get('step'));
 showStep(st>=1 && st<=2 ? st : 1);
 </script>
-<script src="_ui/formkit.js?v=20261211154137"></script>
-<script src="_ui/date-picker.js?v=20261211154137"></script>
+<script src="_ui/formkit.js?v=20261211154352"></script>
+<script src="_ui/date-picker.js?v=20261211154352"></script>
 <script>if(document.getElementById("tenant-slot"))Tenant.renderSwitcher(document.getElementById("tenant-slot"));</script>
-<script src="_ui/ds.js?v=20261211154137"></script>
-<script src="_ui/detail-actions.js?v=20261211154137"></script>
+<script src="_ui/ds.js?v=20261211154352"></script>
+<script src="_ui/detail-actions.js?v=20261211154352"></script>
 <script>
 /* 抽屉里打开时，「取消 / 返回列表」只收抽屉，不整页跳走；单独打开时才换页。
    从某个发布「复制」进来（?from=单号）时，取消要回那条发布的详情页，不是回列表。 */
