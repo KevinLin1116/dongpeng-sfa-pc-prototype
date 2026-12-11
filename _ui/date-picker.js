@@ -18,8 +18,11 @@
   .dp-days{padding-top:5px;row-gap:4px}
   .dp-day{justify-self:center;width:30px;height:30px;padding:0;border:0;border-radius:0;background:transparent;color:#606266;font-family:inherit;font-size:12px;cursor:pointer}
   .dp-day:hover{background:#F5F7FA;color:#303133}.dp-day.other{color:#C0C4CC}.dp-day.today,.dp-day.selected{color:#E21413;font-weight:600}
-  .dp-time{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #EBEEF5;color:#909399;font-size:12px}
-  .dp-time input{margin-left:auto;width:112px;height:30px;padding:0 8px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;font:inherit}
+  .dp-time{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #EBEEF5;color:#909399;font-size:12px}
+  .dp-now{height:28px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:#E21413;font:inherit;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+  .dp-now:hover{background:#FFF5F5}
+  .dp-time-lb{margin-left:auto;color:#909399;font-size:12px}
+  .dp-time input{width:112px;height:30px;padding:0 8px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;font:inherit}
   .dp-time input:focus{outline:0;border-color:#E21413}
   .dp-months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;padding:8px 0 2px}
   .dp-month{height:34px;border:0;border-radius:0;background:transparent;color:#606266;font-family:inherit;font-size:13px;cursor:pointer}
@@ -118,7 +121,7 @@
         var isSelected = selected && iso === dateIso(selected), isToday = iso === today, other = day.getMonth() !== view.getMonth();
         days += '<button type="button" class="dp-day' + (other ? ' other' : '') + (isToday ? ' today' : '') + (isSelected ? ' selected' : '') + '" data-date="' + iso + '" aria-label="' + iso + '"' + (isToday ? ' aria-current="date"' : '') + '>' + day.getDate() + '</button>';
       }
-      popup.innerHTML = header + weeks + days + '</div>' + (type === 'datetime-local' ? '<label class="dp-time"><span>时间</span><input type="time" value="' + ((splitDT(input.value)[1] || '00:00').slice(0,5)) + '"></label>' : '');
+      popup.innerHTML = header + weeks + days + '</div>' + (type === 'datetime-local' ? '<div class="dp-time"><button type="button" class="dp-now" data-dp-now="1">此刻</button><span class="dp-time-lb">时间</span><input type="time" value="' + ((splitDT(input.value)[1] || '00:00').slice(0,5)) + '"></div>' : '');
     }
     function open() {
       if (active && active !== api) active.close();
@@ -132,6 +135,12 @@
     input.addEventListener('keydown', function (event) { if (event.key === 'ArrowDown' && popup.hidden) { event.preventDefault(); open(); } if (event.key === 'Escape') close(); });
     input.addEventListener('input', function () { var d = currentDate(); if (d) { view = new Date(d.getFullYear(), d.getMonth(), 1); if (!popup.hidden) { render(); place(); } } });
     popup.addEventListener('click', function (event) {
+      var nowBtn = event.target.closest('[data-dp-now]');
+      if (nowBtn) {
+        var now = new Date();
+        setValue(joinDT(dateIso(now), pad(now.getHours()) + ':' + pad(now.getMinutes())));
+        return;
+      }
       var nav = event.target.closest('[data-shift]');
       if (nav) { view = new Date(view.getFullYear() + Number(nav.dataset.shift), view.getMonth(), 1); render(); place(); return; }
       var monthButton = event.target.closest('[data-month]');

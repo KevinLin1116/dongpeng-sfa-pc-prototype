@@ -69,7 +69,9 @@ window.Tenant = (function () {
 
   /* 业务数据按当前账号所属事业部权限隔离 */
   function scoped(rows) {
-    return current().id === DEF ? rows : [];
+    if (!Array.isArray(rows)) return [];
+    var curId = current().id;
+    return rows.filter(function (r) { return ((r && r.tenant) || DEF) === curId; });
   }
 
   /* 左侧菜单不再展示租户切换器，保留空实现避免已有页面调用报错 */

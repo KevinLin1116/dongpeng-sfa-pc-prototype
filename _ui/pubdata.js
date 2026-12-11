@@ -6,12 +6,12 @@
 (function (g) {
   'use strict';
 
-  var KEY = 'sfa.pubdata.v6';
+  var KEY = 'sfa.pubdata.v7';
 
   /* 发布状态 */
   var ST = { wait: '待下发', run: '进行中', done: '已完成', cancel: '已取消' };
   /* 对象执行状态 */
-  var OS = { done: '已通过', audit: '待审批', reject: '已驳回', todo: '未提交' };
+  var OS = { done: '已通过', audit: '待审批', sales_audit: '待业务员审核', reject: '已驳回', todo: '未提交' };
 
   var REGION_CITY = {
     '华南': ['深圳', '广州', '东莞', '佛山', '珠海', '中山', '惠州'],
@@ -34,6 +34,28 @@
      vis 下发 / start 开始 / end 截止 三个时点分开给，列表与详情都按「年月日时分」展示
      exec: 'assign' 指定对象派给执行人（默认）/ 'self' 只圈执行人、由他们自选对象 */
   var META = [
+    {
+      no: 'P20261209001', tenant: 'tile', name: '12 月瓷砖新品上样打卡 · 华南', type: '产品上样-门店', obj: '门店', total: 18,
+      role: '门店责任业务员', items: '1 项', regions: ['华南', '华东'],
+      itemNames: ['产品上样打卡'],
+      storeDelegation: { enabled: true, mode: 'publisher', reviewBySales: true, delegateScope: 'partial' },
+      start: '2026-12-09 09:00', end: '2026-12-20 23:59', vis: '2026-12-09 08:30',
+      st: 'run', by: '陈志强', src: '按明细 · 发布者指定下放门店',
+      mix: { done: .35, sales_audit: .35, reject: .10, todo: .20 },
+      createdAt: '2026-12-08 17:20', updatedBy: '陈志强', updatedAt: '2026-12-10 11:05',
+      logs: ['2026-12-10 11:05 · 发布者指定部分门店下放到门店侧执行，门店提交后须经业务员审核通过方算完成 · 陈志强']
+    },
+    {
+      no: 'P20261210002', tenant: 'tile', name: '12 月终端门店形象巡检 · 华东', type: '门店巡检', obj: '门店', total: 14,
+      role: '门店责任业务员', items: '1 项', regions: ['华东', '华南'],
+      itemNames: ['到店赋能工作清单'],
+      storeDelegation: { enabled: true, mode: 'sales', reviewBySales: true, delegateScope: 'sales' },
+      start: '2026-12-10 09:00', end: '2026-12-25 23:59', vis: '2026-12-10 08:30',
+      st: 'run', by: '陈志强', src: '按条件筛 · 授权业务员自主下放',
+      mix: { done: .25, sales_audit: .35, reject: .05, todo: .35 },
+      createdAt: '2026-12-09 16:40', updatedBy: '—', updatedAt: '—',
+      logs: ['2026-12-10 08:30 · 任务全量下发给业务员，支持业务员自行决定是否下放到门店侧执行；门店执行后需业务员审核完成 · 陈志强']
+    },
     {
       no: 'P20261112008', name: '11 月物料上样打卡 · 华东', type: '产品上样-门店', obj: '门店',
       exec: 'self', people: 24, minObj: 2, scopeText: '本人负责的门店',
@@ -209,8 +231,9 @@
   function build() {
     return META.map(function (m) {
       var p = {
-        no: m.no, name: m.name, type: m.type, obj: m.obj, role: m.role, items: m.items,
+        no: m.no, tenant: m.tenant || 'bath', name: m.name, type: m.type, obj: m.obj, role: m.role, items: m.items,
         exec: m.exec || 'assign',
+        storeDelegation: m.storeDelegation ? JSON.parse(JSON.stringify(m.storeDelegation)) : null,
         itemNames: (m.itemNames || []).slice(),
         itemReqs: m.itemReqs || {},
         createdAt: m.createdAt || '', updatedBy: m.updatedBy || '', updatedAt: m.updatedAt || '',
@@ -232,13 +255,29 @@
         else if (m.st === 'done') s = 'done';
         else {
           var r = (hash(code + 'st') % 1000) / 1000, a = 0;
-          if (r < (a += m.mix.done)) s = 'done';
-          else if (r < (a += m.mix.audit)) s = 'audit';
-          else if (r < (a += m.mix.reject)) s = 'reject';
+          if (r < (a += (m.mix.done || 0))) s = 'done';
+          else if (r < (a += (m.mix.sales_audit || 0))) s = 'sales_audit';
+          else if (r < (a += (m.mix.audit || 0))) s = 'audit';
+          else if (r < (a += (m.mix.reject || 0))) s = 'reject';
           else s = 'todo';
         }
+        var delegateToStore = false;
+        if (p.storeDelegation && p.storeDelegation.enabled) {
+          if (s === 'sales_audit') delegateToStore = true;
+          else if (p.storeDelegation.mode === 'publisher') delegateToStore = (hash(code + 'dl') % 10) < 7;
+          else if (s === 'done' || s === 'reject') delegateToStore = true;
+          else delegateToStore = (hash(code + 'dl') % 10) < 4;
+        }
         var t = s === 'todo' ? '' : addDays(p.start, 1 + (h % 9)) + ' ' + pad(9 + (h % 9), 2) + ':' + pad(h % 60, 2);
-        p.objs.push({ code: code, name: name, region: region, city: city, owner: owner, s: s, t: t });
+        var objRow = { code: code, name: name, region: region, city: city, owner: owner, s: s, t: t };
+        if (p.storeDelegation && p.storeDelegation.enabled) {
+          objRow.delegateToStore = delegateToStore;
+          objRow.execSide = delegateToStore ? 'store' : 'sales';
+          if (s === 'done' && delegateToStore) {
+            objRow.salesReview = { decision: 'approve', opinion: '门店执行结果核验通过', reviewer: owner, time: t };
+          }
+        }
+        p.objs.push(objRow);
       }
       return p;
     });
@@ -252,7 +291,7 @@
       var raw = sessionStorage.getItem(KEY);
       if (raw) {
         var a = JSON.parse(raw);
-        if (Array.isArray(a) && a.length === META.length && a[0].objs && a[0].objs.length) {
+        if (Array.isArray(a) && a.length >= META.length && a[0].objs && a[0].objs.length) {
           a.forEach(function (p) { p.logs = (p.logs || []).map(normLog); });
           return a;
         }
@@ -297,13 +336,15 @@
 
   function stats(p) {
     if (p.exec === 'self') return statsSelf(p);
-    var s = { total: p.objs.length, done: 0, audit: 0, reject: 0, todo: 0, overdue: 0 };
+    var s = { total: p.objs.length, done: 0, audit: 0, sales_audit: 0, reject: 0, todo: 0, overdue: 0 };
     var now = new Date();
     var end = new Date(String(p.end).replace(' ', 'T'));
     p.objs.forEach(function (o) {
       s[o.s] = (s[o.s] || 0) + 1;
       if (o.s !== 'done' && (p.st === 'run' || p.st === 'wait') && now > end) s.overdue++;
     });
+    s.salesAudit = s.sales_audit || 0;
+    s.audit = (s.audit || 0) + s.salesAudit;         // 业务员审核中与审批中均计入待审核
     s.left = s.total - s.done;
     s.rate = s.total ? s.done / s.total : 0;          // 任务完成率 = 审核通过 ÷ 覆盖对象
     s.exec = s.total - s.todo;                         // 已执行（提交过）= 通过 + 待审批 + 驳回
@@ -430,14 +471,119 @@
   var UNIT = { '门店': '家', '经销商': '家', '网点': '个', '人员': '人' };
   function unitOf(obj) { return UNIT[obj] || '个'; }
   function execTx(p) { return p.exec === 'self' ? '执行人自选' : '指定' + p.obj; }
+  function delegationText(p) {
+    if (!p || !p.storeDelegation || !p.storeDelegation.enabled) return '仅业务员执行（不下放门店）';
+    return p.storeDelegation.mode === 'publisher' ? '发布者指定下放门店' : '授权业务员自主决定下放';
+  }
+  function create(meta) {
+    var list = all();
+    var no = meta.no || ('P' + stamp().slice(0, 10).replace(/-/g, '') + pad(list.length + 1, 3));
+    var regions = (meta.regions && meta.regions.length) ? meta.regions.slice() : ['华南', '华东'];
+    var objs = Array.isArray(meta.objs) && meta.objs.length ? meta.objs.map(function (o) {
+      return Object.assign({ s: 'todo', t: '' }, o);
+    }) : [];
+    var totalCount = Math.max(1, Number(meta.total || objs.length || 6));
+    if (!objs.length) {
+      var del = meta.storeDelegation;
+      var delAll = del && del.enabled && del.mode === 'publisher' && del.delegateScope === 'all';
+      var delMap = (del && del.delegateCodes) || {};
+      for (var i = 0; i < Math.min(totalCount, 24); i++) {
+        var region = regions[i % regions.length];
+        var cities = REGION_CITY[region] || REGION_CITY['华南'];
+        var h = hash(no + '#' + i);
+        var city = cities[h % cities.length];
+        var code = mkCode(meta.obj || '门店', region, 900 + list.length * 20 + i);
+        var dStore = del && del.enabled && del.mode === 'publisher' ? (delAll || !!delMap[code] || (del.delegateScope !== 'partial' && i % 2 === 0)) : false;
+        var row = {
+          code: code,
+          name: mkName(meta.obj || '门店', region, city, h, i),
+          region: region, city: city,
+          owner: OWNERS[hash(code + 'ow') % OWNERS.length],
+          s: 'todo', t: ''
+        };
+        if (del && del.enabled) {
+          row.delegateToStore = !!dStore;
+          row.execSide = dStore ? 'store' : 'sales';
+        }
+        objs.push(row);
+      }
+    }
+    var rec = {
+      no: no,
+      tenant: meta.tenant || 'bath',
+      name: meta.name || '未命名任务发布',
+      type: meta.type || '门店巡检',
+      obj: meta.obj || '门店',
+      role: meta.role || '门店责任业务员',
+      items: (meta.itemNames ? meta.itemNames.length : 1) + ' 项',
+      exec: meta.exec || 'assign',
+      minObj: meta.minObj || 1,
+      scopeText: meta.scopeText || '',
+      storeDelegation: meta.storeDelegation || null,
+      itemNames: (meta.itemNames || ['门店巡检']).slice(),
+      itemReqs: meta.itemReqs || {},
+      createdAt: stamp(),
+      updatedBy: '—',
+      updatedAt: '—',
+      regions: regions,
+      start: meta.start || stamp(),
+      end: meta.end || stamp(),
+      vis: meta.vis || stamp(),
+      st: meta.st || 'run',
+      by: meta.by || '陈志强',
+      src: meta.src || '按条件筛',
+      logs: [stamp() + ' · 新建发布 · ' + (meta.by || '陈志强')],
+      objs: objs
+    };
+    if (rec.exec === 'self') {
+      rec.crew = [];
+      rec.total = rec.people || 4;
+    }
+    list.unshift(rec);
+    save();
+    return rec;
+  }
+  function toggleStoreDelegate(pubNo, code, toStore) {
+    var p = get(pubNo);
+    if (!p) return null;
+    var hit = (p.objs || []).filter(function (o) { return o.code === code; })[0];
+    if (!hit) return null;
+    hit.delegateToStore = !!toStore;
+    hit.execSide = hit.delegateToStore ? 'store' : 'sales';
+    p.updatedBy = hit.owner || '业务员';
+    log(p, (hit.delegateToStore ? '业务员决定下放门店侧执行' : '业务员收回为自主执行') + '（' + hit.name + '）');
+    save();
+    return hit;
+  }
+  function reviewStoreResult(pubNo, code, decision, opinion) {
+    var p = get(pubNo);
+    if (!p) return null;
+    var hit = (p.objs || []).filter(function (o) { return o.code === code; })[0];
+    if (!hit) return null;
+    var ok = decision === 'approve';
+    hit.s = ok ? 'done' : 'reject';
+    hit.salesReview = {
+      decision: decision,
+      opinion: opinion || (ok ? '业务员核验通过，确认执行完成' : '请门店按要求重新拍摄上传'),
+      reviewer: hit.owner || '业务员',
+      time: stamp()
+    };
+    p.updatedBy = hit.owner || '业务员';
+    log(p, '业务员审核' + (ok ? '通过' : '驳回') + '门店执行结果（' + hit.name + '）');
+    save();
+    return hit;
+  }
 
   g.PubData = {
     ST: ST, OS: OS,
     ITEM_CATALOG: ITEM_CATALOG,
-    all: all, get: get,
+    all: all, get: get, create: create,
     stats: stats, byRegion: byRegion,
     extend: extend, cancel: cancel,
     addObjs: addObjs, removeObjs: removeObjs, setOwner: setOwner,
+    toggleStoreDelegate: toggleStoreDelegate,
+    reviewStoreResult: reviewStoreResult,
+    delegationText: delegationText,
     itemReq: itemReq, setItems: setItems,
     candidates: candidates, people: people,
     unitOf: unitOf, execTx: execTx,

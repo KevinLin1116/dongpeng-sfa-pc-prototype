@@ -21,8 +21,8 @@
 .record-shell{margin:-16px;min-height:calc(100% + 32px);background:#fff;border:1px solid var(--border);border-radius:8px}.record-topbar{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 20px;background:#fff;border-radius:8px 8px 0 0}.record-kind{padding:5px 9px;border-radius:4px;background:#4590E6;color:#fff;font-size:13px}.record-title{margin:0;font-size:22px;font-weight:600}.record-actions{display:flex;align-items:center;gap:8px;margin-left:auto}.record-body{min-height:calc(100vh - 170px);margin:0;padding:18px 20px 28px;border-radius:0 0 8px 8px;background:#fff}.record-tabs{display:flex;gap:24px;border-bottom:1px solid #DCDFE6;margin-bottom:18px;background:#fff}.record-tab{height:42px;padding:0 10px;border:0;border-bottom:2px solid transparent;background:transparent;color:#606266;cursor:pointer}.record-tab.on{color:#E21413;border-color:#E21413;font-weight:600}.record-group{margin-top:22px}.record-group-title{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:16px;font-weight:600}.record-group-title:before{content:"▾";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#EEF0F3;color:#606266;font-size:12px}.record-overview[hidden],.record-results[hidden]{display:none}
 @media(max-width:900px){.sb{width:184px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters input{flex:1;min-width:180px}.form-fields{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261209192332"><script src="_ui/shell.js?v=20261209192332" defer></script>
-<link rel="stylesheet" href="_ui/drawer.css?v=20261209192332">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261211142946"><script src="_ui/shell.js?v=20261211142946" defer></script>
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211142946">
 <style>
 .pg-title{font-size:18px;line-height:1.4;font-weight:600}
 #cols-slot{display:inline-flex;align-items:center}
@@ -54,7 +54,7 @@ body.result-modal-open{overflow:hidden}
 @media(max-width:1100px){.result-modal .result-basic,.result-modal .result-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.result-modal .result-basic .result-cell,.result-modal .result-field{grid-template-columns:minmax(76px,104px) minmax(0,1fr);gap:8px;align-items:stretch}.result-modal{padding:12px}.result-modal-panel{width:calc(100vw - 24px);max-height:92vh}.result-modal-head{padding:0 14px}.result-modal-content{padding:4px 14px 16px}.result-modal .result-basic,.result-modal .result-fields{grid-template-columns:1fr}.result-table-pages{gap:3px}}
 </style>
-<link rel="stylesheet" href="_ui/ds.css?v=20261209192332">
+<link rel="stylesheet" href="_ui/ds.css?v=20261211142946">
 <style>
 /* 详情视图：与任务发布详情同一套 ds.css 详情页规范（detail-card + detail-head + detail-tabs） */
 #detail[hidden],.pc.list-view[hidden],#listcard[hidden]{display:none!important}
@@ -69,9 +69,16 @@ html.ds-embed #task-status{display:none!important}
 .d-empty{padding:44px 0;text-align:center;color:var(--c-text-3);font-size:13px}
 .related-table .lk-a{color:#2878E5;text-decoration:none;white-space:nowrap}
 .related-table .result-row{cursor:pointer}
+.tl-action-box{margin-bottom:14px;padding:12px 16px;border:1px solid #FDE68A;border-radius:6px;background:#FFFBEB;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tl-action-box.delegate{border-color:#DBEAFE;background:#EFF6FF}
+.tl-action-msg{font-size:13px;color:#303133;line-height:1.5;flex:1;min-width:220px}
+.tl-action-msg b{font-weight:600}
+.tl-action-ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tl-action-ctrls input{height:32px;width:220px;padding:0 10px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;font:inherit;font-size:13px;outline:0}
+.tl-action-ctrls input:focus{border-color:#E21413}
 </style>
 </head><body><div class="shell">
-<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261209192332" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><button class="btn-icon" aria-label="通知"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></svg></button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211142946" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><button class="btn-icon" aria-label="通知"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></svg></button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd"><aside class="sb" id="sb">
       <div class="sb-nav">
       <div id="tenant-slot"></div>
@@ -119,6 +126,7 @@ html.ds-embed #task-status{display:none!important}
     <button type="button" data-tab="results" onclick="switchTaskTab('results')">任务执行结果</button>
   </div>
   <div data-pane="info" id="pane-info">
+    <div id="task-delegate-audit" hidden></div>
     <section class="section">
       <h2 class="section-h"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>基本信息</h2>
       <div class="kv-grid" id="meta"></div>
@@ -138,7 +146,7 @@ html.ds-embed #task-status{display:none!important}
   </div>
 </div>
 </div></main></div></div>
-<script src="_ui/pubdata.js?v=20261209192332"></script><script src="_ui/orgdata.js?v=20261209192332"></script><script src="_ui/org-picker.js?v=20261209192332"></script><script src="_ui/listkit.js?v=20261209192332"></script><script src="_ui/tasklist-shared.js?v=20261209192332"></script><script src="_ui/tenant.js?v=20261209192332"></script><script src="_ui/taskitem-result-samples.js?v=20261209192332"></script><script src="_ui/tasklist-results.js?v=20261209192332"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').addEventListener('click',()=>{const sb=document.getElementById('sb');sb.classList.toggle('min');document.getElementById('sb-tg').setAttribute('aria-expanded',String(!sb.classList.contains('min')))});</script>
+<script src="_ui/pubdata.js?v=20261211142946"></script><script src="_ui/orgdata.js?v=20261211142946"></script><script src="_ui/org-picker.js?v=20261211142946"></script><script src="_ui/listkit.js?v=20261211142946"></script><script src="_ui/tasklist-shared.js?v=20261211142946"></script><script src="_ui/tenant.js?v=20261211142946"></script><script src="_ui/taskitem-result-samples.js?v=20261211142946"></script><script src="_ui/tasklist-results.js?v=20261211142946"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').addEventListener('click',()=>{const sb=document.getElementById('sb');sb.classList.toggle('min');document.getElementById('sb-tg').setAttribute('aria-expanded',String(!sb.classList.contains('min')))});</script>
 <script>
 let active=null,activeItem=0;const pubs=Tenant.scoped(PubData.all());
 const statusName=TaskListShared.STATUS_NAME;
@@ -156,11 +164,61 @@ let LK=ListKit.mount({
   columns:[...TaskListShared.columns()]
 });
 /* ── 详情视图（统一按 ds.css 详情页规范渲染） ───────────── */
-const STATE_CLS={'已完成':'ok','待审批':'run','待补充':'warn','未开始':'mute'};
+const STATE_CLS={'已完成':'ok','待审批':'run','待业务员审核':'warn','待补充':'warn','未开始':'mute'};
 /* 抽屉标题行的状态胶囊用同一套口径 */
 const ST_TONE=STATE_CLS;
 function kv(k,v,cls){return `<div class="kv ${cls||''}"><span class="kv-label">${esc(k)}</span><span class="kv-value">${v===''||v==null?'<span class="kv-empty">—</span>':esc(v)}</span></div>`}
 function initSections(root){root.querySelectorAll('.section-h').forEach(h=>{const sec=h.closest('.section');if(!sec||h.dataset.bound)return;h.dataset.bound='1';h.addEventListener('click',()=>{const folded=sec.classList.toggle('collapsed');h.setAttribute('aria-expanded',String(!folded))})})}
+function renderTaskDelegateAudit(){
+  const box=document.getElementById('task-delegate-audit');
+  if(!box||!active){if(box)box.hidden=true;return}
+  const o=active.object,p=active.pub;
+  const del=p.storeDelegation;
+  if(!del||!del.enabled){box.hidden=true;box.innerHTML='';return}
+  if(o.s==='sales_audit'){
+    box.hidden=false;
+    box.className='tl-action-box';
+    box.innerHTML=`<div class="tl-action-msg"><b>门店侧已执行提交，等待业务员审核：</b>该任务已下放门店侧执行，须经负责业务员（${esc(o.owner||'业务员')}）审核通过后才算执行完成。</div>
+      <div class="tl-action-ctrls">
+        <input type="text" id="tl-review-opinion" placeholder="审核意见（驳回重做时必填）">
+        <button type="button" class="btn btn-tertiary" id="tl-review-reject">驳回重做</button>
+        <button type="button" class="btn btn-primary" id="tl-review-approve">审核通过（标记完成）</button>
+      </div>`;
+    const runReview=decision=>{
+      const op=(document.getElementById('tl-review-opinion').value||'').trim();
+      if(decision==='reject'&&!op){document.getElementById('tl-review-opinion').focus();return}
+      PubData.reviewStoreResult(p.no,o.code,decision,op);
+      const id=active.id;
+      openTask(id);
+      LK.render();
+      try{if(window.parent&&window.parent!==window){
+        window.parent.postMessage({type:'ds:data'},'*');
+        window.parent.postMessage({type:'ds:sub',html:'<span class="lk-mono">'+esc(id)+'</span>'+(window.DSDrawer&&DSDrawer.st?DSDrawer.st(active.status,ST_TONE[active.status]):'')},'*');
+      }}catch(e){}
+    };
+    document.getElementById('tl-review-approve').onclick=()=>runReview('approve');
+    document.getElementById('tl-review-reject').onclick=()=>runReview('reject');
+    return;
+  }
+  if(del.mode==='sales'&&o.s==='todo'){
+    box.hidden=false;
+    box.className='tl-action-box delegate';
+    const isStore=!!o.delegateToStore;
+    box.innerHTML=`<div class="tl-action-msg"><b>${isStore?'已下放给门店侧执行':'待业务员决定是否下放门店侧'}：</b>${isStore?'当前已授权门店侧执行，门店提交后须经业务员审核通过方算完成；未开始前可收回自行执行。':'发布者已将任务下发至业务员，您可按门店实际情况决定是否下放给门店侧执行。'}</div>
+      <div class="tl-action-ctrls">
+        <button type="button" class="btn ${isStore?'btn-tertiary':'btn-primary'}" id="tl-delegate-toggle">${isStore?'收回为业务员自执行':'下放门店侧执行'}</button>
+      </div>`;
+    document.getElementById('tl-delegate-toggle').onclick=()=>{
+      PubData.toggleStoreDelegate(p.no,o.code,!isStore);
+      const id=active.id;
+      openTask(id);
+      LK.render();
+      try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:'ds:data'},'*')}catch(e){}
+    };
+    return;
+  }
+  box.hidden=true;box.innerHTML='';
+}
 function openTask(id){
   active=allTasks().find(t=>t.id===id);if(!active)return;
   document.getElementById('listcard').hidden=true;
@@ -171,10 +229,16 @@ function openTask(id){
   st.className='detail-state st-txt '+(STATE_CLS[active.status]||'mute');
   st.textContent=active.status;
   const o=active.object,p=active.pub;
-  document.getElementById('meta').innerHTML=[
+  const metaRows=[
     ['业务对象',p.obj||'—'],['对象名称',o.name],['对象编号',o.code],
     ['执行人',o.owner],['执行状态',active.status],['任务类型',p.type||'—'],['所属大区',o.region||'—']
-  ].map(x=>kv(x[0],x[1])).join('');
+  ];
+  if(p.storeDelegation&&p.storeDelegation.enabled){
+    metaRows.push(['执行归属',active.execSide]);
+    metaRows.push(['结果审核规则','门店执行提交后，须先经业务员审核通过方算完成']);
+    if(o.salesReview)metaRows.push(['业务员审核意见',(o.salesReview.decision==='approve'?'通过':'驳回')+' · '+(o.salesReview.opinion||'—')+'（'+o.salesReview.time+'）','wide']);
+  }
+  document.getElementById('meta').innerHTML=metaRows.map(x=>kv(x[0],x[1],x[2])).join('');
   document.getElementById('task-content').innerHTML=[
     ['任务名称',p.name],['任务发布编号',p.no],
     ['任务项',(p.itemNames||[]).join('、')||'—'],
@@ -184,6 +248,7 @@ function openTask(id){
     ['开始时间',p.start],['截止时间',p.end],
     ['提交时间',o.t||'—'],['最近更新',o.t||p.start]
   ].map(x=>kv(x[0],x[1])).join('');
+  renderTaskDelegateAudit();
   initSections(document.getElementById('detail'));
   activeItem=0;
   switchTaskTab('info');
@@ -249,8 +314,9 @@ function openTaskDrawer(id){
 window.openTaskDrawer=openTaskDrawer;
 function downloadCsv(name,rows){const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
 const detailId=new URLSearchParams(location.search).get('id');if(detailId)openTask(detailId);
+window.addEventListener('message',e=>{if(e.data&&e.data.type==='ds:data'&&!document.documentElement.classList.contains('ds-embed'))LK.render()});
 
 </script>
-<script src="_ui/ds.js?v=20261209192332"></script>
-<script src="_ui/drawer.js?v=20261209192332"></script>
+<script src="_ui/ds.js?v=20261211142946"></script>
+<script src="_ui/drawer.js?v=20261211142946"></script>
 </body></html>

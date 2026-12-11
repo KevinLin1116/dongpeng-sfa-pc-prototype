@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布详情 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261209192332">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261209192332">
-<link rel="stylesheet" href="_ui/ds.css?v=20261209192332">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261209192332">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261211142946">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261211142946">
+<link rel="stylesheet" href="_ui/ds.css?v=20261211142946">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211142946">
 <style>
 /* 明细工具条 + 内嵌分页（详情页内的局部组件） */
 .d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
@@ -110,19 +110,19 @@ html.ds-embed .detail-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261209192332"></script>
-<script src="_ui/orgdata.js?v=20261209192332"></script>
-<script src="_ui/org-picker.js?v=20261209192332"></script>
-<script src="_ui/listkit.js?v=20261209192332"></script>
-<script src="_ui/formkit.js?v=20261209192332"></script>
-<script src="_ui/tenant.js?v=20261209192332"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261209192332"></script>
-<script src="_ui/tasklist-results.js?v=20261209192332"></script>
-<script src="_ui/tasklist-shared.js?v=20261209192332"></script>
-<script src="_ui/ds.js?v=20261209192332"></script>
-<script src="_ui/detail-actions.js?v=20261209192332"></script>
-<script src="_ui/pubui.js?v=20261209192332"></script>
-<script src="_ui/drawer.js?v=20261209192332"></script>
+<script src="_ui/pubdata.js?v=20261211142946"></script>
+<script src="_ui/orgdata.js?v=20261211142946"></script>
+<script src="_ui/org-picker.js?v=20261211142946"></script>
+<script src="_ui/listkit.js?v=20261211142946"></script>
+<script src="_ui/formkit.js?v=20261211142946"></script>
+<script src="_ui/tenant.js?v=20261211142946"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261211142946"></script>
+<script src="_ui/tasklist-results.js?v=20261211142946"></script>
+<script src="_ui/tasklist-shared.js?v=20261211142946"></script>
+<script src="_ui/ds.js?v=20261211142946"></script>
+<script src="_ui/detail-actions.js?v=20261211142946"></script>
+<script src="_ui/pubui.js?v=20261211142946"></script>
+<script src="_ui/drawer.js?v=20261211142946"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -137,8 +137,8 @@ html.ds-embed .detail-head{display:none!important}
   function pct(x) { return Math.round((x || 0) * 100); }
 
   var ST_CLS = { wait: 'wait', run: 'run', done: 'ok', cancel: 'off' };
-  var OS_TX = { done: '已通过', audit: '待审批', reject: '已驳回', todo: '未提交' };
-  var OS_CLS = { done: 'ok', audit: 'run', reject: 'err', todo: 'mute' };
+  var OS_TX = { done: '已通过', audit: '待审批', sales_audit: '待业务员审核', reject: '已驳回', todo: '未提交' };
+  var OS_CLS = { done: 'ok', audit: 'run', sales_audit: 'warn', reject: 'err', todo: 'mute' };
 
   var no = new URLSearchParams(location.search).get('no') || (P.all()[0] && P.all()[0].no);
   var pub = P.get(no);
@@ -152,7 +152,7 @@ html.ds-embed .detail-head{display:none!important}
   /* 抽屉标题行的单号与状态跟着数据走：延期、取消之后不关层也不重开，就地换胶囊 */
   var ST_TONE = { wait: 'warn', run: 'run', done: 'ok', cancel: 'mute' };
   /* 任务清单那层的执行状态配色 */
-  var TL_TONE = { '已完成': 'ok', '待审批': 'run', '待补充': 'warn', '已驳回': 'err', '未开始': 'mute' };
+  var TL_TONE = { '已完成': 'ok', '待审批': 'run', '待业务员审核': 'warn', '待补充': 'warn', '已驳回': 'err', '未开始': 'mute' };
   function postSub() {
     if (!isEmbed() || !pub || !window.DSDrawer) return;
     try {
@@ -257,7 +257,7 @@ html.ds-embed .detail-head{display:none!important}
 
   /* 状态筛选改成多选：单选下拉表达不了「待审批 + 已驳回」这种组合。
      状态词表由调用方给：对象用自己的执行状态，执行人用达标状态。 */
-  var OS_ORDER = ['done', 'audit', 'reject', 'todo'];
+  var OS_ORDER = ['done', 'sales_audit', 'audit', 'reject', 'todo'];
   function statusFilter(id, selected, label, order, tx) {
     order = order || OS_ORDER; tx = tx || OS_TX;
     var n = selected.length;
@@ -471,6 +471,10 @@ html.ds-embed .detail-head{display:none!important}
     /* 执行情况 → 看板（放在基本信息上面）：口径跟着执行方式走 */
     var board = selfMode() ? boardSelf(s) : boardAssign(s);
 
+    var delivKv = (pub.storeDelegation && pub.storeDelegation.enabled)
+      ? kv('门店侧下放', esc(P.delegationText ? P.delegationText(pub) : '下放到门店侧')) +
+        kv('门店结果审核', '门店侧提交执行结果后，须经业务员审核通过方算完成')
+      : (pub.tenant === 'tile' && pub.obj === '门店' ? kv('门店侧下放', '仅业务员执行（不下放门店）') : '');
     var kvList = selfMode()
       ? kv('任务类型', esc(pub.type)) +
         kv('业务对象', esc(pub.obj)) +
@@ -478,6 +482,7 @@ html.ds-embed .detail-head{display:none!important}
         kv('执行人', num(s.total) + ' 人') +
         kv('每人最少完成', pub.minObj + ' ' + unit() + esc(pub.obj)) +
         kv('执行人可选' + esc(pub.obj), esc(pub.scopeText)) +
+        delivKv +
         kv('下发时间', esc(pub.vis)) +
         kv('开始时间', esc(pub.start)) +
         kv('截止时间', esc(pub.end)) +
@@ -486,6 +491,7 @@ html.ds-embed .detail-head{display:none!important}
         kv('业务对象', esc(pub.obj)) +
         kv('执行方式', P.execTx(pub)) +
         kv('执行角色', esc(pub.role)) +
+        delivKv +
         kv('下发时间', esc(pub.vis)) +
         kv('开始时间', esc(pub.start)) +
         kv('截止时间', esc(pub.end)) +
@@ -610,13 +616,16 @@ html.ds-embed .detail-head{display:none!important}
       '<th class="rz-h" data-rz="name">对象名称</th>' +
       '<th>大区</th><th>执行人</th><th>执行状态</th><th>提交时间</th></tr></thead><tbody>' +
       (pageRows.length ? pageRows.map(function (o) {
+        var sideTag = (pub.storeDelegation && pub.storeDelegation.enabled)
+          ? (' <span class="st-txt ' + (o.delegateToStore ? 'run' : 'mute') + '" style="margin-left:4px">' + (o.delegateToStore ? '门店侧' : '业务员') + '</span>')
+          : '';
         return '<tr data-code="' + esc(o.code) + '" tabindex="0" title="查看该对象的任务清单">' +
           '<td style="padding-left:14px"><input class="cb obj-cb" type="checkbox" value="' + esc(o.code) + '"' + (view.sel[o.code] ? ' checked' : '') + ' aria-label="选择 ' + esc(o.name) + '"></td>' +
           '<td class="mono">' + esc(o.code) + '</td>' +
           '<td>' + esc(o.name) + '</td>' +
           '<td>' + esc(o.region) + '</td>' +
-          '<td>' + esc(o.owner) + '</td>' +
-          '<td><span class="st-txt ' + (OS_CLS[o.s] || 'mute') + '">' + OS_TX[o.s] + '</span></td>' +
+          '<td>' + esc(o.owner) + sideTag + '</td>' +
+          '<td><span class="st-txt ' + (OS_CLS[o.s] || 'mute') + '">' + (OS_TX[o.s] || '未知') + '</span></td>' +
           '<td class="mono">' + (o.t || '—') + '</td>' +
           '</tr>';
       }).join('')

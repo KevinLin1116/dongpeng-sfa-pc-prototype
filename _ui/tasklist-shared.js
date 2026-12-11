@@ -8,7 +8,7 @@
 (function (g) {
   'use strict';
 
-  var STATUS_NAME = { todo: '未开始', audit: '待审批', reject: '待补充', done: '已完成' };
+  var STATUS_NAME = { todo: '未开始', audit: '待审批', sales_audit: '待业务员审核', reject: '待补充', done: '已完成' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -17,7 +17,7 @@
   }
 
   function tagClass(s) {
-    return s === '已完成' ? 'done' : s === '待补充' ? 'return' : (s === '进行中' || s === '待审批') ? 'run' : 'wait';
+    return s === '已完成' ? 'done' : (s === '待补充' || s === '待业务员审核') ? 'return' : (s === '进行中' || s === '待审批') ? 'run' : 'wait';
   }
 
   /* pubNo 传了就只出这个发布下的清单，不传就是全量 */
@@ -29,9 +29,14 @@
       (p.objs || []).forEach(function (o) {
         seq++;
         var id = 'TL-' + String(p.no || 'P20261101000').slice(5, 9) + '-' + String(seq).padStart(3, '0');
+        var execSide = '业务员执行';
+        if (p.storeDelegation && p.storeDelegation.enabled) {
+          execSide = o.delegateToStore ? '门店侧执行' : (p.storeDelegation.mode === 'sales' ? '业务员执行（可下放）' : '业务员执行');
+        }
         out.push({
           id: id, pub: p, object: o,
           status: STATUS_NAME[o.s] || '未开始',
+          execSide: execSide,
           name: p.name, pubNo: p.no, type: p.type,
           businessObject: p.obj, objectName: o.name, objectCode: o.code,
           owner: o.owner, start: p.start, end: p.end
@@ -81,6 +86,13 @@
       { k: 'owner', t: '执行人', w: '100px',
         cell: function (t) { return esc(t.owner); }, text: function (t) { return t.owner; },
         flt: { type: 'person', label: '执行人' } },
+      { k: 'execSide', t: '执行归属', w: '148px',
+        cell: function (t) {
+          var isStore = t.execSide === '门店侧执行';
+          return '<span class="lk-st ' + (isStore ? 'run' : 'wait') + '">' + esc(t.execSide) + '</span>';
+        },
+        text: function (t) { return t.execSide; },
+        flt: { type: 'enum', ctl: 'select', label: '执行归属', opts: [['门店侧执行', '门店侧执行'], ['业务员执行（可下放）', '业务员执行（可下放）'], ['业务员执行', '业务员执行']] } },
       { k: 'type', t: '任务类型', w: '128px',
         cell: function (t) { return esc(t.type); }, text: function (t) { return t.type; },
         flt: { type: 'enum', ctl: 'select', label: '任务类型', opts: TASK_TYPES } },
