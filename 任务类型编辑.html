@@ -247,10 +247,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand-red);cursor
 html.ds-embed #m-status,
 html.ds-embed #m-status+.sep{display:none!important}
 
-/* ── 执行形式 / 入口图标 ─────────────────────────────── */
-.radio-group{display:flex;align-items:center;gap:20px;min-height:36px}
-.radio-opt{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--text-primary);cursor:pointer;user-select:none}
-.radio-opt input[type=radio]{width:15px;height:15px;accent-color:var(--brand-red);cursor:pointer;margin:0}
+/* ── 入口图标 ─────────────────────────────────────────── */
 .ico-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ico{width:56px;height:56px;border:1px solid var(--border-default);border-radius:6px;background:#fff;
   display:inline-flex;align-items:center;justify-content:center;color:var(--text-secondary);
@@ -261,16 +258,16 @@ html.ds-embed #m-status+.sep{display:none!important}
 .ico.up{border-style:dashed;color:var(--text-muted)}
 .ico.up:hover{color:var(--brand-red)}
 </style>
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211180513">
-<script src="_ui/shell.js?v=20261211180513" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211180513">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211180513">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261211180759">
+<script src="_ui/shell.js?v=20261211180759" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261211180759">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211180759">
 </head>
 <body>
 <div class="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211180513" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211180759" alt="东鹏">
     <div class="hd-right">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -378,11 +375,11 @@ html.ds-embed #m-status+.sep{display:none!important}
                       <div class="err" id="e-cat"></div>
                     </div>
                     <div class="fld">
-                      <div class="lb">执行形式 <span class="req">*</span></div>
-                      <div class="radio-group" id="mode-radios">
-                        <label class="radio-opt"><input type="radio" name="exec-form" value="assign" checked onchange="pickMode('assign')"><span>下发型任务</span></label>
-                        <label class="radio-opt"><input type="radio" name="exec-form" value="self" onchange="pickMode('self')"><span>自主填报型任务</span></label>
-                      </div>
+                      <label class="lb" for="exec-mode">执行形式 <span class="req">*</span></label>
+                      <select class="ctl" id="exec-mode" onchange="pickMode(this.value)">
+                        <option value="assign">下发型任务</option>
+                        <option value="self">自主填报型任务</option>
+                      </select>
                     </div>
                   </div>
                   <div class="fld">
@@ -532,12 +529,12 @@ html.ds-embed #m-status+.sep{display:none!important}
   </div>
 </div>
 
-<script src="_ui/orgdata.js?v=20261211180513"></script>
-<script src="_ui/org-picker.js?v=20261211180513"></script>
-<script src="_ui/formkit.js?v=20261211180513"></script>
-<script src="_ui/resident.js?v=20261211180513"></script>
-<script src="_ui/task-type-roles.js?v=20261211180513"></script>
-<script src="_ui/detail-actions.js?v=20261211180513"></script>
+<script src="_ui/orgdata.js?v=20261211180759"></script>
+<script src="_ui/org-picker.js?v=20261211180759"></script>
+<script src="_ui/formkit.js?v=20261211180759"></script>
+<script src="_ui/resident.js?v=20261211180759"></script>
+<script src="_ui/task-type-roles.js?v=20261211180759"></script>
+<script src="_ui/detail-actions.js?v=20261211180759"></script>
 <script>
 /* ── 任务项池：按对象类别分，任务项本身在任务项页维护 ───────── */
 const ITEMS = {
@@ -904,9 +901,11 @@ function syncExtSide(){
 function renderExt(){
   const e = S.ext;
 
-  document.querySelectorAll('input[name="exec-form"]').forEach(r => {
-    r.checked = r.value === e.mode;
-  });
+  const ms = document.getElementById('exec-mode');
+  if(ms && ms.value !== e.mode){
+    ms.value = e.mode;
+    if(ms.__selectPicker) ms.__selectPicker.sync();
+  }
 
   const od = document.getElementById('order');
   if(od && document.activeElement !== od) od.value = e.order || 1;
@@ -1075,9 +1074,9 @@ if(window.DSDA) DSDA.lift('#head-act');
 <script>
 /* 旧版自带侧栏的折叠逻辑已由 _ui/ds.js 统一接管（旧 .sb 会被移除），此处不再保留 */
 </script>
-<script src="_ui/tenant.js?v=20261211180513"></script>
+<script src="_ui/tenant.js?v=20261211180759"></script>
 <script>if(document.getElementById("tenant-slot"))Tenant.renderSwitcher(document.getElementById("tenant-slot"));</script>
-<script src="_ui/ds.js?v=20261211180513"></script>
-<script src="_ui/drawer.js?v=20261211180513"></script>
+<script src="_ui/ds.js?v=20261211180759"></script>
+<script src="_ui/drawer.js?v=20261211180759"></script>
 </body>
 </html>
