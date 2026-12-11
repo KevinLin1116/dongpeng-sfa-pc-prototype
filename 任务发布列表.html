@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261211225419">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261211225419">
-<link rel="stylesheet" href="_ui/ds.css?v=20261211225419">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211225419">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261211225542">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261211225542">
+<link rel="stylesheet" href="_ui/ds.css?v=20261211225542">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261211225542">
 </head>
 <body data-page="任务发布">
 <div class="shell">
@@ -22,7 +22,6 @@
           <div class="page-hd">
             <div class="page-hd-l">
               <h1 class="page-title">任务发布</h1>
-              <div class="page-sub">共 <b id="total-count">—</b> 个发布任务 · 覆盖 <b id="obj-count">—</b> 个业务对象</div>
             </div>
             <div class="page-actions">
               <button class="btn btn-tertiary" type="button" id="btn-export">
@@ -45,15 +44,15 @@
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261211225419"></script>
-<script src="_ui/orgdata.js?v=20261211225419"></script>
-<script src="_ui/org-picker.js?v=20261211225419"></script>
-<script src="_ui/listkit.js?v=20261211225419"></script>
-<script src="_ui/formkit.js?v=20261211225419"></script>
-<script src="_ui/tenant.js?v=20261211225419"></script>
-<script src="_ui/ds.js?v=20261211225419"></script>
-<script src="_ui/pubui.js?v=20261211225419"></script>
-<script src="_ui/drawer.js?v=20261211225419"></script>
+<script src="_ui/pubdata.js?v=20261211225542"></script>
+<script src="_ui/orgdata.js?v=20261211225542"></script>
+<script src="_ui/org-picker.js?v=20261211225542"></script>
+<script src="_ui/listkit.js?v=20261211225542"></script>
+<script src="_ui/formkit.js?v=20261211225542"></script>
+<script src="_ui/tenant.js?v=20261211225542"></script>
+<script src="_ui/ds.js?v=20261211225542"></script>
+<script src="_ui/pubui.js?v=20261211225542"></script>
+<script src="_ui/drawer.js?v=20261211225542"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -231,12 +230,6 @@
   });
 
   document.getElementById('btn-export').addEventListener('click', function () { LK.export(); });
-
-  var totalEl = document.getElementById('total-count');
-  var objEl = document.getElementById('obj-count');
-  var scoped = Tenant.scoped(P.all());
-  if (totalEl) totalEl.textContent = scoped.length;
-  if (objEl) objEl.textContent = scoped.reduce(function (a, p) { return a + p.objs.length; }, 0).toLocaleString('zh-CN');
 })();
 </script>
 </body>
