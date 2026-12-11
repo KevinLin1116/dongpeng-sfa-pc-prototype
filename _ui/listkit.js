@@ -695,21 +695,50 @@
       } catch (e) {}
     }
 
-    /* 筛选区超首行折叠状态 */
+    /* 筛选区超两行折叠状态（按当前栅格列数动态判定，2 行内含操作钮全量展示） */
     var filterExpanded = false;
-    var collapseLimit = typeof cfg.collapseAfter === 'number' ? cfg.collapseAfter : 4;
-    function syncFilterCollapse() {
+    function filterCols() {
+      if (fbar.isConnected && fbar.clientWidth > 0) {
+        var tpl = getComputedStyle(fbar).gridTemplateColumns || '';
+        var tracks = tpl && tpl !== 'none' ? tpl.trim().split(/\s+/).filter(Boolean).length : 0;
+        if (tracks > 0) return tracks;
+        return Math.max(1, Math.floor((fbar.clientWidth + 16) / 288));
+      }
+      return 4;
+    }
+    function visibleLimit() {
+      if (typeof cfg.collapseAfter === 'number') return cfg.collapseAfter;
+      return Math.max(1, filterCols() * 2 - 1);
+    }
+    function syncFilterCollapse(checkInitialActive) {
       var items = Array.prototype.slice.call(fbar.querySelectorAll(':scope > .lk-fbi'));
       var tg = fbar.querySelector('.lk-fb-toggle');
-      if (!tg) return;
+      if (cfg.filterCollapse === false || !tg) {
+        items.forEach(function (elItem) { elItem.classList.remove('lk-fbi-hidden'); });
+        if (tg) tg.hidden = true;
+        return;
+      }
+      var limit = visibleLimit();
+      if (items.length <= limit) {
+        tg.hidden = true;
+        items.forEach(function (elItem) { elItem.classList.remove('lk-fbi-hidden'); });
+        return;
+      }
+      if (checkInitialActive && !filterExpanded) {
+        for (var fi = limit; fi < items.length; fi++) {
+          var fk = items[fi].dataset.k;
+          if (fk && st.f[fk] != null) { filterExpanded = true; break; }
+        }
+      }
+      tg.hidden = false;
       var hiddenActive = 0;
       items.forEach(function (elItem, idx) {
-        var shouldHide = !filterExpanded && idx >= collapseLimit;
+        var shouldHide = !filterExpanded && idx >= limit;
         elItem.classList.toggle('lk-fbi-hidden', shouldHide);
         var k = elItem.dataset.k;
         if (shouldHide && k && st.f[k] != null) hiddenActive++;
       });
-      var extraCount = Math.max(0, items.length - collapseLimit);
+      var extraCount = Math.max(0, items.length - limit);
       tg.classList.toggle('op', filterExpanded);
       tg.setAttribute('aria-expanded', String(filterExpanded));
       tg.innerHTML = (filterExpanded ? '收起筛选' : '展开筛选 (' + extraCount + ')') +
@@ -1359,7 +1388,7 @@
         else if (t === 'num') fbar.appendChild(numberItem(c));
         else fbar.appendChild(textItem(c));
       });
-      /* 操作钮：筛选（主钮、无图标）执行，重置回默认值；字段超过 5 项时提供展开/收起筛选 */
+      /* 操作钮：筛选（主钮、无图标）执行，重置回默认值；筛选区超过 2 行时提供展开/收起筛选 */
       var go = el('button', 'lk-btn lk-fbgo');
       go.type = 'button';
       go.textContent = '筛选';
@@ -1371,25 +1400,31 @@
       var actions = el('div', 'lk-fb-actions');
       actions.appendChild(go);
       actions.appendChild(clr);
-      var totalFields = (searchBox ? 1 : 0) + barKeys.length;
-      if (cfg.filterCollapse !== false && totalFields > collapseLimit + 1) {
-        /* 若被折叠字段中已带 URL 筛选参数，默认展开避免条件不可见 */
-        var itemsAll = Array.prototype.slice.call(fbar.querySelectorAll(':scope > .lk-fbi'));
-        for (var fi = collapseLimit; fi < itemsAll.length; fi++) {
-          var fk = itemsAll[fi].dataset.k;
-          if (fk && st.f[fk] != null) { filterExpanded = true; break; }
-        }
+      if (cfg.filterCollapse !== false) {
         var toggleBtn = el('button', 'lk-fb-toggle');
         toggleBtn.type = 'button';
+        toggleBtn.hidden = true;
         toggleBtn.addEventListener('click', function () {
           filterExpanded = !filterExpanded;
-          syncFilterCollapse();
+          syncFilterCollapse(false);
         });
         actions.appendChild(toggleBtn);
       }
       fbar.appendChild(actions);
       syncBar();
-      syncFilterCollapse();
+      syncFilterCollapse(true);
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function () { syncFilterCollapse(true); });
+      }
+      if (!fbar._lkFoldResizeBound) {
+        fbar._lkFoldResizeBound = true;
+        if (typeof ResizeObserver === 'function') {
+          var ro = new ResizeObserver(function () { syncFilterCollapse(false); });
+          ro.observe(fbar);
+        } else {
+          window.addEventListener('resize', function () { syncFilterCollapse(false); });
+        }
+      }
     }
 
     /* 回显：触发器文案、勾选态、输入值、按钮可用态（读草稿） */
