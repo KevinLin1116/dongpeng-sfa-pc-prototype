@@ -136,7 +136,7 @@ button{font-family:inherit}
 .lk-a.status-action.enable{color:#18A058}
 .detail-tabs{height:46px;border-bottom:1px solid var(--border);display:flex;align-items:stretch;margin-bottom:18px}
 .detail-tabs span{display:flex;align-items:center;padding:0 16px;color:var(--text-secondary);position:relative}.detail-tabs .active{color:var(--brand-red);font-weight:500}.detail-tabs .active:after{content:"";height:2px;background:var(--brand-red);position:absolute;bottom:-1px;left:8px;right:8px}
-.detail-group{margin-bottom:16px}.group-title{height:32px;border:0;background:transparent;display:flex;align-items:center;gap:8px;font-family:inherit;font-size:16px;font-weight:600;color:var(--text-primary);cursor:pointer;margin-bottom:8px}.group-title.static{cursor:default}
+.detail-group{margin-bottom:16px}.group-title{height:32px;border:0;background:transparent;display:inline-flex;width:fit-content;padding:0;align-items:center;gap:8px;font-family:inherit;font-size:16px;font-weight:600;color:var(--text-primary);cursor:pointer;margin-bottom:8px}.group-title.static{cursor:default}
 .chevron{width:20px;height:20px;border-radius:50%;background:#F0F1F3;color:#737983;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1;flex:none}
 .detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;row-gap:12px;padding:0 4px}
 .detail-field{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;min-height:42px;align-items:stretch}.detail-field.full{grid-column:1/-1}.detail-label{font-size:14px;line-height:1.5;color:#909399;overflow-wrap:anywhere;padding:9px 0}.detail-value{font-size:14px;line-height:1.5;color:#303133;border-bottom:1px solid #DCDFE6;min-width:0;min-height:42px;padding:9px 0;overflow-wrap:anywhere}.status{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.status i{width:7px;height:7px;border-radius:50%;background:#18A058}.status.effective{color:#18A058}.status.inactive{color:#909399}.status.inactive i{background:#C0C4CC}
@@ -146,18 +146,18 @@ button{font-family:inherit}
 
 
 </style>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261211225542">
-<link rel="stylesheet" href="_ui/formkit.css?v=20261211225542">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261211225542">
-<script src="_ui/shell.js?v=20261211225542" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261211225542">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261211225542">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261214184639">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261214184639">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261214184639">
+<script src="_ui/shell.js?v=20261214184639" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261214184639">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261214184639">
 </head>
 <body>
 <div class="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261211225542" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261214184639" alt="东鹏">
     <div class="hd-right">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -219,7 +219,7 @@ button{font-family:inherit}
     </div>
   </div>
 </div>
-<script src="_ui/listkit.js?v=20261211225542"></script><script src="_ui/tenant.js?v=20261211225542"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));</script>
+<script src="_ui/listkit.js?v=20261214184639"></script><script src="_ui/tenant.js?v=20261214184639"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));</script>
 
 
 <style>
@@ -306,7 +306,7 @@ button{font-family:inherit}
 .alloc-foot .actions{display:flex;gap:8px;flex:none}
 @media(max-width:1100px){.group-editor-grid{grid-template-columns:1fr}.picker-dialog{width:calc(100vw - 24px);height:calc(100vh - 24px)}}
 </style>
-<script src="_ui/productdata.js?v=20261211225542"></script><script src="_ui/product-sampling-rules.js?v=20261211225542"></script><script src="_ui/detail-actions.js?v=20261211225542"></script>
+<script src="_ui/productdata.js?v=20261214184639"></script><script src="_ui/product-sampling-rules.js?v=20261214184639"></script><script src="_ui/detail-actions.js?v=20261214184639"></script>
 <script>
 (function(){
   const Data=ProductSamplingRuleData, Products=ProductArchiveData;
@@ -946,6 +946,6 @@ html.ds-embed .detail-card,html.ds-embed .form-card{border:0;border-radius:0;pad
 .lk-a.status-action{color:#606266!important}
 .lk-a.status-action:hover{color:#303133!important}
 </style>
-<script src="_ui/ds.js?v=20261211225542"></script>
-<script src="_ui/drawer.js?v=20261211225542"></script>
+<script src="_ui/ds.js?v=20261214184639"></script>
+<script src="_ui/drawer.js?v=20261214184639"></script>
 </body></html>
