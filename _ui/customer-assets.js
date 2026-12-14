@@ -2140,7 +2140,7 @@
         const isMulti=Boolean(MULTI_OPTIONS[label]);
         const isImg=/(照片|门头照)/.test(label);
         const isLocation=label==='定位';
-        const isWide=isTextarea||isMulti;
+        const isWide=isTextarea;
         const opts=selectOptsFor(label);
         const isSelect=opts.length>0;
         const isPerson=['大区总','经销商业务员','渠道经理','线组业务','负责业务员','负责人'].includes(label);
@@ -2183,10 +2183,7 @@
           ctl='<select><option value="">请选择'+esc(label)+'</option>'+opts.map(opt=>'<option value="'+esc(opt)+'"'+(value===opt?' selected':'')+'>'+esc(opt)+'</option>').join('')+'</select>';
         }else if(isMulti){
           const chosen=String(value||'').split(/[、,，\s]+/).filter(Boolean);
-          ctl='<div class="ca-multi-group" data-multi-field="'+esc(label)+'">'+MULTI_OPTIONS[label].map(opt=>{
-            const on=chosen.includes(opt);
-            return '<label class="ca-multi-opt '+(on?'on':'')+'"><input type="checkbox" value="'+esc(opt)+'"'+(on?' checked':'')+'><span>'+esc(opt)+'</span></label>';
-          }).join('')+'</div>';
+          ctl='<select multiple data-multi-field="'+esc(label)+'" data-placeholder="请选择'+esc(label)+'">'+MULTI_OPTIONS[label].map(opt=>'<option value="'+esc(opt)+'"'+(chosen.includes(opt)?' selected':'')+'>'+esc(opt)+'</option>').join('')+'</select>';
         }else if(isImg){
           const initList=(value&&value!=='—')?String(value).split(/[、,，]+/).map(s=>s.trim()).filter(Boolean).map(name=>({name,sizeKB:imgSizeKB(name),src:demoImageDataUrl(label,name)})):[];
           ctl='<div class="ca-img-field" data-img-field="'+esc(label)+'" data-value="'+esc(initList.map(x=>x.name).join('、'))+'">'+renderImgFieldInner(initList)+'</div>';
@@ -2232,13 +2229,6 @@
       };
       h.onclick=toggle;
       h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}};
-    });
-
-    /* 多选框样式同步 */
-    $('#form-body').querySelectorAll('[data-multi-field]').forEach(group=>{
-      group.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
-        cb.onchange=()=>cb.closest('.ca-multi-opt').classList.toggle('on',cb.checked);
-      });
     });
 
     /* 图片上传交互（多图网格 + 拖拽/粘贴上传 + 单张×删除 + 大图预览 + 全部删除） */
@@ -2661,7 +2651,7 @@
       const control=field.querySelector('input,textarea,select');
       let value='';
       if(multi){
-        value=Array.from(multi.querySelectorAll('input:checked')).map(c=>c.value).join('、');
+        value=Array.from(multi.selectedOptions||multi.querySelectorAll('option:checked')).map(o=>o.value).join('、');
       }else if(img){
         value=img.dataset.value||'';
       }else if(picker){
