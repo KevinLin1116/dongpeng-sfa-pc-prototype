@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布详情 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261214185908">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261214185908">
-<link rel="stylesheet" href="_ui/ds.css?v=20261214185908">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261214185908">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261215182153">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261215182153">
+<link rel="stylesheet" href="_ui/ds.css?v=20261215182153">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261215182153">
 <style>
 /* 明细工具条 + 内嵌分页（详情页内的局部组件） */
 .d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
@@ -130,19 +130,19 @@ html.ds-embed .detail-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261214185908"></script>
-<script src="_ui/orgdata.js?v=20261214185908"></script>
-<script src="_ui/org-picker.js?v=20261214185908"></script>
-<script src="_ui/listkit.js?v=20261214185908"></script>
-<script src="_ui/formkit.js?v=20261214185908"></script>
-<script src="_ui/tenant.js?v=20261214185908"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261214185908"></script>
-<script src="_ui/tasklist-results.js?v=20261214185908"></script>
-<script src="_ui/tasklist-shared.js?v=20261214185908"></script>
-<script src="_ui/ds.js?v=20261214185908"></script>
-<script src="_ui/detail-actions.js?v=20261214185908"></script>
-<script src="_ui/pubui.js?v=20261214185908"></script>
-<script src="_ui/drawer.js?v=20261214185908"></script>
+<script src="_ui/pubdata.js?v=20261215182153"></script>
+<script src="_ui/orgdata.js?v=20261215182153"></script>
+<script src="_ui/org-picker.js?v=20261215182153"></script>
+<script src="_ui/listkit.js?v=20261215182153"></script>
+<script src="_ui/formkit.js?v=20261215182153"></script>
+<script src="_ui/tenant.js?v=20261215182153"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261215182153"></script>
+<script src="_ui/tasklist-results.js?v=20261215182153"></script>
+<script src="_ui/tasklist-shared.js?v=20261215182153"></script>
+<script src="_ui/ds.js?v=20261215182153"></script>
+<script src="_ui/detail-actions.js?v=20261215182153"></script>
+<script src="_ui/pubui.js?v=20261215182153"></script>
+<script src="_ui/drawer.js?v=20261215182153"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -156,9 +156,11 @@ html.ds-embed .detail-head{display:none!important}
   function num(n) { return Number(n || 0).toLocaleString('zh-CN'); }
   function pct(x) { return Math.round((x || 0) * 100); }
 
-  var ST_CLS = { wait: 'wait', run: 'run', done: 'ok', cancel: 'off' };
-  var OS_TX = { done: '已通过', audit: '待审批', sales_audit: '待业务员审核', reject: '已驳回', todo: '未提交' };
-  var OS_CLS = { done: 'ok', audit: 'run', sales_audit: 'warn', reject: 'err', todo: 'mute' };
+  var ST_CLS = { wait: 'off', ready: 'wait', run: 'run', ended: 'ok', cancel: 'off' };
+  var OS_TX = { ready: '待开始', todo: '待执行', doing: '执行中', audit: '审核中', correct: '待更正', done: '已完成', cancel: '已取消' };
+  var OS_CLS = { ready: 'mute', todo: 'mute', doing: 'run', audit: 'warn', correct: 'err', done: 'ok', cancel: 'mute' };
+  var OV_TX = { '未逾期': '未逾期', '逾期中': '逾期中', '已逾期': '已逾期' };
+  var OV_ORDER = ['未逾期', '逾期中', '已逾期'];
 
   var no = new URLSearchParams(location.search).get('no') || (P.all()[0] && P.all()[0].no);
   var pub = P.get(no);
@@ -170,9 +172,9 @@ html.ds-embed .detail-head{display:none!important}
     try { parent.postMessage({ type: 'ds:data' }, '*'); } catch (e) {}
   }
   /* 抽屉标题行的单号与状态跟着数据走：延期、取消之后不关层也不重开，就地换胶囊 */
-  var ST_TONE = { wait: 'warn', run: 'run', done: 'ok', cancel: 'mute' };
+  var ST_TONE = { wait: 'mute', ready: 'warn', run: 'run', ended: 'ok', cancel: 'mute' };
   /* 任务清单那层的执行状态配色 */
-  var TL_TONE = { '已完成': 'ok', '待审批': 'run', '待业务员审核': 'warn', '待补充': 'warn', '已驳回': 'err', '未开始': 'mute' };
+  var TL_TONE = { '已完成': 'ok', '执行中': 'run', '审核中': 'warn', '待更正': 'err', '待开始': 'mute', '待执行': 'mute', '已取消': 'mute' };
   function postSub() {
     if (!isEmbed() || !pub || !window.DSDrawer) return;
     try {
@@ -191,11 +193,17 @@ html.ds-embed .detail-head{display:none!important}
     return;
   }
 
-  var view = { kw: '', status: [], page: 1, size: 10, sel: {}, tab: 'overview' };
+  var view = { kw: '', status: [], overdue: [], page: 1, size: 10, sel: {}, tab: 'overview' };
 
   function objs() {
+    var nowMs = Date.now();
     return pub.objs.filter(function (o) {
-      if (view.status.length && view.status.indexOf(o.s) < 0) return false;
+      var stKey = P.normalizeObjState ? P.normalizeObjState(o.s) : o.s;
+      if (view.status.length && view.status.indexOf(stKey) < 0) return false;
+      if (view.overdue.length) {
+        var ov = P.overdueStatus ? P.overdueStatus(o, pub, nowMs) : '未逾期';
+        if (view.overdue.indexOf(ov) < 0) return false;
+      }
       if (!view.kw) return true;
       var k = view.kw.toLowerCase();
       return (o.name || '').toLowerCase().indexOf(k) >= 0 || (o.code || '').toLowerCase().indexOf(k) >= 0 ||
@@ -242,28 +250,30 @@ html.ds-embed .detail-head{display:none!important}
       (barPct == null ? '' : '<div class="stat-bar"><i style="width:' + Math.max(0, Math.min(100, barPct)) + '%"></i></div>') +
       (foot ? '<div class="stat-foot">' + esc(foot) + '</div>' : '') + '</div>';
   }
-  /* 指定模式：分母是对象 */
+  /* 指定模式：分母是有效对象（不含已取消） */
   function boardAssign(s) {
-    var running = s.audit + s.reject;
+    var pending = (s.ready || 0) + (s.todo || 0) + (s.doing || 0);
+    var pendFoot = (s.ready ? '待开始 ' + num(s.ready) + ' · ' : '') + '待执行 ' + num(s.todo) + ' · 执行中 ' + num(s.doing);
+    var totalFoot = s.cancel ? ('共 ' + num(s.total) + ' 个 · 已取消 ' + num(s.cancel)) : ('覆盖 ' + num(s.validTotal) + ' 个对象');
     return '<div class="stat-strip board" aria-label="执行情况">' +
-      stat('任务总数', num(s.total), '覆盖 ' + num(s.total) + ' 个对象') +
-      stat('待执行任务数', num(s.todo), '尚未提交执行结果', null, s.todo ? 'mute' : '') +
-      stat('执行中任务数', num(running), '待审批 ' + num(s.audit) + ' · 已驳回 ' + num(s.reject), null, running ? 'warn' : '') +
-      stat('已执行任务数', num(s.done), '审核已通过', null, s.done ? 'good' : '') +
-      stat('任务执行率', pct(s.execRate) + '<small>%</small>', '已提交 ' + num(s.exec) + ' / ' + num(s.total), pct(s.execRate)) +
-      stat('任务完成率', pct(s.rate) + '<small>%</small>', '已通过 ' + num(s.done) + ' / ' + num(s.total), pct(s.rate)) +
+      stat('有效任务数', num(s.validTotal), totalFoot) +
+      stat('待执行 / 执行中', num(pending), pendFoot, null, pending ? 'mute' : '') +
+      stat('审核中', num(s.audit), s.correct ? ('待更正 ' + num(s.correct) + ' · 逾期 ' + num(s.overdue + s.grace)) : '待审核确认', null, s.audit ? 'warn' : '') +
+      stat('已完成', num(s.done), '审核已通过 / 免审完成', null, s.done ? 'good' : '') +
+      stat('任务执行率', pct(s.execRate) + '<small>%</small>', '已提交 ' + num(s.exec) + ' / ' + num(s.validTotal), pct(s.execRate)) +
+      stat('任务完成率', pct(s.rate) + '<small>%</small>', '已完成 ' + num(s.done) + ' / ' + num(s.validTotal), pct(s.rate)) +
     '</div>';
   }
-  /* 自选模式：分母是人数，提交数到下限即达标，没有「部分完成」这层 */
+  /* 自选模式：分母是人数，提交数到下限即达标 */
   function boardSelf(s) {
     var u = unit();
     return '<div class="stat-strip board" aria-label="执行情况">' +
-      stat('执行人数', num(s.total), '已选 ' + num(s.claims) + ' ' + u + pub.obj) +
+      stat('执行人数', num(s.validTotal), '已选 ' + num(s.claims) + ' ' + u + pub.obj) +
       stat('未提交人数', num(s.todo), '未选择或未提交', null, s.todo ? 'mute' : '') +
       stat('已提交未达标', num(s.part), '不到 ' + pub.minObj + ' ' + u + pub.obj, null, s.part ? 'warn' : '') +
       stat('已达标人数', num(s.done), '提交 ≥ ' + pub.minObj + ' ' + u + pub.obj, null, s.done ? 'good' : '') +
-      stat('提交率', pct(s.execRate) + '<small>%</small>', '已提交 ' + num(s.exec) + ' / ' + num(s.total) + ' 人', pct(s.execRate)) +
-      stat('达标率', pct(s.rate) + '<small>%</small>', '已达标 ' + num(s.done) + ' / ' + num(s.total) + ' 人', pct(s.rate)) +
+      stat('提交率', pct(s.execRate) + '<small>%</small>', '已提交 ' + num(s.exec) + ' / ' + num(s.validTotal) + ' 人', pct(s.execRate)) +
+      stat('达标率', pct(s.rate) + '<small>%</small>', '已达标 ' + num(s.done) + ' / ' + num(s.validTotal) + ' 人', pct(s.rate)) +
     '</div>';
   }
   /* 多选字段的只读展示：接受纯名称，也接受 {name, req}，后者带上必做/选做 */
@@ -281,7 +291,7 @@ html.ds-embed .detail-head{display:none!important}
 
   /* 状态筛选改成多选：单选下拉表达不了「待审批 + 已驳回」这种组合。
      状态词表由调用方给：对象用自己的执行状态，执行人用达标状态。 */
-  var OS_ORDER = ['done', 'sales_audit', 'audit', 'reject', 'todo'];
+  var OS_ORDER = ['done', 'audit', 'doing', 'correct', 'todo', 'ready', 'cancel'];
   function statusFilter(id, selected, label, order, tx) {
     order = order || OS_ORDER; tx = tx || OS_TX;
     var n = selected.length;
@@ -355,7 +365,7 @@ html.ds-embed .detail-head{display:none!important}
   /* ── 覆盖对象表的列宽 ──
      table-layout:fixed 下 colgroup 合计小于表宽时，浏览器会按比例把差额摊到每列，
      拖一次就「自己变宽」。所以宽度统一由 JS 算成 px 写回，保证合计恒等于表宽。 */
-  var OBJ_W = [44, 120, 320, 90, 100, 96, 152];   /* 7 列权重，第 3 列（对象名称）吃余量 */
+  var OBJ_W = [44, 114, 260, 78, 96, 88, 88, 144];   /* 8 列权重，第 3 列（对象名称）吃余量 */
   var objW = null;                                 /* 当前 px 宽度快照 */
   var objDragged = false;                          /* 用户是否手动调过列宽 */
   var objLastFit = 0;                              /* 上次排版时的容器宽度 */
@@ -475,7 +485,7 @@ html.ds-embed .detail-head{display:none!important}
         '<span class="detail-code">' + esc(pub.no) + '</span>' +
         '<span class="detail-state st-txt ' + (ST_CLS[pub.st] || 'mute') + '">' + esc(ST[pub.st]) + '</span>' +
         '<div class="detail-actions">' +
-          '<button class="btn btn-primary" type="button" id="act-extend">任务延期</button>' +
+          (pub.st === 'cancel' ? '' : '<button class="btn btn-primary" type="button" id="act-extend">任务延期</button>') +
           (pub.st === 'cancel' ? '' : '<button class="btn btn-tertiary" type="button" id="act-cancel">任务取消</button>') +
           '<button class="btn btn-tertiary" type="button" id="act-copy">复制任务</button>' +
           (pub.st === 'cancel' ? '' : '<button class="btn btn-tertiary" type="button" id="act-items">更新任务项</button>') +
@@ -510,6 +520,7 @@ html.ds-embed .detail-head{display:none!important}
         kv('下发时间', esc(pub.vis)) +
         kv('开始时间', esc(pub.start)) +
         kv('截止时间', esc(pub.end)) +
+        kv('逾期补交截止', esc(pub.lateEnd || '不允许补交')) +
         kv('任务项', chips((pub.itemNames || []).map(function (n) { return { name: n, req: P.itemReq(pub, n) }; })), 'wide')
       : kv('任务类型', esc(pub.type)) +
         kv('业务对象', esc(pub.obj)) +
@@ -519,6 +530,7 @@ html.ds-embed .detail-head{display:none!important}
         kv('下发时间', esc(pub.vis)) +
         kv('开始时间', esc(pub.start)) +
         kv('截止时间', esc(pub.end)) +
+        kv('逾期补交截止', esc(pub.lateEnd || '不允许补交')) +
         kv('任务项', chips((pub.itemNames || []).map(function (n) { return { name: n, req: P.itemReq(pub, n) }; })), 'wide');
 
     var searchPh = selfMode() ? '搜索执行人或部门' : '搜索对象名称、编码或执行人';
@@ -528,11 +540,12 @@ html.ds-embed .detail-head{display:none!important}
         '<input type="search" id="obj-kw" placeholder="' + searchPh + '" value="' + esc(view.kw) + '">' +
       '</div>' +
       (selfMode() ? statusFilter('obj', view.status, '完成情况', CREW_ORDER, CREW_TX)
-                  : statusFilter('obj', view.status, '执行状态')) +
+                  : statusFilter('obj', view.status, '执行状态') +
+                    statusFilter('overdue', view.overdue, '逾期状态', OV_ORDER, OV_TX)) +
       '<span class="d-sel" id="obj-sel"></span>' +
-      (selfMode() ? '' :
+      (selfMode() || pub.st === 'cancel' ? '' :
         '<button class="btn btn-tertiary" type="button" id="act-owner">变更执行人</button>' +
-        '<button class="btn btn-tertiary" type="button" id="act-remove">移除对象</button>' +
+        '<button class="btn btn-tertiary" type="button" id="act-remove">' + (pub.st === 'wait' ? '移除对象' : '取消明细') + '</button>' +
         '<button class="btn btn-secondary" type="button" id="act-add">追加对象</button>');
 
     /* 详细信息 */
@@ -632,14 +645,20 @@ html.ds-embed .detail-head{display:none!important}
     var host = document.getElementById('obj-table');
     if (!host) return;
 
-    host.innerHTML = '<table class="related-table"><colgroup><col style="width:44px"><col style="width:120px"><col style="width:320px"><col style="width:90px"><col style="width:100px"><col style="width:96px"><col style="width:152px"></colgroup>' +
+    var nowMs = Date.now();
+    host.innerHTML = '<table class="related-table"><colgroup><col style="width:44px"><col style="width:114px"><col style="width:260px"><col style="width:78px"><col style="width:96px"><col style="width:88px"><col style="width:88px"><col style="width:144px"></colgroup>' +
       '<thead><tr><th style="padding-left:14px"><input class="cb" type="checkbox" id="obj-all" aria-label="全选"></th>' +
       '<th>对象编码</th>' +
       '<th class="rz-h" data-rz="name">对象名称</th>' +
-      '<th>大区</th><th>执行人</th><th>执行状态</th><th>提交时间</th></tr></thead><tbody>' +
+      '<th>大区</th><th>执行人</th><th>执行状态</th><th>逾期状态</th><th>提交时间</th></tr></thead><tbody>' +
       (pageRows.length ? pageRows.map(function (o) {
+        var stKey = P.normalizeObjState ? P.normalizeObjState(o.s) : o.s;
+        var stLabel = pub.st === 'ready' && stKey !== 'cancel' ? '待开始' : (OS_TX[stKey] || '未知');
+        var stCls = pub.st === 'ready' && stKey !== 'cancel' ? 'mute' : (OS_CLS[stKey] || 'mute');
+        var ov = P.overdueStatus ? P.overdueStatus(o, pub, nowMs) : '未逾期';
+        var ovHtml = ov === '逾期中' ? '<span class="st-txt warn">逾期中</span>' : ov === '已逾期' ? '<span class="st-txt err">已逾期</span>' : '<span style="color:#909399">未逾期</span>';
         var sideTag = (pub.storeDelegation && pub.storeDelegation.enabled)
-          ? (' <span class="st-txt ' + (o.delegateToStore ? 'run' : 'mute') + '" style="margin-left:4px">' + (o.delegateToStore ? '门店侧' : '业务员') + '</span>')
+          ? (' <span style="margin-left:4px;font-size:12px;color:#909399">(' + (o.delegateToStore ? '门店侧' : '业务员') + ')</span>')
           : '';
         return '<tr data-code="' + esc(o.code) + '" tabindex="0" title="查看该对象的任务清单">' +
           '<td style="padding-left:14px"><input class="cb obj-cb" type="checkbox" value="' + esc(o.code) + '"' + (view.sel[o.code] ? ' checked' : '') + ' aria-label="选择 ' + esc(o.name) + '"></td>' +
@@ -647,12 +666,13 @@ html.ds-embed .detail-head{display:none!important}
           '<td>' + esc(o.name) + '</td>' +
           '<td>' + esc(o.region) + '</td>' +
           '<td>' + esc(o.owner) + sideTag + '</td>' +
-          '<td><span class="st-txt ' + (OS_CLS[o.s] || 'mute') + '">' + (OS_TX[o.s] || '未知') + '</span></td>' +
+          '<td><span class="st-txt ' + stCls + '">' + esc(stLabel) + '</span></td>' +
+          '<td>' + ovHtml + '</td>' +
           '<td class="mono">' + (o.t || '—') + '</td>' +
           '</tr>';
       }).join('')
-        : '<tr><td colspan="7"><div style="padding:40px 0;text-align:center;color:var(--c-text-3);font-size:13px">' +
-          (view.kw || view.status.length ? '没有符合条件的对象' : '该任务尚未下发对象') + '</div></td></tr>') +
+        : '<tr><td colspan="8"><div style="padding:40px 0;text-align:center;color:var(--c-text-3);font-size:13px">' +
+          (view.kw || view.status.length || view.overdue.length ? '没有符合条件的对象' : '该任务尚未下发对象') + '</div></td></tr>') +
       '</tbody></table>';
 
     applyCols();
@@ -761,7 +781,7 @@ html.ds-embed .detail-head{display:none!important}
       onRowClick: function (t) { openTaskPreview(t.id); },
       exportBtn: false, colsBtn: '#tab-cols-tasks',
       search: { label: '任务清单', ph: '编号、任务、对象或执行人', keys: ['id', 'name', 'pubNo', 'objectName', 'objectCode', 'owner'] },
-      filters: ['status', 'owner', 'type', 'start', 'end'],
+      filters: ['status', 'overdueStatus', 'owner', 'type', 'start', 'end'],
       batch: [{ label: '导出所选', onClick: function (rows, api) { api.exportSelected(); } }],
       columns: TaskListShared.columns()
     });
@@ -777,16 +797,17 @@ html.ds-embed .detail-head{display:none!important}
       if (statusOpts.every(function (o) { return o[0] !== r.executionStatus; })) statusOpts.push([r.executionStatus, r.executionStatus]);
       if (r.region && regionOpts.every(function (o) { return o[0] !== r.region; })) regionOpts.push([r.region, r.region]);
     });
-    var STC = { '已完成': 'done', '待审批': 'run', '待补充': 'back', '未开始': 'wait', '已驳回': 'back' };
+    var STC = { '已完成': 'done', '执行中': 'run', '审核中': 'wait', '待更正': 'err', '待开始': 'off', '待执行': 'off', '已取消': 'off' };
+    var apOpts = ['无需审批', '审核中', '已通过', '已驳回', '已撤回'].map(function (v) { return [v, v]; });
 
     resLK = ListKit.mount({
-      el: '#res-lk', key: 'pubdetail-results', name: pub.no + '-执行结果', pageSize: 10,
+      el: '#res-lk', key: 'pubdetail-results-v2', name: pub.no + '-执行结果', pageSize: 10,
       rows: function () { return TaskListResults.all().filter(function (r) { return r.releaseId === pub.no; }); },
       select: true, rowKey: function (r) { return r.resultId; },
       onRowClick: function (r) { openResultPreview(r.resultId); },
       exportBtn: false, colsBtn: '#tab-cols-results',
       search: { label: '执行结果', ph: '结果编号、清单、任务项或执行人', keys: ['resultId', 'taskListId', 'taskName', 'taskItemName', 'businessObjectName', 'assignee'] },
-      filters: ['taskItemName', 'executionStatus', 'assignee', 'submittedAt'],
+      filters: ['taskItemName', 'executionStatus', 'approvalStatus', 'assignee', 'submittedAt'],
       batch: [{ label: '导出所选', onClick: function (rows, api) { api.exportSelected(); } }],
       columns: [
         { k: 'resultId', t: '结果编号', w: '172px', min: 150, pin: 'first',
@@ -795,26 +816,28 @@ html.ds-embed .detail-head{display:none!important}
         { k: 'taskListId', t: '清单编号', w: '142px', min: 132,
           cell: function (r) { return '<span class="lk-mono">' + esc(r.taskListId) + '</span>'; },
           text: function (r) { return r.taskListId; }, flt: { type: 'text', label: '清单编号' } },
-        { k: 'taskItemName', t: '任务项', w: '160px',
+        { k: 'taskItemName', t: '任务项', w: '150px',
           cell: function (r) { return '<span class="lk-celltx" title="' + esc(r.taskItemName) + '">' + esc(r.taskItemName) + '</span>'; },
           text: function (r) { return r.taskItemName; },
           flt: { type: 'enum', ctl: 'multi', label: '任务项', opts: itemOpts } },
-        { k: 'businessObjectName', t: '任务对象', w: '190px', min: 160,
+        { k: 'businessObjectName', t: '任务对象', w: '180px', min: 150,
           cell: function (r) { return '<span class="lk-celltx" title="' + esc(r.businessObjectName) + '">' + esc(r.businessObjectName) + '</span>'; },
           text: function (r) { return r.businessObjectName; }, flt: { type: 'text', label: '任务对象' } },
-        { k: 'assignee', t: '执行人', w: '96px',
+        { k: 'assignee', t: '执行人', w: '90px',
           cell: function (r) { return esc(r.assignee); }, text: function (r) { return r.assignee; },
           flt: { type: 'person', label: '执行人' } },
-        { k: 'submittedAt', t: '提交时间', w: '140px', min: 132,
+        { k: 'submittedAt', t: '提交时间', w: '136px', min: 128,
           cell: function (r) { return ListKit.dt(r.submittedAt || '—'); },
           text: function (r) { return r.submittedAt || ''; },
           flt: { type: 'date', label: '提交时间' } },
-        { k: 'executionStatus', t: '执行状态', w: '104px',
-          cell: function (r) { return '<span class="lk-st ' + (STC[r.executionStatus] || 'wait') + '"><i></i>' + esc(r.executionStatus) + '</span>'; },
+        { k: 'executionStatus', t: '执行状态', w: '96px',
+          cell: function (r) { return '<span class="lk-st ' + (STC[r.executionStatus] || 'off') + '">' + esc(r.executionStatus) + '</span>'; },
           text: function (r) { return r.executionStatus; },
           flt: { type: 'enum', ctl: 'select', label: '执行状态', opts: statusOpts } },
-        { k: 'approvalStatus', t: '审批状态', w: '100px', hide: true,
-          cell: function (r) { return esc(r.approvalStatus); }, text: function (r) { return r.approvalStatus; } },
+        { k: 'approvalStatus', t: '审批状态', w: '92px',
+          cell: function (r) { return esc(r.approvalStatus || '—'); },
+          text: function (r) { return r.approvalStatus || '—'; },
+          flt: { type: 'enum', ctl: 'select', label: '审批状态', opts: apOpts } },
         { k: 'region', t: '大区', w: '82px', hide: true,
           cell: function (r) { return esc(r.region); }, text: function (r) { return r.region; },
           flt: { type: 'enum', ctl: 'select', label: '大区', opts: regionOpts } },
@@ -851,6 +874,10 @@ html.ds-embed .detail-head{display:none!important}
       view.status = picked; view.page = 1; view.sel = {};
       renderTable(); bindTable();
     });
+    bindStatusFilter('overdue', function () { return view.overdue; }, function (picked) {
+      view.overdue = picked; view.page = 1; view.sel = {};
+      renderTable(); bindTable();
+    });
 
     /* 任务延期 / 取消后会重渲染，两个页签的列表要跟着重建 */
     var back = document.querySelector('.detail-back');
@@ -867,7 +894,8 @@ html.ds-embed .detail-head{display:none!important}
       }
       location.href = '新建发布.html?from=' + pub.no;
     });
-    document.getElementById('act-extend').addEventListener('click', function () {
+    var extBtn = document.getElementById('act-extend');
+    if (extBtn) extBtn.addEventListener('click', function () {
       PubUI.extend([pub.no], function () {
         pub = P.get(no);
         taskLK = null; resLK = null;
@@ -897,10 +925,16 @@ html.ds-embed .detail-head{display:none!important}
     var rm = document.getElementById('act-remove');
     if (rm) rm.addEventListener('click', function () {
       var codes = Object.keys(view.sel).filter(function (k) { return view.sel[k]; });
-      if (!codes.length) return window.DS.toast('请先勾选要移除的对象');
-      P.removeObjs(pub, codes);
-      view.sel = {}; pub = P.get(no); render(); notifyHost();
-      window.DS.toast('已移除 ' + codes.length + ' 个对象');
+      if (!codes.length) return window.DS.toast(pub.st === 'wait' ? '请先勾选要移除的对象' : '请先勾选要取消的明细对象');
+      if (pub.st === 'wait') {
+        P.removeObjs(pub, codes);
+        view.sel = {}; pub = P.get(no); taskLK = null; resLK = null; render(); notifyHost();
+        window.DS.toast('已移除 ' + codes.length + ' 个对象');
+        return;
+      }
+      PubUI.cancelObjs(pub, codes, function () {
+        pub = P.get(no); view.sel = {}; taskLK = null; resLK = null; render(); notifyHost();
+      });
     });
     var ow = document.getElementById('act-owner');
     if (ow) ow.addEventListener('click', function () {

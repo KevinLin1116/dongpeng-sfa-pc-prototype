@@ -144,7 +144,7 @@
   };
   g.TaskItemResultSamples={
     fields:n=>schemas[n]||[],
-    values:(n,status)=>status==='未开始'?(schemas[n]||[]).map(()=> '—'):(examples[n]||[]),
+    values:(n,status)=>(status==='未开始'||status==='待开始'||status==='待执行')?(schemas[n]||[]).map(()=> '—'):(examples[n]||[]),
     nameForId:id=>ids[id]||'',
     idForName:name=>Object.keys(ids).find(id=>ids[id]===name)||''
   };

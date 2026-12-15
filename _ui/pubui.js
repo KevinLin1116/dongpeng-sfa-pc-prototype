@@ -52,16 +52,17 @@
     Array.prototype.forEach.call(document.querySelectorAll('.pu-mask:not([hidden])'), function (m) { m.hidden = true; });
   });
 
-  /* ── 任务延期 ─────────────────────────────────────────── */
+  /* ── 任务延期（支持任何时期，含「已结束」） ────────────── */
   function extend(nos, cb) {
     var list = nos.map(function (n) { return P.get(n); }).filter(Boolean)
-      .filter(function (p) { return p.st === 'wait' || p.st === 'run'; });
-    if (!list.length) { toast('所选任务不支持延期（已完成或已取消）'); return; }
+      .filter(function (p) { return p.st !== 'cancel'; });
+    if (!list.length) { toast('已取消的任务不支持延期'); return; }
 
-    var left = 0;
-    list.forEach(function (p) { left += P.stats(p).left; });
+    var left = 0, hasEnded = false;
+    list.forEach(function (p) { left += P.stats(p).left; if (p.st === 'ended') hasEnded = true; });
     var maxEnd = list.map(function (p) { return p.end; }).sort().pop();
-    var d = new Date(toLocal(maxEnd));
+    var nowMs = Date.now(), endMs = Date.parse(toLocal(maxEnd)) || nowMs;
+    var d = new Date(Math.max(nowMs, endMs));
     d.setDate(d.getDate() + 3); d.setHours(23, 59, 0, 0);
     var pad = function (x) { return String(x).padStart(2, '0'); };
     var def = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T23:59';
@@ -73,7 +74,9 @@
       '<div class="pu-kv" id="pu-ext-kv"></div>' +
       '<div class="pu-fld"><label for="pu-ext-time">新的截止时间<em>*</em></label>' +
       '<input class="pu-ctl" id="pu-ext-time" type="datetime-local"></div>' +
-      '<div class="pu-hint">仅对未提交的对象生效，已提交的记录保留原时间。</div>' +
+      '<div class="pu-fld"><label for="pu-ext-late">新的逾期补交截止（选填）</label>' +
+      '<input class="pu-ctl" id="pu-ext-late" type="datetime-local"></div>' +
+      '<div class="pu-hint" id="pu-ext-hint">对所有未结束清单生效；若原任务已结束，延期后自动重新回到「进行中」继续执行。</div>' +
       '<div class="pu-fld"><label for="pu-ext-why">延期原因<em>*</em></label>' +
       '<textarea class="pu-ctl" id="pu-ext-why" rows="2" placeholder="写清为什么延期，留痕用"></textarea>' +
       '<div class="pu-err" id="pu-ext-err"></div></div>' +
@@ -85,12 +88,15 @@
     m.querySelector('#pu-ext-sub').textContent =
       list.length === 1 ? list[0].name + ' · ' + list[0].no : list.length + ' 个任务 · 共 ' + num(left) + ' 个未完成对象';
     m.querySelector('#pu-ext-kv').innerHTML =
+      '<div class="r"><span>当前状态</span><span>' + esc(list.length === 1 ? (P.ST[list[0].st] || list[0].st) : (hasEnded ? '含已结束任务（延期后重开进行中）' : '在途')) + '</span></div>' +
       '<div class="r"><span>当前截止</span><span>' + fmt(maxEnd) + (list.length > 1 ? '（取最晚）' : '') + '</span></div>' +
       '<div class="r"><span>未完成对象</span><span>' + num(left) + ' 个</span></div>';
     var timeEl = m.querySelector('#pu-ext-time');
+    var lateEl = m.querySelector('#pu-ext-late');
     var whyEl = m.querySelector('#pu-ext-why');
     var errEl = m.querySelector('#pu-ext-err');
     timeEl.value = def;
+    lateEl.value = (list.length === 1 && list[0].lateEnd) ? toLocal(list[0].lateEnd) : '';
     whyEl.value = '';
     errEl.classList.remove('on');
 
@@ -100,31 +106,33 @@
       if (!v) { errEl.textContent = '请选择新的截止时间'; errEl.classList.add('on'); return; }
       var end = fromLocal(v);
       if (end <= maxEnd) { errEl.textContent = '新的截止时间需晚于当前截止时间 ' + fmt(maxEnd); errEl.classList.add('on'); return; }
+      var lateVal = lateEl.value ? fromLocal(lateEl.value) : '';
+      if (lateVal && lateVal < end) { errEl.textContent = '逾期补交截止不能早于新的截止时间'; errEl.classList.add('on'); return; }
       if (!whyEl.value.trim()) { errEl.textContent = '请填写延期原因'; errEl.classList.add('on'); return; }
       errEl.classList.remove('on');
-      P.extend(list, end, whyEl.value.trim());
+      P.extend(list, end, whyEl.value.trim(), lateVal);
       close('pu-ext');
-      toast('已延期至 ' + fmt(end) + ' · ' + list.length + ' 个任务');
+      toast('已延期至 ' + fmt(end) + (hasEnded ? '（已回到进行中）' : ''));
       if (cb) cb();
     };
     open('pu-ext');
     setTimeout(function () { timeEl.focus(); }, 30);
   }
 
-  /* ── 任务取消 ─────────────────────────────────────────── */
+  /* ── 任务取消（支持任何时期，逻辑置「已取消」非物理删） ── */
   function cancelPub(nos, cb) {
     var list = nos.map(function (n) { return P.get(n); }).filter(Boolean)
-      .filter(function (p) { return p.st === 'wait' || p.st === 'run'; });
-    if (!list.length) { toast('所选任务不支持取消（已完成或已取消）'); return; }
+      .filter(function (p) { return p.st !== 'cancel'; });
+    if (!list.length) { toast('所选任务已取消'); return; }
 
-    var left = 0, doneN = 0;
-    list.forEach(function (p) { var s = P.stats(p); left += s.left; doneN += s.done; });
+    var left = 0, doneN = 0, validTotal = 0;
+    list.forEach(function (p) { var s = P.stats(p); left += s.left; doneN += s.done; validTotal += s.validTotal; });
 
     var m = mountMask('pu-can',
       '<div class="pu-dlg" role="dialog" aria-modal="true" aria-labelledby="pu-can-t">' +
       '<div class="pu-h"><h3 id="pu-can-t">任务取消</h3><p id="pu-can-sub"></p></div>' +
       '<div class="pu-b">' +
-      '<div class="pu-warn">' + ICON_WARN + '<span>取消后未完成的清单立即作废，一线不再看到；已提交的记录保留，可按原口径查。</span></div>' +
+      '<div class="pu-warn">' + ICON_WARN + '<span>支持任意时期取消；取消后任务发布保留「已取消」记录，已生成的关联清单状态置为「已取消」（逻辑删除非物理删）并在清单列表隐藏。</span></div>' +
       '<div class="pu-kv" id="pu-can-kv" style="margin-top:12px"></div>' +
       '<div class="pu-fld"><label for="pu-can-why">取消原因<em>*</em></label>' +
       '<textarea class="pu-ctl" id="pu-can-why" rows="2" placeholder="写清为什么取消，留痕用"></textarea>' +
@@ -137,8 +145,8 @@
     m.querySelector('#pu-can-sub').textContent =
       list.length === 1 ? list[0].name + ' · ' + list[0].no : list.length + ' 个任务';
     m.querySelector('#pu-can-kv').innerHTML =
-      '<div class="r"><span>待作废</span><span>' + num(left) + ' 个未完成对象</span></div>' +
-      '<div class="r"><span>保留</span><span>' + num(doneN) + ' 个已提交记录</span></div>';
+      '<div class="r"><span>关联有效清单</span><span>' + num(validTotal) + ' 条（含已执行 ' + num(doneN) + ' / 未完成 ' + num(left) + '）</span></div>' +
+      '<div class="r"><span>处理方式</span><span>逻辑删除：清单置为「已取消」并在清单列表隐藏</span></div>';
     var whyEl = m.querySelector('#pu-can-why');
     var errEl = m.querySelector('#pu-can-err');
     whyEl.value = '';
@@ -150,10 +158,55 @@
       errEl.classList.remove('on');
       P.cancel(list, whyEl.value.trim());
       close('pu-can');
-      toast('已取消 · ' + num(left) + ' 个未完成对象已作废');
+      toast('已取消 · 关联清单已置为「已取消」并在清单列表隐藏');
       if (cb) cb();
     };
     open('pu-can');
+    setTimeout(function () { whyEl.focus(); }, 30);
+  }
+
+  /* ── 单个/批量明细取消（逻辑置「已取消」，非物理删） ──── */
+  function cancelObjs(pub, codes, cb) {
+    if (!pub) return;
+    if (!codes || !codes.length) { toast('请先勾选需要取消的明细对象'); return; }
+    var activeObjs = (pub.objs || []).filter(function (o) {
+      return codes.indexOf(o.code) >= 0 && (P.normalizeObjState ? P.normalizeObjState(o.s) !== 'cancel' : o.s !== 'cancel');
+    });
+    if (!activeObjs.length) { toast('所选明细均已是「已取消」状态'); return; }
+
+    var m = mountMask('pu-can-obj',
+      '<div class="pu-dlg" role="dialog" aria-modal="true" aria-labelledby="pu-co-t">' +
+      '<div class="pu-h"><h3 id="pu-co-t">取消明细任务</h3><p id="pu-co-sub"></p></div>' +
+      '<div class="pu-b">' +
+      '<div class="pu-warn">' + ICON_WARN + '<span>所选明细对应的任务清单将置为「已取消」（逻辑删除，非物理删除），在任务清单列表中隐藏展示。</span></div>' +
+      '<div class="pu-kv" id="pu-co-kv" style="margin-top:12px"></div>' +
+      '<div class="pu-fld"><label for="pu-co-why">取消原因<em>*</em></label>' +
+      '<textarea class="pu-ctl" id="pu-co-why" rows="2" placeholder="写清取消明细原因，留痕用"></textarea>' +
+      '<div class="pu-err" id="pu-co-err">请填写取消原因</div></div>' +
+      '</div>' +
+      '<div class="pu-f"><button type="button" class="pu-btn" data-role="x">取消</button>' +
+      '<button type="button" class="pu-btn danger" data-role="ok">确认取消明细</button></div>' +
+      '</div>');
+
+    var names = activeObjs.map(function (o) { return o.name; });
+    m.querySelector('#pu-co-sub').textContent = pub.name + ' · 已选 ' + activeObjs.length + ' 条明细';
+    m.querySelector('#pu-co-kv').innerHTML =
+      '<div class="r"><span>取消对象</span><span>' + esc(names.slice(0, 3).join('、')) + (names.length > 3 ? ' 等 ' + names.length + ' 个' : '') + '</span></div>';
+    var whyEl = m.querySelector('#pu-co-why');
+    var errEl = m.querySelector('#pu-co-err');
+    whyEl.value = '';
+    errEl.classList.remove('on');
+
+    m.querySelector('[data-role="x"]').onclick = function () { close('pu-can-obj'); };
+    m.querySelector('[data-role="ok"]').onclick = function () {
+      if (!whyEl.value.trim()) { errEl.textContent = '请填写取消原因'; errEl.classList.add('on'); return; }
+      errEl.classList.remove('on');
+      var n = P.cancelObjs(pub, activeObjs.map(function (o) { return o.code; }), whyEl.value.trim());
+      close('pu-can-obj');
+      toast('已取消 ' + n + ' 条明细（对应清单已隐藏）');
+      if (cb) cb();
+    };
+    open('pu-can-obj');
     setTimeout(function () { whyEl.focus(); }, 30);
   }
 
@@ -269,9 +322,11 @@
       var list = catalog.filter(function (n) { return checked[n]; })
         .map(function (n) { return { name: n, req: !!req[n] }; });
       if (!list.length) { errEl.textContent = '请至少保留 1 个任务项'; errEl.classList.add('on'); return; }
-      P.setItems(pub, list);
+      var res = P.setItems(pub, list);
       close('pu-items');
-      toast('任务项已更新 · ' + list.length + ' 项');
+      toast(res && res.reopened > 0
+        ? '任务项已更新 · ' + res.reopened + ' 条已完成清单已重新打开为「执行中」并提醒业务员继续执行'
+        : '任务项已更新 · ' + list.length + ' 项');
       if (cb) cb();
     };
     open('pu-items');
@@ -435,6 +490,7 @@
     toast: toast,
     extend: extend,
     cancelPub: cancelPub,
+    cancelObjs: cancelObjs,
     owner: owner,
     items: items,
     confirm: confirmDlg,

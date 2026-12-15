@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261214185908">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261214185908">
-<link rel="stylesheet" href="_ui/ds.css?v=20261214185908">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261214185908">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261215182153">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261215182153">
+<link rel="stylesheet" href="_ui/ds.css?v=20261215182153">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261215182153">
 </head>
 <body data-page="任务发布">
 <div class="shell">
@@ -44,15 +44,15 @@
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261214185908"></script>
-<script src="_ui/orgdata.js?v=20261214185908"></script>
-<script src="_ui/org-picker.js?v=20261214185908"></script>
-<script src="_ui/listkit.js?v=20261214185908"></script>
-<script src="_ui/formkit.js?v=20261214185908"></script>
-<script src="_ui/tenant.js?v=20261214185908"></script>
-<script src="_ui/ds.js?v=20261214185908"></script>
-<script src="_ui/pubui.js?v=20261214185908"></script>
-<script src="_ui/drawer.js?v=20261214185908"></script>
+<script src="_ui/pubdata.js?v=20261215182153"></script>
+<script src="_ui/orgdata.js?v=20261215182153"></script>
+<script src="_ui/org-picker.js?v=20261215182153"></script>
+<script src="_ui/listkit.js?v=20261215182153"></script>
+<script src="_ui/formkit.js?v=20261215182153"></script>
+<script src="_ui/tenant.js?v=20261215182153"></script>
+<script src="_ui/ds.js?v=20261215182153"></script>
+<script src="_ui/pubui.js?v=20261215182153"></script>
+<script src="_ui/drawer.js?v=20261215182153"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -113,14 +113,17 @@
         flt: { type: 'num', range: true, label: '完成率', phFrom: '最低 %', phTo: '最高 %' },
         get: function (p) { return pct(p); },
         cell: function (p) {
-          return '<div class="lk-prog"><span class="bar"><i class="' + (p.st === 'done' ? 'done' : p.st === 'cancel' ? 'cancel' : '') +
+          return '<div class="lk-prog"><span class="bar"><i class="' + (p.st === 'ended' ? 'done' : p.st === 'cancel' ? 'cancel' : '') +
             '" style="width:' + pct(p) + '%"></i></span><b>' + pct(p) + '%</b></div>';
         },
         text: function (p) { return pct(p) + '%'; } },
       { k: 'st', t: '状态', w: '90px', min: 84,
-        flt: { type: 'enum', ctl: 'multi', label: '状态', opts: [['wait', '待下发'], ['run', '进行中'], ['done', '已完成'], ['cancel', '已取消']] },
-        cell: function (p) { return '<span class="st-txt ' + (p.st === 'done' ? 'on' : p.st === 'cancel' ? 'mute' : p.st === 'wait' ? 'wait' : 'run') + '">' + ST[p.st] + '</span>'; },
-        text: function (p) { return ST[p.st]; } },
+        flt: { type: 'enum', ctl: 'multi', label: '状态', opts: [['wait', '待下发'], ['ready', '待开始'], ['run', '进行中'], ['ended', '已结束'], ['cancel', '已取消']] },
+        cell: function (p) {
+          var cls = p.st === 'ended' ? 'on' : p.st === 'run' ? 'run' : p.st === 'ready' ? 'wait' : 'off';
+          return '<span class="st-txt ' + cls + '">' + (ST[p.st] || p.st) + '</span>';
+        },
+        text: function (p) { return ST[p.st] || p.st; } },
       { k: 'ops', t: '操作', w: '68px', align: 'right', pin: 'last',
         cell: function (p) {
           /* 整行点击已直达详情，操作列不再重复放置「详情」按钮（规范 v2.0 §2.7.5） */
@@ -174,6 +177,10 @@
       { k: 'done', t: '已完成', w: '92px', align: 'right', hide: true,
         cell: function (p) { var s = P.stats(p); return s.done ? s.done.toLocaleString() : '<span class="lk-zero">0</span>'; },
         text: function (p) { return P.stats(p).done; } },
+      { k: 'lateEnd', t: '逾期补交截止', w: '136px', hide: true,
+        flt: { type: 'date', label: '逾期补交截止' },
+        cell: function (p) { return p.lateEnd ? DT(p.lateEnd) : '<span class="lk-zero">不允许补交</span>'; },
+        text: function (p) { return p.lateEnd || '不允许补交'; } },
       { k: 'role', t: '执行角色', w: '140px', hide: true,
         flt: { type: 'enum', label: '执行角色', opts: ROLE_OPTS },
         cell: function (p) { return p.role; }, text: function (p) { return p.role; } },
@@ -207,8 +214,8 @@
   window.openNewPub = openNewPub;
 
   /* 看详情不换页：从右侧滑出一层抽屉，底下的列表（筛选、页签、滚动位置）原样保留 */
-  /* 状态跟标题行：待下发橙、进行中蓝、已完成绿、已取消灰 */
-  var ST_TONE = { wait: 'warn', run: 'run', done: 'ok', cancel: 'mute' };
+  /* 状态跟标题行：待下发灰、待开始橙、进行中蓝、已结束绿、已取消灰 */
+  var ST_TONE = { wait: 'mute', ready: 'warn', run: 'run', ended: 'ok', cancel: 'mute' };
 
   function openDetail(no) {
     var p = P.get(no);

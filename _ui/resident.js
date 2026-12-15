@@ -159,7 +159,7 @@
         objectName: objName(it.cat, h, s.k),
         objectCode: objCode(it.cat, h, s.k),
         owner: s.owner,
-        status: s.st === 'done' ? '已完成' : s.st === 'audit' ? '待审批' : '待补充',
+        status: s.st === 'done' ? '已完成' : s.st === 'audit' ? '审核中' : '待更正',
         submittedAt: date + ' ' + s.t,
         rev: it.ver
       };
@@ -256,8 +256,11 @@
     return rec;
   }
 
-  function approvalOf(st) {
-    return st === '已完成' ? '已通过' : st === '待审批' ? '待审批' : '已驳回';
+  function approvalOf(st, itemName) {
+    if (st === '已完成') return (itemName === '竞品任务' || itemName === '竞品品牌' || itemName === '到店赋能工作清单') ? '无需审批' : '已通过';
+    if (st === '审核中') return '审核中';
+    if (st === '待更正') return '已驳回';
+    return '无需审批';
   }
 
   /* ── 产出「任务执行结果」 ─────────────────────────────
@@ -269,9 +272,9 @@
     var out = [];
     all().forEach(function (r) {
       r.itemNames.forEach(function (name, i) {
-        var st = r.status === '已完成' ? '已完成' : r.status === '待审批' ? '待审批' : '待补充';
+        var st = r.status === '已完成' ? '已完成' : (r.status === '审核中' || r.status === '待审批') ? '审核中' : '待更正';
         var f = TaskItemResultSamples.fields(name);
-        var v = TaskItemResultSamples.values(name, st === '待补充' ? '待补充' : st);
+        var v = TaskItemResultSamples.values(name, st);
         var o = {};
         f.forEach(function (x, j) { o[x.key] = v[j] || '—'; });
         var real = (r.values && r.values[name]) || null;
@@ -293,7 +296,7 @@
           assignee: r.owner,
           startAt: '', dueAt: '',
           executionStatus: st,
-          approvalStatus: approvalOf(st),
+          approvalStatus: approvalOf(st, name),
           submittedAt: r.submittedAt,
           fields: f, values: o,
           schemaVersion: r.rev || 'V1',
@@ -311,9 +314,9 @@
     var rec = all().filter(function (r) { return r.id === recId; })[0];
     if (!rec) return [];
     return rec.itemNames.map(function (name, i) {
-      var st = rec.status === '已完成' ? '已完成' : rec.status === '待审批' ? '待审批' : '待补充';
+      var st = rec.status === '已完成' ? '已完成' : (rec.status === '审核中' || rec.status === '待审批') ? '审核中' : '待更正';
       var f = TaskItemResultSamples.fields(name);
-      var v = TaskItemResultSamples.values(name, st === '待补充' ? '待补充' : st);
+      var v = TaskItemResultSamples.values(name, st);
       var o = {}; f.forEach(function (x, j) { o[x.key] = v[j] || '—'; });
       return {
         resultId: 'RR-' + rec.id.slice(3) + '-' + pad(i + 1, 2),
@@ -329,7 +332,7 @@
         assignee: rec.owner,
         startAt: '', dueAt: '',
         executionStatus: st,
-        approvalStatus: approvalOf(st),
+        approvalStatus: approvalOf(st, name),
         submittedAt: rec.submittedAt,
         fields: f,
         values: o,

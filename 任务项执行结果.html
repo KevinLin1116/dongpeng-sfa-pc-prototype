@@ -10,7 +10,7 @@
 .result-row{cursor:pointer}.result-row:focus-visible{outline:2px solid var(--red);outline-offset:-2px}.list-view[hidden],.detail-view[hidden]{display:none}.detail-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}.detail-toolbar .spacer{flex:1}.result-nav{display:inline-flex;align-items:center;gap:4px}.result-nav .btn{min-width:34px;padding:0 10px}.detail-titlebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.detail-id{font-size:24px;font-weight:600;letter-spacing:.2px}.detail-tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#EAF3FF;color:#4590E6;font-size:12px}.detail-tabs{display:flex;align-items:center;gap:24px;margin-top:20px;border-bottom:1px solid var(--line)}.detail-tab{height:38px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--tx2);cursor:pointer}.detail-tab.on{color:var(--red);border-bottom-color:var(--red);font-weight:500}.detail-section{margin-top:20px}.detail-section-title{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:16px;font-weight:600}.detail-section-title:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--red)}.detail-meta{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:0 24px}.detail-meta-item{min-height:74px;padding:10px 4px;border-bottom:1px solid var(--line)}.detail-meta-item .k{margin-bottom:7px;font-size:13px;color:var(--muted)}.detail-meta-item .v{font-size:14px;color:var(--tx);word-break:break-word}.answer-list{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:14px 24px}.answer-item{min-width:0;padding:12px 0;border-bottom:1px solid var(--line2)}.answer-item.full{grid-column:1/-1}.answer-label{margin-bottom:8px;color:var(--muted);font-size:13px}.answer-value{line-height:1.6;white-space:pre-wrap;word-break:break-word}.answer-attachment{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#FAFBFC}.attachment-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:4px;background:#EAF3FF;color:#4590E6;font-size:11px;font-weight:600}.attachment-title{font-size:13px;color:var(--blue)}.attachment-meta{margin-top:3px;color:var(--muted);font-size:12px}.answer-empty{color:#C0C4CC}.detail-sample{margin-top:18px;color:var(--muted);font-size:12px}.detail-all .detail-meta{grid-template-columns:repeat(4,minmax(150px,1fr))}.detail-all .answer-list{grid-template-columns:1fr}
 
 .detail-view{margin:-16px;min-height:calc(100% + 32px);padding:0;background:#fff;border:1px solid var(--line);border-radius:8px}.detail-toolbar{min-height:64px;margin:0;padding:10px 20px;background:#fff;border-radius:8px 8px 0 0}.detail-toolbar .spacer{display:none}.detail-titlebar{min-height:68px;margin:0 16px;padding:12px 20px;background:#fff}.detail-tag{background:#4590E6;color:#fff}.detail-id{font-size:22px}.detail-tabs,.detail-section{margin-left:16px;margin-right:16px}.detail-tabs{margin-top:0;padding:0 10px;background:#fff}.detail-section{margin-top:0;padding:16px 20px;background:#fff}.detail-section-title:before{content:"▾";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#EEF0F3;color:#606266;font-size:12px}
-</style><link rel="stylesheet" href="_ui/listkit.css?v=20261214185908"><script src="_ui/shell.js?v=20261214185908" defer></script>
+</style><link rel="stylesheet" href="_ui/listkit.css?v=20261215182153"><script src="_ui/shell.js?v=20261215182153" defer></script>
 <style>
 .pg-title{font-size:18px;line-height:1.4;font-weight:600}
 #cols-slot{display:inline-flex;align-items:center}
@@ -18,9 +18,9 @@
 /* 页头按钮尺寸统一走 ds.css 规范（36 高 / 14px / 16px 图标），
    这里不再压小，否则「导出」比其它列表页矮一截、字号也小一号 */
 </style>
-<link rel="stylesheet" href="_ui/ds.css?v=20261214185908">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261214185908">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261214185908">
+<link rel="stylesheet" href="_ui/ds.css?v=20261215182153">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261215182153">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261215182153">
 <style>
 /* 详情视图：左侧业务数据 + 右侧审批流组件 */
 .pc.detail-view{margin:0;min-height:100%;padding:0;background:#fff;border:1px solid #EBEEF5;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
@@ -58,7 +58,7 @@
 html.ds-embed .pc.detail-view{border:0;border-radius:0;min-height:100vh}
 html.ds-embed .detail-head{display:none!important}
 </style>
-</head><body><div class="shell"><header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261214185908" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+</head><body><div class="shell"><header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261215182153" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd"><aside class="sb" id="sb">
       <div class="sb-nav">
       <div id="tenant-slot"></div>
@@ -128,7 +128,7 @@ html.ds-embed .detail-head{display:none!important}
     </div>
 </section>
 </div></main></div></div>
-<script src="_ui/pubdata.js?v=20261214185908"></script><script src="_ui/orgdata.js?v=20261214185908"></script><script src="_ui/org-picker.js?v=20261214185908"></script><script src="_ui/listkit.js?v=20261214185908"></script><script src="_ui/tenant.js?v=20261214185908"></script><script src="_ui/taskitem-result-samples.js?v=20261214185908"></script><script src="_ui/tasklist-results.js?v=20261214185908"></script><script src="_ui/resident.js?v=20261214185908"></script><script src="_ui/approval-panel.js?v=20261214185908"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').onclick=()=>document.getElementById('sb').classList.toggle('min');</script><script>
+<script src="_ui/pubdata.js?v=20261215182153"></script><script src="_ui/orgdata.js?v=20261215182153"></script><script src="_ui/org-picker.js?v=20261215182153"></script><script src="_ui/listkit.js?v=20261215182153"></script><script src="_ui/tenant.js?v=20261215182153"></script><script src="_ui/taskitem-result-samples.js?v=20261215182153"></script><script src="_ui/tasklist-results.js?v=20261215182153"></script><script src="_ui/resident.js?v=20261215182153"></script><script src="_ui/approval-panel.js?v=20261215182153"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').onclick=()=>document.getElementById('sb').classList.toggle('min');</script><script>
 const routeItem=new URLSearchParams(location.search).get('item')||'';
 /* 执行结果的唯一取数口：派发任务的结果 + 自主填报直接落的结果，
    两者行结构同构（字段都来自任务项），所以列表、详情、导出共用一套渲染 */
@@ -145,14 +145,15 @@ const routeItemName=routeItem?(TaskItemResultSamples.nameForId(routeItem)||route
 const routeFields=routeItemName?TaskItemResultSamples.fields(routeItemName):[];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function resultSummary(r){return (r.fields||[]).map(f=>f.label+'：'+(r.values[f.key]||'—')).join('；')}
-const statusClass=s=>s==='已完成'?'done':(s==='待补充'||s==='已驳回')?'err':(s==='待审批'||s==='待业务员审核')?'wait':s==='未开始'?'off':'run';
+const statusClass=s=>s==='已完成'?'done':s==='执行中'?'run':s==='审核中'?'wait':s==='待更正'?'err':'off';
+const AP_STATUS_OPTS=['无需审批','审核中','已通过','已驳回','已撤回'].map(v=>[v,v]);
 const DT=s=>ListKit.dt(s);
 let LK=ListKit.mount({
-  el:'#lk',key:'taskresults5',name:'任务执行结果',pageSize:20,
+  el:'#lk',key:'taskresults6',name:'任务执行结果',pageSize:20,
   rows:()=>Tenant.scoped(allResults()),select:true,rowKey:r=>r.resultId,onRowClick:r=>openResult(r.resultId),exportBtn:false,colsBtn:'#cols-slot',
   batch:[{label:'导出所选',onClick:(rows,api)=>api.exportSelected()}],
   search:{label:'执行结果',ph:'编号、清单、任务、门店或执行人',keys:['resultId','taskListId','taskName','taskItemName','businessObjectName','businessObjectId','assignee']},
-  filters:['src','taskItemName','executionStatus','region','assignee','submittedAt'],
+  filters:['src','taskItemName','executionStatus','approvalStatus','region','assignee','submittedAt'],
   columns:[
     {k:'resultId',t:'结果编号',w:'156px',min:140,pin:'first',cell:r=>`<span class="lk-mono">${esc(r.resultId)}</span>`,text:r=>r.resultId},
     {k:'taskName',t:'任务名称',w:'18%',min:156,cell:r=>`<span class="lk-nm"><span class="tx" title="${esc(r.taskName)}">${esc(r.taskName)}</span></span>`,text:r=>r.taskName},
@@ -161,6 +162,7 @@ let LK=ListKit.mount({
     {k:'assignee',t:'执行人',w:'88px',cell:r=>esc(r.assignee),text:r=>r.assignee,flt:{type:'person',label:'执行人'}},
     {k:'submittedAt',t:'提交时间',w:'140px',cell:r=>DT(r.submittedAt||'—'),text:r=>r.submittedAt||'',flt:{type:'date',label:'提交时间'}},
     {k:'executionStatus',t:'执行状态',w:'92px',cell:r=>`<span class="lk-st ${statusClass(r.executionStatus)}">${esc(r.executionStatus)}</span>`,text:r=>r.executionStatus,flt:{type:'enum',ctl:'select',label:'执行状态',opts:statuses}},
+    {k:'approvalStatus',t:'审批状态',w:'92px',cell:r=>esc(r.approvalStatus||'—'),text:r=>r.approvalStatus||'—',flt:{type:'enum',ctl:'select',label:'审批状态',opts:AP_STATUS_OPTS}},
     /* 默认收起列（收进列设置，首屏收敛至 8 列以内） */
     {k:'src',t:'来源',w:'88px',hide:true,
       flt:{type:'enum',ctl:'select',label:'来源',opts:[['assign','派发'],['resident','自主填报']]},
@@ -168,14 +170,13 @@ let LK=ListKit.mount({
       text:r=>isRes(r)?'自主填报':'派发'},
     {k:'taskListId',t:'清单编号',w:'128px',hide:true,cell:r=>r.taskListId?`<span class="lk-mono">${esc(r.taskListId)}</span>`:'<span class="lk-zero">—</span>',text:r=>r.taskListId||''},
     {k:'region',t:'大区',w:'82px',hide:true,cell:r=>esc(r.region),text:r=>r.region,flt:{type:'enum',ctl:'select',label:'大区',opts:regions}},
-    {k:'approvalStatus',t:'审批状态',w:'100px',hide:true,cell:r=>esc(r.approvalStatus),text:r=>r.approvalStatus},
     ...(routeItemName?routeFields.map(f=>({k:'field_'+f.key,t:f.label,w:'150px',min:120,get:r=>r.values[f.key]||'—',cell:r=>`<span class="lk-celltx" title="${esc(r.values[f.key]||'—')}">${esc(r.values[f.key]||'—')}</span>`,text:r=>r.values[f.key]||'—'})):[{k:'resultSummary',t:'结果摘要',w:'240px',min:180,hide:true,cell:r=>`<span class="lk-celltx" title="${esc(resultSummary(r))}">${esc(resultSummary(r))}</span>`,text:r=>resultSummary(r)}]),
     /* 审计字段：默认隐藏，可在「列设置」里放开 */
     ...ListKit.auditCols(),
   ]
 });
 if(routeItemName)document.getElementById('title').textContent=routeItemName+' · 执行结果';
-const ST_CLS={'已完成':'ok','待审批':'run','待业务员审核':'warn','待补充':'warn','未开始':'mute','已驳回':'err'};
+const ST_CLS={'已完成':'ok','执行中':'run','审核中':'warn','待更正':'err','待开始':'mute','待执行':'mute','已取消':'mute'};
 function kv(label,value,cls,isLink){return `<div class="kv ${cls||''}"><span class="kv-label">${esc(label)}</span><span class="kv-value${isLink?' link':''}">${value===''||value==null?'<span class="kv-empty">—</span>':esc(value)}</span></div>`}
 function initSections(root){root.querySelectorAll('.section-h').forEach(h=>{const sec=h.closest('.section');if(!sec||h.dataset.bound)return;h.dataset.bound='1';h.addEventListener('click',()=>{const folded=sec.classList.toggle('collapsed');h.setAttribute('aria-expanded',String(!folded))})})}
 function showResult(id){
@@ -223,29 +224,30 @@ let activeResultRec=null,activeResultTab='详细信息';
 function resultApprovalState(r){
   if(!r)return 'none';
   const apSt=r.approvalStatus||'';
-  if(r.executionStatus==='待审批'||r.executionStatus==='待业务员审核'||apSt==='待审批'||apSt==='待业务员审核'||apSt==='审批中')return 'doing';
-  if(apSt==='已通过'||apSt==='已驳回'||apSt==='已撤回'||r.executionStatus==='已驳回')return 'done';
-  if(r.executionStatus==='已完成'&&apSt!=='免审批'&&apSt!=='无需审批'&&apSt!=='—')return 'done';
+  if(apSt==='无需审批'||apSt==='免审批'||apSt==='—')return 'none';
+  if(r.executionStatus==='审核中'||apSt==='审核中')return 'doing';
+  if(apSt==='已通过'||apSt==='已驳回'||apSt==='已撤回')return 'done';
+  if(r.executionStatus==='已完成')return 'done';
   return 'none';
 }
 function ensureResultApprovalState(r){
   const apSt=r.approvalStatus||'';
-  const isSalesAudit=!!(r.storeDelegated&&(r.executionStatus==='待业务员审核'||apSt==='待业务员审核'||r.salesReview));
+  const isSalesAudit=!!(r.storeDelegated&&(r.executionStatus==='审核中'||apSt==='审核中'||r.salesReview));
   const stKind=resultApprovalState(r);
   const isDoing=stKind==='doing';
-  const isRej=(r.executionStatus==='已驳回'||apSt==='已驳回');
   const isRecall=apSt==='已撤回';
+  const isRej=(apSt==='已驳回'||(r.executionStatus==='待更正'&&!isRecall));
   if(!RESULT_AP_STATE[r.resultId]){
     const nodes=isSalesAudit?[
       {role:'门店执行提交',name:r.businessObjectName||'门店',dept:r.region||'华南大区',status:'done',st:'已提交',time:r.submittedAt||'2026-12-10 09:30',opinion:'门店完成「'+r.taskItemName+'」并提交执行结果'},
-      {role:'业务员审核确认',name:r.assignee||'负责业务员',dept:r.region||'华南大区',status:isDoing?'doing':(isRej?'reject':'done'),st:isDoing?'待业务员审核':(isRej?'已驳回':'已通过'),time:isDoing?'':(r.salesReview&&r.salesReview.time)||'2026-12-10 16:20',opinion:isDoing?'':(r.salesReview&&r.salesReview.opinion)||(isRej?'现场陈列照片不规范，请门店重拍上传':'审核通过，确认任务执行完成')}
+      {role:'业务员审核确认',name:r.assignee||'负责业务员',dept:r.region||'华南大区',status:isDoing?'doing':(isRej?'reject':'done'),st:isDoing?'审核中':(isRej?'已驳回':(isRecall?'已撤回':'已通过')),time:isDoing?'':(r.salesReview&&r.salesReview.time)||'2026-12-10 16:20',opinion:isDoing?'':(r.salesReview&&r.salesReview.opinion)||(isRej?'现场陈列照片不规范，请门店更正后重拍上传':(isRecall?'发起人已撤回':'审核通过，确认任务执行完成'))}
     ]:[
       {role:'发起申请',name:r.assignee||'业务员',dept:r.region||'华南大区',status:'done',st:'已提交',time:r.submittedAt||'2026-11-12 09:30',opinion:'提交「'+r.taskItemName+'」执行结果'},
-      {role:'区域主管审批',name:'林文凯',dept:r.region||'华南大区',status:isDoing?'doing':(isRej?'reject':'done'),st:isDoing?'审批中':(isRej?'已驳回':(isRecall?'已撤回':'已通过')),time:isDoing?'':'2026-11-12 16:20',opinion:isDoing?'':(isRej?'现场照片不清晰，请重新补充上传':(isRecall?'发起人已撤回':'同意，核验通过'))}
+      {role:'区域主管审批',name:'林文凯',dept:r.region||'华南大区',status:isDoing?'doing':(isRej?'reject':'done'),st:isDoing?'审核中':(isRej?'已驳回':(isRecall?'已撤回':'已通过')),time:isDoing?'':'2026-11-12 16:20',opinion:isDoing?'':(isRej?'现场照片不清晰，请更正后重新上传':(isRecall?'发起人已撤回':'同意，核验通过'))}
     ];
     RESULT_AP_STATE[r.resultId]={
       sourceLabel:isSalesAudit?'门店结果 · 业务员审核':'任务执行审批',
-      status:isDoing?(isSalesAudit?'待业务员审核':'审批中'):(isRej?'已驳回':(isRecall?'已撤回':'已通过')),
+      status:isDoing?'审核中':(isRej?'已驳回':(isRecall?'已撤回':'已通过')),
       initiator:isSalesAudit?(r.businessObjectName||'门店'):(r.assignee||'业务员'),
       dept:r.region||'华南大区',
       time:r.submittedAt||'2026-12-10 09:30',
@@ -274,7 +276,7 @@ function mountResultApprovalPanel(r){
       if(cur){cur.status=decision==='approve'?'done':'reject';cur.st=decision==='approve'?'已通过':'已驳回';cur.time=stamp;cur.opinion=opinion}
       st.status=decision==='approve'?'已通过':'已驳回';
       st.readonly=true;
-      r.executionStatus=decision==='approve'?'已完成':'已驳回';
+      r.executionStatus=decision==='approve'?'已完成':'待更正';
       r.approvalStatus=decision==='approve'?'已通过':'已驳回';
       if(st.isSalesAudit&&window.PubData&&PubData.reviewStoreResult&&r.releaseId&&r.businessObjectId){
         PubData.reviewStoreResult(r.releaseId,r.businessObjectId,decision,opinion);
@@ -291,7 +293,7 @@ function mountResultApprovalPanel(r){
       mountResultApprovalPanel(r);
     },
     onRecall:function(){
-      st.status='已撤回';st.readonly=true;r.executionStatus='待补充';r.approvalStatus='已撤回';
+      st.status='已撤回';st.readonly=true;r.executionStatus='待更正';r.approvalStatus='已撤回';
       showResult(r.resultId);
     }
   }));
@@ -375,12 +377,11 @@ function selectResultTab(tab){
     return;
   }
   if(tab==='审批流程'){
-    const tagCls=(ap.status==='已通过'||ap.status==='已归档')?'good':(ap.status==='已驳回'||ap.status==='已撤回')?'bad':'wait';
-    extraPane.innerHTML='<div class="flow-steps"><div class="flow-meta">发起人 <b>'+esc(ap.initiator)+'</b> · '+esc(ap.dept)+' · '+esc(ap.time)+'　审批结果 <span class="flow-tag '+tagCls+'">'+esc(ap.status)+'</span></div><div class="ap-sec"><div class="ap-sec-h">审批流程</div>'+ap.nodes.map(renderFlowNodeHtml).join('')+'</div></div>';
+    extraPane.innerHTML='<div class="flow-steps"><div class="flow-meta">发起人 <b>'+esc(ap.initiator)+'</b> · '+esc(ap.dept)+' · '+esc(ap.time)+'　审批结果 <b>'+esc(ap.status)+'</b></div><div class="ap-sec"><div class="ap-sec-h">审批流程</div>'+ap.nodes.map(renderFlowNodeHtml).join('')+'</div></div>';
   }
 }
 /* 列表点一行：右侧滑出抽屉看结果详情，列表的筛选条件与滚动位置都保留在底下 */
-const ST_TONE={'已完成':'ok','待审批':'run','待业务员审核':'warn','待补充':'warn','未开始':'mute','已驳回':'err'};
+const ST_TONE={'已完成':'ok','执行中':'run','审核中':'warn','待更正':'err','待开始':'mute','待执行':'mute','已取消':'mute'};
 function openResult(id){
   if(window.DSDrawer){
     const r=allResults().filter(x=>x.resultId===id)[0]||{};
@@ -406,6 +407,6 @@ function exportCsv(){const data=LK.filtered();let output;if(data.length&&data.ev
 const initialResult=new URLSearchParams(location.search).get('result');if(initialResult)showResult(initialResult);window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('result');if(id)showResult(id);else showListView()});
 window.addEventListener('message',e=>{if(e.data&&e.data.type==='ds:data'&&!document.documentElement.classList.contains('ds-embed'))LK.render()});
 </script>
-<script src="_ui/ds.js?v=20261214185908"></script>
-<script src="_ui/drawer.js?v=20261214185908"></script>
+<script src="_ui/ds.js?v=20261215182153"></script>
+<script src="_ui/drawer.js?v=20261215182153"></script>
 </body></html>
