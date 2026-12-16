@@ -36,11 +36,11 @@
     return 'off';
   }
 
-  /* 逾期状态渲染：未逾期列表不标色提示；逾期中浅橙；已逾期浅红 */
+  /* 逾期状态渲染：未逾期使用中性胶囊标签，与其他状态徽标保持一致 */
   function overdueHtml(ov) {
     if (ov === '逾期中') return '<span class="lk-st wait">' + esc(ov) + '</span>';
     if (ov === '已逾期') return '<span class="lk-st err">' + esc(ov) + '</span>';
-    return '<span style="color:#909399">' + esc(ov || '未逾期') + '</span>';
+    return '<span class="lk-st off">' + esc(ov || '未逾期') + '</span>';
   }
 
   /* pubNo 传了就只出这个发布下的清单，不传就是全量；
@@ -112,19 +112,12 @@
       { k: 'objectName', t: '对象名称', w: '196px', min: 176,
         cell: function (t) { return '<span class="lk-celltx" title="' + esc(t.objectName) + '">' + esc(t.objectName) + '</span>'; },
         text: function (t) { return t.objectName; }, flt: { type: 'text', label: '对象名称' } },
-      { k: 'objectCode', t: '对象编号', w: '116px', hide: true,
+      { k: 'objectCode', t: '对象编号', w: '116px', min: 108,
         cell: function (t) { return '<span class="lk-mono">' + esc(t.objectCode) + '</span>'; },
         text: function (t) { return t.objectCode; } },
       { k: 'owner', t: '执行人', w: '96px',
         cell: function (t) { return esc(t.owner); }, text: function (t) { return t.owner; },
         flt: { type: 'person', label: '执行人' } },
-      { k: 'execSide', t: '执行归属', w: '144px', hide: true,
-        cell: function (t) {
-          var isStore = t.execSide === '门店侧执行';
-          return '<span class="lk-st ' + (isStore ? 'run' : 'off') + '">' + esc(t.execSide) + '</span>';
-        },
-        text: function (t) { return t.execSide; },
-        flt: { type: 'enum', ctl: 'select', label: '执行归属', opts: [['门店侧执行', '门店侧执行'], ['业务员执行（可下放）', '业务员执行（可下放）'], ['业务员执行', '业务员执行']] } },
       { k: 'type', t: '任务类型', w: '124px',
         cell: function (t) { return esc(t.type); }, text: function (t) { return t.type; },
         flt: { type: 'enum', ctl: 'select', label: '任务类型', opts: TASK_TYPES } },
@@ -133,10 +126,10 @@
         text: function (t) { return t.items; },
         flt: { type: 'enum', ctl: 'multi', label: '任务项', opts: TASK_ITEMS,
           match: function (t, arr) { return (t.itemNames || []).some(function (n) { return arr.map(String).indexOf(n) >= 0; }); } } },
-      { k: 'start', t: '开始时间', w: '130px',
+      { k: 'start', t: '开始时间', w: '146px', min: 140,
         cell: function (t) { return DT(t.start); }, text: function (t) { return t.start; },
         flt: { type: 'date', label: '开始时间' } },
-      { k: 'end', t: '截止时间', w: '130px',
+      { k: 'end', t: '截止时间', w: '146px', min: 140,
         cell: function (t) { return DT(t.end); }, text: function (t) { return t.end; },
         flt: { type: 'date', label: '截止时间' } },
       { k: 'status', t: '执行状态', w: '96px',
@@ -149,6 +142,13 @@
         cell: function (t) { return overdueHtml(t.overdueStatus); },
         text: function (t) { return t.overdueStatus; },
         flt: { type: 'enum', ctl: 'select', label: '逾期状态', opts: OVERDUE_OPTS } },
+      { k: 'execSide', t: '执行归属', w: '144px', hide: true,
+        cell: function (t) {
+          var isStore = t.execSide === '门店侧执行';
+          return '<span class="lk-st ' + (isStore ? 'run' : 'off') + '">' + esc(t.execSide) + '</span>';
+        },
+        text: function (t) { return t.execSide; },
+        flt: { type: 'enum', ctl: 'select', label: '执行归属', opts: [['门店侧执行', '门店侧执行'], ['业务员执行（可下放）', '业务员执行（可下放）'], ['业务员执行', '业务员执行']] } },
       { k: 'pubNo', t: '任务发布编号', w: '132px', hide: true,
         cell: function (t) { return '<span class="lk-mono">' + esc(t.pubNo) + '</span>'; },
         text: function (t) { return t.pubNo; } },
