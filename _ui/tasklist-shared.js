@@ -68,6 +68,8 @@
           overdueStatus: ov,
           execSide: execSide,
           name: p.name, pubNo: p.no, type: p.type,
+          itemNames: (p.itemNames || []).slice(),
+          items: (p.itemNames || []).join('、') || '—',
           businessObject: p.obj, objectName: o.name, objectCode: o.code,
           owner: o.owner, start: p.start, end: p.end, lateEnd: p.lateEnd || ''
         });
@@ -95,6 +97,7 @@
     var TASK_STATUSES = ['待开始', '待执行', '执行中', '审核中', '待更正', '已完成'].map(function (v) { return [v, v]; });
     var OVERDUE_OPTS = [['未逾期', '未逾期'], ['逾期中', '逾期中'], ['已逾期', '已逾期']];
     var TASK_TYPES = uniq(all.map(function (t) { return t.type; }).filter(Boolean)).map(function (v) { return [v, v]; });
+    var TASK_ITEMS = uniq([].concat.apply([], all.map(function (t) { return t.itemNames || []; }))).map(function (v) { return [v, v]; });
 
     return [
       { k: 'id', t: '清单编号', w: '136px', min: 126, pin: 'first',
@@ -125,6 +128,11 @@
       { k: 'type', t: '任务类型', w: '124px',
         cell: function (t) { return esc(t.type); }, text: function (t) { return t.type; },
         flt: { type: 'enum', ctl: 'select', label: '任务类型', opts: TASK_TYPES } },
+      { k: 'items', t: '任务项', w: '160px', min: 136,
+        cell: function (t) { return '<span class="lk-celltx" title="' + esc(t.items) + '">' + esc(t.items) + '</span>'; },
+        text: function (t) { return t.items; },
+        flt: { type: 'enum', ctl: 'multi', label: '任务项', opts: TASK_ITEMS,
+          match: function (t, arr) { return (t.itemNames || []).some(function (n) { return arr.map(String).indexOf(n) >= 0; }); } } },
       { k: 'start', t: '开始时间', w: '130px',
         cell: function (t) { return DT(t.start); }, text: function (t) { return t.start; },
         flt: { type: 'date', label: '开始时间' } },
