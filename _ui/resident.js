@@ -282,6 +282,11 @@
      业务员在移动端提交一次，就直接落一条任务执行结果，
      编号统一归口 TR-YYMMDD-000001（同日接在派发结果流水后顺延），
      通过「来源」字段区分派发 / 自主填报。 */
+  function deptOf(owner) {
+    var list = (g.OrgData && Array.isArray(g.OrgData.PERSONS)) ? g.OrgData.PERSONS : [];
+    var hit = list.find(function (p) { return p.name === owner; });
+    return (hit && hit.dept) || '华南大区';
+  }
   function resultRows() {
     var out = [], daySeq = {};
     all().forEach(function (r) {
@@ -311,8 +316,8 @@
           businessObjectName: r.objectName,
           region: '湖南',
           assignee: r.owner,
+          execDept: deptOf(r.owner),
           startAt: '', dueAt: '',
-          executionStatus: st,
           approvalStatus: approvalOf(st, name),
           submittedAt: r.submittedAt,
           fields: f, values: o,

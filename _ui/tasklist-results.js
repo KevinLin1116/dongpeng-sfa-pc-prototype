@@ -1,17 +1,7 @@
 /* Standalone task execution result object fixture for the static prototype.
    Production writes one row per task_list_id × task_item_id; both PC routes query this object. */
 (function(g){
-  const state={
-    ready:'待开始',
-    todo:'待执行',
-    doing:'执行中',
-    audit:'审核中',
-    sales_audit:'审核中',
-    correct:'待更正',
-    reject:'待更正',
-    done:'已完成',
-    cancel:'已取消'
-  };
+  const SUBMITTED_STATES=['done','audit','sales_audit','correct','reject'];
   const NO_APPROVAL_ITEMS=['竞品任务','竞品品牌','到店赋能工作清单'];
 
   function deptOf(owner,region){
@@ -36,22 +26,22 @@
         listDaySeq[yymmdd]=(listDaySeq[yymmdd]||0)+1;
         const ost=PubData.normalizeObjState?PubData.normalizeObjState(o.s):o.s;
         if(ost==='cancel')return;
+        if(pst==='ready'||SUBMITTED_STATES.indexOf(ost)<0)return;
         const taskListId='TL-'+yymmdd+'-'+String(listDaySeq[yymmdd]).padStart(5,'0');
         const resDate=(o.t&&o.t.length>=10)?o.t.slice(2,10).replace(/-/g,''):yymmdd;
         const delegated=!!(p.storeDelegation&&p.storeDelegation.enabled&&o.delegateToStore);
-        const taskStatus=pst==='ready'?'待开始':(state[ost]||'待执行');
         const ov=PubData.overdueStatus?PubData.overdueStatus(o,p,nowMs):'未逾期';
         (p.itemNames||[]).forEach((name,index)=>{
           resDaySeq[resDate]=(resDaySeq[resDate]||0)+1;
           const resultId='TR-'+resDate+'-'+String(resDaySeq[resDate]).padStart(6,'0');
           const itemId=TaskItemResultSamples.idForName(name)||('custom-'+index);
-          const fields=TaskItemResultSamples.fields(name);
-          const sampleValues=TaskItemResultSamples.values(name,taskStatus);
-          const values={};fields.forEach((field,i)=>{values[field.key]=sampleValues[i]||'—'});
-          let approvalStatus='—';
+          let approvalStatus='无需审批';
           if(ost==='audit'||ost==='sales_audit') approvalStatus='审核中';
           else if(ost==='correct'||ost==='reject') approvalStatus=o.recalled?'已撤回':'已驳回';
           else if(ost==='done') approvalStatus=NO_APPROVAL_ITEMS.indexOf(name)>=0?'无需审批':'已通过';
+          const fields=TaskItemResultSamples.fields(name);
+          const sampleValues=TaskItemResultSamples.values(name,approvalStatus);
+          const values={};fields.forEach((field,i)=>{values[field.key]=sampleValues[i]||'—'});
           out.push({
             tenant:p.tenant||'bath',
             resultId,
@@ -71,10 +61,9 @@
             salesReview:o.salesReview||null,
             startAt:p.start,
             dueAt:p.end,
-            executionStatus:taskStatus,
             overdueStatus:ov,
             approvalStatus,
-            submittedAt:o.t||'',
+            submittedAt:o.t||p.start||'',
             fields,
             values,
             schemaVersion:'V1',

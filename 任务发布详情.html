@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布详情 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261221161920">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261221161920">
-<link rel="stylesheet" href="_ui/ds.css?v=20261221161920">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261221161920">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261221192059">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261221192059">
+<link rel="stylesheet" href="_ui/ds.css?v=20261221192059">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261221192059">
 <style>
 /* 明细工具条 + 内嵌分页（详情页内的局部组件） */
 .d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
@@ -132,19 +132,19 @@ html.ds-embed .detail-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261221161920"></script>
-<script src="_ui/orgdata.js?v=20261221161920"></script>
-<script src="_ui/org-picker.js?v=20261221161920"></script>
-<script src="_ui/listkit.js?v=20261221161920"></script>
-<script src="_ui/formkit.js?v=20261221161920"></script>
-<script src="_ui/tenant.js?v=20261221161920"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261221161920"></script>
-<script src="_ui/tasklist-results.js?v=20261221161920"></script>
-<script src="_ui/tasklist-shared.js?v=20261221161920"></script>
-<script src="_ui/ds.js?v=20261221161920"></script>
-<script src="_ui/detail-actions.js?v=20261221161920"></script>
-<script src="_ui/pubui.js?v=20261221161920"></script>
-<script src="_ui/drawer.js?v=20261221161920"></script>
+<script src="_ui/pubdata.js?v=20261221192059"></script>
+<script src="_ui/orgdata.js?v=20261221192059"></script>
+<script src="_ui/org-picker.js?v=20261221192059"></script>
+<script src="_ui/listkit.js?v=20261221192059"></script>
+<script src="_ui/formkit.js?v=20261221192059"></script>
+<script src="_ui/tenant.js?v=20261221192059"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261221192059"></script>
+<script src="_ui/tasklist-results.js?v=20261221192059"></script>
+<script src="_ui/tasklist-shared.js?v=20261221192059"></script>
+<script src="_ui/ds.js?v=20261221192059"></script>
+<script src="_ui/detail-actions.js?v=20261221192059"></script>
+<script src="_ui/pubui.js?v=20261221192059"></script>
+<script src="_ui/drawer.js?v=20261221192059"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -800,23 +800,23 @@ html.ds-embed .detail-head{display:none!important}
     var host = document.getElementById('res-lk');
     if (!host || resLK) return;
     var all = TaskListResults.all().filter(function (r) { return r.releaseId === pub.no; });
-    var itemOpts = [], statusOpts = [], regionOpts = [];
+    var itemOpts = [], regionOpts = [];
     all.forEach(function (r) {
       if (itemOpts.every(function (o) { return o[0] !== r.taskItemName; })) itemOpts.push([r.taskItemName, r.taskItemName]);
-      if (statusOpts.every(function (o) { return o[0] !== r.executionStatus; })) statusOpts.push([r.executionStatus, r.executionStatus]);
       if (r.region && regionOpts.every(function (o) { return o[0] !== r.region; })) regionOpts.push([r.region, r.region]);
     });
-    var STC = { '已完成': 'done', '执行中': 'run', '审核中': 'wait', '待更正': 'err', '待开始': 'off', '待执行': 'off', '已取消': 'off' };
+    var APC = { '已通过': 'done', '审核中': 'wait', '已驳回': 'err', '已撤回': 'off', '无需审批': 'off' };
+    var AP_TONE = { '已通过': 'ok', '审核中': 'warn', '已驳回': 'err', '已撤回': 'mute', '无需审批': 'mute' };
     var apOpts = ['无需审批', '审核中', '已通过', '已驳回', '已撤回'].map(function (v) { return [v, v]; });
 
     resLK = ListKit.mount({
-      el: '#res-lk', key: 'pubdetail-results-v4', name: pub.no + '-执行结果', pageSize: 10,
+      el: '#res-lk', key: 'pubdetail-results-v5', name: pub.no + '-执行结果', pageSize: 10,
       rows: function () { return TaskListResults.all().filter(function (r) { return r.releaseId === pub.no; }); },
       select: true, rowKey: function (r) { return r.resultId; },
       onRowClick: function (r) { openResultPreview(r.resultId); },
       exportBtn: false, colsBtn: '#tab-cols-results',
       search: { label: '编号/对象', ph: '搜索编号或任务对象', keys: ['resultId', 'taskListId', 'businessObjectName', 'businessObjectId'] },
-      filters: ['taskItemName', 'executionStatus', 'approvalStatus', 'assignee', 'execDept', 'submittedAt'],
+      filters: ['taskItemName', 'approvalStatus', 'assignee', 'execDept', 'submittedAt'],
       batch: [{ label: '导出所选', onClick: function (rows, api) { api.exportSelected(); } }],
       columns: [
         { k: 'resultId', t: '结果编号', w: '168px', min: 158, pin: 'first',
@@ -842,13 +842,9 @@ html.ds-embed .detail-head{display:none!important}
           cell: function (r) { return ListKit.dt(r.submittedAt || '—'); },
           text: function (r) { return r.submittedAt || ''; },
           flt: { type: 'date', label: '提交时间' } },
-        { k: 'executionStatus', t: '执行状态', w: '96px',
-          cell: function (r) { return '<span class="lk-st ' + (STC[r.executionStatus] || 'off') + '">' + esc(r.executionStatus) + '</span>'; },
-          text: function (r) { return r.executionStatus; },
-          flt: { type: 'enum', ctl: 'select', label: '执行状态', opts: statusOpts } },
-        { k: 'approvalStatus', t: '审批状态', w: '92px',
-          cell: function (r) { return esc(r.approvalStatus || '—'); },
-          text: function (r) { return r.approvalStatus || '—'; },
+        { k: 'approvalStatus', t: '审批状态', w: '96px',
+          cell: function (r) { return '<span class="lk-st ' + (APC[r.approvalStatus] || 'off') + '">' + esc(r.approvalStatus || '无需审批') + '</span>'; },
+          text: function (r) { return r.approvalStatus || '无需审批'; },
           flt: { type: 'enum', ctl: 'select', label: '审批状态', opts: apOpts } },
         { k: 'region', t: '大区', w: '82px', hide: true,
           cell: function (r) { return esc(r.region); }, text: function (r) { return r.region; },
@@ -863,11 +859,12 @@ html.ds-embed .detail-head{display:none!important}
     var host = (window.parent && window.parent !== window && window.parent.DSDrawer) ? window.parent.DSDrawer : window.DSDrawer;
     if (!host) { location.href = '任务项执行结果.html?result=' + encodeURIComponent(resultId); return; }
     var row = TaskListResults.all().filter(function (r) { return r.resultId === resultId; })[0] || {};
+    var AP_TONE = { '已通过': 'ok', '审核中': 'warn', '已驳回': 'err', '已撤回': 'mute', '无需审批': 'mute' };
     host.open({
       title: (row.taskItemName || '任务执行结果') + (row.businessObjectName ? ' · ' + row.businessObjectName : ''),
       side: 'right',
       sub: '<span class="lk-mono">' + esc(resultId) + '</span>' +
-        (host.st ? host.st(row.executionStatus, TL_TONE[row.executionStatus]) : ''),
+        (host.st ? host.st(row.approvalStatus || '无需审批', AP_TONE[row.approvalStatus] || 'mute') : ''),
       src: '任务项执行结果.html?result=' + encodeURIComponent(resultId)
     });
   }
