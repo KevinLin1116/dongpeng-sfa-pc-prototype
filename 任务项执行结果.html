@@ -7,10 +7,8 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>任务项执行结果 · 东鹏 SFA</title>
 <style>
 :root{--red:#E21413;--red-soft:#FFF5F5;--tx:#303133;--tx2:#606266;--muted:#909399;--line:#EBEEF5;--line2:#F2F4F7;--canvas:#F5F7FA;--blue:#4590E6;--green:#16A34A;--orange:#ED6C02;--grad:linear-gradient(148.66deg,#F96766 0%,#E21413 100%)}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--tx);background:var(--canvas)}button,input,select{font:inherit;color:inherit}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;display:flex;align-items:center;padding:0 20px;gap:24px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:var(--muted)}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--red-soft);color:var(--red)}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column}.sb-nav{flex:1;overflow:auto;padding:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:4px;text-decoration:none;color:var(--tx2)}.nav-i.on{background:var(--red-soft);color:var(--red);font-weight:500}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid var(--line);background:#fff;color:var(--muted)}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;padding:0;font-size:0}.sb.min .nav-sub{margin-left:0}.main{min-width:0;flex:1;display:flex;flex-direction:column}.tabs{height:32px;flex:none;display:flex;align-items:center;gap:2px;padding:0 16px;background:#E5E8ED}.tab{height:28px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px;text-decoration:none;color:var(--tx2);font-size:13px}.tab.on{background:#fff;color:var(--red)}.ws{flex:1;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;background:#fff;border-radius:8px;padding:16px}.pg-head{display:flex;align-items:center}.pg-title{font-size:24px;line-height:1.33;margin:0}.pg-desc{color:var(--tx2);margin:4px 0 0}.act{margin-left:auto;display:flex;gap:8px}.btn{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer}.btn.primary{border:0;background:var(--grad);color:#fff}.filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}.filters input,.filters select{height:36px;border:1px solid #E5E6EB;border-radius:4px;background:#fff;padding:0 10px}.filters input{width:240px}.filters select{min-width:130px}.count{margin-left:auto;color:var(--muted)}.table-wrap{margin-top:12px;overflow:auto}table{width:100%;border-collapse:collapse;table-layout:fixed}th{height:44px;text-align:left;padding:0 12px;background:#FAFAFA;border-bottom:1px solid var(--line);font-weight:500;color:var(--tx2);white-space:nowrap}td{height:50px;padding:0 12px;border-bottom:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}tbody tr:hover{background:#FAFAFA}.mono{font:12px ui-monospace,monospace;color:var(--tx2)}.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;font-size:12px}.tag.wait{background:#FFF4E5;color:var(--orange)}.tag.run{background:#EAF3FF;color:var(--blue)}.tag.done{background:#F0FDF4;color:var(--green)}.tag.return{background:#FFF1F1;color:var(--red)}.link{border:0;background:none;color:var(--red);cursor:pointer}.sample{font-size:12px;color:var(--muted);margin-top:12px}.empty{text-align:center;padding:32px;color:var(--muted)}.sb-tip{display:none}
-.result-row{cursor:pointer}.result-row:focus-visible{outline:2px solid var(--red);outline-offset:-2px}.list-view[hidden],.detail-view[hidden]{display:none}.detail-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}.detail-toolbar .spacer{flex:1}.result-nav{display:inline-flex;align-items:center;gap:4px}.result-nav .btn{min-width:34px;padding:0 10px}.detail-titlebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.detail-id{font-size:24px;font-weight:600;letter-spacing:.2px}.detail-tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#EAF3FF;color:#4590E6;font-size:12px}.detail-tabs{display:flex;align-items:center;gap:24px;margin-top:20px;border-bottom:1px solid var(--line)}.detail-tab{height:38px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--tx2);cursor:pointer}.detail-tab.on{color:var(--red);border-bottom-color:var(--red);font-weight:500}.detail-section{margin-top:20px}.detail-section-title{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:16px;font-weight:600}.detail-section-title:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--red)}.detail-meta{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:0 24px}.detail-meta-item{min-height:74px;padding:10px 4px;border-bottom:1px solid var(--line)}.detail-meta-item .k{margin-bottom:7px;font-size:13px;color:var(--muted)}.detail-meta-item .v{font-size:14px;color:var(--tx);word-break:break-word}.answer-list{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:14px 24px}.answer-item{min-width:0;padding:12px 0;border-bottom:1px solid var(--line2)}.answer-item.full{grid-column:1/-1}.answer-label{margin-bottom:8px;color:var(--muted);font-size:13px}.answer-value{line-height:1.6;white-space:pre-wrap;word-break:break-word}.answer-attachment{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#FAFBFC}.attachment-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:4px;background:#EAF3FF;color:#4590E6;font-size:11px;font-weight:600}.attachment-title{font-size:13px;color:var(--blue)}.attachment-meta{margin-top:3px;color:var(--muted);font-size:12px}.answer-empty{color:#C0C4CC}.detail-sample{margin-top:18px;color:var(--muted);font-size:12px}.detail-all .detail-meta{grid-template-columns:repeat(4,minmax(150px,1fr))}.detail-all .answer-list{grid-template-columns:1fr}
-
-.detail-view{margin:-16px;min-height:calc(100% + 32px);padding:0;background:#fff;border:1px solid var(--line);border-radius:8px}.detail-toolbar{min-height:64px;margin:0;padding:10px 20px;background:#fff;border-radius:8px 8px 0 0}.detail-toolbar .spacer{display:none}.detail-titlebar{min-height:68px;margin:0 16px;padding:12px 20px;background:#fff}.detail-tag{background:#4590E6;color:#fff}.detail-id{font-size:22px}.detail-tabs,.detail-section{margin-left:16px;margin-right:16px}.detail-tabs{margin-top:0;padding:0 10px;background:#fff}.detail-section{margin-top:0;padding:16px 20px;background:#fff}.detail-section-title:before{content:"▾";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#EEF0F3;color:#606266;font-size:12px}
-</style><link rel="stylesheet" href="_ui/listkit.css?v=20261221151016"><script src="_ui/shell.js?v=20261221151016" defer></script>
+.result-row{cursor:pointer}.result-row:focus-visible{outline:2px solid var(--red);outline-offset:-2px}.list-view[hidden],.detail-card[hidden]{display:none!important}
+</style><link rel="stylesheet" href="_ui/listkit.css?v=20261221161453"><script src="_ui/shell.js?v=20261221161453" defer></script>
 <style>
 .pg-title{font-size:18px;line-height:1.4;font-weight:600}
 #cols-slot{display:inline-flex;align-items:center}
@@ -18,47 +16,36 @@
 /* 页头按钮尺寸统一走 ds.css 规范（36 高 / 14px / 16px 图标），
    这里不再压小，否则「导出」比其它列表页矮一截、字号也小一号 */
 </style>
-<link rel="stylesheet" href="_ui/ds.css?v=20261221151016">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261221151016">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261221151016">
+<link rel="stylesheet" href="_ui/ds.css?v=20261221161453">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261221161453">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261221161453">
 <style>
-/* 详情视图：左侧业务数据 + 右侧审批流组件 */
-.pc.detail-view{margin:0;min-height:100%;padding:0;background:#fff;border:1px solid #EBEEF5;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.pc.detail-view .detail-head{padding:14px 20px;border-bottom:1px solid #EBEEF5;margin:0;flex:none}
-.pc.detail-view .ap-split{flex:1;min-height:100%}
-.pc.detail-view .result-split-main{padding:16px 24px 28px}
-.detail-view .kv-value .attachment{display:inline-flex;align-items:center;gap:10px;min-height:38px;max-width:100%;padding:5px 10px;border:1px solid #EBEEF5;border-radius:4px;background:#FAFBFC;color:#2878E5;font-size:13px}
-.detail-view .kv-value .attachment-mark{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:4px;background:#EAF3FF;color:#4590E6;font-size:11px;font-weight:600}
+/* 详情视图：严格复用 ds.css 标准 .detail-card + .detail-head + .detail-tabs 规范，审批进行中右侧挂载审批流 */
+.detail-card.result-detail-card{padding:0!important;min-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.detail-card.result-detail-card .detail-head{padding:16px 20px 12px;margin:0;flex:none}
+.detail-card.result-detail-card .ap-split{flex:1;min-height:0}
+.detail-card.result-detail-card .result-split-main{padding:0 20px 24px}
+.detail-card.result-detail-card .detail-tabs{margin:0 0 2px}
+.detail-card.result-detail-card .kv-value .attachment{display:inline-flex;align-items:center;gap:10px;min-height:38px;max-width:100%;padding:5px 10px;border:1px solid #EBEEF5;border-radius:4px;background:#FAFBFC;color:#2878E5;font-size:13px}
+.detail-card.result-detail-card .kv-value .attachment-mark{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:4px;background:#EAF3FF;color:#4590E6;font-size:11px;font-weight:600}
+.detail-card.result-detail-card .kv-value.link{color:#2878E5;cursor:pointer}
+.detail-card.result-detail-card .kv-value.link:hover{color:#E21413}
 
-/* 页签：详细信息 / 审批记录 / 审批流程（对齐休假/报备模块） */
-.result-tabs{display:flex;gap:24px;border-bottom:1px solid #EBEEF5;margin:0 0 18px}
-.result-tab{height:36px;padding:0 4px;border:0;border-bottom:2px solid transparent;background:transparent;color:#606266;font-size:14px;font-family:inherit;cursor:pointer}
-.result-tab:hover{color:#303133}
-.result-tab.on{color:#E21413;border-bottom-color:#E21413;font-weight:500}
-.result-tabs[hidden]{display:none!important}
-.flow-steps{max-width:600px;padding-top:4px}
+.flow-steps{max-width:620px;padding:12px 0 4px}
 .flow-meta{font-size:12.5px;color:#909399;line-height:1.6;margin-bottom:16px}
 .flow-meta b{color:#303133;font-weight:500}
-.flow-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;margin-left:4px}
-.flow-tag.good{background:#F0FDF4;color:#16A34A}
-.flow-tag.bad{background:#FFF1F1;color:#E21413}
-.flow-tag.wait{background:#FFF4E5;color:#ED6C02}
-.related-wrap{overflow:auto}
-.related-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid #EBEEF5;border-radius:6px;overflow:hidden;background:#fff}
-.related-table th{height:40px;padding:0 14px;background:#FAFAFA;border-bottom:1px solid #EBEEF5;border-right:1px solid #F0F2F5;color:#606266;font-size:13px;font-weight:500;text-align:left}
-.related-table td{height:46px;padding:0 14px;border-bottom:1px solid #F2F4F7;border-right:1px solid #F2F4F7;color:#303133;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.related-table th:last-child,.related-table td:last-child{border-right:0}
-.related-table tbody tr:last-child td{border-bottom:0}
-.related-table tbody tr.clickable{cursor:pointer}
-.related-table tbody tr.clickable:hover{background:#FAFBFC}
-.related-table td.rel-link{color:#2878E5;font-weight:500}
-.related-table tbody tr.clickable:hover td.rel-link{color:#E21413}
+.result-detail-card .related-wrap{padding-top:12px}
+.result-detail-card .related-table tbody tr.clickable{cursor:pointer}
+.result-detail-card .related-table tbody tr.clickable:hover{background:#FAFBFC}
+.result-detail-card .related-table td.rel-link{color:#2878E5;font-weight:500}
+.result-detail-card .related-table tbody tr.clickable:hover td.rel-link{color:#E21413}
 
-/* 抽屉里：任务项与状态已在抽屉标题行显示，页内头部不再重复一行 */
-html.ds-embed .pc.detail-view{border:0;border-radius:0;min-height:100vh}
-html.ds-embed .detail-head{display:none!important}
+/* 抽屉嵌入态：标题与状态由抽屉栏承担，正文直接从页签开始 */
+html.ds-embed .detail-card.result-detail-card{border:0;border-radius:0;height:100%;min-height:100%}
+html.ds-embed .detail-card.result-detail-card .detail-head{display:none!important}
+html.ds-embed .detail-card.result-detail-card .result-split-main{padding:4px 20px 24px}
 </style>
-</head><body><div class="shell"><header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261221151016" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+</head><body><div class="shell"><header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261221161453" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd"><aside class="sb" id="sb">
       <div class="sb-nav">
       <div id="tenant-slot"></div>
@@ -96,39 +83,43 @@ html.ds-embed .detail-head{display:none!important}
   <div class="pg-head"><h1 class="pg-title" id="title">任务执行结果</h1><div class="act"><button class="btn btn-tertiary" onclick="exportCsv()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>导出</button><span id="cols-slot"></span></div></div>
   <div id="lk"></div>
 </section>
-<section class="pc detail-view" id="detail-view" hidden>
+<div class="detail-card result-detail-card" id="detail-view" hidden>
   <div class="detail-head">
-      <button class="detail-back" type="button" onclick="returnToList()" aria-label="返回任务执行结果列表" title="返回列表">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
-      <h1 class="detail-title" id="detail-id"></h1>
-      <span class="detail-code" id="detail-item-chip">任务项</span>
-      <span class="detail-state" id="detail-status"></span>
-    </div>
-    <div class="ap-split">
-      <div class="ap-split-main result-split-main">
-        <nav class="result-tabs" id="result-tabs" hidden></nav>
-        <div id="result-pane-info">
-          <section class="section" data-pane="basic">
-            <h2 class="section-h"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>基本信息</h2>
-            <div class="kv-grid" id="detail-meta"></div>
-          </section>
-          <section class="section" data-pane="answer">
-            <h2 class="section-h"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>执行结果<span class="cnt" id="answer-count"></span></h2>
-            <div class="kv-grid" id="answer-list"></div>
-          </section>
-          <section class="section" id="result-ap-info-sec" data-pane="approval-info" hidden>
-            <h2 class="section-h"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>审批信息</h2>
-            <div class="kv-grid" id="result-ap-info"></div>
-          </section>
-        </div>
-        <div id="result-pane-extra" hidden></div>
+    <button class="detail-back" type="button" onclick="returnToList()" aria-label="返回任务执行结果列表" title="返回列表">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <h1 class="detail-title" id="detail-title"></h1>
+    <span class="detail-code" id="detail-code"></span>
+    <span class="detail-state" id="detail-status"></span>
+  </div>
+  <div class="ap-split">
+    <div class="ap-split-main result-split-main">
+      <div class="detail-tabs" id="detail-tabs"></div>
+      <div data-pane="info" id="result-pane-info">
+        <section class="section">
+          <h2 class="section-h"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>基本信息</h2>
+          <div class="kv-grid" id="detail-meta"></div>
+        </section>
+        <section class="section">
+          <h2 class="section-h"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>执行结果<span class="cnt" id="answer-count"></span></h2>
+          <div class="kv-grid" id="answer-list"></div>
+        </section>
+        <section class="section" id="result-ap-info-sec" hidden>
+          <h2 class="section-h"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>审批信息</h2>
+          <div class="kv-grid" id="result-ap-info"></div>
+        </section>
+        <section class="section">
+          <h2 class="section-h"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>关联与时间信息</h2>
+          <div class="kv-grid" id="detail-rel-meta"></div>
+        </section>
       </div>
-      <aside class="approval-panel" id="result-ap-host" hidden></aside>
+      <div data-pane="extra" id="result-pane-extra" hidden></div>
     </div>
-</section>
+    <aside class="approval-panel" id="result-ap-host" hidden></aside>
+  </div>
+</div>
 </div></main></div></div>
-<script src="_ui/pubdata.js?v=20261221151016"></script><script src="_ui/orgdata.js?v=20261221151016"></script><script src="_ui/org-picker.js?v=20261221151016"></script><script src="_ui/listkit.js?v=20261221151016"></script><script src="_ui/tenant.js?v=20261221151016"></script><script src="_ui/taskitem-result-samples.js?v=20261221151016"></script><script src="_ui/tasklist-results.js?v=20261221151016"></script><script src="_ui/resident.js?v=20261221151016"></script><script src="_ui/approval-panel.js?v=20261221151016"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').onclick=()=>document.getElementById('sb').classList.toggle('min');</script><script>
+<script src="_ui/pubdata.js?v=20261221161453"></script><script src="_ui/orgdata.js?v=20261221161453"></script><script src="_ui/org-picker.js?v=20261221161453"></script><script src="_ui/listkit.js?v=20261221161453"></script><script src="_ui/tenant.js?v=20261221161453"></script><script src="_ui/taskitem-result-samples.js?v=20261221161453"></script><script src="_ui/tasklist-results.js?v=20261221161453"></script><script src="_ui/resident.js?v=20261221161453"></script><script src="_ui/approval-panel.js?v=20261221161453"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').onclick=()=>document.getElementById('sb').classList.toggle('min');</script><script>
 const routeItem=new URLSearchParams(location.search).get('item')||'';
 /* 执行结果的唯一取数口：派发任务的结果 + 自主填报直接落的结果，
    两者行结构同构（字段都来自任务项），所以列表、详情、导出共用一套渲染 */
@@ -179,21 +170,43 @@ if(routeItemName)document.getElementById('title').textContent=routeItemName+' ·
 const ST_CLS={'已完成':'ok','执行中':'run','审核中':'warn','待更正':'err','待开始':'mute','待执行':'mute','已取消':'mute'};
 function kv(label,value,cls,isLink){return `<div class="kv ${cls||''}"><span class="kv-label">${esc(label)}</span><span class="kv-value${isLink?' link':''}">${value===''||value==null?'<span class="kv-empty">—</span>':esc(value)}</span></div>`}
 function initSections(root){root.querySelectorAll('.section-h').forEach(h=>{const sec=h.closest('.section');if(!sec||h.dataset.bound)return;h.dataset.bound='1';h.addEventListener('click',()=>{const folded=sec.classList.toggle('collapsed');h.setAttribute('aria-expanded',String(!folded))})})}
+function kvHtml(label,valueHtml,cls){return `<div class="kv ${cls||''}"><span class="kv-label">${esc(label)}</span><span class="kv-value">${valueHtml===''||valueHtml==null?'<span class="kv-empty">—</span>':valueHtml}</span></div>`}
+function kvLink(label,value,onclickCode,cls){return value?`<div class="kv ${cls||''}"><span class="kv-label">${esc(label)}</span><span class="kv-value link lk-mono" onclick="${onclickCode}">${esc(value)}</span></div>`:kv(label,'',cls)}
+function openRelatedPub(pubNo,name){
+  const host=(window.parent&&window.parent!==window&&window.parent.DSDrawer)?window.parent.DSDrawer:window.DSDrawer;
+  if(!host){location.href='任务发布详情.html?no='+encodeURIComponent(pubNo);return}
+  host.open({title:name||'任务发布详情',side:'right',sub:'<span class="lk-mono">'+esc(pubNo)+'</span>',src:'任务发布详情.html?no='+encodeURIComponent(pubNo)});
+}
+function openRelatedTask(taskId,name){
+  const host=(window.parent&&window.parent!==window&&window.parent.DSDrawer)?window.parent.DSDrawer:window.DSDrawer;
+  if(!host){location.href='任务清单.html?id='+encodeURIComponent(taskId);return}
+  host.open({title:name||'任务清单详情',side:'right',sub:'<span class="lk-mono">'+esc(taskId)+'</span>',src:'任务清单.html?id='+encodeURIComponent(taskId)});
+}
 function showResult(id){
   const r=allResults().find(x=>x.resultId===id);
   if(!r){returnToList();return}
   document.getElementById('list-view').hidden=true;document.getElementById('detail-view').hidden=false;
-  document.getElementById('detail-item-chip').textContent=r.taskItemName;
-  document.getElementById('detail-id').textContent=r.resultId;
+  document.getElementById('detail-title').textContent=(r.taskItemName||'任务执行结果')+(r.businessObjectName?' · '+r.businessObjectName:'');
+  document.getElementById('detail-code').textContent=r.resultId;
   const st=document.getElementById('detail-status');
   st.className='detail-state st-txt '+(ST_CLS[r.executionStatus]||'mute');
   st.textContent=r.executionStatus;
   const answerFields=(r.fields||[]).filter(f=>f.key!=='approval_status'&&f.key!=='reject_reason'&&f.label!=='审批状态'&&f.label!=='驳回原因');
   document.getElementById('answer-count').textContent='共 '+answerFields.length+' 项';
-  const meta=isRes(r)
-    ?[['任务类型',r.taskName],['来源','自主填报'],['任务对象',r.businessObjectName],['对象编号',r.businessObjectId],['执行人',r.assignee],['所属大区',r.region],['执行状态',r.executionStatus],['提交时间',r.submittedAt||'—']]
-    :[['所属任务',r.taskName],['任务清单',r.taskListId],['任务对象',r.businessObjectName],['对象编号',r.businessObjectId],['执行人',r.assignee],['执行归属',r.execSide||'业务员执行'],['所属大区',r.region],['执行状态',r.executionStatus],['提交时间',r.submittedAt||'—']];
-  document.getElementById('detail-meta').innerHTML=meta.map(([k,v])=>kv(k,v)).join('');
+  const stHtml=`<span class="st-txt ${ST_CLS[r.executionStatus]||'mute'}">${esc(r.executionStatus)}</span>`;
+  const basicRows=[
+    kv('业务对象',r.businessObjectType||'—'),
+    kv('对象名称',r.businessObjectName),
+    kv('对象编号',r.businessObjectId),
+    kv('执行人',r.assignee),
+    kv('执行部门',r.execDept||'—'),
+    kv('所属大区',r.region||'—'),
+    kv('任务项',r.taskItemName),
+    kvHtml('执行状态',stHtml),
+    kv('审批状态',r.approvalStatus||'—'),
+    isRes(r)?kv('数据来源','自主填报'):kv('执行归属',r.execSide||'业务员执行')
+  ];
+  document.getElementById('detail-meta').innerHTML=basicRows.join('');
   document.getElementById('answer-list').innerHTML=answerFields.map(f=>{
     const value=r.values[f.key]||'—';
     const attachment=/photo|file|image|attach/i.test(f.key)||/图片|照片|附件|文件/.test(f.label);
@@ -201,6 +214,17 @@ function showResult(id){
     if(attachment&&value!=='—')return `<div class="kv ${full?'wide':''}"><span class="kv-label">${esc(f.label)}</span><span class="kv-value"><span class="attachment"><span class="attachment-mark">图片</span>${esc(value)}</span></span></div>`;
     return `<div class="kv ${full?'wide':''}"><span class="kv-label">${esc(f.label)}</span><span class="kv-value" style="white-space:pre-wrap">${value==='—'?'<span class="kv-empty">—</span>':esc(value)}</span></div>`;
   }).join('')||'<div class="kv wide"><span class="kv-value kv-empty">暂无任务项结果字段</span></div>';
+  const relRows=isRes(r)
+    ?[kv('任务类型',r.taskName),kv('填报记录编号',r.recId||'—'),kv('提交时间',r.submittedAt||'—')]
+    :[
+        kv('所属任务',r.taskName),
+        kvLink('任务发布编号',r.releaseId,`openRelatedPub('${esc(r.releaseId)}','${esc(r.taskName||'')}')`),
+        kvLink('清单编号',r.taskListId,`openRelatedTask('${esc(r.taskListId)}','${esc(r.taskName||'')}')`),
+        kv('开始时间',r.startAt||'—'),
+        kv('截止时间',r.dueAt||'—'),
+        kv('提交时间',r.submittedAt||'—')
+      ];
+  document.getElementById('detail-rel-meta').innerHTML=relRows.join('');
   initSections(document.getElementById('detail-view'));
   mountResultApprovalPanel(r);
   const apInfoSec=document.getElementById('result-ap-info-sec');
@@ -283,7 +307,7 @@ function mountResultApprovalPanel(r){
       }
       try{if(window.parent&&window.parent!==window){
         window.parent.postMessage({type:'ds:data'},'*');
-        window.parent.postMessage({type:'ds:sub',html:(r.taskItemName?'<span class="detail-code">'+esc(r.taskItemName)+'</span>':'')+(window.DSDrawer&&DSDrawer.st?DSDrawer.st(r.executionStatus,ST_TONE[r.executionStatus]):'')},'*');
+        window.parent.postMessage({type:'ds:sub',html:'<span class="lk-mono">'+esc(r.resultId)+'</span>'+(window.DSDrawer&&DSDrawer.st?DSDrawer.st(r.executionStatus,ST_TONE[r.executionStatus]):'')},'*');
       }}catch(e){}
       showResult(r.resultId);
     },
@@ -349,18 +373,17 @@ function openApprovalRecordDetail(){
 function renderResultTabs(r){
   activeResultRec=r;
   const stKind=resultApprovalState(r);
-  const tabsEl=document.getElementById('result-tabs');
+  const tabsEl=document.getElementById('detail-tabs');
   if(!tabsEl)return;
   const tabs=['详细信息'];
   if(stKind==='doing'||stKind==='done')tabs.push('审批记录');
   if(stKind==='done')tabs.push('审批流程');
-  tabsEl.hidden=tabs.length<=1;
-  tabsEl.innerHTML=tabs.map(t=>`<button type="button" class="result-tab ${t==='详细信息'?'on':''}" onclick="selectResultTab('${t}')">${t}</button>`).join('');
+  tabsEl.innerHTML=tabs.map(t=>`<button type="button" class="${t==='详细信息'?'on':''}" onclick="selectResultTab('${t}')">${t}</button>`).join('');
   selectResultTab('详细信息');
 }
 function selectResultTab(tab){
   activeResultTab=tab;
-  document.querySelectorAll('#result-tabs .result-tab').forEach(b=>b.classList.toggle('on',b.textContent===tab));
+  document.querySelectorAll('#detail-tabs button').forEach(b=>b.classList.toggle('on',b.textContent===tab));
   const infoPane=document.getElementById('result-pane-info');
   const extraPane=document.getElementById('result-pane-extra');
   if(!infoPane||!extraPane||!activeResultRec)return;
@@ -371,9 +394,12 @@ function selectResultTab(tab){
   const ap=ensureResultApprovalState(activeResultRec);
   if(tab==='审批记录'){
     const item=approvalRecordItem(activeResultRec,ap);
-    extraPane.innerHTML='<div class="related-wrap"><table class="related-table"><thead><tr><th>编号</th><th>日期</th><th>人员</th><th>操作类型</th><th>状态</th></tr></thead><tbody>'+
-      '<tr class="clickable" onclick="openApprovalRecordDetail()"><td class="rel-link">'+esc(item.id)+'</td><td>'+esc(item.date)+'</td><td>'+esc(item.person)+'</td><td>'+esc(item.opType)+'</td><td>'+esc(item.status)+'</td></tr>'+
+    const apCls=(item.status==='已通过'||item.status==='已归档')?'ok':(item.status==='已驳回'||item.status==='已撤回')?'err':'warn';
+    extraPane.innerHTML='<div class="related-wrap"><table class="related-table"><colgroup><col style="width:196px"><col style="width:116px"><col style="width:110px"><col><col style="width:96px"><col style="width:100px"><col style="width:152px"></colgroup>'+
+      '<thead><tr><th>记录编号</th><th>发起日期</th><th>发起人</th><th>审批流程</th><th>审批状态</th><th>审批人</th><th>审批时间</th></tr></thead><tbody>'+
+      '<tr class="clickable" onclick="openApprovalRecordDetail()"><td class="rel-link lk-mono">'+esc(item.id)+'</td><td class="lk-mono">'+esc(item.date)+'</td><td>'+esc(item.person)+'</td><td>'+esc(item.opType)+'</td><td><span class="st-txt '+apCls+'">'+esc(item.status)+'</span></td><td>'+esc(item.approver)+'</td><td class="lk-mono">'+esc(item.approveTime)+'</td></tr>'+
       '</tbody></table></div>';
+    if(window.DS&&typeof DS.enhanceRelatedTables==='function')DS.enhanceRelatedTables(extraPane);
     return;
   }
   if(tab==='审批流程'){
@@ -386,10 +412,9 @@ function openResult(id){
   if(window.DSDrawer){
     const r=allResults().filter(x=>x.resultId===id)[0]||{};
     DSDrawer.open({
-      title:'执行结果详情',
+      title:(r.taskItemName||'任务执行结果')+(r.businessObjectName?' · '+r.businessObjectName:''),
       side:'right',
-      /* 任务项与状态都归到标题行，正文从「基本信息」直接开始 */
-      sub:(r.taskItemName?'<span class="detail-code">'+esc(r.taskItemName)+'</span>':'')+DSDrawer.st(r.executionStatus,ST_TONE[r.executionStatus]),
+      sub:'<span class="lk-mono">'+esc(r.resultId||id)+'</span>'+DSDrawer.st(r.executionStatus,ST_TONE[r.executionStatus]),
       src:'任务项执行结果.html?result='+encodeURIComponent(id)
     });
     return;
@@ -407,6 +432,6 @@ function exportCsv(){const data=LK.filtered();let output;if(data.length&&data.ev
 const initialResult=new URLSearchParams(location.search).get('result');if(initialResult)showResult(initialResult);window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('result');if(id)showResult(id);else showListView()});
 window.addEventListener('message',e=>{if(e.data&&e.data.type==='ds:data'&&!document.documentElement.classList.contains('ds-embed'))LK.render()});
 </script>
-<script src="_ui/ds.js?v=20261221151016"></script>
-<script src="_ui/drawer.js?v=20261221151016"></script>
+<script src="_ui/ds.js?v=20261221161453"></script>
+<script src="_ui/drawer.js?v=20261221161453"></script>
 </body></html>
