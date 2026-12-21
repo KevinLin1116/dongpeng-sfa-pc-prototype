@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布详情 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261216164045">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261216164045">
-<link rel="stylesheet" href="_ui/ds.css?v=20261216164045">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261216164045">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261221113125">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261221113125">
+<link rel="stylesheet" href="_ui/ds.css?v=20261221113125">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261221113125">
 <style>
 /* 明细工具条 + 内嵌分页（详情页内的局部组件） */
 .d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
@@ -24,14 +24,16 @@
 .d-sel:empty{display:none}
 .d-sel b{color:var(--c-red);font-weight:500}
 .section-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:44px;margin-bottom:6px}
-.section-head-row .section-h{height:auto;min-height:36px;flex:none}
-.section-head-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
-.section-head-tools .d-search{width:220px}
-.section-head-tools .d-search input{height:32px;font-size:13px}
-.section-head-tools .msel-btn{height:32px}
-.section-head-tools .msel-pop{left:auto;right:0}
-.section-head-tools .btn{height:32px;padding:0 12px;font-size:13px}
-.section.collapsed .section-head-tools{display:none}
+.section-head-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.section-head-left .section-h{height:auto;min-height:36px;flex:none}
+.section-head-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.section-head-filters .d-search{width:236px}
+.section-head-filters .d-search input{height:32px;font-size:13px}
+.section-head-filters .msel-btn{height:32px}
+.section-head-filters .msel-pop{left:0;right:auto}
+.section-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.section-head-actions .btn{height:32px;padding:0 12px;font-size:13px}
+.section.collapsed .section-head-filters,.section.collapsed .section-head-actions{display:none}
 .d-pager{display:flex;align-items:center;gap:8px;padding:12px 0 2px;font-size:13px;color:var(--c-text-3)}
 .d-pager .grow{flex:1}
 .d-pager select{height:32px;padding:0 22px 0 8px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
@@ -130,19 +132,19 @@ html.ds-embed .detail-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261216164045"></script>
-<script src="_ui/orgdata.js?v=20261216164045"></script>
-<script src="_ui/org-picker.js?v=20261216164045"></script>
-<script src="_ui/listkit.js?v=20261216164045"></script>
-<script src="_ui/formkit.js?v=20261216164045"></script>
-<script src="_ui/tenant.js?v=20261216164045"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261216164045"></script>
-<script src="_ui/tasklist-results.js?v=20261216164045"></script>
-<script src="_ui/tasklist-shared.js?v=20261216164045"></script>
-<script src="_ui/ds.js?v=20261216164045"></script>
-<script src="_ui/detail-actions.js?v=20261216164045"></script>
-<script src="_ui/pubui.js?v=20261216164045"></script>
-<script src="_ui/drawer.js?v=20261216164045"></script>
+<script src="_ui/pubdata.js?v=20261221113125"></script>
+<script src="_ui/orgdata.js?v=20261221113125"></script>
+<script src="_ui/org-picker.js?v=20261221113125"></script>
+<script src="_ui/listkit.js?v=20261221113125"></script>
+<script src="_ui/formkit.js?v=20261221113125"></script>
+<script src="_ui/tenant.js?v=20261221113125"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261221113125"></script>
+<script src="_ui/tasklist-results.js?v=20261221113125"></script>
+<script src="_ui/tasklist-shared.js?v=20261221113125"></script>
+<script src="_ui/ds.js?v=20261221113125"></script>
+<script src="_ui/detail-actions.js?v=20261221113125"></script>
+<script src="_ui/pubui.js?v=20261221113125"></script>
+<script src="_ui/drawer.js?v=20261221113125"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -235,11 +237,16 @@ html.ds-embed .detail-head{display:none!important}
   function chev() {
     return '<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
   }
-  function section(title, body, extra, headTools) {
+  function section(title, body, extra, headFilters, headActions) {
     var h = '<h2 class="section-h">' + chev() + esc(title) +
       (extra ? '<span class="cnt">' + extra + '</span>' : '') + '</h2>';
-    var head = headTools
-      ? '<div class="section-head-row">' + h + '<div class="section-head-tools">' + headTools + '</div></div>'
+    var head = (headFilters || headActions)
+      ? '<div class="section-head-row">' +
+          '<div class="section-head-left">' + h +
+            (headFilters ? '<div class="section-head-filters">' + headFilters + '</div>' : '') +
+          '</div>' +
+          (headActions ? '<div class="section-head-actions">' + headActions + '</div>' : '') +
+        '</div>'
       : h;
     return '<section class="section">' + head + body + '</section>';
   }
@@ -534,14 +541,15 @@ html.ds-embed .detail-head{display:none!important}
         kv('任务项', chips((pub.itemNames || []).map(function (n) { return { name: n, req: P.itemReq(pub, n) }; })), 'wide');
 
     var searchPh = selfMode() ? '搜索执行人或部门' : '搜索对象名称、编码或执行人';
-    var headTools =
+    var headFilters =
       '<div class="d-search">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
         '<input type="search" id="obj-kw" placeholder="' + searchPh + '" value="' + esc(view.kw) + '">' +
       '</div>' +
       (selfMode() ? statusFilter('obj', view.status, '完成情况', CREW_ORDER, CREW_TX)
                   : statusFilter('obj', view.status, '执行状态') +
-                    statusFilter('overdue', view.overdue, '逾期状态', OV_ORDER, OV_TX)) +
+                    statusFilter('overdue', view.overdue, '逾期状态', OV_ORDER, OV_TX));
+    var headActions =
       '<span class="d-sel" id="obj-sel"></span>' +
       (selfMode() || pub.st === 'cancel' ? '' :
         '<button class="btn btn-tertiary" type="button" id="act-owner">变更执行人</button>' +
@@ -559,7 +567,8 @@ html.ds-embed .detail-head{display:none!important}
             '<div class="d-pager" id="' + (selfMode() ? 'crew-pager' : 'obj-pager') + '"></div>' +
           '</div>',
           selfMode() ? '共 ' + num(s.total) + ' 人' : '共 ' + num(s.total) + ' 个',
-          headTools) +
+          headFilters,
+          headActions) +
       '</div>';
 
     /* 任务清单：与「任务清单」列表页共用同一份列定义与筛选，保证两处长得一样 */
@@ -801,13 +810,13 @@ html.ds-embed .detail-head{display:none!important}
     var apOpts = ['无需审批', '审核中', '已通过', '已驳回', '已撤回'].map(function (v) { return [v, v]; });
 
     resLK = ListKit.mount({
-      el: '#res-lk', key: 'pubdetail-results-v2', name: pub.no + '-执行结果', pageSize: 10,
+      el: '#res-lk', key: 'pubdetail-results-v3', name: pub.no + '-执行结果', pageSize: 10,
       rows: function () { return TaskListResults.all().filter(function (r) { return r.releaseId === pub.no; }); },
       select: true, rowKey: function (r) { return r.resultId; },
       onRowClick: function (r) { openResultPreview(r.resultId); },
       exportBtn: false, colsBtn: '#tab-cols-results',
-      search: { label: '执行结果', ph: '编号、清单或任务项', keys: ['resultId', 'taskListId', 'taskName', 'taskItemName', 'businessObjectName', 'assignee'] },
-      filters: ['taskItemName', 'executionStatus', 'approvalStatus', 'assignee', 'submittedAt'],
+      search: { label: '编号/对象', ph: '搜索编号或任务对象', keys: ['resultId', 'taskListId', 'businessObjectName', 'businessObjectId'] },
+      filters: ['taskItemName', 'executionStatus', 'approvalStatus', 'assignee', 'execDept', 'submittedAt'],
       batch: [{ label: '导出所选', onClick: function (rows, api) { api.exportSelected(); } }],
       columns: [
         { k: 'resultId', t: '结果编号', w: '172px', min: 150, pin: 'first',
@@ -825,7 +834,10 @@ html.ds-embed .detail-head{display:none!important}
           text: function (r) { return r.businessObjectName; }, flt: { type: 'text', label: '任务对象' } },
         { k: 'assignee', t: '执行人', w: '90px',
           cell: function (r) { return esc(r.assignee); }, text: function (r) { return r.assignee; },
-          flt: { type: 'person', label: '执行人' } },
+          flt: { type: 'person', multi: true, label: '执行人' } },
+        { k: 'execDept', t: '执行部门', w: '116px', min: 100,
+          cell: function (r) { return esc(r.execDept || '—'); }, text: function (r) { return r.execDept || ''; },
+          flt: { type: 'dept', multi: true, label: '执行部门' } },
         { k: 'submittedAt', t: '提交时间', w: '136px', min: 128,
           cell: function (r) { return ListKit.dt(r.submittedAt || '—'); },
           text: function (r) { return r.submittedAt || ''; },

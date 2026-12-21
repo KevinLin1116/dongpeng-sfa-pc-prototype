@@ -265,6 +265,15 @@
         ph.className = 'op-placeholder';
         ph.textContent = kind === 'person' ? (opts.triggerPlaceholder || '请选择') : (opts.placeholder || '请选择');
         trigger.appendChild(ph);
+      } else if (opts.compactSummary) {
+        var names = values.map(label);
+        var sum = document.createElement('span');
+        sum.className = 'op-summary';
+        sum.textContent = names.length === 1
+          ? names[0]
+          : ('已选 ' + names.length + (kind === 'person' ? ' 人' : ' 个部门'));
+        sum.title = names.join('、');
+        trigger.appendChild(sum);
       } else {
         var box = document.createElement('span');
         box.className = 'op-values';
@@ -631,7 +640,13 @@
     var api = {
       get: function () { return multi ? selected.slice() : selected; },
       set: function (v, quiet) {
-        selected = multi ? (Array.isArray(v) ? v.slice() : []) : (v || '');
+        var rOpts = { includeInactive: true, regionOnly: !!opts.regionOnly };
+        if (multi) {
+          var arr = Array.isArray(v) ? v : (v ? [v] : []);
+          selected = arr.filter(Boolean).map(function (x) { return resolve(x, kind, rOpts); }).filter(Boolean);
+        } else {
+          selected = v ? resolve(v, kind, rOpts) : '';
+        }
         paintTrigger();
         if (!quiet && typeof opts.onChange === 'function') opts.onChange(multi ? selected.slice() : selected);
       },

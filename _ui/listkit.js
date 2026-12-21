@@ -246,7 +246,7 @@
           continue;
         }
         var rv = valOf(col, r);
-        if (col.flt.type === 'enum' || col.flt.type === 'person') {
+        if (col.flt.type === 'enum' || col.flt.type === 'person' || col.flt.type === 'dept') {
           var arr = Array.isArray(value) ? value.map(String) : [String(value)];
           if (!arr.length) continue;
           var enumMatch = Array.isArray(rv) ? rv.map(String).some(function (x) { return arr.indexOf(x) >= 0; }) : arr.indexOf(String(rv)) >= 0;
@@ -655,7 +655,7 @@
           if (raw == null || raw === '') return;
           var col = byKey[k];
           if (!col || !col.flt) return;
-          if (col.flt.type === 'enum' && col.flt.ctl === 'multi') {
+          if ((col.flt.type === 'enum' && col.flt.ctl === 'multi') || ((col.flt.type === 'person' || col.flt.type === 'dept') && col.flt.multi)) {
             var arr = raw.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
             if (arr.length) st.f[k] = { op: 'eq', value: arr };
           } else if (col.flt.type === 'date') {
@@ -1316,7 +1316,7 @@
 
     /* 人员筛选复用统一组织人员选择器，数据值沿用列表中的人员姓名。 */
     function personItem(col) {
-      var k = col.k, f = col.flt;
+      var k = col.k, f = col.flt, isMulti = !!f.multi;
       var wrap = el('div', 'lk-fbi');
       wrap.dataset.k = k;
       wrap.appendChild(el('span', 'lk-fb-lb', esc(f.label || col.t)));
@@ -1326,14 +1326,60 @@
       var selected = filterValue(k);
       var picker = OrgPicker.mount(host, {
         kind: 'person',
-        value: selected || '',
+        multi: isMulti,
+        compactSummary: true,
+        value: isMulti ? (Array.isArray(selected) ? selected : (selected ? [selected] : [])) : (selected || ''),
         /* 空态跟其它筛选项一样读「全部」，不用表单里那套红字「＋请选择」 */
         placeholder: '全部',
         triggerPlaceholder: '全部',
         ariaLabel: f.label || col.t,
-        onChange: function (id) {
-          var person = OrgPicker.persons({includeInactive:true}).find(function (p) { return p.id === id; });
-          setFilter(k, filterOp(k), person ? person.name : '');
+        onChange: function (val) {
+          var allP = OrgPicker.persons({includeInactive:true});
+          if (isMulti) {
+            var names = (Array.isArray(val) ? val : []).map(function (id) {
+              var person = allP.find(function (p) { return p.id === id; });
+              return person ? person.name : '';
+            }).filter(Boolean);
+            setFilter(k, filterOp(k), names);
+          } else {
+            var person = allP.find(function (p) { return p.id === val; });
+            setFilter(k, filterOp(k), person ? person.name : '');
+          }
+        }
+      });
+      host.__filterPicker = picker;
+      return wrap;
+    }
+
+    /* 部门筛选复用统一组织部门树形选择器，数据值沿用列表中的部门名称。 */
+    function deptItem(col) {
+      var k = col.k, f = col.flt, isMulti = !!f.multi;
+      var wrap = el('div', 'lk-fbi');
+      wrap.dataset.k = k;
+      wrap.appendChild(el('span', 'lk-fb-lb', esc(f.label || col.t)));
+      var field = addOperator(wrap, col, [['eq','等于'],['ne','不等于']], false);
+      var host = el('div', 'lk-fb-ctl lk-dept-filter');
+      field.appendChild(host);
+      var selected = filterValue(k);
+      var picker = OrgPicker.mount(host, {
+        kind: 'department',
+        multi: isMulti,
+        compactSummary: true,
+        value: isMulti ? (Array.isArray(selected) ? selected : (selected ? [selected] : [])) : (selected || ''),
+        placeholder: '全部',
+        ariaLabel: f.label || col.t,
+        onChange: function (val) {
+          var allD = OrgPicker.departments({includeInactive:true});
+          if (isMulti) {
+            var names = (Array.isArray(val) ? val : []).map(function (id) {
+              var dept = allD.find(function (d) { return d.id === id; });
+              return dept ? dept.name : '';
+            }).filter(Boolean);
+            setFilter(k, filterOp(k), names);
+          } else {
+            var dept = allD.find(function (d) { return d.id === val; });
+            setFilter(k, filterOp(k), dept ? dept.name : '');
+          }
         }
       });
       host.__filterPicker = picker;
@@ -1349,12 +1395,12 @@
         var sk = (cfg.search && cfg.search.keys) || [];
         pick = allFlt
           .filter(function (c) {
-            if (c.flt.type !== 'enum' && c.flt.type !== 'person' && c.flt.type !== 'text') return false;
+            if (c.flt.type !== 'enum' && c.flt.type !== 'person' && c.flt.type !== 'dept' && c.flt.type !== 'text') return false;
             if (c.flt.type === 'text' && sk.indexOf(c.k) >= 0) return false;
             return true;
           })
           .sort(function (a, b) {
-            return ((a.flt.type === 'enum' || a.flt.type === 'person') ? 0 : 1) - ((b.flt.type === 'enum' || b.flt.type === 'person') ? 0 : 1);
+            return ((a.flt.type === 'enum' || a.flt.type === 'person' || a.flt.type === 'dept') ? 0 : 1) - ((b.flt.type === 'enum' || b.flt.type === 'person' || b.flt.type === 'dept') ? 0 : 1);
           })
           .map(function (c) { return c.k; }).slice(0, 5);
       }
@@ -1384,6 +1430,7 @@
         var c = byKey[k], t = c.flt.type;
         if (t === 'enum') fbar.appendChild(c.flt.ctl === 'multi' ? multiItem(c) : selectItem(c));
         else if (t === 'person') fbar.appendChild(personItem(c));
+        else if (t === 'dept') fbar.appendChild(deptItem(c));
         else if (t === 'date') fbar.appendChild(rangeItem(c));
         else if (t === 'num') fbar.appendChild(numberItem(c));
         else fbar.appendChild(textItem(c));
@@ -1453,9 +1500,17 @@
             b.classList.toggle('sel', String(b.dataset.v) === String(on ? v : ''));
           });
         } else if (col.flt.type === 'person') {
-          on = v != null && v !== '';
+          var pMulti = !!col.flt.multi;
+          var pArr = pMulti ? (Array.isArray(v) ? v : (v ? [v] : [])) : [];
+          on = pMulti ? pArr.length > 0 : (v != null && v !== '');
           var picker = box.querySelector('.lk-person-filter');
-          if (picker && picker.__filterPicker) picker.__filterPicker.set(on ? v : '', true);
+          if (picker && picker.__filterPicker) picker.__filterPicker.set(pMulti ? pArr : (on ? v : ''), true);
+        } else if (col.flt.type === 'dept') {
+          var dMulti = !!col.flt.multi;
+          var dArr = dMulti ? (Array.isArray(v) ? v : (v ? [v] : [])) : [];
+          on = dMulti ? dArr.length > 0 : (v != null && v !== '');
+          var dpicker = box.querySelector('.lk-dept-filter');
+          if (dpicker && dpicker.__filterPicker) dpicker.__filterPicker.set(dMulti ? dArr : (on ? v : ''), true);
         } else if (col.flt.type === 'date') {
           on = !!(v && (v.from || v.to));
           var parts = function (s) {

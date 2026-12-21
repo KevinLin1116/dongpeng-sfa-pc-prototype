@@ -1035,11 +1035,26 @@ body.ds-rt-resizing *{user-select:none!important}
 .lk-date-summary.is-ph{color:var(--c-text-3)}
 .lk-date-trigger:hover{border-color:var(--c-line-3)}
 .lk-date-trigger:focus-visible{border-color:var(--c-red);outline:none}
-/* 人员筛选的空态：跟其它筛选项同一套灰字「全部」，不显示表单里那个红色 ＋ */
-.lk-person-filter .op-trigger.person .op-placeholder{color:var(--c-text-3)}
+/* 人员与部门筛选的空态：跟其它筛选项同一套灰字「全部」，不显示表单里那个红色 ＋，多选回显为单行紧凑摘要 */
+.lk-person-filter .op-trigger.person,
+.lk-dept-filter .op-trigger{
+  box-sizing:border-box;width:100%;height:var(--h-ctl);min-height:var(--h-ctl);
+  padding:0 10px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
+  font-size:13px;color:var(--c-text);background:var(--c-surface);gap:6px;
+}
+.lk-person-filter .op-trigger.person:hover,
+.lk-dept-filter .op-trigger:hover{border-color:var(--c-line-3)}
+.lk-person-filter .op-trigger.person .op-placeholder,
+.lk-dept-filter .op-trigger .op-placeholder{color:var(--c-text-3)}
 .lk-person-filter .op-trigger.person .op-add{display:none}
 /* 下拉箭头补回来：没有箭头时这个框看着像文本输入，跟旁边的下拉不是一类控件 */
-.lk-person-filter .op-trigger.person .op-arrow{display:flex;margin-left:auto;color:var(--c-text-3)}
+.lk-person-filter .op-trigger.person .op-arrow,
+.lk-dept-filter .op-trigger .op-arrow{display:flex;margin-left:auto;color:var(--c-text-3)}
+.lk-person-filter .op-summary,
+.lk-dept-filter .op-summary{
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--c-text);font-size:13px;text-align:left;
+}
 /* 控件列容器：占满第 2 列，浮层靠它做定位参照 */
 .lk-fb-ctl{position:relative;min-width:0;width:100%}
 /* 区间筛选（完成率、执行率这类）：一列里放「头 ～ 尾」两个输入，两端都可留空 */
@@ -1331,7 +1346,7 @@ body .ws .lk-fbgo{height:var(--h-ctl);padding:0 16px;background:linear-gradient(
 body .ws .lk-fbgo:hover{background:linear-gradient(148.66deg,#F96766 0%,#E21413 100%);color:#fff}
 body .ws .lk-fbclr{height:var(--h-ctl);padding:0 16px;background:var(--c-surface);border:1px solid var(--c-line-2);border-radius:var(--r-sm);color:var(--c-text-2);font-size:13px}
 body .ws .lk-fbclr:hover{background:var(--c-hover);border-color:var(--c-line-3);color:var(--c-text)}
-body .ws .lk-fbsel,body .ws .lk-fbtext,body .ws .lk-fbdate,body .ws .lk-date-trigger,body .ws .op-trigger.person{height:var(--h-ctl)}
+body .ws .lk-fbsel,body .ws .lk-fbtext,body .ws .lk-fbdate,body .ws .lk-date-trigger,body .ws .op-trigger.person,body .ws .lk-dept-filter .op-trigger{height:var(--h-ctl)}
 body .ws .lk-pg button{
   height:32px;min-width:32px;padding:0 8px;border:1px solid transparent;border-radius:var(--r-sm);
   background:transparent;color:var(--c-text-2);font-size:13px;

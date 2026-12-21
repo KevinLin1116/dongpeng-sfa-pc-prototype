@@ -14,6 +14,14 @@
   };
   const NO_APPROVAL_ITEMS=['竞品任务','竞品品牌','到店赋能工作清单'];
 
+  function deptOf(owner,region){
+    const persons=(g.OrgData&&typeof g.OrgData.persons==='function')?g.OrgData.persons():(g.OrgData&&Array.isArray(g.OrgData.PERSONS)?g.OrgData.PERSONS:[]);
+    const hit=persons.find(p=>p.name===owner);
+    if(hit&&hit.dept)return hit.dept;
+    if(!region)return '—';
+    return /大区$/.test(region)?region:(region+'大区');
+  }
+
   function build(){
     const out=[];
     let listSeq=0;
@@ -53,6 +61,7 @@
             businessObjectName:o.name,
             region:o.region,
             assignee:o.owner,
+            execDept:deptOf(o.owner,o.region),
             storeDelegated:delegated,
             execSide:delegated?'门店侧执行':'业务员执行',
             salesReview:o.salesReview||null,
