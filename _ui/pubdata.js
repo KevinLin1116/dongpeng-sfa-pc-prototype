@@ -6,7 +6,7 @@
 (function (g) {
   'use strict';
 
-  var KEY = 'sfa.pubdata.v8';
+  var KEY = 'sfa.pubdata.v9';
 
   /* 一、任务发布状态（5 态） */
   var ST = { wait: '待下发', ready: '待开始', run: '进行中', ended: '已结束', cancel: '已取消' };
@@ -107,7 +107,7 @@
   /* 种子发布：涵盖 5 态发布状态、7 态清单执行状态、3 态逾期状态、5 态审批状态 */
   var META = [
     {
-      no: 'P20261209001', tenant: 'tile', name: '12 月瓷砖新品上样打卡 · 华南', type: '产品上样-门店', obj: '门店', total: 18,
+      no: 'TP-261209-0001', tenant: 'tile', name: '12 月瓷砖新品上样打卡 · 华南', type: '产品上样-门店', obj: '门店', total: 18,
       role: '门店责任业务员', items: '1 项', regions: ['华南', '华东'],
       itemNames: ['产品上样打卡'],
       storeDelegation: { enabled: true, mode: 'publisher', reviewBySales: true, delegateScope: 'partial' },
@@ -118,7 +118,7 @@
       logs: [relStamp(-4, '11:05') + ' · 发布者指定部分门店下放到门店侧执行，门店提交后须经业务员审核通过方算完成 · 陈志强']
     },
     {
-      no: 'P20261210002', tenant: 'tile', name: '12 月终端门店形象巡检 · 华东', type: '门店巡检', obj: '门店', total: 14,
+      no: 'TP-261210-0001', tenant: 'tile', name: '12 月终端门店形象巡检 · 华东', type: '门店巡检', obj: '门店', total: 14,
       role: '门店责任业务员', items: '1 项', regions: ['华东', '华南'],
       itemNames: ['到店赋能工作清单'],
       storeDelegation: { enabled: true, mode: 'sales', reviewBySales: true, delegateScope: 'sales' },
@@ -129,7 +129,7 @@
       logs: [relStamp(-5, '08:30') + ' · 任务全量下发给业务员，支持业务员自行决定是否下放到门店侧执行；门店执行后需业务员审核完成 · 陈志强']
     },
     {
-      no: 'P20261112008', name: '11 月物料上样打卡 · 华东', type: '产品上样-门店', obj: '门店',
+      no: 'TP-261112-0001', name: '11 月物料上样打卡 · 华东', type: '产品上样-门店', obj: '门店',
       exec: 'self', people: 24, minObj: 2, scopeText: '本人负责的门店',
       role: '—', items: '1 项', regions: ['华东', '华南'],
       itemNames: ['卫浴物料上刊结果'],
@@ -140,7 +140,7 @@
       logs: []
     },
     {
-      no: 'P20261107001', name: '11 月卫浴物料上刊 · 华南', type: '产品上样-门店', obj: '门店', total: 1284,
+      no: 'TP-261107-0001', name: '11 月卫浴物料上刊 · 华南', type: '产品上样-门店', obj: '门店', total: 1284,
       role: '门店责任业务员', items: '1 项', regions: ['华南', '华东', '西南'],
       itemNames: ['卫浴物料上刊结果'],
       vis: relStamp(-12, '17:30'), start: relStamp(-11, '09:00'), end: relStamp(-2, '23:59'), lateEnd: relStamp(2, '23:59'),
@@ -150,7 +150,7 @@
       logs: [relStamp(-3, '10:12') + ' · 开启逾期补交窗口，补交截止 ' + relStamp(2, '23:59') + ' · 林文凯']
     },
     {
-      no: 'P20261101004', name: '到店赋能工作 · 华南', type: '到店赋能', obj: '门店', total: 128,
+      no: 'TP-261101-0001', name: '到店赋能工作 · 华南', type: '到店赋能', obj: '门店', total: 128,
       role: '门店主管', items: '1 项', regions: ['华南', '华东', '华北'],
       itemNames: ['到店赋能工作清单'],
       vis: relStamp(-18, '15:40'), start: relStamp(-17, '09:00'), end: relStamp(-5, '23:59'), lateEnd: relStamp(-2, '23:59'),
@@ -160,7 +160,7 @@
       logs: [relStamp(-3, '09:15') + ' · 门店闭店整改，单个明细取消 4 个（逻辑作废，清单列表隐藏） · 林文凯']
     },
     {
-      no: 'P20261216001', name: '12 月新品陈列巡检 · 华南', type: '门店巡检', obj: '门店', total: 64,
+      no: 'TP-261216-0001', name: '12 月新品陈列巡检 · 华南', type: '门店巡检', obj: '门店', total: 64,
       role: '门店责任业务员', items: '1 项', regions: ['华南', '华东'],
       itemNames: ['卫浴物料上刊结果'],
       vis: relStamp(-1, '10:00'), start: relStamp(2, '09:00'), end: relStamp(12, '23:59'), lateEnd: relStamp(15, '23:59'),
@@ -170,7 +170,7 @@
       logs: [relStamp(-1, '10:00') + ' · 已到达下发时间，系统已生成 64 条「待开始」任务清单 · 系统']
     },
     {
-      no: 'P20261107002', name: '竞品信息采集 · 华东', type: '竞品信息采集', obj: '门店', total: 386,
+      no: 'TP-261107-0002', name: '竞品信息采集 · 华东', type: '竞品信息采集', obj: '门店', total: 386,
       role: '门店责任业务员', items: '2 项', regions: ['华东', '华中'],
       itemNames: ['竞品任务', '竞品品牌'],
       vis: relStamp(2, '09:00'), start: relStamp(3, '09:00'), end: relStamp(13, '23:59'), lateEnd: '',
@@ -180,7 +180,7 @@
       logs: []
     },
     {
-      no: 'P20261105003', name: '11 月卫浴集训活动 · 华南', type: '集训活动', obj: '门店', total: 42,
+      no: 'TP-261105-0001', name: '11 月卫浴集训活动 · 华南', type: '集训活动', obj: '门店', total: 42,
       role: '经销商操盘手', items: '1 项', regions: ['华南', '华北', '西南'],
       itemNames: ['集训任务'],
       vis: relStamp(-20, '16:20'), start: relStamp(-19, '09:00'), end: relStamp(-4, '23:59'), lateEnd: '',
@@ -190,7 +190,7 @@
              relStamp(-14, '14:05') + ' · 变更执行人 12 个为 赵磊 · 王敏']
     },
     {
-      no: 'P20261028005', name: '双十一物料上刊复核 · 华北', type: '产品上样-门店', obj: '门店', total: 240,
+      no: 'TP-261028-0001', name: '双十一物料上刊复核 · 华北', type: '产品上样-门店', obj: '门店', total: 240,
       role: '门店责任业务员', items: '1 项', regions: ['华南', '华北'],
       itemNames: ['卫浴物料上刊结果'],
       vis: relStamp(-25, '17:10'), start: relStamp(-24, '09:00'), end: relStamp(-8, '23:59'), lateEnd: '',
@@ -199,7 +199,7 @@
       logs: [relStamp(-10, '11:20') + ' · 单个明细取消 4 个（东鹏瓷砖·深圳中心店 等） · 陈静']
     },
     {
-      no: 'P20261024006', name: '区域竞品活动采集 · 西南', type: '竞品信息采集', obj: '门店', total: 36,
+      no: 'TP-261024-0001', name: '区域竞品活动采集 · 西南', type: '竞品信息采集', obj: '门店', total: 36,
       role: '门店主管', items: '1 项', regions: ['西南', '华中'],
       itemNames: ['竞品任务'],
       vis: relStamp(-22, '14:00'), start: relStamp(-21, '09:00'), end: relStamp(-10, '23:59'), lateEnd: '',
@@ -209,7 +209,7 @@
              relStamp(-11, '09:02') + ' · 整单任务取消，关联任务清单状态置为「已取消」（列表隐藏保留记录） · 赵磊']
     },
     {
-      no: 'P20261022009', name: '经销商库存盘点 · 华南', type: '经销商库存盘点', obj: '经销商',
+      no: 'TP-261022-0001', name: '经销商库存盘点 · 华南', type: '经销商库存盘点', obj: '经销商',
       exec: 'self', people: 12, minObj: 3, scopeText: '我指定范围 · 2 个条件',
       role: '—', items: '1 项', regions: ['华南', '华东'],
       itemNames: ['到店赋能工作清单'],
@@ -220,7 +220,7 @@
       logs: []
     },
     {
-      no: 'P20261019007', name: '门店集训开展与反馈 · 华东', type: '集训活动', obj: '门店', total: 60,
+      no: 'TP-261019-0001', name: '门店集训开展与反馈 · 华东', type: '集训活动', obj: '门店', total: 60,
       role: '门店责任业务员', items: '1 项', regions: ['华东', '华中'],
       itemNames: ['集训任务'],
       vis: relStamp(-28, '11:20'), start: relStamp(-27, '09:00'), end: relStamp(-14, '23:59'), lateEnd: '',
@@ -653,9 +653,23 @@
     if (!p || !p.storeDelegation || !p.storeDelegation.enabled) return '仅业务员执行（不下放门店）';
     return p.storeDelegation.mode === 'publisher' ? '发布者指定下放门店' : '授权业务员自主决定下放';
   }
+  /* 提取 6 位日期码 YYMMDD：优先从标准单号 TP-YYMMDD-0001 提取，其次取下发/开始时间 */
+  function dateCode(pub) {
+    if (pub && pub.no) {
+      var m = String(pub.no).match(/^[A-Z]{2}-(\d{6})-/);
+      if (m) return m[1];
+    }
+    var src = pub && (pub.vis || pub.start || pub.createdAt) || '';
+    if (src && src.length >= 10) return src.slice(2, 10).replace(/-/g, '');
+    return '261101';
+  }
+
   function create(meta) {
     var list = all();
-    var no = meta.no || ('P' + stamp().slice(0, 10).replace(/-/g, '') + pad(list.length + 1, 3));
+    var yymmdd = stamp().slice(2, 10).replace(/-/g, '');
+    var prefix = 'TP-' + yymmdd + '-';
+    var daySeq = list.filter(function (x) { return String(x.no || '').indexOf(prefix) === 0; }).length + 1;
+    var no = meta.no || (prefix + pad(daySeq, 4));
     var regions = (meta.regions && meta.regions.length) ? meta.regions.slice() : ['华南', '华东'];
     var pubSt = normalizePubState(meta.st || 'run');
     var initObjS = pubSt === 'ready' ? 'ready' : 'todo';
@@ -768,7 +782,7 @@
   g.PubData = {
     ST: ST, OS: OS, OVERDUE: OVERDUE, AP: AP,
     ITEM_CATALOG: ITEM_CATALOG,
-    all: all, get: get, create: create,
+    all: all, get: get, create: create, dateCode: dateCode,
     stats: stats, byRegion: byRegion,
     overdueStatus: overdueStatus,
     normalizeObjState: normalizeObjState,

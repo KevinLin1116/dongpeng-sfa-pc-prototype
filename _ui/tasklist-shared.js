@@ -47,15 +47,16 @@
      「待下发」尚未生成清单，「已取消」（整单或单个明细）在清单列表隐藏（逻辑删除，非物理删） */
   function rows(pubNo) {
     var pubs = (g.Tenant && Tenant.scoped) ? Tenant.scoped(PubData.all()) : PubData.all();
-    var out = [], seq = 0, nowMs = Date.now();
+    var out = [], daySeq = {}, nowMs = Date.now();
     pubs.forEach(function (p) {
       var pst = PubData.normalizePubState ? PubData.normalizePubState(p.st) : p.st;
       if (pst === 'wait' || pst === 'cancel') return;
+      var yymmdd = PubData.dateCode ? PubData.dateCode(p) : '261101';
       (p.objs || []).forEach(function (o) {
-        seq++;
+        daySeq[yymmdd] = (daySeq[yymmdd] || 0) + 1;
         var ost = PubData.normalizeObjState ? PubData.normalizeObjState(o.s) : o.s;
         if (ost === 'cancel') return;
-        var id = 'TL-' + String(p.no || 'P20261101000').slice(5, 9) + '-' + String(seq).padStart(3, '0');
+        var id = 'TL-' + yymmdd + '-' + String(daySeq[yymmdd]).padStart(5, '0');
         var execSide = '业务员执行';
         if (p.storeDelegation && p.storeDelegation.enabled) {
           execSide = o.delegateToStore ? '门店侧执行' : (p.storeDelegation.mode === 'sales' ? '业务员执行（可下放）' : '业务员执行');
@@ -100,7 +101,7 @@
     var TASK_ITEMS = uniq([].concat.apply([], all.map(function (t) { return t.itemNames || []; }))).map(function (v) { return [v, v]; });
 
     return [
-      { k: 'id', t: '清单编号', w: '136px', min: 126, pin: 'first',
+      { k: 'id', t: '清单编号', w: '154px', min: 146, pin: 'first',
         cell: function (t) { return '<span class="lk-mono">' + esc(t.id) + '</span>'; },
         text: function (t) { return t.id; }, flt: { type: 'text', label: '清单编号' } },
       { k: 'name', t: '任务名称', w: 'auto', min: 186,
@@ -149,7 +150,7 @@
         },
         text: function (t) { return t.execSide; },
         flt: { type: 'enum', ctl: 'select', label: '执行归属', opts: [['门店侧执行', '门店侧执行'], ['业务员执行（可下放）', '业务员执行（可下放）'], ['业务员执行', '业务员执行']] } },
-      { k: 'pubNo', t: '任务发布编号', w: '132px', hide: true,
+      { k: 'pubNo', t: '任务发布编号', w: '146px', min: 138, hide: true,
         cell: function (t) { return '<span class="lk-mono">' + esc(t.pubNo) + '</span>'; },
         text: function (t) { return t.pubNo; } },
       ...ListKit.auditCols()

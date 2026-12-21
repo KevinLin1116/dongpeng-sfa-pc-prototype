@@ -141,7 +141,7 @@
       var h = hash(it.typeId + '#' + s.k);
       var date = dayStr(s.d);
       return {
-        short: date.slice(5, 7) + date.slice(8, 10),
+        short: date.slice(2, 4) + date.slice(5, 7) + date.slice(8, 10),
         date: date,
         __it: it, __h: h, __s: s
       };
@@ -149,11 +149,13 @@
       var ka = a.date + ' ' + a.__s.t, kb = b.date + ' ' + b.__s.t;
       return ka < kb ? -1 : ka > kb ? 1 : 0;
     });
-    return rows.map(function (row, i) {
+    var rcSeq = {};
+    return rows.map(function (row) {
       var it = row.__it, h = row.__h, s = row.__s;
       var date = row.date;
+      rcSeq[row.short] = (rcSeq[row.short] || 0) + 1;
       return {
-        id: 'RC-' + row.short + '-' + pad(i + 1, 3),
+        id: 'RC-' + row.short + '-' + pad(rcSeq[row.short], 4),
         typeId: it.typeId, typeName: it.typeName, cat: it.cat,
         itemNames: it.items.slice(),
         objectName: objName(it.cat, h, s.k),
@@ -166,7 +168,7 @@
     }).sort(function (a, b) { return a.submittedAt < b.submittedAt ? 1 : -1; });
   }
 
-  var KEY = 'sfa.resident.v3';
+  var KEY = 'sfa.resident.v4';
   var recs = null;
   function load() {
     try {
@@ -236,10 +238,11 @@
     var it = item(o.typeId);
     if (!it) return null;
     var d = new Date();
-    var short = pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2);
-    var n = all().filter(function (r) { return r.id.slice(3, 7) === short; }).length + 1;
+    var yymmdd = String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2);
+    var prefix = 'RC-' + yymmdd + '-';
+    var n = all().filter(function (r) { return String(r.id || '').indexOf(prefix) === 0; }).length + 1;
     var rec = {
-      id: 'RC-' + short + '-' + pad(n, 3),
+      id: prefix + pad(n, 4),
       typeId: it.typeId, typeName: it.typeName, cat: it.cat,
       itemNames: it.items.slice(),
       objectName: o.objectName, objectCode: o.objectCode,
@@ -263,15 +266,29 @@
     return '无需审批';
   }
 
+  function resDateCode(rec) {
+    var s = String((rec && rec.submittedAt) || '');
+    if (s.length >= 10) return s.slice(2, 10).replace(/-/g, '');
+    var m = String((rec && rec.id) || '').match(/^[A-Z]{2}-(\d{6})-/);
+    return m ? m[1] : '261101';
+  }
+  function dispatchedDayBase(yymmdd) {
+    return (g.TaskListResults && typeof g.TaskListResults.dayCount === 'function')
+      ? g.TaskListResults.dayCount(yymmdd) : 0;
+  }
+
   /* ── 产出「任务执行结果」 ─────────────────────────────
      自主填报不经任务发布、也不经任务清单：
      业务员在移动端提交一次，就直接落一条任务执行结果，
-     字段完全按任务项配置来（不在这里另配一份字段）。
-     一条填报若含多个任务项，则按任务项各出一条结果，与派发口径一致。 */
+     编号统一归口 TR-YYMMDD-000001（同日接在派发结果流水后顺延），
+     通过「来源」字段区分派发 / 自主填报。 */
   function resultRows() {
-    var out = [];
+    var out = [], daySeq = {};
     all().forEach(function (r) {
+      var yymmdd = resDateCode(r);
+      if (daySeq[yymmdd] == null) daySeq[yymmdd] = dispatchedDayBase(yymmdd);
       r.itemNames.forEach(function (name, i) {
+        daySeq[yymmdd]++;
         var st = r.status === '已完成' ? '已完成' : (r.status === '审核中' || r.status === '待审批') ? '审核中' : '待更正';
         var f = TaskItemResultSamples.fields(name);
         var v = TaskItemResultSamples.values(name, st);
@@ -282,7 +299,7 @@
           if (real[k] !== '' && real[k] != null) o[k] = real[k];
         });
         out.push({
-          resultId: 'RR-' + r.id.slice(3) + '-' + pad(i + 1, 2),
+          resultId: 'TR-' + yymmdd + '-' + pad(daySeq[yymmdd], 6),
           /* 没有任务清单：这一列在列表里就是空 */
           taskListId: '',
           taskItemId: TaskItemResultSamples.idForName(name) || ('custom-' + i),
@@ -309,37 +326,9 @@
     return out;
   }
 
-  /* 执行结果：一条填报下按任务项展开，与派发任务的 TR 编号区分开用 RR 前缀 */
+  /* 执行结果：按填报记录查结果，与 resultRows() 共用同一套 TR-YYMMDD-000001 编号 */
   function results(recId) {
-    var rec = all().filter(function (r) { return r.id === recId; })[0];
-    if (!rec) return [];
-    return rec.itemNames.map(function (name, i) {
-      var st = rec.status === '已完成' ? '已完成' : (rec.status === '审核中' || rec.status === '待审批') ? '审核中' : '待更正';
-      var f = TaskItemResultSamples.fields(name);
-      var v = TaskItemResultSamples.values(name, st);
-      var o = {}; f.forEach(function (x, j) { o[x.key] = v[j] || '—'; });
-      return {
-        resultId: 'RR-' + rec.id.slice(3) + '-' + pad(i + 1, 2),
-        taskListId: rec.id,
-        taskItemId: TaskItemResultSamples.idForName(name) || ('custom-' + i),
-        taskItemName: name,
-        taskName: rec.typeName,
-        releaseId: '',
-        businessObjectType: CAT_NAME[rec.cat] || '门店',
-        businessObjectId: rec.objectCode,
-        businessObjectName: rec.objectName,
-        region: '湖南',
-        assignee: rec.owner,
-        startAt: '', dueAt: '',
-        executionStatus: st,
-        approvalStatus: approvalOf(st, name),
-        submittedAt: rec.submittedAt,
-        fields: f,
-        values: o,
-        schemaVersion: rec.rev || 'V1',
-        isExample: true
-      };
-    });
+    return resultRows().filter(function (row) { return row.recId === recId; });
   }
 
   function reset() {

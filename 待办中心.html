@@ -7,12 +7,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>待办中心 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261221113125">
-<link rel="stylesheet" href="_ui/formkit.css?v=20261221113125">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261221113125">
-<link rel="stylesheet" href="_ui/ds.css?v=20261221113125">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261221113125">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261221113125">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261221151016">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261221151016">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261221151016">
+<link rel="stylesheet" href="_ui/ds.css?v=20261221151016">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261221151016">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261221151016">
 <style>
 /* 标题栏右侧清爽分段切换（与考勤配置视觉统一） */
 .todo-hd{align-items:center!important;margin-bottom:16px}
@@ -201,15 +201,15 @@ html.ds-embed .dialog-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/tenant.js?v=20261221113125"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261221113125"></script>
-<script src="_ui/listkit.js?v=20261221113125"></script>
-<script src="_ui/approval-panel.js?v=20261221113125"></script>
-<script src="_ui/ds.js?v=20261221113125"></script>
-<script src="_ui/drawer.js?v=20261221113125"></script>
+<script src="_ui/tenant.js?v=20261221151016"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261221151016"></script>
+<script src="_ui/listkit.js?v=20261221151016"></script>
+<script src="_ui/approval-panel.js?v=20261221151016"></script>
+<script src="_ui/ds.js?v=20261221151016"></script>
+<script src="_ui/drawer.js?v=20261221151016"></script>
 <script>
 (function(){
-  var STORE_KEY='sfa.todo.state.v1';
+  var STORE_KEY='sfa.todo.state.v2';
   function pad2(n){return (n<10?'0':'')+n}
   function relDate(offsetDays,hm){
     var d=new Date();d.setDate(d.getDate()+offsetDays);
@@ -223,22 +223,22 @@ html.ds-embed .dialog-head{display:none!important}
     return [
       {id:'APR-261110-014',title:'门店材料审批',kind:'approval',kindName:'审批待办',dept:'华南大区',object:'东鹏瓷砖·惠州旗舰店',owner:'周海',approver:'林文凯',created:relDate(-1,'09:42'),due:relDate(0,'18:00'),priority:'紧急',status:'待审批',summary:'门店材料申请已提交，等待业务负责人核对材料清单与现场照片。'},
       {id:'APR-261110-012',title:'经销商库存异常审批',kind:'approval',kindName:'审批待办',dept:'佛山区域',object:'华南经销商·佛山区域',owner:'陈文锋',approver:'林文凯',created:relDate(-1,'08:56'),due:relDate(0,'17:30'),priority:'紧急',status:'待审批',summary:'库存盘点结果存在差异，需要确认异常说明及附件后完成审批。'},
-      {id:'TL-1107-001',title:'11 月门店巡检 · 华南',kind:'execution',kindName:'任务执行',taskType:'门店巡检',object:'东鹏卫浴·杭州滨江体验店',owner:'吴敏',created:relDate(-3,'08:30'),due:relDate(-2,'23:59'),priority:'高',status:'待执行',summary:'完成门店基础信息核对、陈列照片上传与促销物料签收。'},
+      {id:'TL-261107-00001',title:'11 月门店巡检 · 华南',kind:'execution',kindName:'任务执行',taskType:'门店巡检',object:'东鹏卫浴·杭州滨江体验店',owner:'吴敏',created:relDate(-3,'08:30'),due:relDate(-2,'23:59'),priority:'高',status:'待执行',summary:'完成门店基础信息核对、陈列照片上传与促销物料签收。'},
       {id:'APR-261109-008',title:'休假申请',kind:'approval',kindName:'审批待办',dept:'浙北子公司',object:'考勤中心·休假/报备',owner:'潘炬',approver:'林文凯',created:relDate(-2,'16:20'),due:relDate(1,'12:00'),priority:'高',status:'待审批',summary:'员工提交 2 天休假申请，请核对日期与排班安排。'},
-      {id:'TL-1108-023',title:'新品上样核查 · 华东',kind:'execution',kindName:'任务执行',taskType:'产品上样-门店',object:'东鹏卫浴·南京旗舰店',owner:'赵明',created:relDate(-2,'08:12'),due:relDate(-1,'23:59'),priority:'高',status:'待补充',summary:'已提交上样结果，现场照片缺少产品全景，请补充后重新提交。'},
+      {id:'TL-261108-00023',title:'新品上样核查 · 华东',kind:'execution',kindName:'任务执行',taskType:'产品上样-门店',object:'东鹏卫浴·南京旗舰店',owner:'赵明',created:relDate(-2,'08:12'),due:relDate(-1,'23:59'),priority:'高',status:'待补充',summary:'已提交上样结果，现场照片缺少产品全景，请补充后重新提交。'},
       {id:'APR-261109-006',title:'考勤异常报备',kind:'approval',kindName:'审批待办',dept:'浙北子公司',object:'考勤中心·日常考勤',owner:'潘炬',approver:'林文凯',created:relDate(-2,'15:48'),due:relDate(1,'18:00'),priority:'普通',status:'待审批',summary:'考勤异常原因已补充，等待直属负责人审批。'},
-      {id:'TL-1109-016',title:'竞品陈列照片补充',kind:'execution',kindName:'任务执行',taskType:'竞品信息采集',object:'东鹏卫浴·广州天河店',owner:'陈琳',created:relDate(-1,'07:55'),due:relDate(2,'18:00'),priority:'普通',status:'待补充',summary:'请补充竞品品牌、产品型号及现场陈列照片。'},
+      {id:'TL-261109-00016',title:'竞品陈列照片补充',kind:'execution',kindName:'任务执行',taskType:'竞品信息采集',object:'东鹏卫浴·广州天河店',owner:'陈琳',created:relDate(-1,'07:55'),due:relDate(2,'18:00'),priority:'普通',status:'待补充',summary:'请补充竞品品牌、产品型号及现场陈列照片。'},
       {id:'APR-261108-003',title:'经销商业代信息变更',kind:'approval',kindName:'审批待办',dept:'华东大区',object:'客户资产·经销商业代',owner:'王磊',approver:'林文凯',created:relDate(-3,'14:36'),due:relDate(2,'18:00'),priority:'普通',status:'待审批',summary:'经销商业代负责人信息变更，等待资料核验。'},
-      {id:'TL-1109-009',title:'到店赋能工作清单',kind:'execution',kindName:'任务执行',taskType:'到店赋能',object:'东鹏卫浴·佛山南海店',owner:'王磊',created:relDate(-1,'07:40'),due:relDate(3,'23:59'),priority:'普通',status:'待执行',summary:'完成到店培训记录、现场照片及店员反馈收集。'},
+      {id:'TL-261109-00009',title:'到店赋能工作清单',kind:'execution',kindName:'任务执行',taskType:'到店赋能',object:'东鹏卫浴·佛山南海店',owner:'王磊',created:relDate(-1,'07:40'),due:relDate(3,'23:59'),priority:'普通',status:'待执行',summary:'完成到店培训记录、现场照片及店员反馈收集。'},
       {id:'APR-261108-001',title:'门店巡检结果复核',kind:'approval',kindName:'审批待办',dept:'广东区域',object:'东鹏卫浴·东莞旗舰店',owner:'吴敏',approver:'林文凯',created:relDate(-3,'10:10'),due:relDate(3,'18:00'),priority:'普通',status:'待审批',summary:'巡检结果已提交，请确认问题项与整改建议。'},
-      {id:'TL-1108-015',title:'卫浴物料上刊任务',kind:'execution',kindName:'任务执行',taskType:'卫浴物料上刊',object:'东鹏卫浴·长沙体验店',owner:'孙悦',created:relDate(-2,'09:20'),due:relDate(4,'23:59'),priority:'普通',status:'待执行',summary:'完成物料上刊、信息填写与门店照片上传。'},
-      {id:'TL-1107-031',title:'门店基础信息核对',kind:'execution',kindName:'任务执行',taskType:'门店巡检',object:'东鹏卫浴·合肥政务区店',owner:'李佳',created:relDate(-2,'08:50'),due:relDate(5,'18:00'),priority:'普通',status:'待执行',summary:'核对门店营业信息、负责人联系方式与营业状态。'},
-      {id:'TL-1106-028',title:'竞品品牌信息采集',kind:'execution',kindName:'任务执行',taskType:'竞品信息采集',object:'东鹏卫浴·武汉光谷店',owner:'罗杰',created:relDate(-3,'13:15'),due:relDate(5,'23:59'),priority:'普通',status:'待执行',summary:'采集在售竞品品牌、产品价格及陈列位置。'},
-      {id:'TL-1106-021',title:'经销商库存盘点 Q4',kind:'execution',kindName:'任务执行',taskType:'库存盘点反馈',object:'华南经销商·广州区域',owner:'林文凯',created:relDate(-3,'10:06'),due:relDate(6,'18:00'),priority:'普通',status:'待执行',summary:'按清单完成经销商库存盘点并上传盘点表。'},
-      {id:'TL-1106-018',title:'集训任务签到与反馈',kind:'execution',kindName:'任务执行',taskType:'集训任务',object:'东鹏卫浴·华南集训点',owner:'赵明',created:relDate(-4,'09:02'),due:relDate(7,'18:00'),priority:'普通',status:'待执行',summary:'完成集训签到、课程反馈与现场照片回传。'},
-      {id:'TL-1105-013',title:'门店巡检 · 华北',kind:'execution',kindName:'任务执行',taskType:'门店巡检',object:'东鹏卫浴·北京体验店',owner:'王磊',created:relDate(-5,'16:10'),due:relDate(8,'23:59'),priority:'普通',status:'待执行',summary:'完成门店巡检和陈列情况记录。'},
-      {id:'TL-1105-008',title:'产品上样复核',kind:'execution',kindName:'任务执行',taskType:'产品上样-门店',object:'东鹏卫浴·郑州旗舰店',owner:'孙悦',created:relDate(-5,'14:30'),due:relDate(9,'18:00'),priority:'普通',status:'待执行',summary:'确认新品上样状态并提交复核结果。'},
-      {id:'TL-1104-004',title:'门店促销物料签收',kind:'execution',kindName:'任务执行',taskType:'促销活动落地',object:'东鹏卫浴·厦门体验店',owner:'陈琳',created:relDate(-6,'11:20'),due:relDate(10,'18:00'),priority:'普通',status:'待执行',summary:'确认物料数量、完好状态并上传签收照片。'}
+      {id:'TL-261108-00015',title:'卫浴物料上刊任务',kind:'execution',kindName:'任务执行',taskType:'卫浴物料上刊',object:'东鹏卫浴·长沙体验店',owner:'孙悦',created:relDate(-2,'09:20'),due:relDate(4,'23:59'),priority:'普通',status:'待执行',summary:'完成物料上刊、信息填写与门店照片上传。'},
+      {id:'TL-261107-00031',title:'门店基础信息核对',kind:'execution',kindName:'任务执行',taskType:'门店巡检',object:'东鹏卫浴·合肥政务区店',owner:'李佳',created:relDate(-2,'08:50'),due:relDate(5,'18:00'),priority:'普通',status:'待执行',summary:'核对门店营业信息、负责人联系方式与营业状态。'},
+      {id:'TL-261106-00028',title:'竞品品牌信息采集',kind:'execution',kindName:'任务执行',taskType:'竞品信息采集',object:'东鹏卫浴·武汉光谷店',owner:'罗杰',created:relDate(-3,'13:15'),due:relDate(5,'23:59'),priority:'普通',status:'待执行',summary:'采集在售竞品品牌、产品价格及陈列位置。'},
+      {id:'TL-261106-00021',title:'经销商库存盘点 Q4',kind:'execution',kindName:'任务执行',taskType:'库存盘点反馈',object:'华南经销商·广州区域',owner:'林文凯',created:relDate(-3,'10:06'),due:relDate(6,'18:00'),priority:'普通',status:'待执行',summary:'按清单完成经销商库存盘点并上传盘点表。'},
+      {id:'TL-261106-00018',title:'集训任务签到与反馈',kind:'execution',kindName:'任务执行',taskType:'集训任务',object:'东鹏卫浴·华南集训点',owner:'赵明',created:relDate(-4,'09:02'),due:relDate(7,'18:00'),priority:'普通',status:'待执行',summary:'完成集训签到、课程反馈与现场照片回传。'},
+      {id:'TL-261105-00013',title:'门店巡检 · 华北',kind:'execution',kindName:'任务执行',taskType:'门店巡检',object:'东鹏卫浴·北京体验店',owner:'王磊',created:relDate(-5,'16:10'),due:relDate(8,'23:59'),priority:'普通',status:'待执行',summary:'完成门店巡检和陈列情况记录。'},
+      {id:'TL-261105-00008',title:'产品上样复核',kind:'execution',kindName:'任务执行',taskType:'产品上样-门店',object:'东鹏卫浴·郑州旗舰店',owner:'孙悦',created:relDate(-5,'14:30'),due:relDate(9,'18:00'),priority:'普通',status:'待执行',summary:'确认新品上样状态并提交复核结果。'},
+      {id:'TL-261104-00004',title:'门店促销物料签收',kind:'execution',kindName:'任务执行',taskType:'促销活动落地',object:'东鹏卫浴·厦门体验店',owner:'陈琳',created:relDate(-6,'11:20'),due:relDate(10,'18:00'),priority:'普通',status:'待执行',summary:'确认物料数量、完好状态并上传签收照片。'}
     ];
   }
   function loadItems(){
@@ -332,7 +332,7 @@ html.ds-embed .dialog-head{display:none!important}
   function renderChecklistInfo(row){
     var objectCode=/经销商/.test(row.object)?'DLSH0008':/南海|佛山/.test(row.object)?'MDHN0001':'MDHZ0001';
     var base=[['清单编号',row.id],['业务对象',row.object],['对象编号',objectCode],['执行人',row.owner],['执行状态',row.status],['任务类型',row.taskType]];
-    var content=[['任务名称',row.title],['任务发布编号',row.releaseId||'P20261107001'],['任务项',taskItemsFor(row).join('、')],['执行要求',row.summary]];
+    var content=[['任务名称',row.title],['任务发布编号',row.releaseId||'TP-261107-0001'],['任务项',taskItemsFor(row).join('、')],['执行要求',row.summary]];
     var system=[['开始时间',row.start||row.created],['截止时间',row.due],['创建时间',row.created],['最后修改时间',row.doneAt||row.created]];
     return makeGroup('基本信息',base,[],true)+makeGroup('任务内容',content,['执行要求'],true)+makeGroup('系统信息',system,[],true);
   }
@@ -510,7 +510,7 @@ html.ds-embed .dialog-head{display:none!important}
       {k:'due',t:'截止时间',w:'144px',min:138,flt:{type:'date',label:'截止时间'},cell:function(r){return ListKit.dt(r.due)},text:function(r){return r.due}},
       {k:'dueHint',t:'时效',w:'96px',min:92,cell:dueCell,text:dueText},
       {k:'status',t:'状态',w:'94px',min:88,flt:{type:'enum',label:'状态',opts:[['待审批','待审批'],['待执行','待执行'],['待补充','待补充'],['已通过','已通过'],['已驳回','已驳回'],['已提交','已提交']]},cell:function(r){return badgeStatus(r.status)}},
-      {k:'id',t:'待办编号',w:'146px',min:140,hide:true,cell:function(r){return '<span class="lk-mono">'+esc(r.id)+'</span>'},text:function(r){return r.id},flt:{type:'text',label:'待办编号'}},
+      {k:'id',t:'待办编号',w:'156px',min:148,hide:true,cell:function(r){return '<span class="lk-mono">'+esc(r.id)+'</span>'},text:function(r){return r.id},flt:{type:'text',label:'待办编号'}},
       {k:'taskType',t:'任务类型',w:'126px',min:120,hide:true,flt:{type:'enum',label:'任务类型',opts:[['门店巡检','门店巡检'],['产品上样-门店','产品上样-门店'],['竞品信息采集','竞品信息采集'],['到店赋能','到店赋能'],['卫浴物料上刊','卫浴物料上刊'],['库存盘点反馈','库存盘点反馈'],['集训任务','集训任务'],['促销活动落地','促销活动落地']]},cell:function(r){return r.taskType?esc(r.taskType):'—'}},
       {k:'created',t:'接收时间',w:'144px',min:138,hide:true,cell:function(r){return ListKit.dt(r.created)},text:function(r){return r.created}},
       ...ListKit.auditCols({created:'auCreated'}),

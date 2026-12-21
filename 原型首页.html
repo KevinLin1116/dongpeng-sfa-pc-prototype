@@ -7,9 +7,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>工作台 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261221113125">
-<link rel="stylesheet" href="_ui/ds.css?v=20261221113125">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261221113125">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261221151016">
+<link rel="stylesheet" href="_ui/ds.css?v=20261221151016">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261221151016">
 <style>
 /* 本页仅承载工作台内容，外壳与控件样式全部来自 ds.css */
 .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
@@ -196,10 +196,10 @@
     </div>
   </div>
 </div>
-<script src="_ui/pubdata.js?v=20261221113125"></script>
-<script src="_ui/tenant.js?v=20261221113125"></script>
-<script src="_ui/ds.js?v=20261221113125"></script>
-<script src="_ui/drawer.js?v=20261221113125"></script>
+<script src="_ui/pubdata.js?v=20261221151016"></script>
+<script src="_ui/tenant.js?v=20261221151016"></script>
+<script src="_ui/ds.js?v=20261221151016"></script>
+<script src="_ui/drawer.js?v=20261221151016"></script>
 <script>
 (function () {
   var now = new Date();
@@ -226,7 +226,7 @@
   function readTodoSummary() {
     if (isTile) return { execTotal: 0, execTodo: 0, execSup: 0, aprTotal: 0, aprUrgent: 0, preview: [] };
     try {
-      var raw = sessionStorage.getItem('sfa.todo.state.v1');
+      var raw = sessionStorage.getItem('sfa.todo.state.v2');
       if (raw) {
         var list = JSON.parse(raw);
         if (Array.isArray(list)) {
@@ -250,8 +250,8 @@
       execTotal: 12, execTodo: 10, execSup: 2, aprTotal: 6, aprUrgent: 2,
       preview: [
         { id: 'APR-261110-014', title: '门店材料审批 · 东鹏瓷砖惠州旗舰店', kindName: '审批待办', status: '待审批', sub: '审批待办 · 今日截止 · 周海提交' },
-        { id: 'TL-1107-001', title: '11 月门店巡检 · 华南', kindName: '任务执行', status: '待执行', sub: '任务执行 · 今日截止 · 吴敏' },
-        { id: 'TL-1108-023', title: '新品上样核查 · 华东', kindName: '任务执行', status: '待补充', sub: '任务执行 · 缺少现场全景照片' },
+        { id: 'TL-261107-00001', title: '11 月门店巡检 · 华南', kindName: '任务执行', status: '待执行', sub: '任务执行 · 今日截止 · 吴敏' },
+        { id: 'TL-261108-00023', title: '新品上样核查 · 华东', kindName: '任务执行', status: '待补充', sub: '任务执行 · 缺少现场全景照片' },
         { id: 'APR-261110-012', title: '经销商库存异常审批 · 佛山区域', kindName: '审批待办', status: '待审批', sub: '审批待办 · 今日截止 · 陈文锋提交' }
       ]
     };

@@ -24,22 +24,26 @@
 
   function build(){
     const out=[];
-    let listSeq=0;
+    const listDaySeq={};
+    const resDaySeq={};
     const nowMs=Date.now();
     const pubs=Tenant.scoped(PubData.all());
     pubs.forEach(p=>{
       const pst=PubData.normalizePubState?PubData.normalizePubState(p.st):p.st;
       if(pst==='wait'||pst==='cancel')return;
+      const yymmdd=PubData.dateCode?PubData.dateCode(p):'261101';
       (p.objs||[]).forEach(o=>{
-        const listNo=String(++listSeq).padStart(3,'0');
+        listDaySeq[yymmdd]=(listDaySeq[yymmdd]||0)+1;
         const ost=PubData.normalizeObjState?PubData.normalizeObjState(o.s):o.s;
         if(ost==='cancel')return;
-        const shortDate=(p.no||'P20261101000').slice(5,9);
-        const taskListId='TL-'+shortDate+'-'+listNo;
+        const taskListId='TL-'+yymmdd+'-'+String(listDaySeq[yymmdd]).padStart(5,'0');
+        const resDate=(o.t&&o.t.length>=10)?o.t.slice(2,10).replace(/-/g,''):yymmdd;
         const delegated=!!(p.storeDelegation&&p.storeDelegation.enabled&&o.delegateToStore);
         const taskStatus=pst==='ready'?'待开始':(state[ost]||'待执行');
         const ov=PubData.overdueStatus?PubData.overdueStatus(o,p,nowMs):'未逾期';
         (p.itemNames||[]).forEach((name,index)=>{
+          resDaySeq[resDate]=(resDaySeq[resDate]||0)+1;
+          const resultId='TR-'+resDate+'-'+String(resDaySeq[resDate]).padStart(6,'0');
           const itemId=TaskItemResultSamples.idForName(name)||('custom-'+index);
           const fields=TaskItemResultSamples.fields(name);
           const sampleValues=TaskItemResultSamples.values(name,taskStatus);
@@ -50,7 +54,7 @@
           else if(ost==='done') approvalStatus=NO_APPROVAL_ITEMS.indexOf(name)>=0?'无需审批':'已通过';
           out.push({
             tenant:p.tenant||'bath',
-            resultId:'TR-'+shortDate+'-'+listNo+'-'+String(index+1).padStart(2,'0'),
+            resultId,
             taskListId,
             taskItemId:itemId,
             taskItemName:name,
@@ -106,8 +110,21 @@
     cacheKey=key;cache=build();
     return cache;
   }
+  function dayCount(yymmdd){
+    const prefix='TR-'+yymmdd+'-';
+    let max=0;
+    all().forEach(row=>{
+      const id=String(row.resultId||'');
+      if(id.indexOf(prefix)===0){
+        const n=parseInt(id.slice(prefix.length),10);
+        if(n>max)max=n;
+      }
+    });
+    return max;
+  }
   g.TaskListResults={
     all,
+    dayCount,
     byTaskList:id=>all().filter(row=>row.taskListId===id),
     byItem:key=>{
       const name=TaskItemResultSamples.nameForId(key)||key;
