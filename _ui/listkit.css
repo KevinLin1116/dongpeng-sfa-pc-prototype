@@ -139,21 +139,20 @@ body.lk-resizing *{user-select:none!important}
 .lk-dt b{font-weight:400;font-size:12px;color:var(--lk-tx)}
 .lk-dt span{font-size:12px;color:var(--lk-tx-2);margin-left:4px}
 .lk-tbl .tc{padding:0 10px}
-/* 首末列吸附：列多时横向滚动，名称与操作始终在视野内 */
-.lk-tbl th.lk-pin-l,.lk-tbl td.lk-pin-l{position:sticky;left:0;z-index:2}
-.lk-tbl th.lk-pin-l{background:#FBFCFD}
-.lk-tbl td.lk-pin-l{background:#fff}
+/* 首末列吸附：列多时横向滚动，名称与操作始终在视野内；固定表头层级高于普通表头避免叠字 */
+.lk-tbl th{position:sticky;top:0;z-index:3}
+.lk-tbl td.lk-pin-sel,.lk-tbl td.lk-pin-l,.lk-tbl td.lk-pin-r{position:sticky;z-index:2;background:#fff}
+.lk-tbl th.lk-pin-sel,.lk-tbl th.lk-pin-l,.lk-tbl th.lk-pin-r{position:sticky;top:0;z-index:5;background:#FBFCFD}
+.lk-tbl th.lk-pin-sel,.lk-tbl td.lk-pin-sel{left:0}
+.lk-tbl th.lk-pin-l,.lk-tbl td.lk-pin-l{left:0}
+.lk-tbl th.lk-pin-sel+th.lk-pin-l,.lk-tbl td.lk-pin-sel+td.lk-pin-l{left:44px}
+.lk-tbl th.lk-pin-r,.lk-tbl td.lk-pin-r{right:0}
 .lk-tw.lk-scroll th.lk-pin-l{box-shadow:1px 0 0 var(--lk-line)}
 .lk-tw.lk-scroll td.lk-pin-l{box-shadow:1px 0 0 var(--lk-line-2)}
-.lk-tbl tbody tr:hover td.lk-pin-l{background:var(--lk-hover)}
-.lk-tbl tbody tr.on td.lk-pin-l{background:#FFF9F9}
-.lk-tbl th.lk-pin-r,.lk-tbl td.lk-pin-r{position:sticky;right:0;z-index:2}
-.lk-tbl th.lk-pin-r{background:#FBFCFD}
-.lk-tbl td.lk-pin-r{background:#fff}
 .lk-tw.lk-scroll th.lk-pin-r{box-shadow:-1px 0 0 var(--lk-line)}
 .lk-tw.lk-scroll td.lk-pin-r{box-shadow:-1px 0 0 var(--lk-line-2)}
-.lk-tbl tbody tr:hover td.lk-pin-r{background:var(--lk-hover)}
-.lk-tbl tbody tr.on td.lk-pin-r{background:#FFF9F9}
+.lk-tbl tbody tr:hover td.lk-pin-sel,.lk-tbl tbody tr:hover td.lk-pin-l,.lk-tbl tbody tr:hover td.lk-pin-r{background:var(--lk-hover)}
+.lk-tbl tbody tr.on td.lk-pin-sel,.lk-tbl tbody tr.on td.lk-pin-l,.lk-tbl tbody tr.on td.lk-pin-r{background:#FFF9F9}
 /* 表格横向滚动条：全局 `*::-webkit-scrollbar-thumb` 带 3px 透明边框，
    在 8px 轨道上可见滑块只剩 2px；hover 时全局 :hover 规则会再改边框和圆角，
    看起来像「变小了」。这里锁死尺寸，hover 只允许换颜色。 */

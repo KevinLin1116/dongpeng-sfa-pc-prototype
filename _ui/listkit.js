@@ -1744,7 +1744,9 @@
       table.style.width = totalW + 'px';
 
       var lastK = vc[vc.length - 1].k;
-      var selTh = selMode ? '<th class="lk-sel"><input type="checkbox" class="lk-cb" aria-label="选择本页全部"></th>' : '';
+      var hasPinL = vc.length > 0 && vc[0].pin === 'first';
+      var selCls = 'lk-sel' + (hasPinL ? ' lk-pin-sel' : '');
+      var selTh = selMode ? '<th class="' + selCls + '"><input type="checkbox" class="lk-cb" aria-label="选择本页全部"></th>' : '';
       thead.innerHTML = '<tr>' + selTh + vc.map(function (c, ci) {
         var rz = c.k === lastK || cfg.resize === false ? '' :
           '<span class="lk-rz" data-k="' + esc(c.k) + '" role="separator" tabindex="0" aria-label="调整「' + esc(c.t) + '」列宽，双击恢复默认" title="拖动调整列宽，双击恢复默认"></span>';
@@ -1777,7 +1779,7 @@
       tbody.innerHTML = pageRows.map(function (r) {
         var k = String(rowKey(r));
         var selTd = selMode
-          ? '<td class="lk-sel"><input type="checkbox" class="lk-cb" data-row="' + esc(k) + '"' +
+          ? '<td class="' + selCls + '"><input type="checkbox" class="lk-cb" data-row="' + esc(k) + '"' +
             (sel[k] ? ' checked' : '') + ' aria-label="选择该行"></td>'
           : '';
         var rcls = [];
