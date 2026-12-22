@@ -8,7 +8,7 @@
 <style>
 :root{--red:#E21413;--red-soft:#FFF5F5;--tx:#303133;--tx2:#606266;--muted:#909399;--line:#EBEEF5;--line2:#F2F4F7;--canvas:#F5F7FA;--blue:#4590E6;--green:#16A34A;--orange:#ED6C02;--grad:linear-gradient(148.66deg,#F96766 0%,#E21413 100%)}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--tx);background:var(--canvas)}button,input,select{font:inherit;color:inherit}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;display:flex;align-items:center;padding:0 20px;gap:24px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:var(--muted)}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--red-soft);color:var(--red)}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column}.sb-nav{flex:1;overflow:auto;padding:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:4px;text-decoration:none;color:var(--tx2)}.nav-i.on{background:var(--red-soft);color:var(--red);font-weight:500}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid var(--line);background:#fff;color:var(--muted)}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;padding:0;font-size:0}.sb.min .nav-sub{margin-left:0}.main{min-width:0;flex:1;display:flex;flex-direction:column}.tabs{height:32px;flex:none;display:flex;align-items:center;gap:2px;padding:0 16px;background:#E5E8ED}.tab{height:28px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px;text-decoration:none;color:var(--tx2);font-size:13px}.tab.on{background:#fff;color:var(--red)}.ws{flex:1;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;background:#fff;border-radius:8px;padding:16px}.pg-head{display:flex;align-items:center}.pg-title{font-size:24px;line-height:1.33;margin:0}.pg-desc{color:var(--tx2);margin:4px 0 0}.act{margin-left:auto;display:flex;gap:8px}.btn{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer}.btn.primary{border:0;background:var(--grad);color:#fff}.filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}.filters input,.filters select{height:36px;border:1px solid #E5E6EB;border-radius:4px;background:#fff;padding:0 10px}.filters input{width:240px}.filters select{min-width:130px}.count{margin-left:auto;color:var(--muted)}.table-wrap{margin-top:12px;overflow:auto}table{width:100%;border-collapse:collapse;table-layout:fixed}th{height:44px;text-align:left;padding:0 12px;background:#FAFAFA;border-bottom:1px solid var(--line);font-weight:500;color:var(--tx2);white-space:nowrap}td{height:50px;padding:0 12px;border-bottom:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}tbody tr:hover{background:#FAFAFA}.mono{font:12px ui-monospace,monospace;color:var(--tx2)}.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;font-size:12px}.tag.wait{background:#FFF4E5;color:var(--orange)}.tag.run{background:#EAF3FF;color:var(--blue)}.tag.done{background:#F0FDF4;color:var(--green)}.tag.return{background:#FFF1F1;color:var(--red)}.link{border:0;background:none;color:var(--red);cursor:pointer}.sample{font-size:12px;color:var(--muted);margin-top:12px}.empty{text-align:center;padding:32px;color:var(--muted)}.sb-tip{display:none}
 .result-row{cursor:pointer}.result-row:focus-visible{outline:2px solid var(--red);outline-offset:-2px}.list-view[hidden],.detail-card[hidden]{display:none!important}
-</style><link rel="stylesheet" href="_ui/listkit.css?v=20261222153711"><script src="_ui/shell.js?v=20261222153711" defer></script>
+</style><link rel="stylesheet" href="_ui/listkit.css?v=20261222154434"><script src="_ui/shell.js?v=20261222154434" defer></script>
 <style>
 .pg-title{font-size:18px;line-height:1.4;font-weight:600}
 #cols-slot{display:inline-flex;align-items:center}
@@ -16,9 +16,9 @@
 /* 页头按钮尺寸统一走 ds.css 规范（36 高 / 14px / 16px 图标），
    这里不再压小，否则「导出」比其它列表页矮一截、字号也小一号 */
 </style>
-<link rel="stylesheet" href="_ui/ds.css?v=20261222153711">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261222153711">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261222153711">
+<link rel="stylesheet" href="_ui/ds.css?v=20261222154434">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261222154434">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261222154434">
 <style>
 /* 详情视图：严格复用 ds.css 标准 .detail-card + .detail-head + .detail-tabs 规范，审批进行中右侧挂载审批流 */
 .detail-card.result-detail-card{padding:0!important;min-height:100%;display:flex;flex-direction:column;overflow:hidden}
@@ -124,8 +124,50 @@ html.ds-embed .detail-card.result-detail-card .result-split-main{padding:4px 20p
 .sd-lb-foot{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid #EBEEF5;background:#FAFAFA;flex-wrap:wrap}
 .sd-lb-meta{font-size:12.5px;color:#606266}
 .sd-lb-judge{margin-left:auto;display:flex;align-items:center;gap:8px}
+
+/* 产品上样专属审核页面弹窗 */
+.sd-review-mask{position:fixed;inset:0;z-index:4500;background:rgba(17,24,39,.48);display:flex;align-items:center;justify-content:center;padding:20px}
+.sd-review-mask[hidden]{display:none!important}
+.sd-review-dlg{width:min(1260px,calc(100vw - 32px));height:min(840px,calc(100vh - 36px));background:#fff;border:1px solid #EBEEF5;border-radius:10px;box-shadow:0 24px 64px rgba(17,24,39,.24);display:flex;flex-direction:column;overflow:hidden}
+.sd-rv-head{flex:none;display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #EBEEF5;background:#fff}
+.sd-rv-title{font-size:16px;font-weight:600;color:#303133}
+.sd-rv-sub{font-size:12.5px;color:#909399;margin-top:2px}
+.sd-rv-close{margin-left:auto;width:32px;height:32px;border:0;border-radius:4px;background:transparent;color:#909399;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.sd-rv-close:hover{background:#F5F7FA;color:#303133}
+.sd-rv-tools{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid #EBEEF5;background:#FAFBFC}
+.sd-rv-search{position:relative;width:248px;flex:none}
+.sd-rv-search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:#909399}
+.sd-rv-search input{width:100%;height:32px;padding:0 10px 0 30px;border:1px solid #E5E6EB;border-radius:4px;background:#fff;color:#303133;font:inherit;font-size:13px;outline:none}
+.sd-rv-search input:focus{border-color:#E21413;box-shadow:0 0 0 2px rgba(226,20,19,.08)}
+.sd-rv-tools .sd-rv-sep{width:1px;height:20px;background:#E5E6EB;margin:0 2px}
+.sd-rv-sel{font-size:12.5px;color:#606266}
+.sd-rv-sel b{color:#E21413;font-weight:600}
+.sd-rv-btn{height:30px;padding:0 11px;border:1px solid #E5E6EB;border-radius:4px;background:#fff;color:#303133;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.sd-rv-btn:hover:not(:disabled){border-color:#E21413;color:#E21413;background:#FFF5F5}
+.sd-rv-btn:disabled{opacity:.45;cursor:not-allowed}
+.sd-rv-btn.pass{border-color:#BBF7D0;background:#F0FDF4;color:#15803D}
+.sd-rv-btn.pass:hover:not(:disabled){border-color:#16A34A;background:#DCFCE7;color:#15803D}
+.sd-rv-btn.fail{border-color:#FECACA;background:#FFF5F5;color:#DC2626}
+.sd-rv-btn.fail:hover:not(:disabled){border-color:#E21413;background:#FEE2E2;color:#E21413}
+.sd-rv-batchbar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 20px;background:#FFF7F7;border-bottom:1px solid #FECACA}
+.sd-rv-batchbar[hidden]{display:none!important}
+.sd-rv-batchbar input{flex:1;min-width:220px;height:30px;padding:0 10px;border:1px solid #FCA5A5;border-radius:4px;background:#fff;color:#303133;font:inherit;font-size:12.5px;outline:none}
+.sd-rv-body{flex:1;min-height:0;overflow:auto;padding:14px 20px;background:#fff}
+.sd-rv-foot{flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid #EBEEF5;background:#FAFAFA}
+.sd-rv-summary{display:inline-flex;align-items:center;gap:12px;font-size:13px;color:#606266}
+.sd-rv-summary b{font-variant-numeric:tabular-nums;font-weight:600}
+.sd-rv-summary .ok b{color:#16A34A}
+.sd-rv-summary .err b{color:#E21413}
+.sd-rv-summary .mute b{color:#909399}
+.sd-rv-foot-btns{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sd-rv-submit{height:34px;padding:0 18px;border:0;border-radius:4px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;color:#fff;background:#C0C4CC}
+.sd-rv-submit:disabled{cursor:not-allowed;opacity:.85}
+.sd-rv-submit.pass{background:#16A34A}
+.sd-rv-submit.pass:hover{background:#15803D}
+.sd-rv-submit.reject{background:linear-gradient(148.66deg,#F96766 0%,#E21413 100%)}
+.sd-rv-submit.reject:hover{opacity:.92}
 </style>
-</head><body><div class="shell"><header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261222153711" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+</head><body><div class="shell"><header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261222154434" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd"><aside class="sb" id="sb">
       <div class="sb-nav">
       <div id="tenant-slot"></div>
@@ -196,8 +238,9 @@ html.ds-embed .detail-card.result-detail-card .result-split-main{padding:4px 20p
   </div>
 </div>
 </div></main></div></div>
+<div class="sd-review-mask" id="sd-review-modal" hidden></div>
 <div class="sd-lightbox" id="sd-lightbox" hidden></div>
-<script src="_ui/pubdata.js?v=20261222153711"></script><script src="_ui/orgdata.js?v=20261222153711"></script><script src="_ui/org-picker.js?v=20261222153711"></script><script src="_ui/listkit.js?v=20261222153711"></script><script src="_ui/tenant.js?v=20261222153711"></script><script src="_ui/productdata.js?v=20261222153711"></script><script src="_ui/product-sampling-rules.js?v=20261222153711"></script><script src="_ui/taskitem-result-samples.js?v=20261222153711"></script><script src="_ui/tasklist-results.js?v=20261222153711"></script><script src="_ui/resident.js?v=20261222153711"></script><script src="_ui/approval-panel.js?v=20261222153711"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').onclick=()=>document.getElementById('sb').classList.toggle('min');</script><script>
+<script src="_ui/pubdata.js?v=20261222154434"></script><script src="_ui/orgdata.js?v=20261222154434"></script><script src="_ui/org-picker.js?v=20261222154434"></script><script src="_ui/listkit.js?v=20261222154434"></script><script src="_ui/tenant.js?v=20261222154434"></script><script src="_ui/productdata.js?v=20261222154434"></script><script src="_ui/product-sampling-rules.js?v=20261222154434"></script><script src="_ui/taskitem-result-samples.js?v=20261222154434"></script><script src="_ui/tasklist-results.js?v=20261222154434"></script><script src="_ui/resident.js?v=20261222154434"></script><script src="_ui/approval-panel.js?v=20261222154434"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').onclick=()=>document.getElementById('sb').classList.toggle('min');</script><script>
 const routeItem=new URLSearchParams(location.search).get('item')||'';
 /* 执行结果的唯一取数口：派发任务的结果 + 自主填报直接落的结果，
    两者行结构同构（字段都来自任务项），所以列表、详情、导出共用一套渲染 */
@@ -357,87 +400,51 @@ function ensureSamplingState(r){
     ruleId:rule?rule.id:'',
     ruleName:rule?rule.name:'',
     requirement:rule?rule.requirement:'',
-    groups,items,filter:'all'
+    groups,items,
+    review:{kw:'',status:'all',sel:{},batchFailOpen:false,batchReason:''}
   };
   return SAMPLING_STATE[r.resultId];
 }
+function samplingUploadedItems(sd){
+  return (sd.items||[]).filter(it=>it.photos&&it.photos.length>0);
+}
 function samplingStats(sd){
   let pass=0,fail=0,pending=0;
-  const byGroup={};
-  sd.groups.forEach(g=>{byGroup[g.groupId]={group:g,pass:0,fail:0,pending:0,total:0};});
-  sd.items.forEach(it=>{
-    const gs=byGroup[it.groupId];
-    if(gs)gs.total++;
-    if(it.status==='pass'){pass++;if(gs)gs.pass++;}
-    else if(it.status==='fail'){fail++;if(gs)gs.fail++;}
-    else{pending++;if(gs)gs.pending++;}
+  const list=samplingUploadedItems(sd);
+  list.forEach(it=>{
+    if(it.status==='pass')pass++;
+    else if(it.status==='fail')fail++;
+    else pending++;
   });
-  return {pass,fail,pending,total:sd.items.length,byGroup};
+  return {pass,fail,pending,total:list.length};
 }
 function samplingRejectSummary(sd){
-  const fails=sd.items.filter(it=>it.status==='fail');
+  const fails=samplingUploadedItems(sd).filter(it=>it.status==='fail');
   if(!fails.length)return '';
   return '不合格产品（'+fails.length+'款）：'+fails.map((it,i)=>(i+1)+'. '+it.name+'（'+it.model+'）- '+(it.reason.trim()||'未填写原因')).join('；');
-}
-function syncRejectOpinionDraft(r){
-  if(!r||r.approvalStatus!=='审核中')return;
-  const sd=ensureSamplingState(r);
-  const ta=document.querySelector('#result-ap-host [data-ap-opinion]');
-  if(!ta)return;
-  const summary=samplingRejectSummary(sd);
-  if(summary)ta.value=summary;
 }
 function renderSamplingDetail(r){
   const wrap=document.getElementById('sampling-detail-wrap');
   if(!wrap)return;
   const sd=ensureSamplingState(r);
+  const uploaded=samplingUploadedItems(sd);
   const st=samplingStats(sd);
-  const editable=(r.approvalStatus==='审核中');
   const cntEl=document.getElementById('answer-count');
-  if(cntEl)cntEl.textContent='共 '+sd.items.length+' 款';
+  if(cntEl)cntEl.textContent='共 '+uploaded.length+' 款';
 
-  const groupChips=sd.groups.map(g=>{
-    const gs=st.byGroup[g.groupId]||{pass:0};
-    const met=gs.pass>=g.requiredCount;
-    return `<span class="sd-group-chip ${met?'ok':'warn'}" title="${esc(g.l1Name)} / ${esc(g.l2Name)}"><b>${esc(g.l2Name)}</b><span>合格</span><span class="sd-gcnt">${gs.pass}/${g.requiredCount}</span><span>${met?'已达标':'未达标'}</span></span>`;
-  }).join('');
-
-  const filterBar=editable?`<div class="sd-filters">
-    ${[['all','全部'],['pending','待判定'],['pass','合格'],['fail','不合格']].map(([k,lbl])=>`<button type="button" class="sd-filter-btn ${sd.filter===k?'on':''}" onclick="setSamplingFilter('${esc(r.resultId)}','${k}')">${lbl}</button>`).join('')}
-  </div><button type="button" class="sd-batch-btn" onclick="markAllSamplingPass('${esc(r.resultId)}')">全部标为合格</button>`:'';
-
-  const shown=sd.items.filter(it=>!editable||sd.filter==='all'||it.status===sd.filter);
-  const rowsHtml=shown.length?shown.map((it,i)=>{
+  const rowsHtml=uploaded.length?uploaded.map((it,i)=>{
     const trCls=it.status==='pass'?'is-pass':(it.status==='fail'?'is-fail':'');
     const thumbsHtml=it.photos.map((ph,pi)=>`<button type="button" class="sd-thumb" onclick="openSamplingLightbox('${esc(r.resultId)}','${esc(it.key)}',${pi})" title="点击查看大图（${esc(ph.label)}）"><img src="${ph.url}" alt="${esc(it.name+' '+ph.label)}"><span>${esc(ph.label)}</span></button>`).join('');
-    let judgeHtml='',reasonHtml='';
-    if(editable){
-      judgeHtml=`<div class="sd-judge">
-        <button type="button" class="sd-jbtn pass ${it.status==='pass'?'on':''}" onclick="setSamplingItemStatus('${esc(r.resultId)}','${esc(it.key)}','pass')">合格</button>
-        <button type="button" class="sd-jbtn fail ${it.status==='fail'?'on':''}" onclick="setSamplingItemStatus('${esc(r.resultId)}','${esc(it.key)}','fail')">不合格</button>
-      </div>`;
-      if(it.status==='fail'){
-        const need=!it.reason.trim();
-        reasonHtml=`<div class="sd-reason-tags">${SAMPLING_QUICK_REASONS.map(tag=>`<button type="button" class="sd-rtag" onclick="appendSamplingReason('${esc(r.resultId)}','${esc(it.key)}','${esc(tag)}')">${esc(tag)}</button>`).join('')}</div>
-        <input type="text" class="sd-reason-input ${need?'need':''}" value="${esc(it.reason)}" placeholder="请输入不合格原因（必填）" oninput="setSamplingItemReason('${esc(r.resultId)}','${esc(it.key)}',this.value)">`;
-      }else if(it.status==='pass'){
-        reasonHtml='<span class="sd-reason-ro">—</span>';
-      }else{
-        reasonHtml='<span class="sd-reason-ro" style="color:#909399">待审核判定</span>';
-      }
-    }else{
-      if(it.status==='pass')judgeHtml='<span class="st-txt ok">合格</span>';
-      else if(it.status==='fail')judgeHtml='<span class="st-txt err">不合格</span>';
-      else judgeHtml='<span class="st-txt mute">待审核</span>';
-      reasonHtml=it.status==='fail'
-        ?`<span class="sd-reason-ro err">${esc(it.reason||'未填写原因')}</span>`
-        :'<span class="sd-reason-ro">—</span>';
-    }
+    const judgeHtml=it.status==='pass'
+      ?'<span class="st-txt ok">合格</span>'
+      :(it.status==='fail'?'<span class="st-txt err">不合格</span>':'<span class="st-txt mute">待审核</span>');
+    const reasonHtml=it.status==='fail'
+      ?`<span class="sd-reason-ro err">${esc(it.reason||'未填写原因')}</span>`
+      :'<span class="sd-reason-ro">—</span>';
     return `<tr class="${trCls}">
       <td style="text-align:center;color:#909399">${i+1}</td>
       <td>${esc(it.l1Name||'—')}</td>
       <td>${esc(it.l2Name||'—')}</td>
-      <td style="text-align:right;font-variant-numeric:tabular-nums">${it.requiredCount}</td>
       <td>${esc(it.name||'—')}</td>
       <td class="mono">${esc(it.model||'—')}</td>
       <td>${esc(it.spec||'—')}</td>
@@ -445,24 +452,22 @@ function renderSamplingDetail(r){
       <td>${judgeHtml}</td>
       <td>${reasonHtml}</td>
     </tr>`;
-  }).join(''):'<tr><td colspan="10" class="sd-empty-row">当前筛选条件下暂无上样产品</td></tr>';
+  }).join(''):'<tr><td colspan="9" class="sd-empty-row">暂无已返图的上样产品</td></tr>';
 
   wrap.innerHTML=`
     <div class="sd-bar">
-      <div class="sd-groups">${groupChips}</div>
-      <div class="sd-actions">
-        <div class="sd-stats">
-          <span class="ok">合格 <b>${st.pass}</b></span>
-          <span class="err">不合格 <b>${st.fail}</b></span>
-          <span class="mute">待判定 <b>${st.pending}</b></span>
-        </div>
-        ${filterBar}
+      <div class="sd-stats">
+        <span>已返图 <b>${st.total}</b> 款</span>
+        <span class="ok">合格 <b>${st.pass}</b></span>
+        <span class="err">不合格 <b>${st.fail}</b></span>
+        <span class="mute">待审核 <b>${st.pending}</b></span>
       </div>
+      ${r.approvalStatus==='审核中'?`<button type="button" class="sd-rv-btn" onclick="openSamplingReviewModal('${esc(r.resultId)}')">打开审核页面</button>`:''}
     </div>
     <div class="sd-table-scroll">
-      <table class="sd-table">
-        <colgroup><col style="width:52px"><col style="width:130px"><col style="width:136px"><col style="width:92px"><col style="width:148px"><col style="width:116px"><col style="width:152px"><col style="width:208px"><col style="width:136px"><col style="width:220px"></colgroup>
-        <thead><tr><th style="text-align:center">序号</th><th>一级分组</th><th>二级分组</th><th style="text-align:right">必上样数量</th><th>产品名称</th><th>产品型号</th><th>产品规格</th><th>上传图片</th><th>审核结果</th><th>不合格原因 / 审核备注</th></tr></thead>
+      <table class="sd-table" style="min-width:1280px">
+        <colgroup><col style="width:52px"><col style="width:130px"><col style="width:136px"><col style="width:148px"><col style="width:116px"><col style="width:152px"><col style="width:208px"><col style="width:108px"><col style="width:230px"></colgroup>
+        <thead><tr><th style="text-align:center">序号</th><th>一级分组</th><th>二级分组</th><th>产品名称</th><th>产品型号</th><th>产品规格</th><th>上传图片</th><th>审核结果</th><th>不合格原因 / 审核备注</th></tr></thead>
         <tbody>${rowsHtml}</tbody>
       </table>
     </div>
@@ -472,10 +477,128 @@ function notifyToast(msg){
   if(window.DS&&DS.toast)DS.toast(msg);
   else if(window.ListKit&&ListKit.toast)ListKit.toast(msg);
 }
-function setSamplingFilter(resultId,filter){
-  const r=allResults().find(x=>x.resultId===resultId);if(!r)return;
-  ensureSamplingState(r).filter=filter;
+let rvResultId='';
+function samplingReviewFiltered(sd){
+  const q=(sd.review.kw||'').trim().toLowerCase();
+  const st=sd.review.status||'all';
+  return samplingUploadedItems(sd).filter(it=>{
+    if(st!=='all'&&it.status!==st)return false;
+    if(q){
+      const hay=[it.l1Name,it.l2Name,it.name,it.model,it.spec].join(' ').toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+}
+function openSamplingReviewModal(resultId){
+  const r=allResults().find(x=>x.resultId===resultId);
+  if(!r||r.approvalStatus!=='审核中')return;
+  const sd=ensureSamplingState(r);
+  sd.review.sel={};
+  sd.review.batchFailOpen=false;
+  rvResultId=resultId;
+  const mask=document.getElementById('sd-review-modal');
+  if(!mask)return;
+  mask.hidden=false;
+  renderSamplingReviewModal();
+}
+function closeSamplingReviewModal(){
+  rvResultId='';
+  const mask=document.getElementById('sd-review-modal');
+  if(mask){mask.hidden=true;mask.innerHTML='';}
+}
+function setRvSearch(val){
+  const r=allResults().find(x=>x.resultId===rvResultId);if(!r)return;
+  const sd=ensureSamplingState(r);
+  sd.review.kw=val;
+  renderSamplingReviewBody(r,sd);
+}
+function setRvFilter(status){
+  const r=allResults().find(x=>x.resultId===rvResultId);if(!r)return;
+  const sd=ensureSamplingState(r);
+  sd.review.status=status;
+  renderSamplingReviewModal();
+}
+function resetRvFilters(){
+  const r=allResults().find(x=>x.resultId===rvResultId);if(!r)return;
+  const sd=ensureSamplingState(r);
+  sd.review.kw='';sd.review.status='all';
+  renderSamplingReviewModal();
+}
+function toggleRvSelectAll(checked){
+  const r=allResults().find(x=>x.resultId===rvResultId);if(!r)return;
+  const sd=ensureSamplingState(r);
+  samplingReviewFiltered(sd).forEach(it=>{
+    if(checked)sd.review.sel[it.key]=true;
+    else delete sd.review.sel[it.key];
+  });
+  renderSamplingReviewModal();
+}
+function toggleRvSelect(itemKey,checked){
+  const r=allResults().find(x=>x.resultId===rvResultId);if(!r)return;
+  const sd=ensureSamplingState(r);
+  if(checked)sd.review.sel[itemKey]=true;
+  else delete sd.review.sel[itemKey];
+  renderSamplingReviewModal();
+}
+function rvSelectedKeys(sd){
+  return Object.keys(sd.review.sel||{}).filter(k=>sd.review.sel[k]);
+}
+function batchMarkSamplingPass(){
+  const r=allResults().find(x=>x.resultId===rvResultId);if(!r)return;
+  const sd=ensureSamplingState(r);
+  const keys=rvSelectedKeys(sd);
+  if(!keys.length){notifyToast('请先勾选要判定的上样产品');return;}
+  const set=new Set(keys);
+  samplingUploadedItems(sd).forEach(it=>{if(set.has(it.key)){it.status='pass';it.reason='';}});
+  sd.review.sel={};
+  sd.review.batchFailOpen=false;
   renderSamplingDetail(r);
+  renderSamplingReviewModal();
+  notifyToast('已将所选 '+keys.length+' 款产品标记为合格');
+}
+function toggleBatchFailBar(open){
+  const r=allResults().find(x=>x.resultId===rvResultId);if(!r)return;
+  const sd=ensureSamplingState(r);
+  if(open&&!rvSelectedKeys(sd).length){notifyToast('请先勾选要标记不合格的上样产品');return;}
+  sd.review.batchFailOpen=!!open;
+  renderSamplingReviewModal();
+}
+function appendBatchFailTag(tag){
+  const r=allResults().find(x=>x.resultId===rvResultId);if(!r)return;
+  const sd=ensureSamplingState(r);
+  const parts=String(sd.review.batchReason||'').split(/[；;]/).map(s=>s.trim()).filter(Boolean);
+  if(parts.indexOf(tag)<0)parts.push(tag);
+  sd.review.batchReason=parts.join('；');
+  renderSamplingReviewModal();
+}
+function setBatchFailReason(val){
+  const r=allResults().find(x=>x.resultId===rvResultId);if(!r)return;
+  ensureSamplingState(r).review.batchReason=val;
+}
+function applyBatchFail(){
+  const r=allResults().find(x=>x.resultId===rvResultId);if(!r)return;
+  const sd=ensureSamplingState(r);
+  const keys=rvSelectedKeys(sd);
+  if(!keys.length){notifyToast('请先勾选要标记不合格的上样产品');return;}
+  const reason=(sd.review.batchReason||'').trim();
+  if(!reason){notifyToast('请填写统一不合格原因');return;}
+  const set=new Set(keys);
+  samplingUploadedItems(sd).forEach(it=>{if(set.has(it.key)){it.status='fail';it.reason=reason;}});
+  sd.review.sel={};
+  sd.review.batchFailOpen=false;
+  sd.review.batchReason='';
+  renderSamplingDetail(r);
+  renderSamplingReviewModal();
+  notifyToast('已将所选 '+keys.length+' 款产品标记为不合格');
+}
+function markAllSamplingPass(resultId){
+  const r=allResults().find(x=>x.resultId===resultId);if(!r||r.approvalStatus!=='审核中')return;
+  const sd=ensureSamplingState(r);
+  samplingUploadedItems(sd).forEach(it=>{it.status='pass';it.reason='';});
+  renderSamplingDetail(r);
+  if(rvResultId===resultId)renderSamplingReviewModal();
+  notifyToast('已将全部 '+samplingUploadedItems(sd).length+' 款已返图产品标记为合格');
 }
 function setSamplingItemStatus(resultId,itemKey,status){
   const r=allResults().find(x=>x.resultId===resultId);if(!r||r.approvalStatus!=='审核中')return;
@@ -484,7 +607,7 @@ function setSamplingItemStatus(resultId,itemKey,status){
   it.status=status;
   if(status==='pass')it.reason='';
   renderSamplingDetail(r);
-  syncRejectOpinionDraft(r);
+  if(rvResultId===resultId)renderSamplingReviewModal();
   if(lbCtx&&!document.getElementById('sd-lightbox').hidden)renderSamplingLightbox();
 }
 function setSamplingItemReason(resultId,itemKey,val){
@@ -494,7 +617,7 @@ function setSamplingItemReason(resultId,itemKey,val){
   it.reason=val;
   const input=document.activeElement;
   if(input&&input.classList&&input.classList.contains('sd-reason-input'))input.classList.toggle('need',!val.trim());
-  syncRejectOpinionDraft(r);
+  renderSamplingDetail(r);
 }
 function appendSamplingReason(resultId,itemKey,tag){
   const r=allResults().find(x=>x.resultId===resultId);if(!r)return;
@@ -504,14 +627,146 @@ function appendSamplingReason(resultId,itemKey,tag){
   if(parts.indexOf(tag)<0)parts.push(tag);
   it.reason=parts.join('；');
   renderSamplingDetail(r);
-  syncRejectOpinionDraft(r);
+  if(rvResultId===resultId)renderSamplingReviewModal();
 }
-function markAllSamplingPass(resultId){
-  const r=allResults().find(x=>x.resultId===resultId);if(!r||r.approvalStatus!=='审核中')return;
+function renderSamplingReviewBody(r,sd){
+  const tbody=document.getElementById('sd-rv-tbody');
+  const allCb=document.getElementById('sd-rv-all');
+  if(!tbody)return;
+  const shown=samplingReviewFiltered(sd);
+  const selMap=sd.review.sel||{};
+  if(allCb){
+    const selN=shown.filter(it=>selMap[it.key]).length;
+    allCb.checked=shown.length>0&&selN===shown.length;
+    allCb.indeterminate=selN>0&&selN<shown.length;
+    allCb.disabled=!shown.length;
+  }
+  tbody.innerHTML=shown.length?shown.map((it,i)=>{
+    const trCls=it.status==='pass'?'is-pass':(it.status==='fail'?'is-fail':'');
+    const checked=!!selMap[it.key];
+    const thumbsHtml=it.photos.map((ph,pi)=>`<button type="button" class="sd-thumb" onclick="openSamplingLightbox('${esc(r.resultId)}','${esc(it.key)}',${pi})" title="点击查看大图（${esc(ph.label)}）"><img src="${ph.url}" alt="${esc(it.name+' '+ph.label)}"><span>${esc(ph.label)}</span></button>`).join('');
+    const judgeHtml=`<div class="sd-judge">
+      <button type="button" class="sd-jbtn pass ${it.status==='pass'?'on':''}" onclick="setSamplingItemStatus('${esc(r.resultId)}','${esc(it.key)}','pass')">合格</button>
+      <button type="button" class="sd-jbtn fail ${it.status==='fail'?'on':''}" onclick="setSamplingItemStatus('${esc(r.resultId)}','${esc(it.key)}','fail')">不合格</button>
+    </div>`;
+    let reasonHtml='';
+    if(it.status==='fail'){
+      const need=!it.reason.trim();
+      reasonHtml=`<div class="sd-reason-tags">${SAMPLING_QUICK_REASONS.map(tag=>`<button type="button" class="sd-rtag" onclick="appendSamplingReason('${esc(r.resultId)}','${esc(it.key)}','${esc(tag)}')">${esc(tag)}</button>`).join('')}</div>
+      <input type="text" class="sd-reason-input ${need?'need':''}" value="${esc(it.reason)}" placeholder="请输入不合格原因（必填）" oninput="setSamplingItemReason('${esc(r.resultId)}','${esc(it.key)}',this.value)">`;
+    }else if(it.status==='pass'){
+      reasonHtml='<span class="sd-reason-ro">—</span>';
+    }else{
+      reasonHtml='<span class="sd-reason-ro" style="color:#909399">待判定</span>';
+    }
+    return `<tr class="${trCls}">
+      <td style="text-align:center"><input type="checkbox" style="width:15px;height:15px;accent-color:#E21413;cursor:pointer" ${checked?'checked':''} onchange="toggleRvSelect('${esc(it.key)}',this.checked)" aria-label="选择 ${esc(it.name)}"></td>
+      <td style="text-align:center;color:#909399">${i+1}</td>
+      <td>${esc(it.l1Name||'—')}</td>
+      <td>${esc(it.l2Name||'—')}</td>
+      <td>${esc(it.name||'—')}</td>
+      <td class="mono">${esc(it.model||'—')}</td>
+      <td>${esc(it.spec||'—')}</td>
+      <td><div class="sd-thumbs">${thumbsHtml}</div></td>
+      <td>${judgeHtml}</td>
+      <td>${reasonHtml}</td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="10" class="sd-empty-row">没有符合筛选条件的已返图产品</td></tr>';
+}
+function submitSamplingReview(){
+  const r=allResults().find(x=>x.resultId===rvResultId);
+  if(!r||r.approvalStatus!=='审核中')return;
   const sd=ensureSamplingState(r);
-  sd.items.forEach(it=>{it.status='pass';it.reason='';});
-  renderSamplingDetail(r);
-  notifyToast('已将全部 '+sd.items.length+' 款产品标记为合格');
+  const s=samplingStats(sd);
+  if(s.pending>0){
+    notifyToast('还有 '+s.pending+' 款已返图产品未判定，请先完成全部判定');
+    sd.review.status='pending';
+    renderSamplingReviewModal();
+    return;
+  }
+  const apStObj=ensureResultApprovalState(r);
+  if(s.fail===0){
+    closeSamplingReviewModal();
+    applyResultDecision(r,apStObj,'approve','全部 '+s.total+' 款已返图上样产品审核合格');
+    return;
+  }
+  const missing=samplingUploadedItems(sd).filter(it=>it.status==='fail'&&!it.reason.trim());
+  if(missing.length){
+    notifyToast('请先填写 '+missing.length+' 款不合格产品的原因');
+    sd.review.status='fail';
+    renderSamplingReviewModal();
+    return;
+  }
+  const summary=samplingRejectSummary(sd);
+  closeSamplingReviewModal();
+  applyResultDecision(r,apStObj,'reject',summary);
+}
+function renderSamplingReviewModal(){
+  const mask=document.getElementById('sd-review-modal');
+  if(!mask||!rvResultId)return;
+  const r=allResults().find(x=>x.resultId===rvResultId);
+  if(!r){closeSamplingReviewModal();return;}
+  const sd=ensureSamplingState(r);
+  const s=samplingStats(sd);
+  const selN=rvSelectedKeys(sd).length;
+  const btnCls=s.pending>0?'':(s.fail===0?'pass':'reject');
+  const btnText=s.pending>0
+    ?('请先完成全部判定（剩 '+s.pending+' 款）')
+    :(s.fail===0?'全部合格，审批通过':'非全部合格，打回重新提交（'+s.fail+' 款不合格）');
+
+  mask.innerHTML=`<div class="sd-review-dlg" role="dialog" aria-modal="true" aria-label="产品上样审核" onclick="event.stopPropagation()">
+    <div class="sd-rv-head">
+      <div>
+        <div class="sd-rv-title">产品上样审核 · ${esc(r.businessObjectName||r.taskItemName)}</div>
+        <div class="sd-rv-sub">${esc(r.resultId)}${sd.ruleName?' · 规则：'+esc(sd.ruleId+' '+sd.ruleName):''} · 仅展示本次已返图的上样产品（共 ${s.total} 款）</div>
+      </div>
+      <button type="button" class="sd-rv-close" onclick="closeSamplingReviewModal()" aria-label="关闭">×</button>
+    </div>
+    <div class="sd-rv-tools">
+      <div class="sd-rv-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="sd-rv-kw" value="${esc(sd.review.kw)}" placeholder="搜索分组、产品名称、型号或规格" oninput="setRvSearch(this.value)">
+      </div>
+      <div class="sd-filters">
+        ${[['all','全部 ('+s.total+')'],['pending','待判定 ('+s.pending+')'],['pass','合格 ('+s.pass+')'],['fail','不合格 ('+s.fail+')']].map(([k,lbl])=>`<button type="button" class="sd-filter-btn ${sd.review.status===k?'on':''}" onclick="setRvFilter('${k}')">${lbl}</button>`).join('')}
+      </div>
+      <button type="button" class="sd-rv-btn" onclick="resetRvFilters()">重置</button>
+      <span class="sd-rv-sep"></span>
+      <span class="sd-rv-sel">${selN?'已选 <b>'+selN+'</b> 款':'勾选后可批量判定'}</span>
+      <button type="button" class="sd-rv-btn pass" ${selN?'':'disabled'} onclick="batchMarkSamplingPass()">批量标为合格</button>
+      <button type="button" class="sd-rv-btn fail" ${selN?'':'disabled'} onclick="toggleBatchFailBar(true)">批量标为不合格</button>
+      <button type="button" class="sd-batch-btn" style="margin-left:auto" onclick="markAllSamplingPass('${esc(r.resultId)}')">全部标为合格</button>
+    </div>
+    <div class="sd-rv-batchbar" ${sd.review.batchFailOpen?'':'hidden'}>
+      <span style="font-size:12.5px;font-weight:500;color:#DC2626">批量不合格原因：</span>
+      <div class="sd-reason-tags" style="margin:0">${SAMPLING_QUICK_REASONS.map(tag=>`<button type="button" class="sd-rtag" onclick="appendBatchFailTag('${esc(tag)}')">${esc(tag)}</button>`).join('')}</div>
+      <input type="text" value="${esc(sd.review.batchReason)}" placeholder="输入统一不合格原因，将应用于所选 ${selN} 款产品" oninput="setBatchFailReason(this.value)">
+      <button type="button" class="sd-rv-btn fail" onclick="applyBatchFail()">应用到所选</button>
+      <button type="button" class="sd-rv-btn" onclick="toggleBatchFailBar(false)">取消</button>
+    </div>
+    <div class="sd-rv-body">
+      <div class="sd-table-scroll">
+        <table class="sd-table" style="min-width:1330px">
+          <colgroup><col style="width:44px"><col style="width:50px"><col style="width:124px"><col style="width:132px"><col style="width:142px"><col style="width:112px"><col style="width:146px"><col style="width:206px"><col style="width:136px"><col style="width:238px"></colgroup>
+          <thead><tr><th style="text-align:center"><input type="checkbox" id="sd-rv-all" style="width:15px;height:15px;accent-color:#E21413;cursor:pointer" onchange="toggleRvSelectAll(this.checked)" aria-label="全选当前列表"></th><th style="text-align:center">序号</th><th>一级分组</th><th>二级分组</th><th>产品名称</th><th>产品型号</th><th>产品规格</th><th>上传图片</th><th>审核判定</th><th>不合格原因</th></tr></thead>
+          <tbody id="sd-rv-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="sd-rv-foot">
+      <div class="sd-rv-summary">
+        <span>已返图 <b>${s.total}</b> 款</span>
+        <span class="ok">合格 <b>${s.pass}</b></span>
+        <span class="err">不合格 <b>${s.fail}</b></span>
+        <span class="mute">待判定 <b>${s.pending}</b></span>
+      </div>
+      <div class="sd-rv-foot-btns">
+        <button type="button" class="sd-rv-btn" style="height:34px;padding:0 16px" onclick="closeSamplingReviewModal()">取消</button>
+        <button type="button" class="sd-rv-submit ${btnCls}" ${s.pending>0?'disabled':''} onclick="submitSamplingReview()">${esc(btnText)}</button>
+      </div>
+    </div>
+  </div>`;
+  renderSamplingReviewBody(r,sd);
 }
 function openSamplingLightbox(resultId,itemKey,photoIdx){
   const r=allResults().find(x=>x.resultId===resultId);if(!r)return;
@@ -572,12 +827,18 @@ function renderSamplingLightbox(){
     </div>
   </div>`;
 }
-document.addEventListener('click',e=>{if(e.target&&e.target.id==='sd-lightbox')closeSamplingLightbox();});
+document.addEventListener('click',e=>{
+  if(e.target&&e.target.id==='sd-lightbox')closeSamplingLightbox();
+  else if(e.target&&e.target.id==='sd-review-modal')closeSamplingReviewModal();
+});
 document.addEventListener('keydown',e=>{
-  if(!lbCtx)return;
-  if(e.key==='Escape')closeSamplingLightbox();
-  else if(e.key==='ArrowLeft')stepSamplingLightbox(-1);
-  else if(e.key==='ArrowRight')stepSamplingLightbox(1);
+  if(lbCtx){
+    if(e.key==='Escape')closeSamplingLightbox();
+    else if(e.key==='ArrowLeft')stepSamplingLightbox(-1);
+    else if(e.key==='ArrowRight')stepSamplingLightbox(1);
+    return;
+  }
+  if(rvResultId&&e.key==='Escape')closeSamplingReviewModal();
 });
 
 function showResult(id){
@@ -725,34 +986,15 @@ function mountResultApprovalPanel(r){
   /* 审批进行中才展示右侧审批流组件；审批完成后隐去右侧栏，改为在左侧「审批记录 / 审批流程」页签查看 */
   if(stKind!=='doing'){host.hidden=true;host.innerHTML='';return}
   host.hidden=false;
+  const sampling=isSamplingItem(r);
   ApprovalPanel.mount(host,Object.assign({},st,{
+    reviewLabel:'审核',
+    onReview:sampling?function(){openSamplingReviewModal(r.resultId);}:null,
     onApprove:function(note){
-      if(isSamplingItem(r)){
-        const sd=ensureSamplingState(r);
-        const s=samplingStats(sd);
-        if(s.fail>0){notifyToast('存在 '+s.fail+' 款不合格产品，请核对后再操作或选择驳回');return;}
-        if(s.pending>0){notifyToast('还有 '+s.pending+' 款产品待判定，请完成逐项核验或点击「全部标为合格」');return;}
-        const unmet=sd.groups.filter(g=>(s.byGroup[g.groupId]?s.byGroup[g.groupId].pass:0)<g.requiredCount);
-        if(unmet.length){notifyToast('分组「'+unmet[0].l2Name+'」未达到必上样数量要求（需 '+unmet[0].requiredCount+' 款）');return;}
-      }
       applyResultDecision(r,st,'approve',note||'同意，核验通过');
     },
     onReject:function(note){
-      let finalNote=note||'';
-      if(isSamplingItem(r)){
-        const sd=ensureSamplingState(r);
-        const missing=sd.items.filter(it=>it.status==='fail'&&!it.reason.trim());
-        if(missing.length){
-          notifyToast('请先补全 '+missing.length+' 款不合格产品的原因说明');
-          renderSamplingDetail(r);
-          return;
-        }
-        const summary=samplingRejectSummary(sd);
-        if(summary&&finalNote.indexOf('不合格产品（')<0){
-          finalNote=finalNote?(summary+'；审批备注：'+finalNote):summary;
-        }
-      }
-      applyResultDecision(r,st,'reject',finalNote);
+      applyResultDecision(r,st,'reject',note||'');
     },
     onTransfer:function(toName){
       const stamp=nowStampMin();
@@ -876,6 +1118,6 @@ function exportCsv(){const data=LK.filtered();let output;if(data.length&&data.ev
 const initialResult=new URLSearchParams(location.search).get('result');if(initialResult)showResult(initialResult);window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('result');if(id)showResult(id);else showListView()});
 window.addEventListener('message',e=>{if(e.data&&e.data.type==='ds:data'&&!document.documentElement.classList.contains('ds-embed'))LK.render()});
 </script>
-<script src="_ui/ds.js?v=20261222153711"></script>
-<script src="_ui/drawer.js?v=20261222153711"></script>
+<script src="_ui/ds.js?v=20261222154434"></script>
+<script src="_ui/drawer.js?v=20261222154434"></script>
 </body></html>

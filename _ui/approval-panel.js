@@ -104,7 +104,7 @@ window.ApprovalPanel = (function () {
 
     var actionArea = '';
     if (!ro) {
-      actionArea =
+      var quickActs =
         '<div class="ap-acts">' +
           '<button class="ap-act" type="button" data-ap-act="recall">' + ic('undo') + '撤回</button>' +
           '<button class="ap-act" type="button" data-ap-act="transfer">' + ic('transfer') + '转办</button>' +
@@ -116,24 +116,32 @@ window.ApprovalPanel = (function () {
             candidates.map(function (c) { return '<option value="' + esc(c.split('（')[0]) + '">' + esc(c) + '</option>'; }).join('') +
           '</select>' +
           '<button type="button" class="btn btn-primary btn-sm" data-ap-transfer-ok>确定转办</button>' +
-        '</div>' +
-        '<div class="ap-editor" data-ap-editor>' +
-          '<textarea data-ap-opinion placeholder="填写审批意见（驳回时必填）" aria-label="审批意见"></textarea>' +
-          '<div class="ap-editor-bar">' +
-            '<button type="button" title="常用审批语" data-ap-phrases-btn>' + ic('list') + '</button>' +
-            '<button type="button" title="提醒相关人" data-ap-at>' + ic('at') + '</button>' +
-            '<button type="button" title="插入图片说明" data-ap-img>' + ic('img') + '</button>' +
-            '<button type="button" title="添加附件" data-ap-clip>' + ic('clip') + '</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="ap-quick-phrases" data-ap-phrases hidden>' +
-          phrases.map(function (p) { return '<button type="button" class="ap-phrase">' + esc(p) + '</button>'; }).join('') +
-        '</div>' +
-        '<div class="ap-err-msg" data-ap-err hidden></div>' +
-        '<div class="ap-btns">' +
-          '<button class="btn btn-tertiary" type="button" data-ap-reject>驳回</button>' +
-          '<button class="btn btn-primary" type="button" data-ap-approve>同意</button>' +
         '</div>';
+      if (typeof opt.onReview === 'function') {
+        actionArea = quickActs +
+          '<div class="ap-btns" style="margin-top:12px">' +
+            '<button class="btn btn-primary" type="button" style="width:100%" data-ap-review>' + esc(opt.reviewLabel || '审核') + '</button>' +
+          '</div>';
+      } else {
+        actionArea = quickActs +
+          '<div class="ap-editor" data-ap-editor>' +
+            '<textarea data-ap-opinion placeholder="填写审批意见（驳回时必填）" aria-label="审批意见"></textarea>' +
+            '<div class="ap-editor-bar">' +
+              '<button type="button" title="常用审批语" data-ap-phrases-btn>' + ic('list') + '</button>' +
+              '<button type="button" title="提醒相关人" data-ap-at>' + ic('at') + '</button>' +
+              '<button type="button" title="插入图片说明" data-ap-img>' + ic('img') + '</button>' +
+              '<button type="button" title="添加附件" data-ap-clip>' + ic('clip') + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ap-quick-phrases" data-ap-phrases hidden>' +
+            phrases.map(function (p) { return '<button type="button" class="ap-phrase">' + esc(p) + '</button>'; }).join('') +
+          '</div>' +
+          '<div class="ap-err-msg" data-ap-err hidden></div>' +
+          '<div class="ap-btns">' +
+            '<button class="btn btn-tertiary" type="button" data-ap-reject>驳回</button>' +
+            '<button class="btn btn-primary" type="button" data-ap-approve>同意</button>' +
+          '</div>';
+      }
     }
 
     host.innerHTML = head + formCard + tl + actionArea;
@@ -210,6 +218,11 @@ window.ApprovalPanel = (function () {
     ['[data-ap-img]', '[data-ap-clip]'].forEach(function (sel) {
       var b = host.querySelector(sel);
       if (b) b.addEventListener('click', function () { toast('原型演示：已关联审批附件凭证'); });
+    });
+
+    var btnReview = host.querySelector('[data-ap-review]');
+    if (btnReview) btnReview.addEventListener('click', function () {
+      if (typeof opt.onReview === 'function') opt.onReview();
     });
 
     var btnApprove = host.querySelector('[data-ap-approve]');
