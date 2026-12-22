@@ -132,7 +132,8 @@
         attendanceNav.innerHTML =
           '<a class="nav-i" href="#" data-tip="考勤中心" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>考勤中心</a>' +
           '<div class="nav-sub">' +
-            '<a class="nav-i" href="考勤中心.html?view=config&amp;kind=month" data-attendance-link="config" data-tip="考勤配置">考勤配置</a>' +
+            '<a class="nav-i" href="考勤中心.html?view=config&amp;kind=month" data-attendance-link="config-month" data-tip="月度考勤配置">月度考勤配置</a>' +
+            '<a class="nav-i" href="考勤中心.html?view=config&amp;kind=person" data-attendance-link="config-person" data-tip="人员考勤配置">人员考勤配置</a>' +
             '<a class="nav-i" href="考勤中心.html?view=daily" data-attendance-link="daily" data-tip="日常考勤">日常考勤</a>' +
             '<a class="nav-i" href="考勤中心.html?view=field" data-attendance-link="field" data-tip="外勤工作">外勤工作</a>' +
             '<a class="nav-i" href="考勤中心.html?view=leave&amp;kind=leave" data-attendance-link="leave" data-tip="休假/报备">休假/报备</a>' +
@@ -200,8 +201,11 @@
           '<div class="nav-sub" id="asset-nav">' + assetSubHtml + '</div>';
         navHost.appendChild(customerAssetsNav);
       }
-      var routeView = new URLSearchParams(location.search).get('view') || '';
-      var currentAttendanceLink = attendanceNav.querySelector('[data-attendance-link="' + routeView + '"]');
+      var routeParams = new URLSearchParams(location.search);
+      var routeView = routeParams.get('view') || '';
+      var routeKind = routeParams.get('kind') || 'month';
+      var routeKey = routeView === 'config' ? ('config-' + (routeKind === 'person' ? 'person' : 'month')) : routeView;
+      var currentAttendanceLink = attendanceNav.querySelector('[data-attendance-link="' + routeKey + '"]');
       if (currentAttendanceLink) currentAttendanceLink.classList.add('on');
       var defaultAssetType = tenantId === 'tile' ? 'tile_store' : 'retail';
       var assetType = new URLSearchParams(location.search).get('type') || defaultAssetType;

@@ -58,6 +58,8 @@ window.DS = (function () {
     grpAsset: ico('<path d="M3 20.5h18"/><path d="M5 20.5V7.5L12 4l7 3.5v13"/><path d="M9 10.5h2M13 10.5h2M9 14.5h2M13 14.5h2"/>', ' stroke-width="1.9"'),
     /* 考勤中心二级 */
     attCfg: ico('<path d="M4 7h9M17 7h3M4 17h4M12 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="9.5" cy="17" r="2"/>'),
+    attMonth: ico('<rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/><path d="M8 14.5h8"/>'),
+    attPerson: ico('<circle cx="10" cy="8" r="3.2"/><path d="M4 19.5v-1.2a4.2 4.2 0 0 1 4.2-4.2h3.6a4.2 4.2 0 0 1 4.2 4.2v1.2"/><path d="m17.5 11.5 1.3 1.3 2.7-2.7"/>'),
     attDate: ico('<rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/>'),
     attDaily: ico('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/><path d="m15.5 16.5 1.6 1.6 3-3"/>'),
     attField: ico('<path d="M19 10.2c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0z"/><circle cx="12" cy="10" r="2.6"/>'),
@@ -99,7 +101,8 @@ window.DS = (function () {
       { t: '任务执行结果', i: I.result, href: '任务项执行结果.html' }
     ] },
     { g: '考勤中心', i: I.grpAtt, items: [
-      { t: '考勤配置', i: I.attCfg, href: '考勤中心.html?view=config&kind=month' },
+      { t: '月度考勤配置', i: I.attMonth, href: '考勤中心.html?view=config&kind=month' },
+      { t: '人员考勤配置', i: I.attPerson, href: '考勤中心.html?view=config&kind=person' },
       { t: '日常考勤', i: I.attDaily, href: '考勤中心.html?view=daily' },
       { t: '外勤工作', i: I.attField, href: '考勤中心.html?view=field' },
       { t: '休假/报备', i: I.attLeave, href: '考勤中心.html?view=leave&kind=leave' },
@@ -1111,7 +1114,7 @@ window.DS = (function () {
 
 /* ── Online build freshness check (auto-injected for _pc-site) ── */
 (function () {
-  var BUILD_VER = '20261222213443';
+  var BUILD_VER = '20261222214452';
   try {
     if (location.protocol === 'file:' || window.self !== window.top) return;
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
