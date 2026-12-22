@@ -38,20 +38,75 @@ window.ApprovalPanel = (function () {
     else if (window.ListKit && ListKit.toast) ListKit.toast(msg);
   }
 
+  var WIDTH_KEY = 'sfa.ap.width';
+  var DEF_WIDTH = 380;
+
+  function applySavedWidth(host) {
+    try {
+      var saved = Number(sessionStorage.getItem(WIDTH_KEY));
+      if (saved >= 300 && saved <= 680) {
+        host.style.width = saved + 'px';
+      }
+    } catch (e) {}
+  }
+
+  function bindResizer(host) {
+    var handle = host.querySelector('.ap-resizer');
+    if (!handle) {
+      handle = document.createElement('div');
+      handle.className = 'ap-resizer';
+      handle.setAttribute('role', 'separator');
+      handle.setAttribute('aria-orientation', 'vertical');
+      handle.title = '拖动调整审批栏宽度，双击恢复默认';
+      host.insertBefore(handle, host.firstChild);
+    }
+    handle.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      var startX = e.clientX;
+      var startW = host.getBoundingClientRect().width || DEF_WIDTH;
+      var maxW = Math.max(360, Math.min(680, window.innerWidth - 360));
+      document.body.classList.add('ap-resizing');
+      function onMove(ev) {
+        var nextW = Math.round(Math.max(300, Math.min(maxW, startW + (startX - ev.clientX))));
+        host.style.width = nextW + 'px';
+        try { sessionStorage.setItem(WIDTH_KEY, String(nextW)); } catch (err) {}
+      }
+      function onUp() {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        document.body.classList.remove('ap-resizing');
+      }
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+    handle.addEventListener('dblclick', function (e) {
+      e.preventDefault();
+      host.style.width = DEF_WIDTH + 'px';
+      try { sessionStorage.removeItem(WIDTH_KEY); } catch (err) {}
+    });
+  }
+
+  function nowStamp() {
+    var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
   function nodeHtml(n, ro, idx) {
-    var isInit = n.role === '发起申请' || n.type === 'init';
+    var isInit = n.role === '发起申请' || n.role === '门店执行提交' || n.type === 'init';
     var isTransfer = n.role === '转办' || n.type === 'transfer';
     var pt = isInit ? 'init' : isTransfer ? 'transfer' : (n.status === 'doing' ? 'doing' : n.status === 'reject' ? 'reject' : n.status === 'wait' ? 'wait' : 'done');
+    var replyTarget = esc(n.name || n.role || '发起人');
 
     var head;
     if (isInit) {
       head = '<span class="ap-nm link">' + esc(n.name) + '</span>' +
-        (ro ? '' : '<span class="ap-nact"><a data-ap-reply>回复</a></span>');
+        (ro ? '' : '<span class="ap-nact"><a data-ap-reply data-ap-target="' + replyTarget + '">回复</a></span>');
     } else if (isTransfer) {
       head = '<span class="ap-nm" style="color:#909399">转办</span>';
     } else {
       var acts = (n.status === 'doing' && !ro)
-        ? '<span class="ap-nact"><button class="ap-urge" type="button" data-ap-urge="' + idx + '">催办</button><a data-ap-reply>回复</a></span>'
+        ? '<span class="ap-nact"><button class="ap-urge" type="button" data-ap-urge="' + idx + '">催办</button><a data-ap-reply data-ap-target="' + replyTarget + '">回复</a></span>'
         : '';
       head = '<span class="ap-nm">' + esc(n.role) + '</span>' +
         '<span class="ap-st ' + esc(n.status || '') + '">' + esc(n.st || '') + '</span>' + acts;
@@ -100,7 +155,16 @@ window.ApprovalPanel = (function () {
       '</div>';
 
     var nodes = (opt.nodes || []).map(function (n, i) { return nodeHtml(n, ro, i); }).join('');
-    var tl = '<div class="ap-sec"><div class="ap-sec-h">审批流程与意见</div>' + nodes + '</div>';
+    var replies = Array.isArray(opt.replies) ? opt.replies : [];
+    var repliesHtml = '<div class="ap-reply-list" data-ap-reply-list' + (replies.length ? '' : ' hidden') + '>' +
+      replies.map(function (rp) {
+        return '<div class="ap-reply-item">' +
+          '<div class="ap-reply-meta"><b>' + esc(rp.author || '林文凯') + '</b>' +
+          (rp.target ? '<span>回复 ' + esc(rp.target) + '</span>' : '') +
+          '<span>· ' + esc(rp.time || '') + '</span></div>' +
+          '<div class="ap-reply-content">' + (rp.html || esc(rp.text || '')) + '</div></div>';
+      }).join('') + '</div>';
+    var tl = '<div class="ap-sec"><div class="ap-sec-h">审批流程与意见</div>' + nodes + repliesHtml + '</div>';
 
     var actionArea = '';
     if (!ro) {
@@ -108,14 +172,25 @@ window.ApprovalPanel = (function () {
         '<div class="ap-acts">' +
           '<button class="ap-act" type="button" data-ap-act="recall">' + ic('undo') + '撤回</button>' +
           '<button class="ap-act" type="button" data-ap-act="transfer">' + ic('transfer') + '转办</button>' +
-          '<button class="ap-act" type="button" data-ap-act="discuss">' + ic('chat') + '讨论</button>' +
           '<button class="ap-act" type="button" data-ap-act="reply">' + ic('reply') + '回复</button>' +
         '</div>' +
-        '<div class="ap-transfer-box" data-ap-transfer-box hidden>' +
-          '<select data-ap-transfer-sel aria-label="选择转办接收人">' +
-            candidates.map(function (c) { return '<option value="' + esc(c.split('（')[0]) + '">' + esc(c) + '</option>'; }).join('') +
-          '</select>' +
-          '<button type="button" class="btn btn-primary btn-sm" data-ap-transfer-ok>确定转办</button>' +
+        '<div class="ap-reply-box" data-ap-reply-box hidden>' +
+          '<div class="ap-rt-head"><span>回复 <b data-ap-reply-to>' + esc(opt.initiator || '发起人') + '</b></span><button type="button" class="ap-rt-close" data-ap-rt-close aria-label="关闭">×</button></div>' +
+          '<div class="ap-rt-toolbar">' +
+            '<button type="button" title="加粗" data-rt-cmd="bold"><b>B</b></button>' +
+            '<button type="button" title="斜体" data-rt-cmd="italic"><i>I</i></button>' +
+            '<button type="button" title="下划线" data-rt-cmd="underline"><u>U</u></button>' +
+            '<span class="ap-rt-sep"></span>' +
+            '<button type="button" title="无序列表" data-rt-cmd="insertUnorderedList">' + ic('list') + '</button>' +
+            '<button type="button" title="提醒相关人" data-rt-at>' + ic('at') + '</button>' +
+            '<button type="button" title="插入图片" data-rt-img>' + ic('img') + '</button>' +
+            '<button type="button" title="添加附件" data-rt-clip>' + ic('clip') + '</button>' +
+          '</div>' +
+          '<div class="ap-rt-body" contenteditable="true" data-ap-rt-body data-ph="输入回复内容..."></div>' +
+          '<div class="ap-rt-foot">' +
+            '<button type="button" class="btn btn-tertiary" data-ap-rt-cancel>取消</button>' +
+            '<button type="button" class="btn btn-primary" data-ap-rt-send>发送回复</button>' +
+          '</div>' +
         '</div>';
       if (typeof opt.onReview === 'function') {
         actionArea = quickActs +
@@ -145,12 +220,35 @@ window.ApprovalPanel = (function () {
     }
 
     host.innerHTML = head + formCard + tl + actionArea;
+    applySavedWidth(host);
+    bindResizer(host);
 
     var opinionEl = host.querySelector('[data-ap-opinion]');
     var editorEl = host.querySelector('[data-ap-editor]');
     var errEl = host.querySelector('[data-ap-err]');
-    var transferBox = host.querySelector('[data-ap-transfer-box]');
     var phrasesBox = host.querySelector('[data-ap-phrases]');
+    var replyBox = host.querySelector('[data-ap-reply-box]');
+    var replyToEl = host.querySelector('[data-ap-reply-to]');
+    var rtBody = host.querySelector('[data-ap-rt-body]');
+    var replyListEl = host.querySelector('[data-ap-reply-list]');
+    var curReplyTarget = opt.initiator || '发起人';
+
+    function openReplyBox(target) {
+      if (!replyBox || !rtBody) return;
+      curReplyTarget = target || opt.initiator || '发起人';
+      if (replyToEl) replyToEl.textContent = curReplyTarget;
+      replyBox.hidden = false;
+      setTimeout(function () {
+        rtBody.focus();
+        try { replyBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      }, 20);
+    }
+
+    function closeReplyBox() {
+      if (!replyBox) return;
+      replyBox.hidden = true;
+      if (rtBody) rtBody.innerHTML = '';
+    }
 
     function clearErr() {
       if (editorEl) editorEl.classList.remove('err');
@@ -159,7 +257,9 @@ window.ApprovalPanel = (function () {
     if (opinionEl) opinionEl.addEventListener('input', clearErr);
 
     host.querySelectorAll('[data-ap-reply]').forEach(function (a) {
-      a.addEventListener('click', function () { if (opinionEl) opinionEl.focus(); });
+      a.addEventListener('click', function () {
+        openReplyBox(a.getAttribute('data-ap-target') || opt.initiator || '发起人');
+      });
     });
     host.querySelectorAll('[data-ap-urge]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -179,26 +279,77 @@ window.ApprovalPanel = (function () {
       else toast('已撤回审批申请，单据退回待提交');
     });
     var actTransfer = host.querySelector('[data-ap-act="transfer"]');
-    if (actTransfer && transferBox) actTransfer.addEventListener('click', function () {
-      transferBox.hidden = !transferBox.hidden;
-    });
-    var transferOk = host.querySelector('[data-ap-transfer-ok]');
-    if (transferOk && transferBox) transferOk.addEventListener('click', function () {
-      var sel = host.querySelector('[data-ap-transfer-sel]');
-      var to = sel ? sel.value : '';
-      if (!to) return;
-      transferBox.hidden = true;
-      if (typeof opt.onTransfer === 'function') opt.onTransfer(to);
-      else toast('已转办给 ' + to + ' 继续审批');
-    });
-    var actDiscuss = host.querySelector('[data-ap-act="discuss"]');
-    if (actDiscuss) actDiscuss.addEventListener('click', function () {
-      if (typeof opt.onDiscuss === 'function') opt.onDiscuss();
-      else toast('已发起审批讨论，参与人可在意见区直接回复');
-      if (opinionEl) opinionEl.focus();
+    if (actTransfer) actTransfer.addEventListener('click', function () {
+      if (window.OrgPicker && typeof OrgPicker.open === 'function') {
+        OrgPicker.open({
+          kind: 'person',
+          multi: false,
+          title: '选择转办接收人',
+          onConfirm: function (personId) {
+            if (!personId) return;
+            var staff = OrgPicker.persons ? OrgPicker.persons({ includeInactive: false }) : [];
+            var p = staff.find(function (x) { return x.id === personId; });
+            var toName = p ? p.name : String(personId);
+            if (typeof opt.onTransfer === 'function') opt.onTransfer(toName);
+            else toast('已转办给 ' + toName + ' 继续审批');
+          }
+        });
+        return;
+      }
+      var fallback = (candidates[0] || '').split('（')[0];
+      if (!fallback) return;
+      if (typeof opt.onTransfer === 'function') opt.onTransfer(fallback);
+      else toast('已转办给 ' + fallback + ' 继续审批');
     });
     var actReply = host.querySelector('[data-ap-act="reply"]');
-    if (actReply) actReply.addEventListener('click', function () { if (opinionEl) opinionEl.focus(); });
+    if (actReply) actReply.addEventListener('click', function () {
+      openReplyBox(opt.initiator || '发起人');
+    });
+
+    if (replyBox && rtBody) {
+      var rtClose = replyBox.querySelector('[data-ap-rt-close]');
+      var rtCancel = replyBox.querySelector('[data-ap-rt-cancel]');
+      var rtSend = replyBox.querySelector('[data-ap-rt-send]');
+      if (rtClose) rtClose.addEventListener('click', closeReplyBox);
+      if (rtCancel) rtCancel.addEventListener('click', closeReplyBox);
+      replyBox.querySelectorAll('[data-rt-cmd]').forEach(function (btn) {
+        btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        btn.addEventListener('click', function () {
+          rtBody.focus();
+          try { document.execCommand(btn.getAttribute('data-rt-cmd'), false, null); } catch (e) {}
+        });
+      });
+      var rtAt = replyBox.querySelector('[data-rt-at]');
+      if (rtAt) rtAt.addEventListener('click', function () {
+        rtBody.focus();
+        try { document.execCommand('insertText', false, '@' + curReplyTarget + ' '); }
+        catch (e) { rtBody.textContent += '@' + curReplyTarget + ' '; }
+      });
+      ['[data-rt-img]', '[data-rt-clip]'].forEach(function (sel) {
+        var b = replyBox.querySelector(sel);
+        if (b) b.addEventListener('click', function () { toast('原型演示：已插入回复附件'); });
+      });
+      if (rtSend) rtSend.addEventListener('click', function () {
+        var txt = (rtBody.innerText || rtBody.textContent || '').trim();
+        var html = rtBody.innerHTML.trim();
+        if (!txt) { toast('请输入回复内容'); rtBody.focus(); return; }
+        var curAcc = (window.Tenant && Tenant.currentAccount) ? Tenant.currentAccount() : null;
+        var author = (curAcc && curAcc.name) || '林文凯';
+        var item = { author: author, target: curReplyTarget, time: nowStamp(), text: txt, html: html };
+        if (Array.isArray(opt.replies)) opt.replies.push(item);
+        if (replyListEl) {
+          replyListEl.hidden = false;
+          var div = document.createElement('div');
+          div.className = 'ap-reply-item';
+          div.innerHTML = '<div class="ap-reply-meta"><b>' + esc(item.author) + '</b><span>回复 ' + esc(item.target) + '</span><span>· ' + esc(item.time) + '</span></div>' +
+            '<div class="ap-reply-content">' + item.html + '</div>';
+          replyListEl.appendChild(div);
+        }
+        closeReplyBox();
+        toast('回复已发送');
+        if (typeof opt.onReply === 'function') opt.onReply(item);
+      });
+    }
 
     var phraseBtn = host.querySelector('[data-ap-phrases-btn]');
     if (phraseBtn && phrasesBox) phraseBtn.addEventListener('click', function () {
