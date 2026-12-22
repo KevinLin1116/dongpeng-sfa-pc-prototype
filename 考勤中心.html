@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>考勤中心 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261222215211">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261222220516">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#303133;background:#F5F7FA}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:center;padding:0 20px;gap:20px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:#909399}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFF5F5;color:#E21413}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid #EBEEF5;display:flex;flex-direction:column}.sb-nav{flex:1;min-height:0;overflow:auto;padding:12px}.tenant-slot{margin-bottom:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;color:#606266;text-decoration:none;position:relative}.nav-i svg{width:16px;height:16px;flex:none}.nav-i.on{background:#FFF5F5;color:#E21413;font-weight:500}.nav-i.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:#E21413;border-radius:1px}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid #EBEEF5;background:#fff;color:#909399}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;gap:0;padding:0;font-size:0}.sb.min .nav-sub{margin:0}.main{flex:1;min-width:0;display:flex;flex-direction:column}.tabs{height:34px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:flex-end;gap:4px;padding:0 16px}.tab{height:30px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px 4px 0 0;background:#E5E8ED;color:#606266;text-decoration:none;font-size:13px}.tab.on{height:34px;background:#fff;color:#E21413}.ws{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;padding:16px;background:#fff;border:1px solid #EBEEF5;border-radius:8px}.pg-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pg-title{margin:0;font-size:18px;line-height:1.4;font-weight:600}.pg-heading{display:flex;align-items:center;gap:12px;min-width:0}.category-divider{width:1px;height:16px;background:#DCDFE6;flex:none}.category-divider[hidden]{display:none!important}
 .pg-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -53,10 +53,10 @@
 @media(max-width:720px){.modal-body .data-grid{grid-template-columns:1fr}.modal-body .data-item.full{grid-column:auto}}
 #modal.report-edit{padding:0;place-items:stretch;background:#F5F7FA;backdrop-filter:none}#modal.report-edit .modal-box{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}#modal.report-edit #modal-form{display:flex;flex:1;min-height:0;flex-direction:column}#modal.report-edit .modal-body{flex:1;padding:20px 24px 28px}
 </style>
-<script src="_ui/shell.js?v=20261222215211" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261222215211">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261222215211">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261222215211">
+<script src="_ui/shell.js?v=20261222220516" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261222220516">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261222220516">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261222220516">
 <style>
 /* 抽屉里：标题与返回交给抽屉头；详情框铺满，去掉页内负边距与边框 */
 html.ds-embed .record-frame{margin:0;border:0;border-radius:0;min-height:100%}
@@ -79,7 +79,7 @@ html.ds-embed body.editing .shell{display:none!important}
 </head>
 <body>
 <div class="shell">
-<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261222215211" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261222220516" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd">
 <aside class="sb" id="sb"><div class="sb-nav"><div id="tenant-slot" class="tenant-slot"></div><div class="nav-gap"></div>
 <a class="nav-i" href="#" data-tip="任务中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a><div class="nav-sub"><a class="nav-i" href="任务类型列表.html">任务类型</a><a class="nav-i" href="任务项列表.html">任务项</a><a class="nav-i" href="任务发布列表.html">任务发布</a><a class="nav-i" href="任务清单.html">任务清单</a><a class="nav-i" href="任务项执行结果.html">任务执行结果</a></div>
@@ -159,6 +159,30 @@ html.ds-embed body.editing .shell{display:none!important}
 .import-drop-title{font-size:14px;color:#303133}
 .import-drop-sub{font-size:12px;color:#909399}
 .import-toolbar{display:flex;justify-content:center;margin-top:12px}
+/* 日常考勤：蓝色关联链接、打卡照片缩略图、地图/大图预览弹窗 */
+.att-ref-link{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;padding:0;margin:0;color:#2878E5;font:inherit;line-height:22px;text-align:left;cursor:pointer;word-break:break-word}
+.att-ref-link:hover{color:#1D63C9}
+.att-ref-link svg{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.att-photo-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.att-photo-thumb{position:relative;display:block;width:128px;height:88px;padding:0;border:1px solid #E5E6EB;border-radius:6px;overflow:hidden;background:#F5F7FA;cursor:pointer;flex:none}
+.att-photo-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.att-photo-mask{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(16,24,40,.46);color:#fff;font-size:12px;opacity:0;transition:opacity .15s}
+.att-photo-thumb:hover .att-photo-mask{opacity:1}
+.att-photo-thumb:focus-visible{outline:2px solid #E21413;outline-offset:2px}
+.att-overlay-mask{position:fixed;inset:0;z-index:2600;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(16,24,40,.48);backdrop-filter:blur(1px)}
+.att-overlay-box{display:flex;flex-direction:column;width:min(680px,calc(100vw - 32px));max-height:90vh;border:1px solid #EBEEF5;border-radius:8px;background:#fff;box-shadow:0 14px 38px rgba(16,24,40,.22);overflow:hidden}
+.att-overlay-head{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 18px;border-bottom:1px solid #EBEEF5;flex:none}
+.att-overlay-head h3{margin:0;font-size:15.5px;font-weight:600;color:#303133}
+.att-overlay-close{width:30px;height:30px;border:0;border-radius:4px;background:transparent;color:#909399;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.att-overlay-close:hover{background:#F5F7FA;color:#303133}
+.att-overlay-body{padding:16px 18px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.att-map-canvas{position:relative;width:100%;height:340px;border:1px solid #E5E6EB;border-radius:6px;overflow:hidden;background:#F3F5F8}
+.att-map-canvas svg{display:block;width:100%;height:100%}
+.att-map-addr{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #EBEEF5;border-radius:6px;background:#FAFAFC;font-size:13.5px;color:#303133;line-height:20px}
+.att-map-addr svg{width:16px;height:16px;color:#E21413;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+.att-photo-full{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;border-radius:6px;border:1px solid #EBEEF5;background:#F5F7FA}
+.att-photo-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#606266}
+.att-overlay-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #EBEEF5;flex:none}
 </style>
 <div class="chooser-mask" id="chooser-modal" hidden>
   <section class="chooser-box" role="dialog" aria-modal="true" aria-labelledby="chooser-title">
@@ -173,7 +197,7 @@ html.ds-embed body.editing .shell{display:none!important}
   </section>
 </div>
 <div class="modal-mask" id="modal" hidden><section class="modal-box" role="dialog" aria-modal="true"><header class="modal-head"><h2 id="modal-title">新建</h2><button class="crumb" type="button" onclick="closeModal()" aria-label="关闭">×</button></header><form id="modal-form"><div class="modal-body" id="modal-body"></div><footer class="modal-foot"><button class="btn btn-tertiary" type="button" onclick="closeModal()">取消</button><button class="btn btn-primary" id="modal-submit" type="submit">保存</button></footer></form></section></div>
-<script src="_ui/orgdata.js?v=20261222215211"></script><script src="_ui/org-picker.js?v=20261222215211"></script><script src="_ui/listkit.js?v=20261222215211"></script><script src="_ui/select-picker.js?v=20261222215211"></script><script src="_ui/date-picker.js?v=20261222215211"></script><script src="_ui/tenant.js?v=20261222215211"></script><script src="_ui/date-multi.js?v=20261222215211"></script><script src="_ui/region-rule-picker.js?v=20261222215211"></script><script src="_ui/approval-panel.js?v=20261222215211"></script>
+<script src="_ui/orgdata.js?v=20261222220516"></script><script src="_ui/org-picker.js?v=20261222220516"></script><script src="_ui/listkit.js?v=20261222220516"></script><script src="_ui/select-picker.js?v=20261222220516"></script><script src="_ui/date-picker.js?v=20261222220516"></script><script src="_ui/tenant.js?v=20261222220516"></script><script src="_ui/date-multi.js?v=20261222220516"></script><script src="_ui/region-rule-picker.js?v=20261222220516"></script><script src="_ui/approval-panel.js?v=20261222220516"></script>
 <script>
 Tenant.renderSwitcher(document.getElementById('tenant-slot'));
 var q = new URLSearchParams(location.search);
@@ -289,20 +313,22 @@ employeeNames.forEach(function(name, ei) {
         time: half === '上午' ? '08:' + String(43 + (di % 16)).padStart(2, '0') : '17:' + String(38 + (ei % 18)).padStart(2, '0'),
         punchCount: 1,
         punchDays: 0.5,
-        photo: half === '上午' ? '打卡照片.jpg' : '—',
+        photo: '打卡现场照片',
         status: abnormal ? '迟到' : '正常',
         employee: name,
         employeeNo: personList[ei].employeeNo,
+        personnelId: personList[ei].id,
+        personnelTitle: name + ' · 人员考勤配置',
+        monthReportId: 'MR-202611-' + String(ei + 1).padStart(3, '0'),
+        monthReportTitle: '【2026年11月】' + name + '(' + personList[ei].employeeNo.slice(-4) + ')',
         half: half,
         startTime: half === '上午' ? '08:00' : '16:30',
         endTime: half === '上午' ? '10:00' : '20:00',
         inRegion: ei % 3 !== 0,
-        region: ei % 3 === 0 ? '非辖区' : '辖区',
+        region: ei % 3 === 0 ? '非辖区' : '辖区内',
         customer: di % 4 === 0 ? '东鹏惠州旗舰店' : '—',
         reportId: abnormal ? 'AR-202611-' + String(ei + 1).padStart(3, '0') : '—',
         dailyReport: '—',
-        fieldCount: di % 6 === 0 ? 1 : 0,
-        currentFieldId: di % 6 === 0 ? 'FW-20261110-001' : '—',
         distance: di % 6 === 0 ? '2.4' : '—',
         country: '中国',
         province: c[0],
@@ -317,7 +343,6 @@ employeeNames.forEach(function(name, ei) {
         position: personList[ei].position,
         attendanceSuperior: personList[ei].manager,
         employeeCode: personList[ei].employeeNo,
-        employeeId: String(1630 + ei),
         owner: '林文凯'
       });
     });
@@ -358,6 +383,20 @@ function loadAttendanceState() {
       }
       var summary = RegionRulePicker.formatSummary(r.regionRule);
       if (summary) r.region = summary;
+    });
+  }
+  if (Array.isArray(db.daily) && Array.isArray(db.personnel)) {
+    db.daily.forEach(function(r) {
+      var pIdx = db.personnel.findIndex(function(p) { return p.employee === r.employee; });
+      if (pIdx >= 0) {
+        var p = db.personnel[pIdx];
+        if (!r.personnelId) r.personnelId = p.id;
+        if (!r.personnelTitle) r.personnelTitle = p.employee + ' · 人员考勤配置';
+        if (!r.monthReportId) r.monthReportId = 'MR-202611-' + String(pIdx + 1).padStart(3, '0');
+        if (!r.monthReportTitle) r.monthReportTitle = '【2026年11月】' + p.employee + '(' + String(p.employeeNo || '').slice(-4) + ')';
+      }
+      if (!r.photo || r.photo === '—') r.photo = '打卡现场照片';
+      if (r.region === '辖区') r.region = '辖区内';
     });
   }
 }
@@ -415,8 +454,8 @@ function hideEditor() {
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function badge(s) {
-  var cls = (s === '正常' || s === '已通过' || s === '已归档' || s === '是') ? 'done'
-    : (s === '审批中' || s === '待审批' || s === '待提交') ? 'wait'
+  var cls = (s === '正常' || s === '已通过' || s === '已归档' || s === '是' || s === '辖区内') ? 'done'
+    : (s === '审批中' || s === '待审批' || s === '待提交' || s === '非辖区') ? 'wait'
     : (s === '迟到' || s === '早退' || s === '异常' || s === '已驳回' || s === '流程异常') ? 'err'
     : 'off';
   return '<span class="lk-st ' + cls + '">' + esc(s || '—') + '</span>';
@@ -728,9 +767,65 @@ function detailGroups(r) {
       ['最后修改时间', r.updated || '2026-11-01 09:30']
     ]);
   } else if (view === 'daily') {
-    g('基本信息', [['考勤日期', r.date], ['打卡时间', r.time], ['打卡次数', r.punchCount], ['打卡天数', r.punchDays], ['打卡照片', r.photo], ['考勤状态', r.status], ['员工姓名', r.employee], ['上午/下午', r.half], ['开始时间', r.startTime], ['结束时间', r.endTime], ['辖区内打卡', r.region], ['拜访客户', r.customer], ['考勤报表', r.reportId], ['日报状态', r.dailyReport], ['外勤次数', r.fieldCount], ['当前外勤', r.currentFieldId], ['打卡距离高德总里程（米）', r.distance]]);
-    g('地区定位', [['国家', r.country], ['省', r.province], ['市', r.city], ['区', r.district], ['详细地址', r.address], ['定位', r.coordinate]]);
-    g('部门信息', [['运营中心/子公司', r.operations], ['部门', r.department], ['销区', r.channel], ['线组', r.line], ['岗位', r.position], ['考勤上级', r.attendanceSuperior], ['员工工号', r.employeeCode], ['员工ID', r.employeeId]]);
+    var hasPhoto = r.photo && r.photo !== '—';
+    var photoHtml = hasPhoto
+      ? '<div class="att-photo-wrap"><button class="att-photo-thumb" type="button" data-open-photo="1" aria-label="查看打卡照片"><img src="' + makePunchPhotoSvg(r) + '" alt="打卡照片"><span class="att-photo-mask">查看大图</span></button></div>'
+      : '—';
+    var regionText = r.inRegion === false ? '非辖区' : (r.region === '非辖区' ? '非辖区' : '辖区内');
+    var locAddr = r.address || [r.province, r.city, r.district].filter(Boolean).join('') || '—';
+    var locHtml = locAddr !== '—'
+      ? '<button class="att-ref-link" type="button" data-open-map="' + esc(locAddr) + '"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg><span>' + esc(locAddr) + '</span></button>'
+      : '—';
+    var cfgHtml = r.personnelId
+      ? '<button class="att-ref-link" type="button" data-open-ref="personnel">' + esc(r.personnelTitle || (r.employee + ' · 人员考勤配置')) + '</button>'
+      : '—';
+    var mrHtml = r.monthReportId
+      ? '<button class="att-ref-link" type="button" data-open-ref="month-report">' + esc(r.monthReportTitle || r.monthReportId) + '</button>'
+      : '—';
+    var custHtml = (r.customer && r.customer !== '—')
+      ? '<button class="att-ref-link" type="button" data-open-ref="customer">' + esc(r.customer) + '</button>'
+      : '—';
+    var repHtml = (r.reportId && r.reportId !== '—')
+      ? '<button class="att-ref-link" type="button" data-open-ref="leave-report">' + esc(r.reportId) + '</button>'
+      : '—';
+    var distText = (r.distance && r.distance !== '—') ? (String(r.distance).replace(/米$/, '') + ' 米') : '—';
+    g('打卡信息', [
+      ['考勤日期', r.date],
+      ['打卡时间', r.time],
+      ['考勤状态', r.status, { html: badge(r.status) }],
+      ['上午/下午', r.half],
+      ['辖区内打卡', regionText, { html: badge(regionText) }],
+      ['打卡次数', (r.punchCount != null ? r.punchCount : 1) + ' 次'],
+      ['打卡天数', (r.punchDays != null ? r.punchDays : 0.5) + ' 天'],
+      ['开始时间', r.startTime || '—'],
+      ['结束时间', r.endTime || '—'],
+      ['打卡照片', hasPhoto ? '打卡照片' : '—', { html: photoHtml, wide: true }]
+    ]);
+    g('定位信息', [
+      ['定位', locAddr, { html: locHtml, wide: true }],
+      ['国家', r.country || '中国'],
+      ['省', r.province || '—'],
+      ['市', r.city || '—'],
+      ['区', r.district || '—'],
+      ['打卡距离', distText]
+    ]);
+    g('关联信息', [
+      ['人员考勤配置', r.personnelTitle || '—', { html: cfgHtml }],
+      ['考勤报表', r.monthReportTitle || '—', { html: mrHtml }],
+      ['拜访客户', r.customer || '—', { html: custHtml }],
+      ['考勤报备', r.reportId || '—', { html: repHtml }],
+      ['工作日报', r.dailyReport || '—']
+    ]);
+    g('人员信息', [
+      ['员工姓名', r.employee],
+      ['员工工号', r.employeeCode || r.employeeNo || '—'],
+      ['岗位', r.position || '—'],
+      ['运营中心/子公司', r.operations || '—'],
+      ['部门', r.department || '—'],
+      ['销区', r.channel || '—'],
+      ['线组', r.line || '—'],
+      ['考勤上级', r.attendanceSuperior || '—']
+    ]);
   } else if (view === 'field') {
     g('基本信息', [['工作类型', r.workType], ['业务渠道', r.channel], ['会议形式', r.meetingForm], ['主题', r.subject], ['照片', r.photo], ['内容', r.content], ['补充内容', r.supplement], ['工作日报', r.date + ' · ' + r.employee + ' · ' + r.content], ['负责人', r.employee]]);
     g('系统信息', [['编码', r.code], ['业务类型', r.workType], ['生命状态', r.status], ['汇报日期', r.reportDate], ['部门', r.department], ['定位', r.location]]);
@@ -950,6 +1045,151 @@ function relatedContent(tab, r) {
       }).join('') + '</tr>';
     }).join('') + '</tbody></table></div>';
 }
+function makePunchPhotoSvg(r) {
+  var timeText = esc((r.date || '2026-11-10') + ' ' + (r.time || '08:45'));
+  var addrText = esc(r.address || [r.province, r.city, r.district].filter(Boolean).join('') || '现场打卡位置');
+  var userText = esc((r.employee || '') + ' · ' + (r.half || '上午') + '打卡');
+  var svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">' +
+      '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D7E6F7"/><stop offset="55%" stop-color="#EAF1F8"/><stop offset="100%" stop-color="#D8DFE6"/></linearGradient>' +
+      '<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(17,24,39,0)"/><stop offset="100%" stop-color="rgba(17,24,39,.72)"/></linearGradient></defs>' +
+      '<rect width="640" height="420" fill="url(#sky)"/>' +
+      '<rect x="0" y="258" width="640" height="162" fill="#E5E7EB"/>' +
+      '<rect x="78" y="102" width="484" height="168" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>' +
+      '<rect x="96" y="118" width="448" height="46" rx="4" fill="#E21413"/>' +
+      '<text x="320" y="148" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" fill="#FFFFFF">东鹏瓷砖 · 卫浴 旗舰门店</text>' +
+      '<rect x="118" y="182" width="118" height="88" fill="#F1F5F9" stroke="#CBD5E1"/>' +
+      '<rect x="261" y="182" width="118" height="88" fill="#E2E8F0" stroke="#CBD5E1"/>' +
+      '<rect x="404" y="182" width="118" height="88" fill="#F1F5F9" stroke="#CBD5E1"/>' +
+      '<rect x="0" y="270" width="640" height="150" fill="url(#sh)"/>' +
+      '<rect x="24" y="302" width="112" height="24" rx="4" fill="#E21413"/>' +
+      '<text x="80" y="319" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">考勤打卡水印</text>' +
+      '<text x="24" y="352" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" fill="#FFFFFF">' + timeText + '</text>' +
+      '<text x="24" y="380" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" fill="rgba(255,255,255,.92)">' + userText + '</text>' +
+      '<text x="24" y="402" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="rgba(255,255,255,.86)">' + addrText + '</text>' +
+    '</svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function openAttendanceMapModal(address, title) {
+  var mask = document.createElement('div');
+  mask.className = 'att-overlay-mask';
+  mask.innerHTML =
+    '<div class="att-overlay-box" role="dialog" aria-modal="true">' +
+      '<header class="att-overlay-head"><h3>' + esc(title || '打卡定位') + '</h3><button class="att-overlay-close" type="button" aria-label="关闭">×</button></header>' +
+      '<div class="att-overlay-body">' +
+        '<div class="att-map-canvas">' +
+          '<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="640" height="340" fill="#EEF2F6"/>' +
+            '<rect x="24" y="20" width="170" height="104" rx="8" fill="#E3EAE1"/>' +
+            '<rect x="230" y="18" width="180" height="92" rx="8" fill="#F8FAFC"/>' +
+            '<rect x="444" y="24" width="172" height="118" rx="8" fill="#F8FAFC"/>' +
+            '<rect x="30" y="160" width="190" height="148" rx="8" fill="#F8FAFC"/>' +
+            '<rect x="256" y="148" width="172" height="162" rx="8" fill="#E3EAE1"/>' +
+            '<rect x="462" y="176" width="154" height="132" rx="8" fill="#F8FAFC"/>' +
+            '<path d="M0 132 H640 M0 248 H640 M210 0 V340 M430 0 V340" stroke="#FFFFFF" stroke-width="16"/>' +
+            '<path d="M0 132 H640 M0 248 H640 M210 0 V340 M430 0 V340" stroke="#DFE5EC" stroke-width="1.5"/>' +
+            '<circle cx="320" cy="176" r="34" fill="rgba(226,20,19,.12)"/>' +
+            '<circle cx="320" cy="176" r="14" fill="rgba(226,20,19,.22)"/>' +
+            '<path d="M320 128c-16 0-28 12-28 27 0 21 28 45 28 45s28-24 28-45c0-15-12-27-28-27Z" fill="#E21413"/>' +
+            '<circle cx="320" cy="155" r="10" fill="#FFFFFF"/>' +
+            '<rect x="190" y="84" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#E5E6EB"/>' +
+            '<text x="320" y="105" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" font-weight="500" fill="#303133">' + esc(address || '当前打卡地点') + '</text>' +
+          '</svg>' +
+        '</div>' +
+        '<div class="att-map-addr"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg><span>' + esc(address || '—') + '</span></div>' +
+      '</div>' +
+      '<footer class="att-overlay-foot"><button class="btn btn-tertiary" type="button" data-close>关闭</button></footer>' +
+    '</div>';
+  function close() { document.removeEventListener('keydown', onKey); mask.remove(); }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  mask.querySelector('.att-overlay-close').onclick = close;
+  mask.querySelector('[data-close]').onclick = close;
+  mask.addEventListener('click', function(e) { if (e.target === mask) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(mask);
+}
+function openAttendancePhotoModal(r) {
+  var mask = document.createElement('div');
+  mask.className = 'att-overlay-mask';
+  var src = makePunchPhotoSvg(r);
+  mask.innerHTML =
+    '<div class="att-overlay-box" role="dialog" aria-modal="true">' +
+      '<header class="att-overlay-head"><h3>打卡照片预览</h3><button class="att-overlay-close" type="button" aria-label="关闭">×</button></header>' +
+      '<div class="att-overlay-body">' +
+        '<img class="att-photo-full" src="' + src + '" alt="打卡照片">' +
+        '<div class="att-photo-meta"><span>打卡人：' + esc(r.employee || '—') + '</span><span>时间：' + esc((r.date || '') + ' ' + (r.time || '')) + '</span><span>地址：' + esc(r.address || '—') + '</span></div>' +
+      '</div>' +
+      '<footer class="att-overlay-foot"><button class="btn btn-tertiary" type="button" data-close>关闭</button></footer>' +
+    '</div>';
+  function close() { document.removeEventListener('keydown', onKey); mask.remove(); }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  mask.querySelector('.att-overlay-close').onclick = close;
+  mask.querySelector('[data-close]').onclick = close;
+  mask.addEventListener('click', function(e) { if (e.target === mask) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(mask);
+}
+function bindDetailRefClicks(container, r) {
+  if (!container || !r) return;
+  container.querySelectorAll('[data-open-photo]').forEach(function(btn) {
+    btn.onclick = function() { openAttendancePhotoModal(r); };
+  });
+  container.querySelectorAll('[data-open-map]').forEach(function(btn) {
+    btn.onclick = function() { openAttendanceMapModal(btn.getAttribute('data-open-map'), '打卡定位'); };
+  });
+  var dr = hostDrawer();
+  container.querySelectorAll('[data-open-ref]').forEach(function(btn) {
+    btn.onclick = function() {
+      var kindRef = btn.getAttribute('data-open-ref');
+      if (kindRef === 'personnel' && r.personnelId && dr) {
+        dr.open({
+          title: r.personnelTitle || (r.employee + ' · 人员考勤配置'),
+          side: 'right',
+          sub: drawerSubForAtt(r.personnelId, '正常'),
+          src: '考勤中心.html?view=config&kind=person&record=' + encodeURIComponent(r.personnelId)
+        });
+      } else if (kindRef === 'month-report' && r.monthReportId && dr) {
+        dr.open({
+          title: r.monthReportTitle || (r.employee + ' · 考勤报表'),
+          side: 'right',
+          sub: drawerSubForAtt(r.monthReportId, '正常'),
+          src: '考勤中心.html?view=reports&record=' + encodeURIComponent(r.monthReportId)
+        });
+      } else if (kindRef === 'leave-report' && r.reportId && r.reportId !== '—' && dr) {
+        var foundRep = db.reports.find(function(x) { return x.id === r.reportId; });
+        var repSt = foundRep ? (foundRep.status || '审批中') : '审批中';
+        dr.open({
+          title: (foundRep ? foundRep.employee : r.employee) + ' · ' + (foundRep ? (foundRep.opType || '考勤报备') : '考勤报备'),
+          side: 'right',
+          sub: drawerSubForAtt(r.reportId, repSt),
+          src: '考勤中心.html?view=leave&kind=report&record=' + encodeURIComponent(r.reportId)
+        });
+      } else if (kindRef === 'customer' && r.customer && r.customer !== '—' && dr) {
+        dr.open({
+          title: r.customer,
+          side: 'right',
+          sub: drawerSubForAtt('MDHZ0012', '生效中'),
+          html: renderInlineDetailHtml([
+            { title: '客户档案信息', fields: [
+              ['门店名称', r.customer],
+              ['门店编码', 'MDHZ0012'],
+              ['所属区域', [r.province, r.city, r.district].filter(Boolean).join(' / ') || '—'],
+              ['详细地址', r.address || '—'],
+              ['跟进业务员', r.employee || '—'],
+              ['状态', '生效中']
+            ]},
+            { title: '本次打卡关联', fields: [
+              ['考勤日期', r.date || '—'],
+              ['打卡时间', r.time || '—'],
+              ['上午/下午', r.half || '—'],
+              ['考勤状态', r.status || '—']
+            ]}
+          ])
+        });
+      }
+    };
+  });
+}
 function bindRelatedRowClicks(container, r) {
   var dr = hostDrawer();
   if (!dr || !r) return;
@@ -1032,6 +1272,7 @@ function selectDetailTab(tab) {
     content.innerHTML = html;
     setupCollapses(content);
     bindRelatedRowClicks(content, activeRecord);
+    bindDetailRefClicks(content, activeRecord);
     if (window.DS && typeof DS.enhanceRelatedTables === 'function') DS.enhanceRelatedTables(content);
   } else if (tab === '审批流程') {
     content.innerHTML = renderApprovalFlow(approvalFlowFor(activeRecord));
@@ -1993,7 +2234,7 @@ if (editMode) {
   if (editJobs[editMode]) editJobs[editMode]();
 }
 </script>
-<script src="_ui/ds.js?v=20261222215211"></script>
-<script src="_ui/detail-actions.js?v=20261222215211"></script>
-<script src="_ui/drawer.js?v=20261222215211"></script>
+<script src="_ui/ds.js?v=20261222220516"></script>
+<script src="_ui/detail-actions.js?v=20261222220516"></script>
+<script src="_ui/drawer.js?v=20261222220516"></script>
 </body></html>

@@ -8,7 +8,7 @@
 <style>
 :root{--red:#E21413;--red-soft:#FFF5F5;--tx:#303133;--tx2:#606266;--muted:#909399;--line:#EBEEF5;--line2:#F2F4F7;--canvas:#F5F7FA;--blue:#4590E6;--green:#16A34A;--orange:#ED6C02;--grad:linear-gradient(148.66deg,#F96766 0%,#E21413 100%)}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--tx);background:var(--canvas)}button,input,select{font:inherit;color:inherit}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;display:flex;align-items:center;padding:0 20px;gap:24px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:var(--muted)}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--red-soft);color:var(--red)}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column}.sb-nav{flex:1;overflow:auto;padding:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:4px;text-decoration:none;color:var(--tx2)}.nav-i.on{background:var(--red-soft);color:var(--red);font-weight:500}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid var(--line);background:#fff;color:var(--muted)}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;padding:0;font-size:0}.sb.min .nav-sub{margin-left:0}.main{min-width:0;flex:1;display:flex;flex-direction:column}.tabs{height:32px;flex:none;display:flex;align-items:center;gap:2px;padding:0 16px;background:#E5E8ED}.tab{height:28px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px;text-decoration:none;color:var(--tx2);font-size:13px}.tab.on{background:#fff;color:var(--red)}.ws{flex:1;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;background:#fff;border-radius:8px;padding:16px}.pg-head{display:flex;align-items:center}.pg-title{font-size:24px;line-height:1.33;margin:0}.pg-desc{color:var(--tx2);margin:4px 0 0}.act{margin-left:auto;display:flex;gap:8px}.btn{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer}.btn.primary{border:0;background:var(--grad);color:#fff}.filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}.filters input,.filters select{height:36px;border:1px solid #E5E6EB;border-radius:4px;background:#fff;padding:0 10px}.filters input{width:240px}.filters select{min-width:130px}.count{margin-left:auto;color:var(--muted)}.table-wrap{margin-top:12px;overflow:auto}table{width:100%;border-collapse:collapse;table-layout:fixed}th{height:44px;text-align:left;padding:0 12px;background:#FAFAFA;border-bottom:1px solid var(--line);font-weight:500;color:var(--tx2);white-space:nowrap}td{height:50px;padding:0 12px;border-bottom:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}tbody tr:hover{background:#FAFAFA}.mono{font:12px ui-monospace,monospace;color:var(--tx2)}.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;font-size:12px}.tag.wait{background:#FFF4E5;color:var(--orange)}.tag.run{background:#EAF3FF;color:var(--blue)}.tag.done{background:#F0FDF4;color:var(--green)}.tag.return{background:#FFF1F1;color:var(--red)}.link{border:0;background:none;color:var(--red);cursor:pointer}.sample{font-size:12px;color:var(--muted);margin-top:12px}.empty{text-align:center;padding:32px;color:var(--muted)}.sb-tip{display:none}
 .result-row{cursor:pointer}.result-row:focus-visible{outline:2px solid var(--red);outline-offset:-2px}.list-view[hidden],.detail-card[hidden]{display:none!important}
-</style><link rel="stylesheet" href="_ui/listkit.css?v=20261222215211"><script src="_ui/shell.js?v=20261222215211" defer></script>
+</style><link rel="stylesheet" href="_ui/listkit.css?v=20261222220516"><script src="_ui/shell.js?v=20261222220516" defer></script>
 <style>
 .pg-title{font-size:18px;line-height:1.4;font-weight:600}
 #cols-slot{display:inline-flex;align-items:center}
@@ -16,9 +16,9 @@
 /* 页头按钮尺寸统一走 ds.css 规范（36 高 / 14px / 16px 图标），
    这里不再压小，否则「导出」比其它列表页矮一截、字号也小一号 */
 </style>
-<link rel="stylesheet" href="_ui/ds.css?v=20261222215211">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261222215211">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261222215211">
+<link rel="stylesheet" href="_ui/ds.css?v=20261222220516">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261222220516">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261222220516">
 <style>
 /* 详情视图：严格复用 ds.css 标准 .detail-card + .detail-head + .detail-tabs 规范，审批进行中右侧挂载审批流 */
 .detail-card.result-detail-card{padding:0!important;min-height:100%;display:flex;flex-direction:column;overflow:hidden}
@@ -167,7 +167,7 @@ html.ds-embed .detail-card.result-detail-card .result-split-main{padding:4px 20p
 .sd-rv-submit.reject{background:linear-gradient(148.66deg,#F96766 0%,#E21413 100%)}
 .sd-rv-submit.reject:hover{opacity:.92}
 </style>
-</head><body><div class="shell"><header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261222215211" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+</head><body><div class="shell"><header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261222220516" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、单号"></div><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd"><aside class="sb" id="sb">
       <div class="sb-nav">
       <div id="tenant-slot"></div>
@@ -240,7 +240,7 @@ html.ds-embed .detail-card.result-detail-card .result-split-main{padding:4px 20p
 </div></main></div></div>
 <div class="sd-review-mask" id="sd-review-modal" hidden></div>
 <div class="sd-lightbox" id="sd-lightbox" hidden></div>
-<script src="_ui/pubdata.js?v=20261222215211"></script><script src="_ui/orgdata.js?v=20261222215211"></script><script src="_ui/org-picker.js?v=20261222215211"></script><script src="_ui/listkit.js?v=20261222215211"></script><script src="_ui/tenant.js?v=20261222215211"></script><script src="_ui/productdata.js?v=20261222215211"></script><script src="_ui/product-sampling-rules.js?v=20261222215211"></script><script src="_ui/taskitem-result-samples.js?v=20261222215211"></script><script src="_ui/tasklist-results.js?v=20261222215211"></script><script src="_ui/resident.js?v=20261222215211"></script><script src="_ui/approval-panel.js?v=20261222215211"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').onclick=()=>document.getElementById('sb').classList.toggle('min');</script><script>
+<script src="_ui/pubdata.js?v=20261222220516"></script><script src="_ui/orgdata.js?v=20261222220516"></script><script src="_ui/org-picker.js?v=20261222220516"></script><script src="_ui/listkit.js?v=20261222220516"></script><script src="_ui/tenant.js?v=20261222220516"></script><script src="_ui/productdata.js?v=20261222220516"></script><script src="_ui/product-sampling-rules.js?v=20261222220516"></script><script src="_ui/taskitem-result-samples.js?v=20261222220516"></script><script src="_ui/tasklist-results.js?v=20261222220516"></script><script src="_ui/resident.js?v=20261222220516"></script><script src="_ui/approval-panel.js?v=20261222220516"></script><script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));document.getElementById('sb-tg').onclick=()=>document.getElementById('sb').classList.toggle('min');</script><script>
 const routeItem=new URLSearchParams(location.search).get('item')||'';
 /* 执行结果的唯一取数口：派发任务的结果 + 自主填报直接落的结果，
    两者行结构同构（字段都来自任务项），所以列表、详情、导出共用一套渲染 */
@@ -1120,6 +1120,6 @@ function exportCsv(){const data=LK.filtered();let output;if(data.length&&data.ev
 const initialResult=new URLSearchParams(location.search).get('result');if(initialResult)showResult(initialResult);window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('result');if(id)showResult(id);else showListView()});
 window.addEventListener('message',e=>{if(e.data&&e.data.type==='ds:data'&&!document.documentElement.classList.contains('ds-embed'))LK.render()});
 </script>
-<script src="_ui/ds.js?v=20261222215211"></script>
-<script src="_ui/drawer.js?v=20261222215211"></script>
+<script src="_ui/ds.js?v=20261222220516"></script>
+<script src="_ui/drawer.js?v=20261222220516"></script>
 </body></html>
