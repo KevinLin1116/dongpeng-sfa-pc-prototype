@@ -6,7 +6,7 @@
 (function (g) {
   'use strict';
 
-  var KEY = 'sfa.pubdata.v9';
+  var KEY = 'sfa.pubdata.v10';
 
   /* 一、任务发布状态（5 态） */
   var ST = { wait: '待下发', ready: '待开始', run: '进行中', ended: '已结束', cancel: '已取消' };
@@ -262,9 +262,13 @@
         else if (r < (a += (m.mix.doing || 0) + (m.mix.correct || 0))) sub = Math.max(1, m.minObj - 1);
         else sub = 0;
       }
+      var crewName = CREW_NAMES[i % CREW_NAMES.length];
+      var personHit = (g.OrgData && Array.isArray(g.OrgData.PERSONS))
+        ? g.OrgData.PERSONS.find(function (x) { return x.name === crewName; }) : null;
+      var crewDept = (personHit && personHit.dept) ? personHit.dept : (/大区$/.test(region) ? region : region + '大区');
       var c = {
-        name: CREW_NAMES[i % CREW_NAMES.length],
-        dept: region + '分公司',
+        name: crewName,
+        dept: crewDept,
         region: region,
         claims: claims, sub: sub,
         s: m.st === 'cancel' ? 'cancel' : sub <= 0 ? 'todo' : (sub >= m.minObj ? 'done' : 'part')

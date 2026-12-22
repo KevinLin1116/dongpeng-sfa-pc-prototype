@@ -43,6 +43,14 @@
     return '<span class="lk-st off">' + esc(ov || '未逾期') + '</span>';
   }
 
+  function deptOf(owner, region) {
+    var persons = (g.OrgData && Array.isArray(g.OrgData.PERSONS)) ? g.OrgData.PERSONS : [];
+    var hit = persons.find(function (x) { return x.name === owner; });
+    if (hit && hit.dept) return hit.dept;
+    if (!region) return '—';
+    return /大区$/.test(region) ? region : (region + '大区');
+  }
+
   /* pubNo 传了就只出这个发布下的清单，不传就是全量；
      「待下发」尚未生成清单，「已取消」（整单或单个明细）在清单列表隐藏（逻辑删除，非物理删） */
   function rows(pubNo) {
@@ -72,7 +80,8 @@
           itemNames: (p.itemNames || []).slice(),
           items: (p.itemNames || []).join('、') || '—',
           businessObject: p.obj, objectName: o.name, objectCode: o.code,
-          owner: o.owner, start: p.start, end: p.end, lateEnd: p.lateEnd || ''
+          owner: o.owner, execDept: deptOf(o.owner, o.region),
+          start: p.start, end: p.end, lateEnd: p.lateEnd || ''
         });
       });
     });
@@ -115,10 +124,14 @@
         text: function (t) { return t.objectName; }, flt: { type: 'text', label: '对象名称' } },
       { k: 'objectCode', t: '对象编号', w: '116px', min: 108,
         cell: function (t) { return '<span class="lk-mono">' + esc(t.objectCode) + '</span>'; },
-        text: function (t) { return t.objectCode; } },
+        text: function (t) { return t.objectCode; },
+        flt: { type: 'text', label: '对象编码', ph: '请输入对象编码' } },
       { k: 'owner', t: '执行人', w: '96px',
         cell: function (t) { return esc(t.owner); }, text: function (t) { return t.owner; },
-        flt: { type: 'person', label: '执行人' } },
+        flt: { type: 'person', multi: true, label: '执行人' } },
+      { k: 'execDept', t: '执行人部门', w: '116px', min: 100, hide: true,
+        cell: function (t) { return esc(t.execDept || '—'); }, text: function (t) { return t.execDept || ''; },
+        flt: { type: 'dept', multi: true, label: '执行人部门' } },
       { k: 'type', t: '任务类型', w: '124px',
         cell: function (t) { return esc(t.type); }, text: function (t) { return t.type; },
         flt: { type: 'enum', ctl: 'select', label: '任务类型', opts: TASK_TYPES } },

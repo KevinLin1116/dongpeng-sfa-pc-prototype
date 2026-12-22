@@ -361,12 +361,13 @@ html.sb-min .app-brand::after{
 /* ── 2. 页面容器与页头 ──────────────────────────────────── */
 /* 嵌入模式（iframe 抽屉/弹窗里打开页面）：不套外壳，内容铺满，去掉卡片外观 */
 html.ds-embed,html.ds-embed body{width:100%;height:100%;min-width:0!important;overflow:hidden}
-html.ds-embed .shell,html.ds-embed .app-body,html.ds-embed .app-main{height:100%;min-height:0}
+html.ds-embed .shell,html.ds-embed .app-body,html.ds-embed .app-main,html.ds-embed .bd,html.ds-embed .main{height:100%;min-height:0}
 html.ds-embed .hd,html.ds-embed .sb,html.ds-embed .tabs,
 html.ds-embed .app-hd,html.ds-embed .app-sb,html.ds-embed .app-tabs{display:none!important}
-html.ds-embed .ws{padding:0;background:var(--c-surface);height:100%}
-html.ds-embed .page{border-radius:0;padding:20px 24px 24px}
+html.ds-embed .ws{padding:0;background:var(--c-surface);height:100%;min-height:100%;overflow:auto}
+html.ds-embed .page{border-radius:0;padding:20px 24px 24px;min-height:100%}
 html.ds-embed .page.flush{padding:0}
+html.ds-embed .detail-card{border:0!important;border-radius:0!important;min-height:100%!important;box-shadow:none!important}
 /* 抽屉里打开时，关闭动作统一由抽屉标题栏的 × 承担，页内的返回箭头不再出现 */
 html.ds-embed .detail-back{display:none!important}
 /* 标题也由抽屉标题栏承担，页内不再重复一遍大标题，只留编号 / 状态 / 操作 */
@@ -389,6 +390,7 @@ html body .workspace-modal .workspace-modal-panel{
   display:flex;flex-direction:column;flex:1 0 auto;
 }
 .page.flush{padding:0}
+.page.flush>.detail-card{flex:1 0 auto;min-height:100%}
 .page-hd{display:flex;align-items:flex-start;gap:16px;flex:none}
 .page-hd-l{min-width:0;flex:1}
 .page-title{
