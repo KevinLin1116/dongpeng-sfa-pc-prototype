@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布详情 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261222142102">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261222142102">
-<link rel="stylesheet" href="_ui/ds.css?v=20261222142102">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261222142102">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261222142817">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261222142817">
+<link rel="stylesheet" href="_ui/ds.css?v=20261222142817">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261222142817">
 <style>
 /* 明细工具条 + 内嵌分页（详情页内的局部组件） */
 .d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
@@ -132,19 +132,19 @@ html.ds-embed .detail-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261222142102"></script>
-<script src="_ui/orgdata.js?v=20261222142102"></script>
-<script src="_ui/org-picker.js?v=20261222142102"></script>
-<script src="_ui/listkit.js?v=20261222142102"></script>
-<script src="_ui/formkit.js?v=20261222142102"></script>
-<script src="_ui/tenant.js?v=20261222142102"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261222142102"></script>
-<script src="_ui/tasklist-results.js?v=20261222142102"></script>
-<script src="_ui/tasklist-shared.js?v=20261222142102"></script>
-<script src="_ui/ds.js?v=20261222142102"></script>
-<script src="_ui/detail-actions.js?v=20261222142102"></script>
-<script src="_ui/pubui.js?v=20261222142102"></script>
-<script src="_ui/drawer.js?v=20261222142102"></script>
+<script src="_ui/pubdata.js?v=20261222142817"></script>
+<script src="_ui/orgdata.js?v=20261222142817"></script>
+<script src="_ui/org-picker.js?v=20261222142817"></script>
+<script src="_ui/listkit.js?v=20261222142817"></script>
+<script src="_ui/formkit.js?v=20261222142817"></script>
+<script src="_ui/tenant.js?v=20261222142817"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261222142817"></script>
+<script src="_ui/tasklist-results.js?v=20261222142817"></script>
+<script src="_ui/tasklist-shared.js?v=20261222142817"></script>
+<script src="_ui/ds.js?v=20261222142817"></script>
+<script src="_ui/detail-actions.js?v=20261222142817"></script>
+<script src="_ui/pubui.js?v=20261222142817"></script>
+<script src="_ui/drawer.js?v=20261222142817"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -349,6 +349,7 @@ html.ds-embed .detail-head{display:none!important}
      table-layout:fixed 下 colgroup 合计小于表宽时，浏览器会按比例把差额摊到每列，
      拖一次就「自己变宽」。所以宽度统一由 JS 算成 px 写回，保证合计恒等于表宽。 */
   var OBJ_W = [44, 114, 260, 78, 96, 88, 88, 144];   /* 8 列权重，第 3 列（对象名称）吃余量 */
+  var OBJ_W_SELF = [44, 130, 110, 150, 108, 108, 168]; /* 执行人自选：去掉对象名称，7 列权重，第 4 列（执行人）吃余量 */
   var objW = null;                                 /* 当前 px 宽度快照 */
   var objDragged = false;                          /* 用户是否手动调过列宽 */
   var objLastFit = 0;                              /* 上次排版时的容器宽度 */
@@ -361,18 +362,23 @@ html.ds-embed .detail-head{display:none!important}
     var total = host.clientWidth;
     if (!t || !total) return null;
 
+    var isSelf = selfMode();
+    var baseW = isSelf ? OBJ_W_SELF : OBJ_W;
+    var flexIdx = isSelf ? 3 : 2;
+    var flexMin = isSelf ? 100 : 140;
+
     var w;
-    if (objDragged && objW && objW.length === OBJ_W.length) {
+    if (objDragged && objW && objW.length === baseW.length) {
       /* 拖过之后按比例缩放：窗口变宽变窄，各列之间的比例保持不变 */
       var cur = objW.reduce(function (a, b) { return a + b; }, 0) || total;
       w = objW.map(function (v) { return Math.max(44, Math.round(v * total / cur)); });
     } else {
-      var sum = OBJ_W.reduce(function (a, b) { return a + b; }, 0);
-      w = OBJ_W.map(function (v) { return Math.max(44, Math.round(v / sum * total)); });
+      var sum = baseW.reduce(function (a, b) { return a + b; }, 0);
+      w = baseW.map(function (v) { return Math.max(44, Math.round(v / sum * total)); });
     }
     var diff = total - w.reduce(function (a, b) { return a + b; }, 0);
-    w[2] = Math.max(140, w[2] + diff);                  /* 余量全部留给对象名称 */
-    /* 名称被压到下限时可能溢出，把差额从最后一列扣回来，保证合计恒等于容器 */
+    w[flexIdx] = Math.max(flexMin, w[flexIdx] + diff);   /* 余量留给对象名称 / 执行人 */
+    /* 余量列被压到下限时可能溢出，把差额从最后一列扣回来，保证合计恒等于容器 */
     w[w.length - 1] = Math.max(88, w[w.length - 1] + total - w.reduce(function (a, b) { return a + b; }, 0));
     t.querySelectorAll('col').forEach(function (c, i) { if (w[i]) c.style.width = w[i] + 'px'; });
     objW = w;
@@ -510,7 +516,7 @@ html.ds-embed .detail-head{display:none!important}
     var headFilters =
       '<div class="d-search">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
-        '<input type="search" id="obj-kw" placeholder="搜索对象名称、编码或执行人" value="' + esc(view.kw) + '">' +
+        '<input type="search" id="obj-kw" placeholder="' + (selfMode() ? '搜索对象编码或执行人' : '搜索对象名称、编码或执行人') + '" value="' + esc(view.kw) + '">' +
       '</div>' +
       statusFilter('obj', view.status, '执行状态') +
       statusFilter('overdue', view.overdue, '逾期状态', OV_ORDER, OV_TX);
@@ -619,10 +625,15 @@ html.ds-embed .detail-head{display:none!important}
     if (!host) return;
 
     var nowMs = Date.now();
-    host.innerHTML = '<table class="related-table"><colgroup><col style="width:44px"><col style="width:114px"><col style="width:260px"><col style="width:78px"><col style="width:96px"><col style="width:88px"><col style="width:88px"><col style="width:144px"></colgroup>' +
+    var isSelf = selfMode();
+    host.innerHTML = '<table class="related-table"><colgroup>' +
+      (isSelf
+        ? '<col style="width:44px"><col style="width:130px"><col style="width:110px"><col style="width:150px"><col style="width:108px"><col style="width:108px"><col style="width:168px">'
+        : '<col style="width:44px"><col style="width:114px"><col style="width:260px"><col style="width:78px"><col style="width:96px"><col style="width:88px"><col style="width:88px"><col style="width:144px">') +
+      '</colgroup>' +
       '<thead><tr><th style="padding-left:14px"><input class="cb" type="checkbox" id="obj-all" aria-label="全选"></th>' +
       '<th>对象编码</th>' +
-      '<th class="rz-h" data-rz="name">对象名称</th>' +
+      (isSelf ? '' : '<th class="rz-h" data-rz="name">对象名称</th>') +
       '<th>大区</th><th>执行人</th><th>执行状态</th><th>逾期状态</th><th>提交时间</th></tr></thead><tbody>' +
       (pageRows.length ? pageRows.map(function (o) {
         var stKey = P.normalizeObjState ? P.normalizeObjState(o.s) : o.s;
@@ -636,7 +647,7 @@ html.ds-embed .detail-head{display:none!important}
         return '<tr data-code="' + esc(o.code) + '" tabindex="0" title="查看该对象的任务清单">' +
           '<td style="padding-left:14px"><input class="cb obj-cb" type="checkbox" value="' + esc(o.code) + '"' + (view.sel[o.code] ? ' checked' : '') + ' aria-label="选择 ' + esc(o.name) + '"></td>' +
           '<td class="mono">' + esc(o.code) + '</td>' +
-          '<td>' + esc(o.name) + '</td>' +
+          (isSelf ? '' : '<td>' + esc(o.name) + '</td>') +
           '<td>' + esc(o.region) + '</td>' +
           '<td>' + esc(o.owner) + sideTag + '</td>' +
           '<td><span class="st-txt ' + stCls + '">' + esc(stLabel) + '</span></td>' +
@@ -644,7 +655,7 @@ html.ds-embed .detail-head{display:none!important}
           '<td class="mono">' + (o.t || '—') + '</td>' +
           '</tr>';
       }).join('')
-        : '<tr><td colspan="8"><div style="padding:40px 0;text-align:center;color:var(--c-text-3);font-size:13px">' +
+        : '<tr><td colspan="' + (isSelf ? 7 : 8) + '"><div style="padding:40px 0;text-align:center;color:var(--c-text-3);font-size:13px">' +
           (view.kw || view.status.length || view.overdue.length ? '没有符合条件的对象' : '该任务尚未下发对象') + '</div></td></tr>') +
       '</tbody></table>';
 
