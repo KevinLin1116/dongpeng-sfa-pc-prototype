@@ -49,6 +49,7 @@
             taskItemId:itemId,
             taskItemName:name,
             taskType:p.type||'',
+            samplingRuleId:p.samplingRuleId||(name==='产品上样打卡'?'SY-261018-0001':''),
             taskName:p.name,
             releaseId:p.no,
             businessObjectType:p.obj,

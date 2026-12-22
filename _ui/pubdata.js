@@ -6,7 +6,7 @@
 (function (g) {
   'use strict';
 
-  var KEY = 'sfa.pubdata.v11';
+  var KEY = 'sfa.pubdata.v12';
 
   /* 一、任务发布状态（5 态） */
   var ST = { wait: '待下发', ready: '待开始', run: '进行中', ended: '已结束', cancel: '已取消' };
@@ -110,6 +110,7 @@
       no: 'TP-261209-0001', tenant: 'tile', name: '12 月瓷砖新品上样打卡 · 华南', type: '产品上样-门店', obj: '门店', total: 18,
       role: '门店责任业务员', items: '1 项', regions: ['华南', '华东'],
       itemNames: ['产品上样打卡'],
+      samplingRuleId: 'SY-261018-0001',
       storeDelegation: { enabled: true, mode: 'publisher', reviewBySales: true, delegateScope: 'partial' },
       vis: relStamp(-6, '08:30'), start: relStamp(-5, '09:00'), end: relStamp(5, '23:59'), lateEnd: relStamp(8, '23:59'),
       st: 'run', by: '陈志强', src: '按明细 · 发布者指定下放门店',
@@ -127,6 +128,17 @@
       mix: { done: .25, audit: .30, doing: .20, correct: .05, todo: .20 },
       createdAt: relStamp(-6, '16:40'), updatedBy: '—', updatedAt: '—',
       logs: [relStamp(-5, '08:30') + ' · 任务全量下发给业务员，支持业务员自行决定是否下放到门店侧执行；门店执行后需业务员审核完成 · 陈志强']
+    },
+    {
+      no: 'TP-261208-0001', tenant: 'bath', name: '12 月卫浴旗舰店智能套系上样打卡 · 华南', type: '产品上样-门店', obj: '门店', total: 16,
+      role: '门店责任业务员', items: '1 项', regions: ['华南', '华东'],
+      itemNames: ['产品上样打卡'],
+      samplingRuleId: 'SY-261018-0001',
+      vis: relStamp(-7, '08:30'), start: relStamp(-6, '09:00'), end: relStamp(6, '23:59'), lateEnd: relStamp(9, '23:59'),
+      st: 'run', by: '林文凯', src: '按明细 · 卫浴旗舰店智能套系',
+      mix: { done: .32, audit: .38, doing: .12, correct: .10, todo: .08 },
+      createdAt: relStamp(-8, '14:20'), updatedBy: '林文凯', updatedAt: relStamp(-3, '09:40'),
+      logs: [relStamp(-7, '08:30') + ' · 关联上样规则 SY-261018-0001（卫浴旗舰店智能套系上样规则） · 林文凯']
     },
     {
       no: 'TP-261112-0001', name: '11 月物料上样打卡 · 华东', type: '产品上样-门店', obj: '门店',
