@@ -357,7 +357,8 @@
 
   /* ── 对象选择器 ───────────────────────────────────────── */
   function picker(opts) {
-    var rows = opts.rows || [];
+    var isSelfPub = !!(opts.pub && opts.pub.exec === 'self');
+    var rows = opts.rows || (opts.pub && window.PubData ? PubData.candidates(opts.pub) : []);
     var picked = {};
     var st = { kw: '', region: '', page: 1, size: 10 };
 
@@ -372,8 +373,8 @@
       '</div>' +
       '<div class="pu-ptw"><table class="pu-ptbl"><thead><tr>' +
       '<th class="c"><input type="checkbox" id="pu-pick-all" aria-label="选择本页全部"></th>' +
-      '<th style="width:132px">对象编码</th><th>对象名称</th><th style="width:88px">大区</th>' +
-      '<th style="width:88px">城市</th><th style="width:96px">执行人</th>' +
+      '<th style="width:132px">' + (isSelfPub ? '工号' : '对象编码') + '</th><th>' + (isSelfPub ? '执行人' : '对象名称') + '</th><th style="width:88px">大区</th>' +
+      '<th style="width:116px">' + (isSelfPub ? '所属部门' : '城市') + '</th><th style="width:96px">执行人</th>' +
       '</tr></thead><tbody id="pu-pick-tb"></tbody></table></div>' +
       '<div class="pu-pf"><span>已选 <b id="pu-pick-n">0</b> 个</span>' +
       '<span class="sp"></span><div class="pu-pg">' +
@@ -385,7 +386,7 @@
       '<button type="button" class="pu-btn primary" data-role="ok" disabled>' + (opts.okText || '确定添加') + '</button></div>' +
       '</div>');
 
-    m.querySelector('#pu-pick-t').textContent = opts.title || '选择对象';
+    m.querySelector('#pu-pick-t').textContent = opts.title || (isSelfPub ? '追加执行对象（人员）' : '选择对象');
     m.querySelector('#pu-pick-sub').textContent = opts.sub || ('共 ' + rows.length + ' 个可选对象');
 
     var regions = [];
@@ -478,7 +479,12 @@
     okBtn.onclick = function () {
       var out = Object.keys(picked).map(function (k) { return picked[k]; });
       close('pu-pick');
-      if (opts.onOk) opts.onOk(out);
+      if (opts.onOk) { opts.onOk(out); return; }
+      if (opts.pub && window.PubData && PubData.addObjs) {
+        PubData.addObjs(opts.pub, out);
+        toast('已追加 ' + out.length + ' 个对象');
+        if (opts.onDone) opts.onDone(out);
+      }
     };
 
     render();

@@ -7,10 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>任务发布详情 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261222111438">
-<link rel="stylesheet" href="_ui/pubui.css?v=20261222111438">
-<link rel="stylesheet" href="_ui/ds.css?v=20261222111438">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261222111438">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261222142102">
+<link rel="stylesheet" href="_ui/pubui.css?v=20261222142102">
+<link rel="stylesheet" href="_ui/ds.css?v=20261222142102">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261222142102">
 <style>
 /* 明细工具条 + 内嵌分页（详情页内的局部组件） */
 .d-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 10px}
@@ -31,9 +31,6 @@
 .section-head-filters .d-search input{height:32px;font-size:13px}
 .section-head-filters .msel-btn{height:32px}
 .section-head-filters .msel-pop{left:0;right:auto}
-.section-head-filters .d-org-filter{width:156px;flex:none}
-.section-head-filters .d-org-filter .op-trigger,
-.section-head-filters .d-org-filter .op-trigger.person{height:32px!important;min-height:32px!important;padding:0 10px;font-size:13px;border-color:var(--c-line-2);border-radius:var(--r-sm)}
 .section-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
 .section-head-actions .btn{height:32px;padding:0 12px;font-size:13px}
 .section.collapsed .section-head-filters,.section.collapsed .section-head-actions{display:none}
@@ -135,19 +132,19 @@ html.ds-embed .detail-head{display:none!important}
   </div>
 </div>
 
-<script src="_ui/pubdata.js?v=20261222111438"></script>
-<script src="_ui/orgdata.js?v=20261222111438"></script>
-<script src="_ui/org-picker.js?v=20261222111438"></script>
-<script src="_ui/listkit.js?v=20261222111438"></script>
-<script src="_ui/formkit.js?v=20261222111438"></script>
-<script src="_ui/tenant.js?v=20261222111438"></script>
-<script src="_ui/taskitem-result-samples.js?v=20261222111438"></script>
-<script src="_ui/tasklist-results.js?v=20261222111438"></script>
-<script src="_ui/tasklist-shared.js?v=20261222111438"></script>
-<script src="_ui/ds.js?v=20261222111438"></script>
-<script src="_ui/detail-actions.js?v=20261222111438"></script>
-<script src="_ui/pubui.js?v=20261222111438"></script>
-<script src="_ui/drawer.js?v=20261222111438"></script>
+<script src="_ui/pubdata.js?v=20261222142102"></script>
+<script src="_ui/orgdata.js?v=20261222142102"></script>
+<script src="_ui/org-picker.js?v=20261222142102"></script>
+<script src="_ui/listkit.js?v=20261222142102"></script>
+<script src="_ui/formkit.js?v=20261222142102"></script>
+<script src="_ui/tenant.js?v=20261222142102"></script>
+<script src="_ui/taskitem-result-samples.js?v=20261222142102"></script>
+<script src="_ui/tasklist-results.js?v=20261222142102"></script>
+<script src="_ui/tasklist-shared.js?v=20261222142102"></script>
+<script src="_ui/ds.js?v=20261222142102"></script>
+<script src="_ui/detail-actions.js?v=20261222142102"></script>
+<script src="_ui/pubui.js?v=20261222142102"></script>
+<script src="_ui/drawer.js?v=20261222142102"></script>
 <script>
 (function () {
   var P = window.PubData, ST = P.ST;
@@ -198,7 +195,7 @@ html.ds-embed .detail-head{display:none!important}
     return;
   }
 
-  var view = { kw: '', crewPersons: [], crewDepts: [], status: [], overdue: [], page: 1, size: 10, sel: {}, tab: 'overview' };
+  var view = { kw: '', status: [], overdue: [], page: 1, size: 10, sel: {}, tab: 'overview' };
 
   function objs() {
     var nowMs = Date.now();
@@ -216,22 +213,9 @@ html.ds-embed .detail-head{display:none!important}
     });
   }
 
-  /* 执行方式决定这张表看对象还是看人：指定 → 覆盖对象；自选 → 执行人 + 达标情况 */
+  /* 执行人自选与指定对象统一走 p.objs；仅在部分文案与操作按钮上按执行方式微调 */
   function selfMode() { return pub.exec === 'self'; }
-
-  /* 自选模式看的是人：每人认领几家、提交几家、有没有到下限 */
-  var CREW_ORDER = ['done', 'part', 'todo'];
-  var CREW_TX = { done: '已达标', part: '未达标', todo: '未提交' };
-  var CREW_CLS = { done: 'ok', part: 'warn', todo: 'mute' };
   function unit() { return P.unitOf(pub.obj); }
-  function crewRows() {
-    return (pub.crew || []).filter(function (c) {
-      if (view.status.length && view.status.indexOf(c.s) < 0) return false;
-      if (view.crewPersons.length && view.crewPersons.indexOf(c.name) < 0) return false;
-      if (view.crewDepts.length && view.crewDepts.indexOf(c.dept) < 0) return false;
-      return true;
-    });
-  }
 
   function kv(label, value, cls) {
     return '<div class="kv ' + (cls || '') + '"><span class="kv-label">' + esc(label) + '</span>' +
@@ -274,18 +258,7 @@ html.ds-embed .detail-head{display:none!important}
       stat('任务完成率', pct(s.rate) + '<small>%</small>', '已完成 ' + num(s.done) + ' / ' + num(s.validTotal), pct(s.rate)) +
     '</div>';
   }
-  /* 自选模式：分母是人数，提交数到下限即达标 */
-  function boardSelf(s) {
-    var u = unit();
-    return '<div class="stat-strip board" aria-label="执行情况">' +
-      stat('执行人数', num(s.validTotal), '已选 ' + num(s.claims) + ' ' + u + pub.obj) +
-      stat('未提交人数', num(s.todo), '未选择或未提交', null, s.todo ? 'mute' : '') +
-      stat('已提交未达标', num(s.part), '不到 ' + pub.minObj + ' ' + u + pub.obj, null, s.part ? 'warn' : '') +
-      stat('已达标人数', num(s.done), '提交 ≥ ' + pub.minObj + ' ' + u + pub.obj, null, s.done ? 'good' : '') +
-      stat('提交率', pct(s.execRate) + '<small>%</small>', '已提交 ' + num(s.exec) + ' / ' + num(s.validTotal) + ' 人', pct(s.execRate)) +
-      stat('达标率', pct(s.rate) + '<small>%</small>', '已达标 ' + num(s.done) + ' / ' + num(s.validTotal) + ' 人', pct(s.rate)) +
-    '</div>';
-  }
+  /* 统一看板（指定对象与执行人自选共用同一套 6 项指标与 7 态口径） */
   /* 多选字段的只读展示：接受纯名称，也接受 {name, req}，后者带上必做/选做 */
   function chips(list) {
     if (!list || !list.length) return '<span class="kv-empty">—</span>';
@@ -512,51 +485,39 @@ html.ds-embed .detail-head{display:none!important}
         '<span class="tab-cols" id="tab-cols-results" hidden></span>' +
       '</div>';
 
-    /* 执行情况 → 看板（放在基本信息上面）：口径跟着执行方式走 */
-    var board = selfMode() ? boardSelf(s) : boardAssign(s);
+    /* 执行情况 → 看板：指定对象与执行人自选共用同一套口径 */
+    var board = boardAssign(s);
 
     var delivKv = (pub.storeDelegation && pub.storeDelegation.enabled)
       ? kv('门店侧下放', esc(P.delegationText ? P.delegationText(pub) : '下放到门店侧')) +
         kv('门店结果审核', '门店侧提交执行结果后，须经业务员审核通过方算完成')
       : (pub.tenant === 'tile' && pub.obj === '门店' ? kv('门店侧下放', '仅业务员执行（不下放门店）') : '');
-    var kvList = selfMode()
-      ? kv('任务类型', esc(pub.type)) +
-        kv('业务对象', esc(pub.obj)) +
-        kv('执行方式', P.execTx(pub)) +
-        kv('执行人', num(s.total) + ' 人') +
-        kv('每人最少完成', pub.minObj + ' ' + unit() + esc(pub.obj)) +
-        kv('执行人可选' + esc(pub.obj), esc(pub.scopeText)) +
-        delivKv +
-        kv('下发时间', esc(pub.vis)) +
-        kv('开始时间', esc(pub.start)) +
-        kv('截止时间', esc(pub.end)) +
-        kv('逾期补交截止', esc(pub.lateEnd || '不允许补交')) +
-        kv('任务项', chips((pub.itemNames || []).map(function (n) { return { name: n, req: P.itemReq(pub, n) }; })), 'wide')
-      : kv('任务类型', esc(pub.type)) +
-        kv('业务对象', esc(pub.obj)) +
-        kv('执行方式', P.execTx(pub)) +
-        kv('执行角色', esc(pub.role)) +
-        delivKv +
-        kv('下发时间', esc(pub.vis)) +
-        kv('开始时间', esc(pub.start)) +
-        kv('截止时间', esc(pub.end)) +
-        kv('逾期补交截止', esc(pub.lateEnd || '不允许补交')) +
-        kv('任务项', chips((pub.itemNames || []).map(function (n) { return { name: n, req: P.itemReq(pub, n) }; })), 'wide');
+    var kvList =
+      kv('任务类型', esc(pub.type)) +
+      kv('业务对象', esc(selfMode() ? '人员' : pub.obj)) +
+      kv('执行方式', P.execTx(pub)) +
+      (selfMode()
+        ? kv('每人最少完成', pub.minObj + ' ' + unit() + esc(pub.obj)) +
+          kv('执行人可选' + esc(pub.obj), esc(pub.scopeText))
+        : kv('执行角色', esc(pub.role))) +
+      delivKv +
+      kv('下发时间', esc(pub.vis)) +
+      kv('开始时间', esc(pub.start)) +
+      kv('截止时间', esc(pub.end)) +
+      kv('逾期补交截止', esc(pub.lateEnd || '不允许补交')) +
+      kv('任务项', chips((pub.itemNames || []).map(function (n) { return { name: n, req: P.itemReq(pub, n) }; })), 'wide');
 
-    var headFilters = selfMode()
-      ? '<div class="d-org-filter lk-person-filter" id="crew-person-filter"></div>' +
-        '<div class="d-org-filter lk-dept-filter" id="crew-dept-filter"></div>' +
-        statusFilter('obj', view.status, '完成情况', CREW_ORDER, CREW_TX)
-      : '<div class="d-search">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
-          '<input type="search" id="obj-kw" placeholder="搜索对象名称、编码或执行人" value="' + esc(view.kw) + '">' +
-        '</div>' +
-        statusFilter('obj', view.status, '执行状态') +
-        statusFilter('overdue', view.overdue, '逾期状态', OV_ORDER, OV_TX);
+    var headFilters =
+      '<div class="d-search">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
+        '<input type="search" id="obj-kw" placeholder="搜索对象名称、编码或执行人" value="' + esc(view.kw) + '">' +
+      '</div>' +
+      statusFilter('obj', view.status, '执行状态') +
+      statusFilter('overdue', view.overdue, '逾期状态', OV_ORDER, OV_TX);
     var headActions =
       '<span class="d-sel" id="obj-sel"></span>' +
-      (selfMode() || pub.st === 'cancel' ? '' :
-        '<button class="btn btn-tertiary" type="button" id="act-owner">变更执行人</button>' +
+      (pub.st === 'cancel' ? '' :
+        (selfMode() ? '' : '<button class="btn btn-tertiary" type="button" id="act-owner">变更执行人</button>') +
         '<button class="btn btn-tertiary" type="button" id="act-remove">' + (pub.st === 'wait' ? '移除对象' : '取消明细') + '</button>' +
         '<button class="btn btn-secondary" type="button" id="act-add">追加对象</button>');
 
@@ -565,12 +526,12 @@ html.ds-embed .detail-head{display:none!important}
       '<div data-pane="overview">' +
         board +
         section('基本信息', '<div class="kv-grid">' + kvList + '</div>') +
-        section(selfMode() ? '执行人完成情况' : '任务覆盖对象',
+        section('任务覆盖对象',
           '<div class="related-wrap">' +
-            '<div id="' + (selfMode() ? 'crew-table' : 'obj-table') + '"></div>' +
-            '<div class="d-pager" id="' + (selfMode() ? 'crew-pager' : 'obj-pager') + '"></div>' +
+            '<div id="obj-table"></div>' +
+            '<div class="d-pager" id="obj-pager"></div>' +
           '</div>',
-          selfMode() ? '共 ' + num(s.total) + ' 人' : '共 ' + num(s.total) + ' 个',
+          '共 ' + num(s.total) + ' 个',
           headFilters,
           headActions) +
       '</div>';
@@ -650,7 +611,6 @@ html.ds-embed .detail-head{display:none!important}
   }
 
   function renderTable() {
-    if (selfMode()) return renderCrewTable();
     var rows = objs();
     var maxP = Math.max(1, Math.ceil(rows.length / view.size));
     if (view.page > maxP) view.page = maxP;
@@ -711,53 +671,6 @@ html.ds-embed .detail-head{display:none!important}
     if (selEl) selEl.innerHTML = selN ? '已选 <b>' + selN + '</b> 项' : '';
     var allCb = document.getElementById('obj-all');
     if (allCb) allCb.checked = pageRows.length > 0 && pageRows.every(function (o) { return view.sel[o.code]; });
-  }
-
-  /* 自选模式的表：一行一个执行人，认领几个、提交几个、达没达标。
-     对象明细不在这里重复，去「任务清单」页签看每一条。 */
-  function renderCrewTable() {
-    var rows = crewRows();
-    var maxP = Math.max(1, Math.ceil(rows.length / view.size));
-    if (view.page > maxP) view.page = maxP;
-    var pageRows = rows.slice((view.page - 1) * view.size, view.page * view.size);
-    var host = document.getElementById('crew-table');
-    if (!host) return;
-    var u = unit();
-
-    host.innerHTML = '<table class="related-table"><colgroup>' +
-      '<col style="width:22%"><col style="width:28%"><col style="width:16%"><col style="width:16%"><col style="width:18%">' +
-      '</colgroup>' +
-      '<thead><tr><th style="padding-left:14px">执行人</th><th>部门</th>' +
-      '<th>已选' + esc(pub.obj) + '</th><th>已提交</th><th>完成情况</th></tr></thead><tbody>' +
-      (pageRows.length ? pageRows.map(function (c) {
-        return '<tr>' +
-          '<td style="padding-left:14px">' + esc(c.name) + '</td>' +
-          '<td>' + esc(c.dept) + '</td>' +
-          '<td class="mono">' + c.claims + ' ' + u + '</td>' +
-          '<td class="mono">' + c.sub + ' ' + u + '</td>' +
-          '<td><span class="st-txt ' + (CREW_CLS[c.s] || 'mute') + '">' + CREW_TX[c.s] + '</span></td>' +
-          '</tr>';
-      }).join('')
-        : '<tr><td colspan="5"><div style="padding:40px 0;text-align:center;color:var(--c-text-3);font-size:13px">' +
-          (view.kw || view.status.length ? '没有符合条件的执行人' : '该任务还没有执行人') + '</div></td></tr>') +
-      '</tbody></table>';
-
-    document.getElementById('crew-pager').innerHTML =
-      '<span>共 <b style="color:var(--c-text-2);font-weight:500">' + rows.length + '</b> 人</span>' +
-      '<span class="grow"></span>' +
-      '<span>每页</span>' +
-      '<select id="obj-size" data-sp-compact aria-label="每页数量">' +
-        [10, 20, 50].map(function (n) { return '<option value="' + n + '"' + (view.size === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
-      '</select>' +
-      '<span>条</span>' +
-      '<span class="pgs">' +
-        '<button type="button" data-p="' + (view.page - 1) + '"' + (view.page <= 1 ? ' disabled' : '') + ' aria-label="上一页">‹</button>' +
-        pageButtons(view.page, maxP) +
-        '<button type="button" data-p="' + (view.page + 1) + '"' + (view.page >= maxP ? ' disabled' : '') + ' aria-label="下一页">›</button>' +
-      '</span>';
-
-    var selEl = document.getElementById('obj-sel');
-    if (selEl) selEl.innerHTML = '';
   }
 
   function pageButtons(cur, max) {
@@ -886,40 +799,6 @@ html.ds-embed .detail-head{display:none!important}
         timer = setTimeout(function () { view.kw = v; view.page = 1; renderTable(); bindTable(); }, 180);
       });
     }
-    var crewP = document.getElementById('crew-person-filter');
-    if (crewP && window.OrgPicker) {
-      OrgPicker.mount(crewP, {
-        kind: 'person', multi: true, compactSummary: true,
-        value: view.crewPersons,
-        placeholder: '执行人', triggerPlaceholder: '执行人',
-        ariaLabel: '筛选执行人',
-        onChange: function (ids) {
-          var allP = OrgPicker.persons({ includeInactive: true });
-          view.crewPersons = (Array.isArray(ids) ? ids : []).map(function (id) {
-            var hit = allP.find(function (p) { return p.id === id; });
-            return hit ? hit.name : '';
-          }).filter(Boolean);
-          view.page = 1; renderTable(); bindTable();
-        }
-      });
-    }
-    var crewD = document.getElementById('crew-dept-filter');
-    if (crewD && window.OrgPicker) {
-      OrgPicker.mount(crewD, {
-        kind: 'department', multi: true, compactSummary: true,
-        value: view.crewDepts,
-        placeholder: '执行部门',
-        ariaLabel: '筛选执行部门',
-        onChange: function (ids) {
-          var allD = OrgPicker.departments({ includeInactive: true });
-          view.crewDepts = (Array.isArray(ids) ? ids : []).map(function (id) {
-            var hit = allD.find(function (d) { return d.id === id; });
-            return hit ? hit.name : '';
-          }).filter(Boolean);
-          view.page = 1; renderTable(); bindTable();
-        }
-      });
-    }
     bindStatusFilter('obj', function () { return view.status; }, function (picked) {
       view.status = picked; view.page = 1; view.sel = {};
       renderTable(); bindTable();
@@ -996,7 +875,6 @@ html.ds-embed .detail-head{display:none!important}
   }
 
   function bindTable() {
-    if (selfMode()) return bindCrewTable();
     var host = document.getElementById('obj-table');
     if (!host) return;
     var all = document.getElementById('obj-all');
@@ -1041,22 +919,8 @@ html.ds-embed .detail-head{display:none!important}
     });
   }
 
-  /* 自选模式的表没有勾选、没有列宽拖拽、行也不跳转，只需接上翻页 */
-  function bindCrewTable() {
-    var size = document.getElementById('obj-size');
-    if (size) size.addEventListener('change', function () { view.size = Number(this.value); view.page = 1; renderTable(); bindCrewTable(); });
-    document.querySelectorAll('#crew-pager .pgs button[data-p]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var p = Number(this.dataset.p);
-        if (!p || p < 1) return;
-        view.page = p; renderTable(); bindCrewTable();
-      });
-    });
-  }
-
   /* 外壳 / 侧边栏排版完成后容器宽度会变，用 ResizeObserver 跟着重排一次列宽 */
   function refit() {
-    if (selfMode()) return;                 /* 执行人表按百分比排版，不吃这套 */
     var host = document.getElementById('obj-table');
     if (!host) return;
     var w = host.clientWidth;

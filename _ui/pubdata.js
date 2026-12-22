@@ -6,7 +6,7 @@
 (function (g) {
   'use strict';
 
-  var KEY = 'sfa.pubdata.v10';
+  var KEY = 'sfa.pubdata.v11';
 
   /* 一、任务发布状态（5 态） */
   var ST = { wait: '待下发', ready: '待开始', run: '进行中', ended: '已结束', cancel: '已取消' };
@@ -243,65 +243,67 @@
 
   var CREW_NAMES = OWNERS.concat(['吴静', '刘敏', '张敏', '李强', '王强', '陈晨', '杨帆', '黄磊']);
 
+  var DEPT_REGION = {
+    '总部运营中心': '华南', '总部质检部': '华南', '经销商管理部': '华南',
+    '华南大区': '华南', '广东省区': '华南', '福建省区': '华南',
+    '华东大区': '华东', '浙江省区': '华东',
+    '西南大区': '西南', '华北大区': '华北', '华中大区': '华中', '西北大区': '西北'
+  };
+  function regionOfDept(dept, fallback) {
+    if (dept && DEPT_REGION[dept]) return DEPT_REGION[dept];
+    return fallback || '华南';
+  }
+  function activeOrgPersons() {
+    var src = (g.OrgData && Array.isArray(g.OrgData.PERSONS)) ? g.OrgData.PERSONS : [];
+    return src.filter(function (x) { return x.status !== 'off'; });
+  }
+
+  /* 执行人自选不再维护独立的 crew 状态表：直接把人员当作一类标准执行对象写入 p.objs，
+     与门店/经销商对象共用同一套 7 态执行状态、3 态逾期状态、统计、筛选与追加/移除/取消逻辑 */
   function buildSelf(m, p) {
     p.exec = 'self';
     p.minObj = m.minObj;
     p.scopeText = m.scopeText;
-    var crew = [], gi = 0;
-    for (var i = 0; i < m.people; i++) {
-      var h = hash(p.no + '#' + i + 'c');
+    var orgList = activeOrgPersons();
+    var count = Math.max(1, Number(m.people || 6));
+    var usedCodes = {};
+    for (var i = 0; i < count; i++) {
+      var person = orgList[i];
       var region = p.regions[i % p.regions.length];
-      var claims = m.minObj + (h % 2);
-      var sub;
-      if (m.st === 'wait' || m.st === 'ready') sub = 0;
-      else if (m.st === 'ended') sub = claims;
+      var dept = person ? person.dept : (/大区$/.test(region) ? region : region + '大区');
+      if (person) region = regionOfDept(dept, region);
+      var code = person ? person.no : ('RY' + pad(1001 + i, 4));
+      while (usedCodes[code]) code = 'RY' + pad(1001 + i + Math.floor(Math.random() * 900), 4);
+      usedCodes[code] = 1;
+      var name = person ? person.name : CREW_NAMES[i % CREW_NAMES.length];
+      var h = hash(p.no + '#' + i + 's');
+      var s;
+      if (m.st === 'wait') s = 'todo';
+      else if (m.st === 'ready') s = 'ready';
+      else if (m.st === 'ended') s = 'done';
+      else if (m.st === 'cancel') s = 'cancel';
       else {
-        var r = (hash(p.no + '#' + i + 's') % 1000) / 1000, a = 0;
-        if (r < (a += (m.mix.done || 0))) sub = claims;
-        else if (r < (a += (m.mix.audit || 0))) sub = claims;
-        else if (r < (a += (m.mix.doing || 0) + (m.mix.correct || 0))) sub = Math.max(1, m.minObj - 1);
-        else sub = 0;
+        var r = (h % 1000) / 1000, a = 0;
+        if (r < (a += (m.mix.done || 0))) s = 'done';
+        else if (r < (a += (m.mix.audit || 0))) s = 'audit';
+        else if (r < (a += (m.mix.doing || 0))) s = 'doing';
+        else if (r < (a += (m.mix.correct || 0))) s = 'correct';
+        else if (r < (a += (m.mix.cancel || 0))) s = 'cancel';
+        else s = 'todo';
       }
-      var crewName = CREW_NAMES[i % CREW_NAMES.length];
-      var personHit = (g.OrgData && Array.isArray(g.OrgData.PERSONS))
-        ? g.OrgData.PERSONS.find(function (x) { return x.name === crewName; }) : null;
-      var crewDept = (personHit && personHit.dept) ? personHit.dept : (/大区$/.test(region) ? region : region + '大区');
-      var c = {
-        name: crewName,
-        dept: crewDept,
+      var hasSubmitted = s === 'done' || s === 'audit' || s === 'correct';
+      p.objs.push({
+        code: code,
+        name: name,
         region: region,
-        claims: claims, sub: sub,
-        s: m.st === 'cancel' ? 'cancel' : sub <= 0 ? 'todo' : (sub >= m.minObj ? 'done' : 'part')
-      };
-      crew.push(c);
-      for (var k = 0; k < claims; k++) {
-        var hh = hash(p.no + '#' + i + '#' + k + 'o');
-        var cities = REGION_CITY[region];
-        var city = cities[hh % cities.length];
-        var objState;
-        if (m.st === 'cancel') objState = 'cancel';
-        else if (m.st === 'ready') objState = 'ready';
-        else if (m.st === 'wait') objState = 'todo';
-        else if (m.st === 'ended') objState = 'done';
-        else if (k < sub) {
-          var sr = hh % 10;
-          objState = sr < 7 ? 'done' : (sr < 9 ? 'audit' : 'correct');
-        } else {
-          objState = (hh % 3 === 0) ? 'doing' : 'todo';
-        }
-        p.objs.push({
-          code: mkCode(m.obj, region, gi),
-          name: mkName(m.obj, region, city, hh),
-          region: region, city: city, owner: c.name,
-          s: objState,
-          recalled: objState === 'correct' && (hh % 3 === 0),
-          t: (objState === 'done' || objState === 'audit' || objState === 'correct')
-            ? addDays(p.start, 1 + (hh % 5)) + ' ' + pad(9 + (hh % 9), 2) + ':' + pad(hh % 60, 2) : ''
-        });
-        gi++;
-      }
+        city: dept,
+        dept: dept,
+        owner: name,
+        s: s,
+        recalled: s === 'correct' && (h % 3 === 0),
+        t: hasSubmitted ? addDays(p.start, 1 + (h % 5)) + ' ' + pad(9 + (h % 9), 2) + ':' + pad(h % 60, 2) : ''
+      });
     }
-    p.crew = crew;
   }
 
   function build() {
@@ -396,7 +398,6 @@
   /* 判断是否满足自动收口为「已结束」 */
   function syncReleaseState(p) {
     if (!p || p.st === 'cancel' || p.st === 'wait' || p.st === 'ready') return;
-    if (p.exec === 'self') return;
     var valid = (p.objs || []).filter(function (o) { return normalizeObjState(o.s) !== 'cancel'; });
     if (!valid.length) return;
     var allDone = valid.every(function (o) { return normalizeObjState(o.s) === 'done'; });
@@ -404,34 +405,8 @@
     else if (!allDone && p.st === 'ended') p.st = 'run';
   }
 
-  /* ── 统计 ─────────────────────────────────────────────── */
-  function statsSelf(p) {
-    var crew = p.crew || [];
-    var s = { total: crew.length, validTotal: crew.length, ready: 0, todo: 0, doing: 0, audit: 0, correct: 0, done: 0, cancel: 0, part: 0, overdue: 0, grace: 0, claims: p.objs.length, exec: 0 };
-    var now = Date.now();
-    crew.forEach(function (c) {
-      if (c.s === 'cancel') s.cancel++;
-      else if (c.s === 'done') s.done++;
-      else if (c.s === 'part') s.part++;
-      else s.todo++;
-    });
-    (p.objs || []).forEach(function (o) {
-      var st = overdueStatus(o, p, now);
-      if (st === OVERDUE.grace) s.grace++;
-      if (st === OVERDUE.over) s.overdue++;
-    });
-    s.validTotal = Math.max(0, s.total - s.cancel);
-    s.exec = Math.max(0, s.validTotal - s.todo);
-    s.left = Math.max(0, s.validTotal - s.done);
-    s.rate = s.validTotal ? s.done / s.validTotal : 0;
-    s.execRate = s.validTotal ? s.exec / s.validTotal : 0;
-    var diff = parseTime(p.end) - now;
-    s.daysLeft = diff >= 0 ? Math.ceil(diff / 86400000) : -Math.ceil(-diff / 86400000);
-    return s;
-  }
-
+  /* ── 统计（指定与自选共用同一套口径） ─────────────────── */
   function stats(p) {
-    if (p.exec === 'self') return statsSelf(p);
     var s = { total: p.objs.length, validTotal: 0, ready: 0, todo: 0, doing: 0, audit: 0, correct: 0, done: 0, cancel: 0, overdue: 0, grace: 0 };
     var now = Date.now();
     p.objs.forEach(function (o) {
@@ -506,7 +481,6 @@
             affected++;
           }
         });
-        (p.crew || []).forEach(function (c) { c.s = 'cancel'; });
         log(p, '任务取消，已将 ' + affected + ' 条任务清单状态置为「已取消」（清单列表隐藏，保留记录 · ' + why + '）');
       } else {
         log(p, '任务取消（尚处待下发阶段，未生成任务清单 · ' + why + '）');
@@ -604,11 +578,6 @@
           reopened++;
         }
       });
-      if (p.exec === 'self' && Array.isArray(p.crew)) {
-        p.crew.forEach(function (c) {
-          if (c.s === 'done') c.s = 'part';
-        });
-      }
       if (reopened > 0 || normalizePubState(p.st) === 'ended') {
         p.st = 'run';
       }
@@ -626,7 +595,19 @@
 
   function candidates(p, n) {
     var have = {};
-    p.objs.forEach(function (o) { have[o.code] = 1; });
+    (p.objs || []).forEach(function (o) { have[o.code] = 1; });
+    if (p.exec === 'self' || p.obj === '人员') {
+      return activeOrgPersons().filter(function (x) { return !have[x.no]; }).map(function (x) {
+        return {
+          code: x.no,
+          name: x.name,
+          region: regionOfDept(x.dept, '华南'),
+          city: x.dept,
+          dept: x.dept,
+          owner: x.name
+        };
+      });
+    }
     var out = [], base = 4000 + (hash(p.no) % 500), i = 0;
     while (out.length < (n || 48) && i < 400) {
       var idx = base + i; i++;
@@ -738,10 +719,6 @@
       logs: [stamp() + ' · 新建发布（状态：' + ST[pubSt] + '） · ' + (meta.by || '陈志强')],
       objs: objs
     };
-    if (rec.exec === 'self') {
-      rec.crew = [];
-      rec.total = rec.people || 4;
-    }
     list.unshift(rec);
     save();
     return rec;
