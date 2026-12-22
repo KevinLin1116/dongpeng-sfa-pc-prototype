@@ -74,7 +74,10 @@
   /* 人员列表行 */
   .op-person-row{min-height:52px;display:flex;align-items:center;gap:10px;padding:6px 8px;border-bottom:1px solid #F2F4F7;cursor:pointer}
   .op-person-row:hover{background:#FAFBFC}
+  .op-person-row.is-disabled{opacity:.58;cursor:not-allowed}
+  .op-person-row.is-disabled:hover{background:transparent}
   .op-person-row input,.op-foot input{width:15px;height:15px;accent-color:#E21413;flex:none;cursor:pointer}
+  .op-person-row.is-disabled input{cursor:not-allowed}
   .op-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:#EEF2F7;color:#606266;font-size:13px;font-weight:500}
   .op-avatar.dept{background:#F5F7FA;color:#606266}
   .op-person-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
@@ -95,6 +98,7 @@
   .op-foot button:hover{border-color:#C0C4CC;color:#303133}
   .op-foot .op-confirm{border:0;background:linear-gradient(148.66deg,#F96766 0%,#E21413 100%);color:#fff}
   .op-foot .op-confirm:hover{opacity:.92;color:#fff}
+  .op-foot .op-confirm:disabled{opacity:.45;cursor:not-allowed}
   .op-include{display:flex;align-items:center;gap:6px;font-size:13px;color:#606266;cursor:pointer;user-select:none}
   .op-breadcrumb{padding:4px 8px 8px;color:#909399;font-size:12px;font-weight:500}
   .op-recents{padding:4px 8px 8px;color:#909399;font-size:12px}
@@ -357,22 +361,28 @@
 
       var listBox = document.createElement('div');
       listBox.className = 'op-list';
+      var disabledSet = {};
+      (opts.disabledIds || []).forEach(function (id) { disabledSet[id] = true; });
+      var disabledLabel = opts.disabledLabel || '已添加';
       var last = '';
       listBox.innerHTML = list.length ? list.map(function (p) {
-        var on = draft.indexOf(p.id) >= 0;
+        var isDis = !!disabledSet[p.id];
+        var on = !isDis && draft.indexOf(p.id) >= 0;
         var alpha = personInitial(p.name);
         var divider = alpha === last ? '' : (last = alpha, '<div class="op-alpha" data-alpha="' + alpha + '">' + alpha + '</div>');
         return divider +
-          '<label class="op-person-row">' +
-            '<input type="' + (multi ? 'checkbox' : 'radio') + '" name="op-person-pick" value="' + esc(p.id) + '" ' + (on ? 'checked' : '') + '>' +
+          '<label class="op-person-row' + (isDis ? ' is-disabled' : '') + '">' +
+            '<input type="' + (multi ? 'checkbox' : 'radio') + '" name="op-person-pick" value="' + esc(p.id) + '" ' + (on ? 'checked ' : '') + (isDis ? 'disabled' : '') + '>' +
             '<span class="op-avatar">' + esc(p.name.slice(0, 1)) + '</span>' +
             '<span class="op-person-info"><span class="op-person-name">' + esc(p.name) + '</span><span class="op-person-dept">' + esc(p.dept) + ' · ' + esc(p.no) + '</span></span>' +
+            (isDis ? '<span class="op-person-status">' + esc(disabledLabel) + '</span>' : '') +
           '</label>';
       }).join('') : '<div class="op-empty">没有匹配的人员</div>';
       body.appendChild(listBox);
 
       listBox.querySelectorAll('input').forEach(function (cb) {
         cb.onchange = function () {
+          if (cb.disabled || disabledSet[cb.value]) { cb.checked = false; return; }
           var i = draft.indexOf(cb.value);
           if (cb.checked && i < 0) {
             if (!multi) draft = [];
@@ -572,6 +582,10 @@
 
     function drawFoot() {
       var n = draft.length;
+      var confirmLabel = opts.confirmText
+        ? (n > 0 ? opts.confirmText + '（' + n + '）' : opts.confirmText)
+        : '确定';
+      var disAttr = (opts.requireSelection && n === 0) ? ' disabled' : '';
       foot.innerHTML =
         (kind === 'department' && multi
           ? '<label class="op-include"><input type="checkbox" ' + (includeChildren ? 'checked' : '') + '>包含子部门</label>'
@@ -579,7 +593,7 @@
         '<span class="op-selected">已选 <b>' + n + '</b> ' + (kind === 'person' ? '人' : '个部门') + '</span>' +
         '<span class="op-spacer"></span>' +
         '<button type="button" class="op-cancel">取消</button>' +
-        '<button type="button" class="op-confirm">确定</button>';
+        '<button type="button" class="op-confirm"' + disAttr + '>' + esc(confirmLabel) + '</button>';
       var inc = foot.querySelector('.op-include input');
       if (inc) inc.onchange = function () { includeChildren = this.checked; };
       foot.querySelector('.op-cancel').onclick = close;
@@ -595,6 +609,7 @@
     }
 
     function commit() {
+      if (opts.requireSelection && !draft.length) return;
       selected = multi ? draft.slice() : (draft[0] || '');
       if (kind === 'person' && selected.length) {
         try {
@@ -619,9 +634,10 @@
       pop.hidden = true;
       var ix = dialog.querySelector('.op-index');
       if (ix) ix.remove();
+      if (opts._ephemeral) pop.remove();
     }
 
-    trigger.onclick = function () {
+    function openDialog() {
       draft = current();
       tab = kind === 'person' ? '同事' : '部门';
       deptFocus = '';
@@ -630,7 +646,9 @@
       pop.hidden = false;
       draw();
       search.focus();
-    };
+    }
+
+    trigger.onclick = openDialog;
     pop.querySelector('.op-close').onclick = close;
     pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
     dialog.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
@@ -638,6 +656,8 @@
 
     paintTrigger();
     var api = {
+      open: openDialog,
+      close: close,
       get: function () { return multi ? selected.slice() : selected; },
       set: function (v, quiet) {
         var rOpts = { includeInactive: true, regionOnly: !!opts.regionOnly };
@@ -657,8 +677,21 @@
     return api;
   }
 
+  function open(opts) {
+    opts = opts || {};
+    var host = document.createElement('div');
+    var merged = {};
+    Object.keys(opts).forEach(function (k) { merged[k] = opts[k]; });
+    merged._ephemeral = true;
+    if (typeof opts.onConfirm === 'function') merged.onChange = opts.onConfirm;
+    var api = mount(host, merged);
+    if (api && api.open) api.open();
+    return api;
+  }
+
   g.OrgPicker = {
     mount: mount,
+    open: open,
     departments: function (opts) { return deptRows(opts || {}); },
     persons: function (opts) { return persons(opts || {}); },
     resolve: resolve,

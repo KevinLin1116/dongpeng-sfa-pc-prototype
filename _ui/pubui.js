@@ -358,6 +358,59 @@
   /* ── 对象选择器 ───────────────────────────────────────── */
   function picker(opts) {
     var isSelfPub = !!(opts.pub && opts.pub.exec === 'self');
+    if (isSelfPub && window.OrgPicker && typeof OrgPicker.open === 'function') {
+      var existingCodes = {}, existingNames = {};
+      (opts.pub.objs || []).forEach(function (o) {
+        if (o.code) existingCodes[o.code] = true;
+        if (o.owner) existingNames[o.owner] = true;
+        if (o.name) existingNames[o.name] = true;
+      });
+      var staff = OrgPicker.persons({ includeInactive: false });
+      var disabledIds = staff.filter(function (p) {
+        return !!(existingCodes[p.no] || existingNames[p.name]);
+      }).map(function (p) { return p.id; });
+      var candMap = {};
+      if (window.PubData && PubData.candidates) {
+        PubData.candidates(opts.pub).forEach(function (r) { candMap[r.code] = r; });
+      }
+      var regionsList = OrgPicker.regions ? OrgPicker.regions() : [];
+      var inferRegion = function (dept) {
+        var hit = regionsList.find(function (rg) { return dept && dept.indexOf(rg.replace(/大区$/, '')) === 0; });
+        return hit ? hit.replace(/大区$/, '') : '华南';
+      };
+      OrgPicker.open({
+        kind: 'person',
+        multi: true,
+        title: opts.title || '追加执行人',
+        confirmText: opts.okText || '确定追加',
+        requireSelection: true,
+        disabledIds: disabledIds,
+        disabledLabel: '已添加',
+        onConfirm: function (ids) {
+          var idSet = {};
+          (ids || []).forEach(function (id) { idSet[id] = true; });
+          var out = staff.filter(function (p) { return idSet[p.id]; }).map(function (p) {
+            if (candMap[p.no]) return candMap[p.no];
+            return {
+              code: p.no,
+              name: p.name,
+              region: inferRegion(p.dept),
+              city: p.dept,
+              dept: p.dept,
+              owner: p.name
+            };
+          });
+          if (!out.length) return;
+          if (opts.onOk) { opts.onOk(out); return; }
+          if (opts.pub && window.PubData && PubData.addObjs) {
+            PubData.addObjs(opts.pub, out);
+            toast('已追加 ' + out.length + ' 名执行人');
+            if (opts.onDone) opts.onDone(out);
+          }
+        }
+      });
+      return;
+    }
     var rows = opts.rows || (opts.pub && window.PubData ? PubData.candidates(opts.pub) : []);
     var picked = {};
     var st = { kw: '', region: '', page: 1, size: 10 };

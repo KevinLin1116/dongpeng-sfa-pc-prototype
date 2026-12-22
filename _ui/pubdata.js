@@ -513,7 +513,7 @@
   function addObjs(p, rows) {
     var initS = normalizePubState(p.st) === 'ready' ? 'ready' : 'todo';
     rows.forEach(function (o) {
-      p.objs.push({ code: o.code, name: o.name, region: o.region, city: o.city, owner: o.owner, s: initS, t: '' });
+      p.objs.push({ code: o.code, name: o.name, region: o.region, city: o.city, dept: o.dept || o.city || '', owner: o.owner, s: initS, t: '' });
     });
     if (normalizePubState(p.st) === 'ended' && rows.length) p.st = 'run';
     p.updatedBy = '林文凯';
