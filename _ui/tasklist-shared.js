@@ -101,7 +101,8 @@
     return list.filter(function (v, i, a) { return a.indexOf(v) === i; });
   }
 
-  function columns() {
+  function columns(opts) {
+    opts = opts || {};
     var all = rows();
     var DT = function (s) { return ListKit.dt(s); };
     var TASK_STATUSES = ['待开始', '待执行', '执行中', '审核中', '待更正', '已完成'].map(function (v) { return [v, v]; });
@@ -109,7 +110,7 @@
     var TASK_TYPES = uniq(all.map(function (t) { return t.type; }).filter(Boolean)).map(function (v) { return [v, v]; });
     var TASK_ITEMS = uniq([].concat.apply([], all.map(function (t) { return t.itemNames || []; }))).map(function (v) { return [v, v]; });
 
-    return [
+    var cols = [
       { k: 'id', t: '清单编号', w: '154px', min: 146, pin: 'first',
         cell: function (t) { return '<span class="lk-mono">' + esc(t.id) + '</span>'; },
         text: function (t) { return t.id; }, flt: { type: 'text', label: '清单编号' } },
@@ -120,8 +121,12 @@
         cell: function (t) { return '<span class="lk-celltx" title="' + esc(t.businessObject) + '">' + esc(t.businessObject) + '</span>'; },
         text: function (t) { return t.businessObject; }, flt: { type: 'text', label: '业务对象' } },
       { k: 'objectName', t: '对象名称', w: '196px', min: 176,
-        cell: function (t) { return '<span class="lk-celltx" title="' + esc(t.objectName) + '">' + esc(t.objectName) + '</span>'; },
-        text: function (t) { return t.objectName; }, flt: { type: 'text', label: '对象名称' } },
+        cell: function (t) {
+          if (t.pub && t.pub.exec === 'self') return '<span style="color:var(--c-text-3)">—</span>';
+          return '<span class="lk-celltx" title="' + esc(t.objectName) + '">' + esc(t.objectName) + '</span>';
+        },
+        text: function (t) { return (t.pub && t.pub.exec === 'self') ? '' : t.objectName; },
+        flt: { type: 'text', label: '对象名称' } },
       { k: 'objectCode', t: '对象编号', w: '116px', min: 108,
         cell: function (t) { return '<span class="lk-mono">' + esc(t.objectCode) + '</span>'; },
         text: function (t) { return t.objectCode; },
@@ -168,6 +173,7 @@
         text: function (t) { return t.pubNo; } },
       ...ListKit.auditCols()
     ];
+    return opts.hideObjectName ? cols.filter(function (c) { return c.k !== 'objectName'; }) : cols;
   }
 
   g.TaskListShared = {
