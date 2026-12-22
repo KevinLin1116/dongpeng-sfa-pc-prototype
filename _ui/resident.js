@@ -309,6 +309,7 @@
           taskListId: '',
           taskItemId: TaskItemResultSamples.idForName(name) || ('custom-' + i),
           taskItemName: name,
+          taskType: r.typeName || '',
           taskName: r.typeName,
           releaseId: '',
           businessObjectType: CAT_NAME[r.cat] || '门店',

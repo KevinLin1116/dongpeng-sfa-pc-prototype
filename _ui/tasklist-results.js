@@ -48,6 +48,7 @@
             taskListId,
             taskItemId:itemId,
             taskItemName:name,
+            taskType:p.type||'',
             taskName:p.name,
             releaseId:p.no,
             businessObjectType:p.obj,
