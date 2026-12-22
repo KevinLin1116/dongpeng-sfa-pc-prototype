@@ -41,35 +41,59 @@ window.ApprovalPanel = (function () {
   var WIDTH_KEY = 'sfa.ap.width';
   var DEF_WIDTH = 380;
 
-  function applySavedWidth(host) {
+  function applySavedWidth(target) {
     try {
       var saved = Number(sessionStorage.getItem(WIDTH_KEY));
       if (saved >= 300 && saved <= 680) {
-        host.style.width = saved + 'px';
+        target.style.width = saved + 'px';
       }
     } catch (e) {}
   }
 
   function bindResizer(host) {
-    var handle = host.querySelector('.ap-resizer');
-    if (!handle) {
-      handle = document.createElement('div');
-      handle.className = 'ap-resizer';
-      handle.setAttribute('role', 'separator');
-      handle.setAttribute('aria-orientation', 'vertical');
-      handle.title = '拖动调整审批栏宽度，双击恢复默认';
-      host.insertBefore(handle, host.firstChild);
+    var drawer = host.closest('.ca-ap-drawer');
+    var side = host.closest('.ca-ap-split-side');
+    var target = drawer || side || host;
+    var oldInside = host.querySelector(':scope > .ap-resizer');
+    if (oldInside && !drawer) oldInside.remove();
+
+    var handle;
+    if (drawer) {
+      handle = drawer.querySelector(':scope > .ap-resizer');
+      if (!handle) {
+        handle = document.createElement('div');
+        handle.className = 'ap-resizer';
+        drawer.insertBefore(handle, drawer.firstChild);
+      }
+    } else {
+      var parent = target.parentNode;
+      if (!parent) return;
+      var prev = target.previousElementSibling;
+      if (prev && prev.classList && prev.classList.contains('ap-resizer')) {
+        handle = prev;
+      } else {
+        handle = document.createElement('div');
+        handle.className = 'ap-resizer';
+        parent.insertBefore(handle, target);
+      }
     }
+    if (handle.dataset.apBound) return;
+    handle.dataset.apBound = '1';
+    handle.setAttribute('role', 'separator');
+    handle.setAttribute('aria-orientation', 'vertical');
+    handle.title = '拖动调整审批栏宽度，双击恢复默认';
+    applySavedWidth(target);
+
     handle.addEventListener('mousedown', function (e) {
       if (e.button !== 0) return;
       e.preventDefault();
       var startX = e.clientX;
-      var startW = host.getBoundingClientRect().width || DEF_WIDTH;
-      var maxW = Math.max(360, Math.min(680, window.innerWidth - 360));
+      var startW = target.getBoundingClientRect().width || DEF_WIDTH;
+      var maxW = Math.max(360, Math.min(drawer ? 720 : 680, window.innerWidth - 320));
       document.body.classList.add('ap-resizing');
       function onMove(ev) {
         var nextW = Math.round(Math.max(300, Math.min(maxW, startW + (startX - ev.clientX))));
-        host.style.width = nextW + 'px';
+        target.style.width = nextW + 'px';
         try { sessionStorage.setItem(WIDTH_KEY, String(nextW)); } catch (err) {}
       }
       function onUp() {
@@ -82,7 +106,7 @@ window.ApprovalPanel = (function () {
     });
     handle.addEventListener('dblclick', function (e) {
       e.preventDefault();
-      host.style.width = DEF_WIDTH + 'px';
+      target.style.width = DEF_WIDTH + 'px';
       try { sessionStorage.removeItem(WIDTH_KEY); } catch (err) {}
     });
   }
@@ -290,7 +314,7 @@ window.ApprovalPanel = (function () {
             var staff = OrgPicker.persons ? OrgPicker.persons({ includeInactive: false }) : [];
             var p = staff.find(function (x) { return x.id === personId; });
             var toName = p ? p.name : String(personId);
-            if (typeof opt.onTransfer === 'function') opt.onTransfer(toName);
+            if (typeof opt.onTransfer === 'function') opt.onTransfer(toName, nowStamp());
             else toast('已转办给 ' + toName + ' 继续审批');
           }
         });
@@ -298,7 +322,7 @@ window.ApprovalPanel = (function () {
       }
       var fallback = (candidates[0] || '').split('（')[0];
       if (!fallback) return;
-      if (typeof opt.onTransfer === 'function') opt.onTransfer(fallback);
+      if (typeof opt.onTransfer === 'function') opt.onTransfer(fallback, nowStamp());
       else toast('已转办给 ' + fallback + ' 继续审批');
     });
     var actReply = host.querySelector('[data-ap-act="reply"]');
@@ -381,6 +405,7 @@ window.ApprovalPanel = (function () {
       clearErr();
       var note = (opinionEl ? opinionEl.value : '').trim() || '同意，按申请执行';
       if (typeof opt.onApprove === 'function') opt.onApprove(note);
+      else if (typeof opt.onDecision === 'function') opt.onDecision('approve', note, nowStamp());
     });
     var btnReject = host.querySelector('[data-ap-reject]');
     if (btnReject) btnReject.addEventListener('click', function () {
@@ -393,6 +418,7 @@ window.ApprovalPanel = (function () {
         return;
       }
       if (typeof opt.onReject === 'function') opt.onReject(note);
+      else if (typeof opt.onDecision === 'function') opt.onDecision('reject', note, nowStamp());
     });
   }
 
