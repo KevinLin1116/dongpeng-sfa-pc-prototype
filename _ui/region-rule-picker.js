@@ -430,22 +430,31 @@
     }).join('；');
   }
   function renderRuleListHtml(rule) {
+    injectStyle();
     var items = buildRuleItems(rule);
     if (!items.length) {
       return '<div class="rrp-empty">暂未设置考勤辖区，请先选择包含的省 / 市 / 区县 / 镇街道</div>';
     }
-    return '<ol class="rrp-rules">' + items.map(function (it) {
-      var scopeHtml = it.excludes.length
-        ? '<span class="rrp-rule-ex">不含：' + esc(it.excludes.map(function (e) { return e.relPath; }).join('、')) + '</span>'
-        : (it.scopeWord ? '<span class="rrp-rule-scope">' + esc(it.scopeWord) + '</span>' : '');
-      return '<li class="rrp-rule-item">' +
-        '<span class="rrp-rule-lv">' + esc(LEVEL_TEXT[it.includeLevel] || '') + '</span>' +
-        '<span class="rrp-rule-path">' + esc(it.includePath) + '</span>' +
-        scopeHtml +
-        '</li>';
-    }).join('') + '</ol>';
+    var coverText = { 1: '全省覆盖', 2: '全市覆盖', 3: '全区覆盖', 4: '全部覆盖' };
+    var rows = items.map(function (it, idx) {
+      var exCell = it.excludes.length
+        ? '<div class="rrp-tbl-ex-list">' + it.excludes.map(function (e) {
+            return '<span class="rrp-tbl-ex-tag">' + esc(e.relPath) + '</span>';
+          }).join('') + '</div>'
+        : '<span class="rrp-tbl-full">' + esc(coverText[it.includeLevel] || '全部覆盖') + '</span>';
+      return '<tr>' +
+        '<td class="rrp-col-idx">' + (idx + 1) + '</td>' +
+        '<td class="rrp-col-lv"><span class="rrp-t-lv l' + it.includeLevel + '">' + esc(LEVEL_TEXT[it.includeLevel] || '') + '</span></td>' +
+        '<td class="rrp-col-inc">' + esc(it.includePath) + '</td>' +
+        '<td class="rrp-col-exc">' + exCell + '</td>' +
+      '</tr>';
+    }).join('');
+    return '<div class="rrp-tbl-wrap"><table class="rrp-tbl">' +
+      '<thead><tr><th class="rrp-col-idx">序号</th><th class="rrp-col-lv">层级</th><th>包含范围</th><th>排除范围</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div>';
   }
   function renderDetailHtml(rule) {
+    injectStyle();
     var items = buildRuleItems(rule);
     if (!items.length) return '—';
     return renderRuleListHtml(rule);
@@ -498,6 +507,21 @@
       '.rrp-rule-scope{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:3px;background:#F0FDF4;color:#16A34A;font-size:11.5px}' +
       '.rrp-rule-ex{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border-radius:3px;background:#FFF1F1;color:#E21413;font-size:12px}' +
       '.rrp-empty{font-size:12.5px;color:#909399;line-height:22px}' +
+      /* 结构化辖区规则表格（详情页 & 编辑预览通用） */
+      '.rrp-tbl-wrap{width:100%;min-width:0;overflow-x:auto;border:1px solid #EBEEF5;border-radius:6px;background:#fff;margin:0}' +
+      '.rrp-tbl{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:20px;color:#303133}' +
+      '.rrp-tbl th{height:32px;padding:0 12px;background:#FAFAFA;border-bottom:1px solid #EBEEF5;border-right:1px solid #F0F2F5;font-size:12px;font-weight:500;color:#606266;text-align:left;white-space:nowrap}' +
+      '.rrp-tbl td{min-height:36px;padding:7px 12px;border-bottom:1px solid #F0F2F5;border-right:1px solid #F0F2F5;vertical-align:middle;word-break:break-word}' +
+      '.rrp-tbl th:last-child,.rrp-tbl td:last-child{border-right:0}' +
+      '.rrp-tbl tbody tr:last-child td{border-bottom:0}' +
+      '.rrp-tbl tbody tr:hover{background:#FAFBFC}' +
+      '.rrp-tbl .rrp-col-idx{width:48px;text-align:center;color:#909399;font-variant-numeric:tabular-nums;white-space:nowrap}' +
+      '.rrp-tbl .rrp-col-lv{width:64px;text-align:center;white-space:nowrap}' +
+      '.rrp-tbl .rrp-col-inc{width:42%;font-weight:500;color:#303133}' +
+      '.rrp-tbl .rrp-col-exc{width:auto}' +
+      '.rrp-tbl-ex-list{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}' +
+      '.rrp-tbl-ex-tag{display:inline-flex;align-items:center;min-height:22px;padding:0 7px;border-radius:4px;background:#FFF1F1;border:1px solid #FAD1D1;color:#D91B1A;font-size:12px;line-height:20px;white-space:nowrap}' +
+      '.rrp-tbl-full{display:inline-flex;align-items:center;min-height:22px;padding:0 7px;border-radius:4px;background:#F0FDF4;color:#16A34A;font-size:12px;line-height:20px;white-space:nowrap}' +
       /* 弹窗 */
       '.rrp-mask{position:fixed;inset:0;z-index:2600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(32,36,42,.42);backdrop-filter:blur(1px)}' +
       '.rrp-dialog{display:flex;flex-direction:column;width:min(820px,calc(100vw - 32px));height:min(620px,calc(100vh - 40px));border:1px solid #EBEEF5;border-radius:8px;background:#fff;box-shadow:0 12px 36px rgba(16,24,40,.18);overflow:hidden;font-family:inherit}' +
@@ -855,6 +879,7 @@
     };
   }
 
+  injectStyle();
   window.RegionRulePicker = {
     TREE: TREE,
     normalize: normalize,
