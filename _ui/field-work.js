@@ -466,6 +466,44 @@
       '.fw-btn:hover{border-color:#C0C4CC}' +
       '.fw-btn.pri{border:0;background:linear-gradient(148.66deg,#F96766 0%,#E21413 100%);color:#fff;font-weight:500}' +
       '.fw-btn.pri:hover{opacity:.92}' +
+      '.fw-loc-wrap{position:relative;width:100%}' +
+      '.fw-loc-input{padding-right:36px!important}' +
+      '.fw-loc-globe{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:4px;background:transparent;color:#7C838E;display:grid;place-items:center;cursor:pointer;padding:0;transition:color .15s,background .15s}' +
+      '.fw-loc-globe:hover{color:#E21413;background:#FFF5F5}' +
+      '.fw-loc-suggest{position:absolute;left:0;top:calc(100% + 4px);z-index:80;width:max(100%,360px);max-width:min(460px,82vw);max-height:260px;overflow-y:auto;background:#fff;border:1px solid #DCDFE6;border-radius:6px;box-shadow:0 8px 24px rgba(16,24,40,.14);padding:4px 0}' +
+      '.fw-loc-suggest[hidden]{display:none!important}' +
+      '.fw-loc-opt{display:flex;flex-direction:column;gap:2px;width:100%;padding:9px 14px;border:0;background:#fff;text-align:left;cursor:pointer;font-family:inherit;transition:background .12s}' +
+      '.fw-loc-opt:hover{background:#F5F7FA}' +
+      '.fw-loc-opt-addr{font-size:13px;color:#303133;line-height:1.45;word-break:break-all}' +
+      '.fw-loc-opt-addr mark{background:transparent;color:#E21413;font-weight:500}' +
+      '.fw-map-mask{position:fixed;inset:0;z-index:2250;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(48,49,51,.42);backdrop-filter:blur(1px)}' +
+      '.fw-map-box{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:#fff;border:1px solid #EBEEF5;border-radius:8px;box-shadow:0 16px 40px rgba(16,24,40,.2);display:flex;flex-direction:column;overflow:hidden}' +
+      '.fw-map-head{height:54px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #EBEEF5}' +
+      '.fw-map-head h3{margin:0;font-size:16px;font-weight:600;color:#303133}' +
+      '.fw-map-tools{padding:12px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #EBEEF5;background:#FAFAFA}' +
+      '.fw-map-search{position:relative;flex:1;min-width:0}' +
+      '.fw-map-search input{width:100%;height:36px;padding:0 12px 0 34px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;font-size:13.5px;color:#303133;outline:0;box-sizing:border-box}' +
+      '.fw-map-search input:focus{border-color:#E21413;box-shadow:0 0 0 2px rgba(226,20,19,.08)}' +
+      '.fw-map-search>svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#909399;pointer-events:none}' +
+      '.fw-map-suggest{position:absolute;left:0;top:calc(100% + 4px);z-index:20;width:100%;max-height:240px;overflow-y:auto;background:#fff;border:1px solid #DCDFE6;border-radius:6px;box-shadow:0 8px 24px rgba(16,24,40,.14);padding:4px 0}' +
+      '.fw-map-suggest[hidden]{display:none!important}' +
+      '.fw-map-city{height:36px;padding:0 12px;border:1px solid #EBEEF5;border-radius:4px;background:#fff;color:#606266;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}' +
+      '.fw-map-canvas{position:relative;height:360px;background:#EEF3F7;overflow:hidden;cursor:crosshair;user-select:none}' +
+      '.fw-map-svg{display:block;width:100%;height:100%;transition:transform .18s ease;transform-origin:center center}' +
+      '.fw-map-poi{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:12px;background:rgba(255,255,255,.94);border:1px solid #DCDFE6;box-shadow:0 2px 6px rgba(16,24,40,.12);font-size:11.5px;color:#303133;cursor:pointer;white-space:nowrap;transition:all .15s}' +
+      '.fw-map-poi:hover,.fw-map-poi.on{border-color:#E21413;color:#E21413;background:#FFF5F5;z-index:2}' +
+      '.fw-map-poi i{width:6px;height:6px;border-radius:50%;background:#4590E6;flex:none}' +
+      '.fw-map-poi.on i{background:#E21413}' +
+      '.fw-map-pin{position:absolute;transform:translate(-50%,-100%);pointer-events:none;z-index:4;transition:left .18s ease,top .18s ease}' +
+      '.fw-map-pin-card{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);background:#fff;border:1px solid #EBEEF5;border-radius:6px;padding:6px 10px;box-shadow:0 4px 12px rgba(16,24,40,.15);white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#303133;font-weight:500}' +
+      '.fw-map-zoom{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:4px;z-index:5}' +
+      '.fw-map-zoom button{width:30px;height:30px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#606266;font-size:15px;font-weight:600;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 6px rgba(16,24,40,.08)}' +
+      '.fw-map-zoom button:hover{color:#E21413;border-color:#E21413}' +
+      '.fw-map-foot{padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #EBEEF5;background:#FAFAFA}' +
+      '.fw-map-picked{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}' +
+      '.fw-map-picked strong{font-size:13.5px;color:#303133;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '.fw-map-picked span{font-size:12px;color:#909399}' +
+      '.fw-map-acts{display:flex;gap:8px;flex:none}' +
       '@media(max-width:720px){.fw-grid{grid-template-columns:1fr}}';
     document.head.appendChild(st);
   }
@@ -586,6 +624,188 @@
     });
   }
 
+  /* ── 定位组件与地图选点弹窗 ────────────────────────────────── */
+  var FW_POI_CATALOG = [
+    { name: '东鹏控股总部大厦', addr: '广东省佛山市禅城区石湾镇街道季华西路东鹏控股总部大厦', city: '佛山市禅城区', lng: 113.0468, lat: 23.0096, x: 56, y: 62 },
+    { name: '中国陶瓷城', addr: '广东省佛山市禅城区江湾三路2号中国陶瓷城', city: '佛山市禅城区', lng: 113.0892, lat: 23.0084, x: 72, y: 32 },
+    { name: '大良国际会展中心', addr: '广东省佛山市顺德区大良国际会展中心', city: '佛山市顺德区', lng: 113.2815, lat: 22.8388, x: 42, y: 46 },
+    { name: '乐从家居城 B 座', addr: '广东省佛山市顺德区乐从家居城 B 座', city: '佛山市顺德区', lng: 113.1052, lat: 22.9524, x: 34, y: 64 },
+    { name: '桂城万科广场', addr: '广东省佛山市南海区桂城万科广场周边', city: '佛山市南海区', lng: 113.1512, lat: 23.0358, x: 64, y: 28 },
+    { name: '绿岛湖国际中心', addr: '广东省佛山市禅城区绿岛湖都市产业区绿岛湖国际中心', city: '佛山市禅城区', lng: 113.0086, lat: 23.0094, x: 46, y: 34 },
+    { name: '黄埔大道马会家居', addr: '广东省广州市天河区黄埔大道马会家居', city: '广州市天河区', lng: 113.3462, lat: 23.1246, x: 26, y: 40 },
+    { name: '琶洲保利世贸中心', addr: '广东省广州市海珠区琶洲保利世贸中心', city: '广州市海珠区', lng: 113.3638, lat: 23.0992, x: 76, y: 58 },
+    { name: '江北东鹏旗舰店', addr: '广东省惠州市惠城区江北东鹏旗舰店', city: '惠州市惠城区', lng: 114.4165, lat: 23.1118, x: 52, y: 48 }
+  ];
+  function searchPois(keyword) {
+    var q = String(keyword || '').trim();
+    var ql = q.toLowerCase();
+    var list = !q
+      ? FW_POI_CATALOG.slice(0, 8)
+      : FW_POI_CATALOG.filter(function (p) {
+          return p.addr.toLowerCase().indexOf(ql) >= 0 || p.name.toLowerCase().indexOf(ql) >= 0 || p.city.toLowerCase().indexOf(ql) >= 0;
+        });
+    if (q && list.length < 6) {
+      var prefix = '广东省佛山市禅城区';
+      var suffixes = [
+        { n: q + '商业广场', s: prefix + q + '商业广场A座', dx: 0.004, dy: 0.002, x: 36, y: 42 },
+        { n: q + '地铁站A口', s: prefix + q + '地铁站A口', dx: -0.002, dy: 0.003, x: 48, y: 36 },
+        { n: q + '家居建材城', s: prefix + q + '国际家居建材城1号馆', dx: 0.006, dy: -0.003, x: 64, y: 48 },
+        { n: q + '东鹏旗舰展厅', s: prefix + '季华大道' + q + '东鹏品牌体验馆', dx: 0.002, dy: 0.005, x: 54, y: 64 }
+      ];
+      suffixes.forEach(function (it) {
+        if (list.length < 8 && !list.some(function (x) { return x.addr === it.s; })) {
+          list.push({ name: it.n, addr: it.s, city: prefix, lng: +(113.005 + it.dx).toFixed(4), lat: +(23.006 + it.dy).toFixed(4), x: it.x, y: it.y });
+        }
+      });
+    }
+    return list;
+  }
+  function highlightAddr(addr, q) {
+    var safe = esc(addr);
+    var t = String(q || '').trim();
+    if (!t) return safe;
+    var escQ = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return safe.replace(new RegExp(escQ, 'ig'), function (m) { return '<mark>' + m + '</mark>'; });
+  }
+  function mapCanvasSvgHtml() {
+    return '<svg class="fw-map-svg" data-fw-map-svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice">' +
+      '<rect width="800" height="360" fill="#EDF1F5"/>' +
+      '<path d="M-20 245 Q170 210 290 255 T560 225 T830 250 L830 370 L-20 370 Z" fill="#D4E8F8"/>' +
+      '<ellipse cx="320" cy="152" rx="115" ry="52" fill="#D4E8F8"/>' +
+      '<ellipse cx="215" cy="116" rx="68" ry="34" fill="#DCEFE0"/>' +
+      '<ellipse cx="520" cy="108" rx="74" ry="30" fill="#DCEFE0"/>' +
+      '<g stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round">' +
+        '<path d="M0 95 L800 88"/><path d="M0 198 L800 186"/><path d="M165 0 L195 360"/><path d="M365 0 L390 360"/><path d="M585 0 L560 360"/>' +
+      '</g>' +
+      '<g stroke="#F8D87B" stroke-width="7" fill="none"><path d="M0 282 L800 268"/></g>' +
+      '<g stroke="#F8FAFC" stroke-width="4" fill="none">' +
+        '<path d="M85 0 L85 360"/><path d="M270 0 L282 360"/><path d="M475 0 L465 360"/><path d="M695 0 L680 360"/>' +
+        '<path d="M0 44 L800 40"/><path d="M0 144 L800 138"/><path d="M0 326 L800 318"/>' +
+      '</g>' +
+      '<g fill="#8A94A6" font-family="sans-serif" font-size="11">' +
+        '<text x="410" y="92">科海路</text><text x="415" y="191">科润路</text><text x="480" y="274">季华西路</text><text x="372" y="340" transform="rotate(-3 372 340)">湖田路</text>' +
+        '<text x="292" y="156" fill="#5A8AC2" font-weight="600">绿岛湖中心湖</text>' +
+      '</g>' +
+    '</svg>';
+  }
+  function openMapPicker(initialAddr, onPick) {
+    injectStyle();
+    var mask = document.createElement('div');
+    mask.className = 'fw-map-mask';
+    var qInit = String(initialAddr || '').trim();
+    var initList = searchPois(qInit);
+    var selected = initList[0] || FW_POI_CATALOG[0];
+    var zoom = 1;
+    mask.innerHTML =
+      '<div class="fw-map-box" role="dialog" aria-modal="true" aria-label="地图选点">' +
+        '<div class="fw-map-head"><h3>地图选点</h3><button type="button" class="fw-d-close" data-fw-mclose aria-label="关闭">×</button></div>' +
+        '<div class="fw-map-tools">' +
+          '<div class="fw-map-search">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
+            '<input type="text" data-fw-mq value="' + esc(qInit) + '" placeholder="输入写字楼、街道、门店名称搜索位置" autocomplete="off">' +
+            '<div class="fw-map-suggest" data-fw-msug hidden></div>' +
+          '</div>' +
+          '<div class="fw-map-city"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg><span data-fw-mcity>' + esc(selected.city) + '</span></div>' +
+        '</div>' +
+        '<div class="fw-map-canvas" data-fw-mcanvas>' +
+          mapCanvasSvgHtml() +
+          '<div data-fw-mpois></div>' +
+          '<div class="fw-map-pin" data-fw-mpin style="left:' + selected.x + '%;top:' + selected.y + '%">' +
+            '<div class="fw-map-pin-card" data-fw-mpincard>' + esc(selected.name) + '</div>' +
+            '<svg width="28" height="34" viewBox="0 0 24 30" fill="none"><path d="M12 1C6.5 1 2 5.4 2 10.9c0 7.4 10 17.6 10 17.6s10-10.2 10-17.6C22 5.4 17.5 1 12 1z" fill="#E21413" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="11" r="3.8" fill="#fff"/></svg>' +
+          '</div>' +
+          '<div class="fw-map-zoom">' +
+            '<button type="button" data-fw-mz="in" title="放大">+</button>' +
+            '<button type="button" data-fw-mz="out" title="缩小">−</button>' +
+            '<button type="button" data-fw-mz="reset" title="回到选中点">◎</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="fw-map-foot">' +
+          '<div class="fw-map-picked"><strong data-fw-maddr>' + esc(selected.addr) + '</strong><span data-fw-mcoord>' + selected.lng.toFixed(4) + ', ' + selected.lat.toFixed(4) + '</span></div>' +
+          '<div class="fw-map-acts"><button type="button" class="fw-btn" data-fw-mclose>取消</button><button type="button" class="fw-btn pri" data-fw-mok>确定选点</button></div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(mask);
+
+    var poisHost = mask.querySelector('[data-fw-mpois]');
+    var pinEl = mask.querySelector('[data-fw-mpin]');
+    var pinCard = mask.querySelector('[data-fw-mpincard]');
+    var addrEl = mask.querySelector('[data-fw-maddr]');
+    var coordEl = mask.querySelector('[data-fw-mcoord]');
+    var cityEl = mask.querySelector('[data-fw-mcity]');
+    var svgEl = mask.querySelector('[data-fw-map-svg]');
+    var qInp = mask.querySelector('[data-fw-mq]');
+    var sugBox = mask.querySelector('[data-fw-msug]');
+
+    function close() {
+      document.removeEventListener('keydown', onEsc);
+      mask.remove();
+    }
+    function onEsc(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }
+    function syncSelected(poi) {
+      selected = poi;
+      pinEl.style.left = poi.x + '%';
+      pinEl.style.top = poi.y + '%';
+      pinCard.textContent = poi.name;
+      addrEl.textContent = poi.addr;
+      coordEl.textContent = Number(poi.lng).toFixed(4) + ', ' + Number(poi.lat).toFixed(4);
+      if (cityEl && poi.city) cityEl.textContent = poi.city;
+      renderPois(searchPois(qInp.value || ''));
+    }
+    function renderPois(list) {
+      poisHost.innerHTML = list.slice(0, 8).map(function (p, i) {
+        return '<button type="button" class="fw-map-poi' + (p.addr === selected.addr ? ' on' : '') + '" data-idx="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%"><i></i><span>' + esc(p.name) + '</span></button>';
+      }).join('');
+      poisHost.querySelectorAll('.fw-map-poi').forEach(function (btn) {
+        btn.onclick = function (e) {
+          e.stopPropagation();
+          var item = list[+btn.dataset.idx];
+          if (item) syncSelected(item);
+        };
+      });
+    }
+    function renderSug() {
+      var list = searchPois(qInp.value);
+      sugBox.innerHTML = list.map(function (p, i) {
+        return '<button type="button" class="fw-loc-opt" data-idx="' + i + '"><span class="fw-loc-opt-addr">' + highlightAddr(p.addr, qInp.value) + '</span></button>';
+      }).join('');
+      sugBox.hidden = false;
+      sugBox.querySelectorAll('.fw-loc-opt').forEach(function (btn) {
+        btn.onmousedown = function (e) {
+          e.preventDefault();
+          var p = list[+btn.dataset.idx];
+          if (p) { qInp.value = p.name; syncSelected(p); }
+          sugBox.hidden = true;
+        };
+      });
+    }
+    renderPois(initList);
+    qInp.oninput = renderSug;
+    qInp.onfocus = function () { if (qInp.value.trim()) renderSug(); };
+    qInp.onblur = function () { setTimeout(function () { sugBox.hidden = true; }, 120); };
+    mask.querySelector('[data-fw-mcanvas]').onclick = function (e) {
+      if (e.target.closest('.fw-map-zoom,.fw-map-poi')) return;
+      var rect = e.currentTarget.getBoundingClientRect();
+      var x = Math.max(8, Math.min(92, +(((e.clientX - rect.left) / rect.width) * 100).toFixed(1)));
+      var y = Math.max(12, Math.min(88, +(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)));
+      var lng = +(112.990 + (x / 100) * 0.032).toFixed(4);
+      var lat = +(23.020 - (y / 100) * 0.026).toFixed(4);
+      syncSelected({ name: '地图自选位置', addr: (selected.city || '广东省佛山市禅城区') + '（' + lng.toFixed(4) + ', ' + lat.toFixed(4) + '）', city: selected.city || '广东省佛山市禅城区', lng: lng, lat: lat, x: x, y: y });
+    };
+    mask.querySelectorAll('[data-fw-mz]').forEach(function (btn) {
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        var act = btn.dataset.fwMz;
+        zoom = act === 'in' ? Math.min(1.8, +(zoom + 0.2).toFixed(2)) : (act === 'out' ? Math.max(1, +(zoom - 0.2).toFixed(2)) : 1);
+        svgEl.style.transform = 'scale(' + zoom + ')';
+      };
+    });
+    mask.querySelectorAll('[data-fw-mclose]').forEach(function (btn) { btn.onclick = close; });
+    mask.querySelector('[data-fw-mok]').onclick = function () { if (onPick) onPick(selected.addr); close(); };
+    mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+    document.addEventListener('keydown', onEsc);
+  }
+
   /* ── 外勤对象选择器弹窗 ────────────────────────────────────── */
   function openCustomerPicker(rule, selectedChannels, currentState, onPick) {
     var list = getCandidateCustomers(rule, selectedChannels);
@@ -694,9 +914,9 @@
       department: rec ? (rec.department || currentUser.dept) : currentUser.dept,
       date: rec ? (rec.date || '2026-11-12') : '2026-11-12',
       status: rec ? (STATUS_LIST.indexOf(rec.status) >= 0 ? rec.status : '填报中') : '填报中',
-      location: rec ? (rec.location || '') : '',
+      location: rec ? (rec.location || rec.signInAddr || '') : '',
       signInTime: rec ? (rec.signInTime || '') : '',
-      signInAddr: rec ? (rec.signInAddr || '') : ''
+      signInAddr: rec ? (rec.signInAddr || rec.location || '') : ''
     };
     var origIntentSnapshot = (state.targetId && !state.targetUnfiled && initRule && initRule.hasIntent) ? {
       brand: state.brand, brandOther: state.brandOther, contact: state.contact, phone: state.phone, visitProgress: state.visitProgress
@@ -903,11 +1123,8 @@
               targetHtml +
               excHtml +
               '<div class="fw-field"><label class="fw-label">汇报日期</label><div class="fw-ro">' + esc(state.date) + (isFilling ? '（预计）' : '') + '</div></div>' +
-              '<div class="fw-field"><label class="fw-label">负责人</label>' +
-                '<select class="fw-sel" data-bind="employee">' + persons.map(function (p) { return '<option value="' + esc(p.name) + '"' + (p.name === state.employee ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select>' +
-              '</div>' +
+              '<div class="fw-field"><label class="fw-label">负责人</label><div class="fw-ro">' + esc(state.employee) + '</div></div>' +
               '<div class="fw-field"><label class="fw-label">所属部门</label><div class="fw-ro" data-fw-dept>' + esc(state.department) + '</div></div>' +
-              '<div class="fw-field"><label class="fw-label">签到定位</label><input class="fw-inp" data-bind="location" placeholder="选填，如广东省佛山市禅城区" value="' + esc(state.location) + '"></div>' +
             '</div>' +
           '</section>' +
           '<section class="fw-sec">' +
@@ -955,6 +1172,24 @@
                 '<textarea class="fw-ta" style="height:64px" data-bind="supplement" maxlength="200" placeholder="选填，最多 200 字">' + esc(state.supplement) + '</textarea>' +
                 '<span class="fw-count" data-cnt="supplement">' + state.supplement.length + ' / 200</span>' +
                 (errors.supplement ? '<div class="fw-err-msg">' + esc(errors.supplement) + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+          '<section class="fw-sec">' +
+            '<h3 class="fw-sec-h">签到信息</h3>' +
+            '<div class="fw-grid">' +
+              (isEdit && state.signInTime
+                ? '<div class="fw-field"><label class="fw-label">签到时间</label><div class="fw-ro">' + esc(state.signInTime) + '</div></div>'
+                : '') +
+              '<div class="fw-field' + (isEdit && state.signInTime ? '' : ' fw-full') + '" data-f="location">' +
+                '<label class="fw-label">签到定位</label>' +
+                '<div class="fw-loc-wrap">' +
+                  '<input class="fw-inp fw-loc-input" data-fw-loc placeholder="输入地址搜索，或点击右侧地球图标地图选点" autocomplete="off" value="' + esc(state.location || state.signInAddr || '') + '">' +
+                  '<button type="button" class="fw-loc-globe" data-fw-loc-globe title="地图选点" aria-label="地图选点">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg>' +
+                  '</button>' +
+                  '<div class="fw-loc-suggest" data-fw-loc-suggest hidden></div>' +
+                '</div>' +
               '</div>' +
             '</div>' +
           '</section>' +
@@ -1241,6 +1476,48 @@
           }
         });
       });
+
+      var locInp = host.querySelector('[data-fw-loc]');
+      var locSug = host.querySelector('[data-fw-loc-suggest]');
+      var locGlobe = host.querySelector('[data-fw-loc-globe]');
+      function renderLocSug() {
+        if (!locInp || !locSug) return;
+        var list = searchPois(locInp.value);
+        locSug.innerHTML = list.map(function (p, i) {
+          return '<button type="button" class="fw-loc-opt" data-idx="' + i + '"><span class="fw-loc-opt-addr">' + highlightAddr(p.addr, locInp.value) + '</span></button>';
+        }).join('');
+        locSug.hidden = false;
+        locSug.querySelectorAll('.fw-loc-opt').forEach(function (btn) {
+          btn.onmousedown = function (e) {
+            e.preventDefault();
+            var p = list[+btn.dataset.idx];
+            if (p) {
+              locInp.value = p.addr;
+              state.location = p.addr;
+              state.signInAddr = p.addr;
+            }
+            locSug.hidden = true;
+          };
+        });
+      }
+      if (locInp) {
+        locInp.oninput = function () {
+          state.location = locInp.value;
+          state.signInAddr = locInp.value;
+          renderLocSug();
+        };
+        locInp.onfocus = function () { renderLocSug(); };
+        locInp.onblur = function () { setTimeout(function () { if (locSug) locSug.hidden = true; }, 120); };
+      }
+      if (locGlobe) {
+        locGlobe.onclick = function () {
+          openMapPicker(state.location || state.signInAddr, function (addr) {
+            state.location = addr;
+            state.signInAddr = addr;
+            if (locInp) locInp.value = addr;
+          });
+        };
+      }
     }
 
     function validate() {
@@ -1335,7 +1612,8 @@
         department: state.department,
         date: state.date,
         reportDate: state.date,
-        location: state.location.trim() || '—',
+        location: (state.location || state.signInAddr || '').trim() || '—',
+        signInAddr: (state.location || state.signInAddr || '').trim() || '—',
         updateCustomer: !!updateCustomer
       };
     }
