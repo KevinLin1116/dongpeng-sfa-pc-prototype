@@ -867,6 +867,12 @@
     });
   }
 
+  function nowDateTimeStr() {
+    var d = new Date();
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+
   /* ── 表单控制器 ────────────────────────────────────────────── */
   function mountForm(host, opts) {
     injectStyle();
@@ -912,7 +918,7 @@
       supplement: rec && rec.supplement !== '—' ? (rec.supplement || '') : '',
       employee: rec ? (rec.employee || currentUser.name) : currentUser.name,
       department: rec ? (rec.department || currentUser.dept) : currentUser.dept,
-      date: rec ? (rec.date || '2026-11-12') : '2026-11-12',
+      date: (rec && (rec.reportDate || rec.date)) ? (rec.reportDate || rec.date) : nowDateTimeStr(),
       status: rec ? (STATUS_LIST.indexOf(rec.status) >= 0 ? rec.status : '填报中') : '填报中',
       location: rec ? (rec.location || rec.signInAddr || '') : '',
       signInTime: rec ? (rec.signInTime || '') : '',
@@ -1098,7 +1104,6 @@
       var isOnlineMeeting = !!(rule && rule.hasMeeting && state.meetingForm === '线上');
       var tipText = rule ? rule.photoTip : '请选择工作类型以查看对应拍照要求';
       var tipDetail = rule ? rule.photoDetail : '支持 JPG / JPEG / PNG / GIF，2～9 张，单张不超过 20 MB。';
-      var isFilling = state.status === '填报中';
 
       host.innerHTML =
         '<div class="fw-form">' +
@@ -1122,7 +1127,7 @@
               chHtml +
               targetHtml +
               excHtml +
-              '<div class="fw-field"><label class="fw-label">汇报日期</label><div class="fw-ro">' + esc(state.date) + (isFilling ? '（预计）' : '') + '</div></div>' +
+              '<div class="fw-field"><label class="fw-label">汇报日期</label><div class="fw-ro">' + esc(state.date) + '</div></div>' +
               '<div class="fw-field"><label class="fw-label">负责人</label><div class="fw-ro">' + esc(state.employee) + '</div></div>' +
               '<div class="fw-field"><label class="fw-label">所属部门</label><div class="fw-ro" data-fw-dept>' + esc(state.department) + '</div></div>' +
             '</div>' +
