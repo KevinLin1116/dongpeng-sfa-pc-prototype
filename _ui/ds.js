@@ -1114,7 +1114,7 @@ window.DS = (function () {
 
 /* ── Online build freshness check (auto-injected for _pc-site) ── */
 (function () {
-  var BUILD_VER = '20261228192730';
+  var BUILD_VER = '20261228192932';
   try {
     if (location.protocol === 'file:' || window.self !== window.top) return;
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })

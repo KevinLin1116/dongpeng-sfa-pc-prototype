@@ -224,7 +224,6 @@
         { name: '签约现场.jpg', size: 1980000, url: makePhotoSvg('客户订货签约场景', '2026-11-12 11:02 · 顺德区', '#E3EAE1') }
       ],
       content: '共到场 68 位核心客户，现场达成智能坐便器套系订货 142 万元，超额完成目标 18%。',
-      supplement: '已同步整理意向加单名单交给区域内勤跟进。',
       signInTime: '2026-11-12 09:20', signInAddr: '广东省佛山市顺德区大良国际会展中心',
       status: '已完成',
       updatedBy: '杜鹏', updated: '2026-11-12 16:48', location: '广东省佛山市顺德区大良国际会展中心'
@@ -240,7 +239,6 @@
         { name: '现场人流.jpg', size: 2210000, url: makePhotoSvg('开业人流与签单区', '2026-11-12 10:50 · 惠城区', '#E8F0FE') }
       ],
       content: '惠州旗舰店盛大开业，上午进店客户 45 组，成交 11 单，现场氛围良好。',
-      supplement: '—',
       signInTime: '2026-11-12 09:10', signInAddr: '广东省惠州市惠城区江北东鹏旗舰店',
       status: '已签到',
       updatedBy: '徐磊', updated: '2026-11-12 11:10', location: '广东省惠州市惠城区江北东鹏旗舰店'
@@ -255,7 +253,6 @@
         { name: '竞品陈列.jpg', size: 2040000, url: makePhotoSvg('竞品陈列特写调研', '2026-11-11 14:55 · 天河区', '#F3EFE6') }
       ],
       content: '走访天河区 3 家主流建材卖场，记录箭牌、九牧及恒洁主推型号价格带与促销话术。',
-      supplement: '—',
       signInTime: '2026-11-11 13:55', signInAddr: '广东省广州市天河区黄埔大道马会家居',
       status: '已完成',
       updatedBy: '韩雪', updated: '2026-11-11 17:20', location: '广东省广州市天河区黄埔大道马会家居'
@@ -270,7 +267,6 @@
         { name: '洽谈室合影.jpg', size: 1620000, url: makePhotoSvg('门店参观与洽谈', '2026-11-11 11:20 · 禅城区', '#EAF1F8') }
       ],
       content: '陪同客户参观总部智能卫浴展厅并介绍招商支持政策，客户对整装渠道政策兴趣浓厚。',
-      supplement: '—',
       signInTime: '2026-11-11 09:45', signInAddr: '广东省佛山市禅城区东鹏总部展厅',
       status: '填报中',
       updatedBy: '郑凯', updated: '2026-11-11 12:15', location: '广东省佛山市禅城区东鹏总部展厅'
@@ -284,7 +280,6 @@
         { name: '招商沟通.jpg', size: 1490000, url: makePhotoSvg('招商政策洽谈现场', '2026-11-10 15:48 · 南海区', '#E5EEF8') }
       ],
       content: '初步对接桂城片区意向经销商门店选址与装修面积要求，预计下周回访确认。',
-      supplement: '待补充租金评估。',
       signInTime: '2026-11-10 15:10', signInAddr: '广东省佛山市南海区桂城万科广场周边',
       status: '填报中',
       updatedBy: '林文凯', updated: '2026-11-10 16:00', location: '广东省佛山市南海区桂城万科广场周边'
@@ -299,7 +294,6 @@
         { name: '陈列检查.jpg', size: 1840000, url: makePhotoSvg('店内陈列检查现场', '2026-11-09 10:36 · 禅城区', '#E8F2E8') }
       ],
       content: '完成店内新品上样陈列巡检，核对价格签与促销物料，已沟通下月双十二蓄客方案。',
-      supplement: '已约定周五复访验收展台更换进度。',
       signInTime: '2026-11-09 09:58', signInAddr: '广东省佛山市禅城区季华五路东鹏中心店',
       status: '已完成',
       updatedBy: '徐磊', updated: '2026-11-09 11:50', location: '广东省佛山市禅城区季华五路东鹏中心店'
@@ -315,7 +309,6 @@
         { name: '沟通洽谈.jpg', size: 1710000, url: makePhotoSvg('客户沟通洽谈现场', '2026-11-08 14:42 · 顺德区', '#E5EEF8') }
       ],
       content: '二次拜访沟通门店换装补贴方案与首批提货清单，老板预计本月底给出明确签约意向。',
-      supplement: '—',
       signInTime: '2026-11-08 14:00', signInAddr: '广东省佛山市顺德区乐从家居城 B 座',
       status: '已完成',
       updatedBy: '杜鹏', updated: '2026-11-08 15:36', location: '广东省佛山市顺德区乐从家居城 B 座'
@@ -331,7 +324,6 @@
         { name: '初次洽谈.jpg', size: 1580000, url: makePhotoSvg('初次拜访洽谈现场', '2026-11-08 11:05 · 海珠区', '#E6EFF8') }
       ],
       content: '陌生拜访海珠区新开业整装设计馆，对方暂无主推卫浴品牌，已留存画册并约下周详谈。',
-      supplement: '待补充客户营业执照名称后完成建档。',
       signInTime: '2026-11-08 10:20', signInAddr: '广东省广州市海珠区琶洲保利世贸中心',
       status: '填报中',
       updatedBy: '韩雪', updated: '2026-11-08 11:35', location: '广东省广州市海珠区琶洲保利世贸中心'
@@ -346,7 +338,6 @@
         { name: '参会交流截图.png', size: 860000, url: makePhotoSvg('客户交流画面截图', '2026-11-07 20:05 · 线上', '#EEF2FF') }
       ],
       content: '确认 11 月末前各核心经销商及装企冲量阶梯返利政策，各区域周三前提报活动排期。',
-      supplement: '截图已遮挡参会人员个人联系方式。',
       signInTime: '2026-11-07 19:25', signInAddr: '线上会议（无线下定位）',
       status: '已完成',
       updatedBy: '杜鹏', updated: '2026-11-07 20:45', location: '线上会议'
@@ -361,7 +352,6 @@
         { name: '会议讨论.jpg', size: 1650000, url: makePhotoSvg('会议讨论环节特写', '2026-11-06 10:15 · 禅城区', '#E5E7EB') }
       ],
       content: '复盘 10 月各销区出货及回款达成率，明确 11 月重点改善区域与帮扶计划。',
-      supplement: '—',
       signInTime: '2026-11-06 09:15', signInAddr: '广东省佛山市禅城区东鹏总部 3 楼会议室',
       status: '已签到',
       updatedBy: '王敏', updated: '2026-11-06 11:30', location: '广东省佛山市禅城区东鹏总部 3 楼会议室'
@@ -912,7 +902,6 @@
       subject: rec ? (rec.subject || '') : '',
       photos: initPhotos,
       content: rec ? (rec.content || '') : '',
-      supplement: rec && rec.supplement !== '—' ? (rec.supplement || '') : '',
       employee: rec ? (rec.employee || currentUser.name) : currentUser.name,
       department: rec ? (rec.department || currentUser.dept) : currentUser.dept,
       date: (rec && (rec.reportDate || rec.date)) ? (rec.reportDate || rec.date) : nowDateTimeStr(),
@@ -1170,12 +1159,6 @@
                 '<span class="fw-count' + (state.content.trim().length > 200 ? ' err' : '') + '" data-cnt="content">' + state.content.trim().length + ' / 200</span>' +
                 (errors.content ? '<div class="fw-err-msg">' + esc(errors.content) + '</div>' : '') +
               '</div>' +
-              '<div class="fw-field fw-full' + (errors.supplement ? ' has-err' : '') + '" data-f="supplement">' +
-                '<label class="fw-label">补充内容</label>' +
-                '<textarea class="fw-ta" style="height:64px" data-bind="supplement" maxlength="200" placeholder="选填，最多 200 字">' + esc(state.supplement) + '</textarea>' +
-                '<span class="fw-count" data-cnt="supplement">' + state.supplement.length + ' / 200</span>' +
-                (errors.supplement ? '<div class="fw-err-msg">' + esc(errors.supplement) + '</div>' : '') +
-              '</div>' +
             '</div>' +
           '</section>' +
           '<section class="fw-sec">' +
@@ -1237,7 +1220,7 @@
           if (excl.length) {
             openConfirm(
               '切换业务类型确认',
-              '切换至「<b>' + esc(nextBiz) + '</b>」后，以下专属字段将被清除：<br><span style="color:#E21413">' + esc(excl.join('、')) + '</span><br><br>已上传的照片、内容与补充内容将会保留。',
+              '切换至「<b>' + esc(nextBiz) + '</b>」后，以下专属字段将被清除：<br><span style="color:#E21413">' + esc(excl.join('、')) + '</span><br><br>已上传的照片与内容将会保留。',
               doSwitch,
               function () { bizSel.value = state.bizType; },
               '确认切换'
@@ -1465,7 +1448,7 @@
           }
           var cnt = host.querySelector('[data-cnt="' + k + '"]');
           if (cnt) {
-            var len = (k === 'supplement' ? state[k].length : state[k].trim().length);
+            var len = state[k].trim().length;
             cnt.textContent = len + ' / 200';
           }
           if (errors[k]) {
@@ -1566,7 +1549,6 @@
       else if (state.photos.length > 9) addErr('photos', '最多上传 9 张照片');
       var ctLen = state.content.trim().length;
       if (ctLen < 10 || ctLen > 200) addErr('content', '请填写内容（去首尾空格后 10～200 字）');
-      if (state.supplement.length > 200) addErr('supplement', '补充内容最多 200 字');
 
       render();
       if (errorList.length) {
@@ -1606,7 +1588,6 @@
         photos: state.photos.slice(),
         photo: state.photos.length ? state.photos.length + ' 张照片' : '—',
         content: state.content.trim(),
-        supplement: state.supplement.trim() || '—',
         employee: state.employee,
         owner: state.employee,
         department: state.department,
@@ -1751,8 +1732,7 @@
       sec('基本信息', basicItems) +
       sec('现场记录', [
         ['照片（' + photos.length + ' 张）', '', { html: photosHtml, wide: true }],
-        ['内容', r.content || '—', { wide: true }],
-        ['补充内容', r.supplement || '—', { wide: true }]
+        ['内容', r.content || '—', { wide: true }]
       ]) +
       sec('签到信息', signInItems) +
       sec('系统信息', sysItems)
