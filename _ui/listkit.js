@@ -1246,42 +1246,168 @@
       return wrap;
     }
 
-    /* 时间段（仅选时分 HH:mm） */
+    /* 时间段（自绘双栏时/分滚动选择器，仅选时分 HH:mm） */
     function timeItem(col) {
-      var k = col.k, f = col.flt;
+      var k = col.k, f = col.flt, lab = f.label || col.t;
       var wrap = el('div', 'lk-fbi');
       wrap.dataset.k = k;
-      wrap.appendChild(el('span', 'lk-fb-lb', esc(f.label || col.t)));
-      var field = el('div', 'lk-fb-field');
-      var rbox = el('div', 'lk-fbnums');
-      var inFrom = document.createElement('input');
-      inFrom.type = 'time';
-      inFrom.className = 'lk-fbtext lk-time-from';
-      inFrom.setAttribute('aria-label', (f.label || col.t) + '开始时间');
-      var inTo = document.createElement('input');
-      inTo.type = 'time';
-      inTo.className = 'lk-fbtext lk-time-to';
-      inTo.setAttribute('aria-label', (f.label || col.t) + '结束时间');
-      var pushTime = function () {
-        var fv = inFrom.value.trim(), tv = inTo.value.trim();
+      wrap.appendChild(el('span', 'lk-fb-lb', esc(lab)));
+      var ctl = el('div', 'lk-fb-ctl lk-date-ctl');
+      var trigger = document.createElement('button');
+      trigger.type = 'button'; trigger.className = 'lk-date-trigger lk-time-trigger';
+      trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-label', lab + '时间范围');
+      trigger.innerHTML = SVG.clock + '<span class="lk-time-summary is-ph">开始时间 — 结束时间</span>' + SVG.dn;
+      ctl.appendChild(trigger);
+
+      var pop = el('div', 'lk-fbpop lk-time-pop');
+      pop.hidden = true;
+      pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-label', lab + '时间范围');
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function buildOpts(max, side, part) {
+        var html = '';
+        for (var i = 0; i < max; i++) {
+          var v = pad(i);
+          html += '<button type="button" class="lk-time-opt" data-side="' + side + '" data-part="' + part + '" data-val="' + v + '">' + v + '</button>';
+        }
+        return html;
+      }
+      pop.innerHTML =
+        '<div class="lk-time-grid">' +
+          '<div class="lk-time-pane" data-pane="from">' +
+            '<div class="lk-time-head"><span>开始时间</span><b class="lk-time-val" data-val-for="from">--:--</b></div>' +
+            '<div class="lk-time-sub"><span>时</span><span>分</span></div>' +
+            '<div class="lk-time-cols">' +
+              '<div class="lk-time-col" data-col="from-h">' + buildOpts(24, 'from', 'h') + '</div>' +
+              '<div class="lk-time-col" data-col="from-m">' + buildOpts(60, 'from', 'm') + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lk-time-pane" data-pane="to">' +
+            '<div class="lk-time-head"><span>结束时间</span><b class="lk-time-val" data-val-for="to">--:--</b></div>' +
+            '<div class="lk-time-sub"><span>时</span><span>分</span></div>' +
+            '<div class="lk-time-cols">' +
+              '<div class="lk-time-col" data-col="to-h">' + buildOpts(24, 'to', 'h') + '</div>' +
+              '<div class="lk-time-col" data-col="to-m">' + buildOpts(60, 'to', 'm') + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="lk-time-foot">' +
+          '<button type="button" class="lk-time-now">此刻</button>' +
+          '<div class="lk-time-foot-r"><button type="button" class="lk-btn lk-time-clear">清空</button><button type="button" class="lk-btn lk-date-ok lk-time-ok">确定</button></div>' +
+        '</div>';
+      ctl.appendChild(pop);
+      wrap.appendChild(el('div', 'lk-fb-field', '')).appendChild(ctl);
+
+      var lastSide = 'from';
+      function parseT(s) {
+        var m = String(s || '').trim().match(/^(\d{2}):(\d{2})$/);
+        return m ? { h: m[1], m: m[2] } : { h: '', m: '' };
+      }
+      function fmtT(o) { return (o.h !== '' || o.m !== '') ? ((o.h || '00') + ':' + (o.m || '00')) : ''; }
+      function getState() {
+        var cur = draft[k] && draft[k].value ? draft[k].value : (draft[k] || {});
+        return { from: parseT(cur.from), to: parseT(cur.to) };
+      }
+      function writeState(st) {
+        var fv = fmtT(st.from), tv = fmtT(st.to);
         if (!fv && !tv) delete draft[k];
         else draft[k] = { op: 'range', value: { from: fv, to: tv } };
+        paintPop(st);
         syncBar();
-      };
-      inFrom.addEventListener('input', pushTime);
-      inFrom.addEventListener('change', pushTime);
-      inTo.addEventListener('input', pushTime);
-      inTo.addEventListener('change', pushTime);
-      [inFrom, inTo].forEach(function (inp) {
-        inp.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') { e.preventDefault(); applyF(); }
+      }
+      function paintPop(st, shouldScroll) {
+        ['from', 'to'].forEach(function (side) {
+          var o = st[side];
+          var txt = fmtT(o);
+          var lbl = pop.querySelector('[data-val-for="' + side + '"]');
+          if (lbl) { lbl.textContent = txt || '--:--'; lbl.classList.toggle('is-set', !!txt); }
+          ['h', 'm'].forEach(function (part) {
+            var colEl = pop.querySelector('[data-col="' + side + '-' + part + '"]');
+            if (!colEl) return;
+            var sel = o[part];
+            var activeBtn = null;
+            colEl.querySelectorAll('.lk-time-opt').forEach(function (b) {
+              var on = sel !== '' && b.dataset.val === sel;
+              b.classList.toggle('sel', on);
+              if (on) activeBtn = b;
+            });
+            if (shouldScroll && activeBtn) {
+              colEl.scrollTop = Math.max(0, activeBtn.offsetTop - colEl.clientHeight / 2 + activeBtn.offsetHeight / 2);
+            }
+          });
         });
+      }
+      function positionPopover() {
+        if (pop.hidden) return;
+        var triggerRect = trigger.getBoundingClientRect();
+        var popRect = pop.getBoundingClientRect();
+        var gutter = 16;
+        var left = Math.max(gutter, Math.min(triggerRect.left, window.innerWidth - popRect.width - gutter));
+        var top = triggerRect.bottom + 8;
+        if (top + popRect.height > window.innerHeight - gutter) top = triggerRect.top - popRect.height - 8;
+        top = Math.max(gutter, Math.min(top, window.innerHeight - popRect.height - gutter));
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+      }
+      function stopPositionTracking() {
+        window.removeEventListener('resize', positionPopover);
+        window.removeEventListener('scroll', positionPopover, true);
+        pop._stopPositionTracking = null;
+      }
+      pop._stopPositionTracking = stopPositionTracking;
+
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var show = pop.hidden;
+        closeFpops(pop);
+        pop.hidden = !show;
+        trigger.setAttribute('aria-expanded', String(show));
+        trigger.classList.toggle('op', show);
+        if (show) {
+          pop.style.visibility = 'hidden';
+          paintPop(getState(), true);
+          positionPopover();
+          pop.style.visibility = '';
+          window.addEventListener('resize', positionPopover);
+          window.addEventListener('scroll', positionPopover, true);
+        }
       });
-      rbox.appendChild(inFrom);
-      rbox.appendChild(el('span', 'lk-numsep', '~'));
-      rbox.appendChild(inTo);
-      field.appendChild(rbox);
-      wrap.appendChild(field);
+      pop.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var opt = e.target.closest('.lk-time-opt');
+        if (opt) {
+          var side = opt.dataset.side, part = opt.dataset.part, val = opt.dataset.val;
+          lastSide = side;
+          var st = getState();
+          st[side][part] = val;
+          if (part === 'h' && st[side].m === '') st[side].m = '00';
+          if (part === 'm' && st[side].h === '') st[side].h = '00';
+          writeState(st);
+          return;
+        }
+        if (e.target.closest('.lk-time-now')) {
+          var now = new Date();
+          var stNow = getState();
+          stNow[lastSide] = { h: pad(now.getHours()), m: pad(now.getMinutes()) };
+          writeState(stNow);
+          paintPop(stNow, true);
+          return;
+        }
+        if (e.target.closest('.lk-time-clear')) {
+          delete draft[k];
+          paintPop(getState(), false);
+          syncBar();
+          return;
+        }
+        if (e.target.closest('.lk-time-ok')) {
+          pop.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.classList.remove('op');
+          stopPositionTracking();
+        }
+      });
       return wrap;
     }
 
@@ -1595,9 +1721,13 @@
           var tFromV = v && v.from ? String(v.from).slice(0, 5) : '';
           var tToV = v && v.to ? String(v.to).slice(0, 5) : '';
           on = tFromV !== '' || tToV !== '';
-          var elTFrom = box.querySelector('.lk-time-from'), elTTo = box.querySelector('.lk-time-to');
-          if (elTFrom && document.activeElement !== elTFrom) elTFrom.value = tFromV;
-          if (elTTo && document.activeElement !== elTTo) elTTo.value = tToV;
+          var tSum = box.querySelector('.lk-time-summary');
+          if (tSum) {
+            tSum.textContent = (tFromV && tToV) ? tFromV + ' ~ ' + tToV
+              : tFromV ? tFromV + ' 起'
+              : tToV ? '至 ' + tToV : '开始时间 — 结束时间';
+            tSum.classList.toggle('is-ph', !on);
+          }
         } else if (col.flt.type === 'num' && col.flt.range) {
           var rFromV = v && v.from != null ? String(v.from) : '';
           var rToV = v && v.to != null ? String(v.to) : '';
