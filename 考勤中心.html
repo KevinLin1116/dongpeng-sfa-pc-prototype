@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>考勤中心 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261228185141">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261228190143">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#303133;background:#F5F7FA}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:center;padding:0 20px;gap:20px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:#909399}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFF5F5;color:#E21413}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid #EBEEF5;display:flex;flex-direction:column}.sb-nav{flex:1;min-height:0;overflow:auto;padding:12px}.tenant-slot{margin-bottom:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;color:#606266;text-decoration:none;position:relative}.nav-i svg{width:16px;height:16px;flex:none}.nav-i.on{background:#FFF5F5;color:#E21413;font-weight:500}.nav-i.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:#E21413;border-radius:1px}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid #EBEEF5;background:#fff;color:#909399}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;gap:0;padding:0;font-size:0}.sb.min .nav-sub{margin:0}.main{flex:1;min-width:0;display:flex;flex-direction:column}.tabs{height:34px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:flex-end;gap:4px;padding:0 16px}.tab{height:30px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px 4px 0 0;background:#E5E8ED;color:#606266;text-decoration:none;font-size:13px}.tab.on{height:34px;background:#fff;color:#E21413}.ws{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;padding:16px;background:#fff;border:1px solid #EBEEF5;border-radius:8px}.pg-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pg-title{margin:0;font-size:18px;line-height:1.4;font-weight:600}.pg-heading{display:flex;align-items:center;gap:12px;min-width:0}.category-divider{width:1px;height:16px;background:#DCDFE6;flex:none}.category-divider[hidden]{display:none!important}
 .pg-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -53,10 +53,10 @@
 @media(max-width:720px){.modal-body .data-grid{grid-template-columns:1fr}.modal-body .data-item.full{grid-column:auto}}
 #modal.report-edit{padding:0;place-items:stretch;background:#F5F7FA;backdrop-filter:none}#modal.report-edit .modal-box{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}#modal.report-edit #modal-form{display:flex;flex:1;min-height:0;flex-direction:column}#modal.report-edit .modal-body{flex:1;padding:20px 24px 28px}
 </style>
-<script src="_ui/shell.js?v=20261228185141" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261228185141">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261228185141">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261228185141">
+<script src="_ui/shell.js?v=20261228190143" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261228190143">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261228190143">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261228190143">
 <style>
 /* 抽屉里：标题与返回交给抽屉头；详情框铺满，去掉页内负边距与边框 */
 html.ds-embed .record-frame{margin:0;border:0;border-radius:0;min-height:100%}
@@ -84,7 +84,7 @@ html.ds-embed body.editing .shell{display:none!important}
 </head>
 <body>
 <div class="shell">
-<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261228185141" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261228190143" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd">
 <aside class="sb" id="sb"><div class="sb-nav"><div id="tenant-slot" class="tenant-slot"></div><div class="nav-gap"></div>
 <a class="nav-i" href="#" data-tip="任务中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a><div class="nav-sub"><a class="nav-i" href="任务类型列表.html">任务类型</a><a class="nav-i" href="任务项列表.html">任务项</a><a class="nav-i" href="任务发布列表.html">任务发布</a><a class="nav-i" href="任务清单.html">任务清单</a><a class="nav-i" href="任务项执行结果.html">任务执行结果</a></div>
@@ -205,7 +205,7 @@ html.ds-embed body.editing .shell{display:none!important}
   </section>
 </div>
 <div class="modal-mask" id="modal" hidden><section class="modal-box" role="dialog" aria-modal="true"><header class="modal-head"><h2 id="modal-title">新建</h2><button class="crumb" type="button" onclick="closeModal()" aria-label="关闭">×</button></header><form id="modal-form"><div class="modal-body" id="modal-body"></div><footer class="modal-foot"><button class="btn btn-tertiary" type="button" onclick="closeModal()">取消</button><button class="btn btn-primary" id="modal-submit" type="submit">保存</button></footer></form></section></div>
-<script src="_ui/orgdata.js?v=20261228185141"></script><script src="_ui/org-picker.js?v=20261228185141"></script><script src="_ui/listkit.js?v=20261228185141"></script><script src="_ui/select-picker.js?v=20261228185141"></script><script src="_ui/date-picker.js?v=20261228185141"></script><script src="_ui/tenant.js?v=20261228185141"></script><script src="_ui/date-multi.js?v=20261228185141"></script><script src="_ui/region-rule-picker.js?v=20261228185141"></script><script src="_ui/field-work.js?v=20261228185141"></script><script src="_ui/approval-panel.js?v=20261228185141"></script>
+<script src="_ui/orgdata.js?v=20261228190143"></script><script src="_ui/org-picker.js?v=20261228190143"></script><script src="_ui/listkit.js?v=20261228190143"></script><script src="_ui/select-picker.js?v=20261228190143"></script><script src="_ui/date-picker.js?v=20261228190143"></script><script src="_ui/tenant.js?v=20261228190143"></script><script src="_ui/date-multi.js?v=20261228190143"></script><script src="_ui/region-rule-picker.js?v=20261228190143"></script><script src="_ui/field-work.js?v=20261228190143"></script><script src="_ui/approval-panel.js?v=20261228190143"></script>
 <script>
 Tenant.renderSwitcher(document.getElementById('tenant-slot'));
 var q = new URLSearchParams(location.search);
@@ -414,6 +414,21 @@ function loadAttendanceState() {
     var hasV1Field = db.field.some(function(x) { return x && x.bizType; });
     if (!hasV1Field) {
       db.field = FieldWork.SAMPLE_RECORDS.map(function(x) { return JSON.parse(JSON.stringify(x)); });
+    } else {
+      db.field.forEach(function(x) {
+        if (!x) return;
+        if (FieldWork.STATUS_LIST.indexOf(x.status) < 0) {
+          x.status = (x.status === '草稿' || x.status === '待补充' || x.status === '待核实') ? '填报中'
+            : (x.status === '进行中' ? '已签到' : '已完成');
+        }
+        delete x.signOutTime;
+        delete x.signOutAddr;
+        delete x.seniorField;
+        delete x.relatedDailyReport;
+        delete x.counted;
+        delete x.countReason;
+        delete x.dayStandard;
+      });
     }
   }
 }
@@ -472,8 +487,8 @@ function hideEditor() {
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function badge(s) {
   var cls = (s === '正常' || s === '已通过' || s === '已归档' || s === '已完成' || s === '是' || s === '辖区内') ? 'done'
-    : (s === '进行中') ? 'info'
-    : (s === '审批中' || s === '待审批' || s === '待提交' || s === '待补充' || s === '待核实' || s === '非辖区') ? 'wait'
+    : (s === '已签到' || s === '进行中') ? 'info'
+    : (s === '填报中' || s === '审批中' || s === '待审批' || s === '待提交' || s === '非辖区') ? 'wait'
     : (s === '迟到' || s === '早退' || s === '异常' || s === '已驳回' || s === '已作废' || s === '流程异常') ? 'err'
     : 'off';
   return '<span class="lk-st ' + cls + '">' + esc(s || '—') + '</span>';
@@ -678,11 +693,11 @@ function mountList(rows) {
       });
     }
     var fwChOpts = (window.FieldWork ? FieldWork.CHANNELS : ['经销', '家装', '乡镇或流通']).map(function(x) { return [x, x]; });
-    var fwStOpts = (window.FieldWork ? FieldWork.STATUS_LIST : ['草稿', '进行中', '待补充', '待核实', '已完成', '已作废']).map(function(x) { return [x, x]; });
+    var fwStOpts = (window.FieldWork ? FieldWork.STATUS_LIST : ['已签到', '填报中', '已完成']).map(function(x) { return [x, x]; });
     add('code', '外勤编号', '142px', 'text');
     add('date', '汇报日期', '114px', { type: 'date', dateOnly: true, label: '汇报日期' });
     add('employee', '负责人', '96px', { type: 'person', multi: true, label: '负责人' });
-    add('department', '归属部门', '118px', false);
+    add('department', '所属部门', '118px', false);
     add('bizType', '业务类型', '104px', { type: 'enum', ctl: 'multi', label: '业务类型', opts: fwBizOpts });
     add('workType', '工作类型', '126px', { type: 'enum', ctl: 'multi', label: '工作类型', opts: fwWorkOpts });
     add('channel', '业务渠道', '132px', { type: 'enum', ctl: 'multi', label: '业务渠道', opts: fwChOpts, match: function(r, arr) {
@@ -692,16 +707,8 @@ function mountList(rows) {
     add('targetName', '外勤对象', '176px', { type: 'text', label: '外勤对象' }, null, function(r) {
       return esc(window.FieldWork ? FieldWork.formatTargetSummary(r) : (r.targetName || '—'));
     });
-    add('subject', '主题/摘要', '210px', false, null, function(r) {
-      var txt = r.subject || (r.content ? String(r.content).slice(0, 26) : '—');
-      return '<span title="' + esc(r.content || txt) + '">' + esc(txt) + '</span>';
-    });
     add('status', '外勤状态', '96px', { type: 'enum', ctl: 'multi', label: '外勤状态', opts: fwStOpts }, null, function(r) {
       return window.FieldWork ? FieldWork.statusBadge(r.status) : badge(r.status);
-    });
-    add('counted', '是否计入', '88px', false, null, function(r) {
-      var val = r.counted || '是';
-      return '<span title="' + esc(r.countReason || '') + '">' + badge(val) + '</span>';
     });
     filterKeys = ['bizType', 'workType', 'channel', 'targetName', 'status', 'date', 'employee'];
   } else if (view === 'leave' && kind === 'leave') {
@@ -748,7 +755,7 @@ function mountList(rows) {
     });
   }
   var noGlobalSearch = (view === 'config' || view === 'daily');
-  var lkKey = 'attendance-' + view + '-' + kind + ((noGlobalSearch || view === 'field') ? '-v2' : '');
+  var lkKey = 'attendance-' + view + '-' + kind + (view === 'field' ? '-v3' : (noGlobalSearch ? '-v2' : ''));
   var host = document.getElementById('lk');
   if (window.LK && window.LK.render) host.innerHTML = '';
   window.LK = ListKit.mount({
@@ -770,7 +777,7 @@ function mountList(rows) {
 }
 
 function statusOf(type, r) { return r.approval || r.status || r.life || '正常'; }
-function statusTone(st) { return (st === '正常' || st === '已通过' || st === '已归档' || st === '已完成') ? 'ok' : (st === '进行中') ? 'info' : (st === '审批中' || st === '待提交' || st === '待补充' || st === '待核实') ? 'warn' : (st === '已驳回' || st === '驳回' || st === '已作废' || st === '流程异常') ? 'err' : 'mute'; }
+function statusTone(st) { return (st === '正常' || st === '已通过' || st === '已归档' || st === '已完成') ? 'ok' : (st === '已签到' || st === '进行中') ? 'info' : (st === '填报中' || st === '审批中' || st === '待提交') ? 'warn' : (st === '已驳回' || st === '驳回' || st === '已作废' || st === '流程异常') ? 'err' : 'mute'; }
 function dataForActive() {
   return view === 'config' ? (kind === 'person' ? db.personnel : db.monthly)
     : view === 'daily' ? db.daily
@@ -1354,6 +1361,9 @@ function selectDetailTab(tab) {
       content.innerHTML = FieldWork.renderDetailHtml(activeRecord, SEC_CHEV_SVG);
       setupCollapses(content);
       FieldWork.bindDetailEvents(content, activeRecord);
+      content.querySelectorAll('[data-open-map]').forEach(function(btn) {
+        btn.onclick = function() { openAttendanceMapModal(btn.getAttribute('data-open-map'), '签到定位'); };
+      });
       return;
     }
     var html = renderGroups(detailGroups(activeRecord));
@@ -2011,9 +2021,8 @@ function openRecordEditor() {
         Object.assign(record, out, {
           updatedBy: CURRENT_USER.name,
           updated: stamp,
-          status: out.targetUnfiled ? '待核实' : (record.status === '草稿' ? '已完成' : record.status),
-          counted: out.targetUnfiled ? '否' : (record.counted || '是'),
-          countReason: out.targetUnfiled ? '对象尚未建档，需完成意向客户建档后核实' : (record.countReason || '资料齐全有效')
+          signInAddr: out.location && out.location !== '—' ? out.location : (record.signInAddr || '待定位'),
+          status: out.targetUnfiled ? '填报中' : '已完成'
         });
         persistAttendanceState();
         var afterSave = function() {
@@ -2170,16 +2179,9 @@ function openCreate(requestedKind) {
         var newRec = Object.assign({
           id: 'FW-' + ymd + '-' + seq,
           code: ymd + seq,
-          seniorField: '否',
           signInTime: stamp,
           signInAddr: out.location && out.location !== '—' ? out.location : '待定位',
-          signOutTime: '',
-          signOutAddr: '',
-          status: out.targetUnfiled ? '待核实' : '已完成',
-          counted: out.targetUnfiled ? '否' : '是',
-          countReason: out.targetUnfiled ? '对象尚未建档，需完成意向客户建档后核实' : '提交完整，已纳入当日外勤统计',
-          dayStandard: out.targetUnfiled ? '待定' : '达标',
-          relatedDailyReport: 'RB-' + ymd + '-' + (out.employee || CURRENT_USER.name),
+          status: out.targetUnfiled ? '填报中' : '已完成',
           updatedBy: CURRENT_USER.name,
           updated: stamp
         }, out);
@@ -2488,7 +2490,7 @@ if (editMode) {
   if (editJobs[editMode]) editJobs[editMode]();
 }
 </script>
-<script src="_ui/ds.js?v=20261228185141"></script>
-<script src="_ui/detail-actions.js?v=20261228185141"></script>
-<script src="_ui/drawer.js?v=20261228185141"></script>
+<script src="_ui/ds.js?v=20261228190143"></script>
+<script src="_ui/detail-actions.js?v=20261228190143"></script>
+<script src="_ui/drawer.js?v=20261228190143"></script>
 </body></html>

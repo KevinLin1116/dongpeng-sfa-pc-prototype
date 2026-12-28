@@ -6,7 +6,7 @@
   var BRANDS = ['箭牌', '九牧', '恒洁', '惠达', '法恩莎', '安华', '其他'];
   var VISIT_PROGRESS = ['初次拜访', '二次拜访', '多次拜访'];
   var MEETING_FORMS = ['线上', '线下'];
-  var STATUS_LIST = ['草稿', '进行中', '待补充', '待核实', '已完成', '已作废'];
+  var STATUS_LIST = ['已签到', '填报中', '已完成'];
   var BIZ_TYPES = ['促销活动', '渠道拓展', '客户拜访', '会议'];
 
   var BIZ_CONTENT_PLACEHOLDER = {
@@ -166,13 +166,11 @@
   function statusBadge(st) {
     var s = st || '已完成';
     var cls = s === '已完成' ? 'done'
-      : (s === '进行中' ? 'info'
-      : (s === '待补充' || s === '待核实') ? 'wait'
-      : (s === '已作废' ? 'err' : 'off'));
+      : (s === '填报中' ? 'wait' : 'info');
     return '<span class="lk-st ' + cls + '">' + esc(s) + '</span>';
   }
   function statusTone(st) {
-    return st === '已完成' ? 'ok' : (st === '进行中' ? 'info' : (st === '待补充' || st === '待核实') ? 'warn' : st === '已作废' ? 'err' : 'mute');
+    return st === '已完成' ? 'ok' : (st === '填报中' ? 'warn' : 'info');
   }
   function normalizeChannels(ch) {
     if (Array.isArray(ch)) return ch.filter(function (x) { return CHANNELS.indexOf(x) >= 0; });
@@ -228,10 +226,9 @@
       ],
       content: '共到场 68 位核心客户，现场达成智能坐便器套系订货 142 万元，超额完成目标 18%。',
       supplement: '已同步整理意向加单名单交给区域内勤跟进。',
-      seniorField: '否', signInTime: '2026-11-12 09:20', signInAddr: '广东省佛山市顺德区大良国际会展中心',
-      signOutTime: '2026-11-12 16:40', signOutAddr: '广东省佛山市顺德区东鹏卫浴运营中心',
-      status: '已完成', counted: '是', countReason: '资料齐全且在有效考勤时段签到签退', dayStandard: '达标',
-      relatedDailyReport: 'RB-20261112-杜鹏', updatedBy: '杜鹏', updated: '2026-11-12 16:48', location: '广东省佛山市顺德区大良国际会展中心'
+      signInTime: '2026-11-12 09:20', signInAddr: '广东省佛山市顺德区大良国际会展中心',
+      status: '已完成',
+      updatedBy: '杜鹏', updated: '2026-11-12 16:48', location: '广东省佛山市顺德区大良国际会展中心'
     },
     {
       id: 'FW-20261112-002', code: '2026111200002', date: '2026-11-12', reportDate: '2026-11-12',
@@ -245,10 +242,9 @@
       ],
       content: '惠州旗舰店盛大开业，上午进店客户 45 组，成交 11 单，现场氛围良好。',
       supplement: '—',
-      seniorField: '否', signInTime: '2026-11-12 09:10', signInAddr: '广东省惠州市惠城区江北东鹏旗舰店',
-      signOutTime: '', signOutAddr: '',
-      status: '进行中', counted: '否', countReason: '尚未完成签退，签退后自动重新核算', dayStandard: '待定',
-      relatedDailyReport: 'RB-20261112-徐磊', updatedBy: '徐磊', updated: '2026-11-12 11:10', location: '广东省惠州市惠城区江北东鹏旗舰店'
+      signInTime: '2026-11-12 09:10', signInAddr: '广东省惠州市惠城区江北东鹏旗舰店',
+      status: '已签到',
+      updatedBy: '徐磊', updated: '2026-11-12 11:10', location: '广东省惠州市惠城区江北东鹏旗舰店'
     },
     {
       id: 'FW-20261111-003', code: '2026111100003', date: '2026-11-11', reportDate: '2026-11-11',
@@ -261,10 +257,9 @@
       ],
       content: '走访天河区 3 家主流建材卖场，记录箭牌、九牧及恒洁主推型号价格带与促销话术。',
       supplement: '—',
-      seniorField: '是', signInTime: '2026-11-11 13:55', signInAddr: '广东省广州市天河区黄埔大道马会家居',
-      signOutTime: '2026-11-11 17:10', signOutAddr: '广东省广州市天河区黄埔大道马会家居',
-      status: '已完成', counted: '是', countReason: '高级外勤记录有效，已纳入月度统计', dayStandard: '达标',
-      relatedDailyReport: 'RB-20261111-韩雪', updatedBy: '韩雪', updated: '2026-11-11 17:20', location: '广东省广州市天河区黄埔大道马会家居'
+      signInTime: '2026-11-11 13:55', signInAddr: '广东省广州市天河区黄埔大道马会家居',
+      status: '已完成',
+      updatedBy: '韩雪', updated: '2026-11-11 17:20', location: '广东省广州市天河区黄埔大道马会家居'
     },
     {
       id: 'FW-20261111-004', code: '2026111100004', date: '2026-11-11', reportDate: '2026-11-11',
@@ -277,10 +272,9 @@
       ],
       content: '陪同客户参观总部智能卫浴展厅并介绍招商支持政策，客户对整装渠道政策兴趣浓厚。',
       supplement: '—',
-      seniorField: '否', signInTime: '2026-11-11 09:45', signInAddr: '广东省佛山市禅城区东鹏总部展厅',
-      signOutTime: '2026-11-11 12:10', signOutAddr: '广东省佛山市禅城区东鹏总部展厅',
-      status: '待补充', counted: '否', countReason: '接待纪要待主管复核补充跟进计划', dayStandard: '未达标',
-      relatedDailyReport: 'RB-20261111-郑凯', updatedBy: '郑凯', updated: '2026-11-11 12:15', location: '广东省佛山市禅城区东鹏总部展厅'
+      signInTime: '2026-11-11 09:45', signInAddr: '广东省佛山市禅城区东鹏总部展厅',
+      status: '填报中',
+      updatedBy: '郑凯', updated: '2026-11-11 12:15', location: '广东省佛山市禅城区东鹏总部展厅'
     },
     {
       id: 'FW-20261110-005', code: '2026111000005', date: '2026-11-10', reportDate: '2026-11-10',
@@ -291,11 +285,10 @@
         { name: '招商沟通.jpg', size: 1490000, url: makePhotoSvg('招商政策洽谈现场', '2026-11-10 15:48 · 南海区', '#E5EEF8') }
       ],
       content: '初步对接桂城片区意向经销商门店选址与装修面积要求，预计下周回访确认。',
-      supplement: '草稿暂存，待补充租金评估。',
-      seniorField: '否', signInTime: '', signInAddr: '广东省佛山市南海区桂城万科广场周边',
-      signOutTime: '', signOutAddr: '',
-      status: '草稿', counted: '否', countReason: '草稿状态，尚未提交计入考勤', dayStandard: '待定',
-      relatedDailyReport: '—', updatedBy: '林文凯', updated: '2026-11-10 16:00', location: '广东省佛山市南海区桂城万科广场周边'
+      supplement: '待补充租金评估。',
+      signInTime: '2026-11-10 15:10', signInAddr: '广东省佛山市南海区桂城万科广场周边',
+      status: '填报中',
+      updatedBy: '林文凯', updated: '2026-11-10 16:00', location: '广东省佛山市南海区桂城万科广场周边'
     },
     {
       id: 'FW-20261109-006', code: '2026110900006', date: '2026-11-09', reportDate: '2026-11-09',
@@ -308,10 +301,9 @@
       ],
       content: '完成店内新品上样陈列巡检，核对价格签与促销物料，已沟通下月双十二蓄客方案。',
       supplement: '已约定周五复访验收展台更换进度。',
-      seniorField: '否', signInTime: '2026-11-09 09:58', signInAddr: '广东省佛山市禅城区季华五路东鹏中心店',
-      signOutTime: '2026-11-09 11:45', signOutAddr: '广东省佛山市禅城区季华四路停车场',
-      status: '已完成', counted: '是', countReason: '正常签到签退，签退地址独立记录', dayStandard: '达标',
-      relatedDailyReport: 'RB-20261109-徐磊', updatedBy: '徐磊', updated: '2026-11-09 11:50', location: '广东省佛山市禅城区季华五路东鹏中心店'
+      signInTime: '2026-11-09 09:58', signInAddr: '广东省佛山市禅城区季华五路东鹏中心店',
+      status: '已完成',
+      updatedBy: '徐磊', updated: '2026-11-09 11:50', location: '广东省佛山市禅城区季华五路东鹏中心店'
     },
     {
       id: 'FW-20261108-007', code: '2026110800007', date: '2026-11-08', reportDate: '2026-11-08',
@@ -325,10 +317,9 @@
       ],
       content: '二次拜访沟通门店换装补贴方案与首批提货清单，老板预计本月底给出明确签约意向。',
       supplement: '—',
-      seniorField: '否', signInTime: '2026-11-08 14:00', signInAddr: '广东省佛山市顺德区乐从家居城 B 座',
-      signOutTime: '2026-11-08 15:30', signOutAddr: '广东省佛山市顺德区乐从家居城 B 座',
-      status: '已完成', counted: '是', countReason: '意向拜访字段完整，已计入当日有效外勤', dayStandard: '达标',
-      relatedDailyReport: 'RB-20261108-杜鹏', updatedBy: '杜鹏', updated: '2026-11-08 15:36', location: '广东省佛山市顺德区乐从家居城 B 座'
+      signInTime: '2026-11-08 14:00', signInAddr: '广东省佛山市顺德区乐从家居城 B 座',
+      status: '已完成',
+      updatedBy: '杜鹏', updated: '2026-11-08 15:36', location: '广东省佛山市顺德区乐从家居城 B 座'
     },
     {
       id: 'FW-20261108-008', code: '2026110800008', date: '2026-11-08', reportDate: '2026-11-08',
@@ -342,10 +333,9 @@
       ],
       content: '陌生拜访海珠区新开业整装设计馆，对方暂无主推卫浴品牌，已留存画册并约下周详谈。',
       supplement: '待补充客户营业执照名称后完成建档。',
-      seniorField: '否', signInTime: '2026-11-08 10:20', signInAddr: '广东省广州市海珠区琶洲保利世贸中心',
-      signOutTime: '2026-11-08 11:30', signOutAddr: '广东省广州市海珠区琶洲保利世贸中心',
-      status: '待核实', counted: '否', countReason: '对象尚未建档，需完成意向客户建档后核实', dayStandard: '待定',
-      relatedDailyReport: 'RB-20261108-韩雪', updatedBy: '韩雪', updated: '2026-11-08 11:35', location: '广东省广州市海珠区琶洲保利世贸中心'
+      signInTime: '2026-11-08 10:20', signInAddr: '广东省广州市海珠区琶洲保利世贸中心',
+      status: '填报中',
+      updatedBy: '韩雪', updated: '2026-11-08 11:35', location: '广东省广州市海珠区琶洲保利世贸中心'
     },
     {
       id: 'FW-20261107-009', code: '2026110700009', date: '2026-11-07', reportDate: '2026-11-07',
@@ -358,26 +348,24 @@
       ],
       content: '确认 11 月末前各核心经销商及装企冲量阶梯返利政策，各区域周三前提报活动排期。',
       supplement: '截图已遮挡参会人员个人联系方式。',
-      seniorField: '否', signInTime: '2026-11-07 19:25', signInAddr: '线上会议（无线下定位）',
-      signOutTime: '2026-11-07 20:40', signOutAddr: '线上会议（无线下定位）',
-      status: '已完成', counted: '是', countReason: '线上客户会议截图与纪要齐全', dayStandard: '达标',
-      relatedDailyReport: 'RB-20261107-杜鹏', updatedBy: '杜鹏', updated: '2026-11-07 20:45', location: '线上会议'
+      signInTime: '2026-11-07 19:25', signInAddr: '线上会议（无线下定位）',
+      status: '已完成',
+      updatedBy: '杜鹏', updated: '2026-11-07 20:45', location: '线上会议'
     },
     {
       id: 'FW-20261106-010', code: '2026110600010', date: '2026-11-06', reportDate: '2026-11-06',
       employee: '王敏', owner: '王敏', department: '华东大区',
       bizType: '会议', workType: '公司内部会议', channels: [], channel: '—',
-      meetingForm: '线下', subject: '卫浴事业部经营分析会（重复提报作废）',
+      meetingForm: '线下', subject: '卫浴事业部经营分析会',
       photos: [
         { name: '会议全景.jpg', size: 1940000, url: makePhotoSvg('内部经营分析会全景', '2026-11-06 09:30 · 禅城区', '#EEF2F6') },
         { name: '会议讨论.jpg', size: 1650000, url: makePhotoSvg('会议讨论环节特写', '2026-11-06 10:15 · 禅城区', '#E5E7EB') }
       ],
       content: '复盘 10 月各销区出货及回款达成率，明确 11 月重点改善区域与帮扶计划。',
       supplement: '—',
-      seniorField: '否', signInTime: '2026-11-06 09:15', signInAddr: '广东省佛山市禅城区东鹏总部 3 楼会议室',
-      signOutTime: '2026-11-06 11:30', signOutAddr: '广东省佛山市禅城区东鹏总部 3 楼会议室',
-      status: '已作废', counted: '否', countReason: '与 FW-20261106-002 重复提报，已人工核销作废', dayStandard: '未达标',
-      relatedDailyReport: '—', updatedBy: '林文凯', updated: '2026-11-06 14:20', location: '广东省佛山市禅城区东鹏总部 3 楼会议室'
+      signInTime: '2026-11-06 09:15', signInAddr: '广东省佛山市禅城区东鹏总部 3 楼会议室',
+      status: '已签到',
+      updatedBy: '王敏', updated: '2026-11-06 11:30', location: '广东省佛山市禅城区东鹏总部 3 楼会议室'
     }
   ];
 
@@ -644,12 +632,10 @@
       employee: rec ? (rec.employee || currentUser.name) : currentUser.name,
       department: rec ? (rec.department || currentUser.dept) : currentUser.dept,
       date: rec ? (rec.date || '2026-11-12') : '2026-11-12',
-      status: rec ? (rec.status || '已完成') : '草稿',
+      status: rec ? (STATUS_LIST.indexOf(rec.status) >= 0 ? rec.status : '填报中') : '填报中',
       location: rec ? (rec.location || '') : '',
       signInTime: rec ? (rec.signInTime || '') : '',
-      signInAddr: rec ? (rec.signInAddr || '') : '',
-      signOutTime: rec ? (rec.signOutTime || '') : '',
-      signOutAddr: rec ? (rec.signOutAddr || '') : ''
+      signInAddr: rec ? (rec.signInAddr || '') : ''
     };
     var origIntentSnapshot = (state.targetId && !state.targetUnfiled && initRule && initRule.hasIntent) ? {
       brand: state.brand, brandOther: state.brandOther, contact: state.contact, phone: state.phone, visitProgress: state.visitProgress
@@ -831,7 +817,7 @@
       var isOnlineMeeting = !!(rule && rule.hasMeeting && state.meetingForm === '线上');
       var tipText = rule ? rule.photoTip : '请选择工作类型以查看对应拍照要求';
       var tipDetail = rule ? rule.photoDetail : '支持 JPG / JPEG / PNG / GIF，2～9 张，单张不超过 20 MB。';
-      var isDraft = state.status === '草稿';
+      var isFilling = state.status === '填报中';
 
       host.innerHTML =
         '<div class="fw-form">' +
@@ -854,11 +840,15 @@
               '</div>' +
               chHtml +
               targetHtml +
+              excHtml +
+              '<div class="fw-field"><label class="fw-label">汇报日期</label><div class="fw-ro">' + esc(state.date) + (isFilling ? '（预计）' : '') + '</div></div>' +
+              '<div class="fw-field"><label class="fw-label">负责人</label>' +
+                '<select class="fw-sel" data-bind="employee">' + persons.map(function (p) { return '<option value="' + esc(p.name) + '"' + (p.name === state.employee ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select>' +
+              '</div>' +
+              '<div class="fw-field"><label class="fw-label">所属部门</label><div class="fw-ro" data-fw-dept>' + esc(state.department) + '</div></div>' +
+              '<div class="fw-field"><label class="fw-label">签到定位</label><input class="fw-inp" data-bind="location" placeholder="选填，如广东省佛山市禅城区" value="' + esc(state.location) + '"></div>' +
             '</div>' +
           '</section>' +
-          (excHtml
-            ? '<section class="fw-sec"><h3 class="fw-sec-h">专属信息<span class="fw-sec-sub">随工作类型动态呈现</span></h3><div class="fw-grid">' + excHtml + '</div></section>'
-            : '') +
           '<section class="fw-sec">' +
             '<h3 class="fw-sec-h">现场记录<span class="fw-sec-sub">' + esc(state.bizType) + '</span></h3>' +
             '<div class="fw-grid">' +
@@ -905,17 +895,6 @@
                 '<span class="fw-count" data-cnt="supplement">' + state.supplement.length + ' / 200</span>' +
                 (errors.supplement ? '<div class="fw-err-msg">' + esc(errors.supplement) + '</div>' : '') +
               '</div>' +
-            '</div>' +
-          '</section>' +
-          '<section class="fw-sec">' +
-            '<h3 class="fw-sec-h">归属信息</h3>' +
-            '<div class="fw-grid">' +
-              '<div class="fw-field"><label class="fw-label">负责人</label>' +
-                '<select class="fw-sel" data-bind="employee">' + persons.map(function (p) { return '<option value="' + esc(p.name) + '"' + (p.name === state.employee ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select>' +
-              '</div>' +
-              '<div class="fw-field"><label class="fw-label">归属部门</label><div class="fw-ro" data-fw-dept>' + esc(state.department) + '</div></div>' +
-              '<div class="fw-field"><label class="fw-label">汇报日期（考勤日）</label><div class="fw-ro">' + esc(state.date) + (isDraft ? '（预计）' : '') + '</div></div>' +
-              '<div class="fw-field"><label class="fw-label">定位地址</label><input class="fw-inp" data-bind="location" placeholder="选填，如广东省佛山市禅城区" value="' + esc(state.location) + '"></div>' +
             '</div>' +
           '</section>' +
         '</div>';
@@ -1390,62 +1369,57 @@
         }).join('') + '</div></section>';
     };
 
-    var excItems = [];
-    if (r.activityCount !== undefined && r.activityCount !== null && r.activityCount !== '') excItems.push(['活动人数', r.activityCount + ' 人']);
-    if (r.accompanyTarget) excItems.push(['接待/陪同对象', r.accompanyTarget, { wide: true }]);
-    if (r.researchConclusion) excItems.push(['调研结论', r.researchConclusion, { wide: true }]);
+    var basicItems = [
+      ['业务类型', bt],
+      ['工作类型', r.workType || '—'],
+      ['业务渠道', chText],
+      ['外勤对象', tText]
+    ];
+    if (r.activityCount !== undefined && r.activityCount !== null && r.activityCount !== '') basicItems.push(['活动人数', r.activityCount + ' 人']);
+    if (r.accompanyTarget) basicItems.push(['接待/陪同对象', r.accompanyTarget, { wide: true }]);
+    if (r.researchConclusion) basicItems.push(['调研结论', r.researchConclusion, { wide: true }]);
     if (r.brand || (rule && rule.hasIntent)) {
-      excItems.push(['品牌', r.brand || '—']);
-      if (r.brand === '其他' && r.brandOther) excItems.push(['其他品牌说明', r.brandOther]);
-      excItems.push(['联系人', r.contact || '—']);
-      excItems.push(['联系电话', r.phone || '—']);
-      excItems.push(['拜访进度', r.visitProgress || '—']);
+      basicItems.push(['品牌', r.brand || '—']);
+      if (r.brand === '其他' && r.brandOther) basicItems.push(['其他品牌说明', r.brandOther]);
+      basicItems.push(['联系人', r.contact || '—']);
+      basicItems.push(['联系电话', r.phone || '—']);
+      basicItems.push(['拜访进度', r.visitProgress || '—']);
     }
     if (r.meetingForm || (rule && rule.hasMeeting)) {
-      excItems.push(['会议形式', r.meetingForm || '—']);
-      excItems.push(['主题', r.subject || '—']);
+      basicItems.push(['会议形式', r.meetingForm || '—']);
+      basicItems.push(['主题', r.subject || '—']);
     }
+    basicItems.push(['汇报日期', r.reportDate || r.date || '—']);
+    basicItems.push(['负责人', r.employee || '—']);
+    basicItems.push(['所属部门', r.department || '—']);
 
-    var sceneItems = [
-      ['负责人', r.employee || '—'],
-      ['归属部门', r.department || '—'],
-      ['汇报日期', r.reportDate || r.date || '—'],
-      ['高级外勤', r.seniorField || '否'],
+    var signInAddr = r.signInAddr || r.location || '';
+    var hasMapAddr = signInAddr && signInAddr !== '—' && signInAddr !== '待定位' && signInAddr.indexOf('线上') < 0;
+    var signInAddrHtml = hasMapAddr
+      ? '<button class="att-ref-link" type="button" data-open-map="' + esc(signInAddr) + '"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg><span>' + esc(signInAddr) + '</span></button>'
+      : esc(signInAddr || '—');
+    var signInItems = [
       ['签到时间', r.signInTime || '—'],
-      ['签到地址', r.signInAddr || r.location || '—']
+      ['签到定位', signInAddr || '—', { html: signInAddrHtml }]
     ];
-    if (r.signOutTime || r.signOutAddr) {
-      sceneItems.push(['签退时间', r.signOutTime || '—']);
-      sceneItems.push(['签退地址', r.signOutAddr || '—']);
-    }
 
-    var stVal = r.status || '已完成';
+    var stVal = STATUS_LIST.indexOf(r.status) >= 0 ? r.status : '已完成';
     var sysItems = [
       ['外勤工作编号', r.code || r.id || '—'],
       ['外勤状态', stVal, { html: statusBadge(stVal) }],
       ['最后修改人', r.updatedBy || r.employee || '—'],
-      ['最后修改时间', r.updated || r.reportDate || r.date || '—'],
-      ['关联日报', r.relatedDailyReport && r.relatedDailyReport !== '—' ? r.relatedDailyReport : '—',
-        r.relatedDailyReport && r.relatedDailyReport !== '—' ? { html: '<span style="color:#2878E5;cursor:pointer">' + esc(r.relatedDailyReport) + '</span>' } : undefined],
-      ['计入外勤', (r.counted || '是') + (r.countReason ? '（' + r.countReason + '）' : '')],
-      ['当日是否达标', r.dayStandard || '达标']
+      ['最后修改时间', r.updated || r.reportDate || r.date || '—']
     ];
 
     return (
-      sec('基本信息', [
-        ['业务类型', bt],
-        ['工作类型', r.workType || '—'],
-        ['业务渠道', chText],
-        ['外勤对象', tText]
-      ]) +
-      (excItems.length ? sec('专属信息', excItems) : '') +
+      sec('基本信息', basicItems) +
       sec('现场记录', [
         ['照片（' + photos.length + ' 张）', '', { html: photosHtml, wide: true }],
         ['内容', r.content || '—', { wide: true }],
         ['补充内容', r.supplement || '—', { wide: true }]
       ]) +
-      sec('归属与现场信息', sceneItems) +
-      sec('系统信息与结果', sysItems)
+      sec('签到信息', signInItems) +
+      sec('系统信息', sysItems)
     );
   }
 
