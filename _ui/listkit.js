@@ -153,7 +153,7 @@
       ph: '名称、编号或内容',
       keys: cols.filter(function (c) { return c.pin !== 'last' && c.searchable !== false; }).map(function (c) { return c.k; })
     };
-    else if (!Array.isArray(cfg.search.keys) || !cfg.search.keys.length) {
+    else if (cfg.search && (!Array.isArray(cfg.search.keys) || !cfg.search.keys.length)) {
       cfg.search.keys = cols.filter(function (c) { return c.pin !== 'last' && c.searchable !== false; }).map(function (c) { return c.k; });
     }
     var allKeys = cols.map(function (c) { return c.k; });
