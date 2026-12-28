@@ -148,7 +148,7 @@
     });
     var byKey = {};
     cols.forEach(function (c) { byKey[c.k] = c; });
-    if (!cfg.search) cfg.search = {
+    if (cfg.search === undefined) cfg.search = {
       label: cfg.name || '内容',
       ph: '名称、编号或内容',
       keys: cols.filter(function (c) { return c.pin !== 'last' && c.searchable !== false; }).map(function (c) { return c.k; })
@@ -286,6 +286,14 @@
           if (!d) return false;
           if (dfrom && d < dfrom) return false;
           if (dto && d > dto) return false;
+        } else if (col.flt.type === 'time') {
+          var tfrom = value && value.from ? String(value.from).slice(0, 5) : '';
+          var tto = value && value.to ? String(value.to).slice(0, 5) : '';
+          if (!tfrom && !tto) continue;
+          var tv = String(rv || '').trim().slice(0, 5);
+          if (!tv) return false;
+          if (tfrom && tv < tfrom) return false;
+          if (tto && tv > tto) return false;
         }
       }
       return true;
@@ -608,7 +616,7 @@
         var col = byKey[k];
         if (!col || !col.flt) return;
         var v = o[k];
-        if (col.flt.type === 'date') {
+        if (col.flt.type === 'date' || col.flt.type === 'time') {
           var dv = v && v.value !== undefined ? v.value : v;
           if (dv && (dv.from || dv.to)) out[k] = { op: 'range', value: { from: dv.from || '', to: dv.to || '' } };
         } else {
@@ -658,7 +666,7 @@
           if ((col.flt.type === 'enum' && col.flt.ctl === 'multi') || ((col.flt.type === 'person' || col.flt.type === 'dept') && col.flt.multi)) {
             var arr = raw.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
             if (arr.length) st.f[k] = { op: 'eq', value: arr };
-          } else if (col.flt.type === 'date') {
+          } else if (col.flt.type === 'date' || col.flt.type === 'time') {
             var pts = raw.split('~');
             if (pts[0] || pts[1]) st.f[k] = { op: 'range', value: { from: pts[0] || '', to: pts[1] || '' } };
           } else if (col.flt.type === 'num' && col.flt.range) {
@@ -685,7 +693,7 @@
           var v = st.f[k];
           var val = v && typeof v === 'object' && !Array.isArray(v) && Object.prototype.hasOwnProperty.call(v, 'value') ? v.value : v;
           if (Array.isArray(val) && val.length) sp.set('lk_' + k, val.join(','));
-          else if (col.flt.type === 'date' && val && (val.from || val.to)) sp.set('lk_' + k, (val.from || '') + '~' + (val.to || ''));
+          else if ((col.flt.type === 'date' || col.flt.type === 'time') && val && (val.from || val.to)) sp.set('lk_' + k, (val.from || '') + '~' + (val.to || ''));
           else if (col.flt.type === 'num' && col.flt.range && val && (val.from !== '' || val.to !== '')) sp.set('lk_' + k, (val.from || '') + '~' + (val.to || ''));
           else if (val != null && val !== '' && typeof val !== 'object') sp.set('lk_' + k, String(val));
         });
@@ -983,36 +991,37 @@
       return wrap;
     }
 
-    /* 时间段：自绘起止日期/时间选择器，跨列表统一交互 */
+    /* 时间段：自绘起止日期/时间选择器，跨列表统一交互；dateOnly=true 时仅选年月日 */
     function rangeItem(col) {
-      var k = col.k, f = col.flt;
+      var k = col.k, f = col.flt, dateOnly = !!f.dateOnly;
       var wrap = el('div', 'lk-fbi');
       wrap.dataset.k = k;
       wrap.appendChild(el('span', 'lk-fb-lb', esc(f.label || col.t)));
       var lab = f.label || col.t;
+      var phEmpty = dateOnly ? '开始日期 — 结束日期' : '开始时间 — 结束时间';
       /* 容器里只有 1 个触发器，不能再挂 lk-fbrange（那是 1fr auto 1fr 的双输入栅格，
          单个子项会被塞进第 1 列、只占半宽） */
       var ctl = el('div', 'lk-fb-ctl lk-date-ctl');
       var trigger = document.createElement('button');
       trigger.type = 'button'; trigger.className = 'lk-date-trigger';
       trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-expanded', 'false');
-      trigger.setAttribute('aria-label', lab + '时间范围');
-      trigger.innerHTML = SVG.clock + '<span class="lk-date-summary is-ph">开始时间 — 结束时间</span>' + SVG.dn;
+      trigger.setAttribute('aria-label', lab + (dateOnly ? '日期范围' : '时间范围'));
+      trigger.innerHTML = SVG.clock + '<span class="lk-date-summary is-ph">' + phEmpty + '</span>' + SVG.dn;
       ctl.appendChild(trigger);
 
       var pop = el('div', 'lk-fbpop lk-date-pop');
       pop.hidden = true;
       pop.setAttribute('role', 'dialog');
-      pop.setAttribute('aria-label', lab + '时间范围');
+      pop.setAttribute('aria-label', lab + (dateOnly ? '日期范围' : '时间范围'));
       pop.innerHTML =
         '<div class="lk-date-presets"></div>' +
         '<div class="lk-date-main">' +
           '<div class="lk-date-fields">' +
             '<label class="lk-date-part"><span>开始日期</span><input class="lk-fbdate lk-date-start" type="text" inputmode="numeric" placeholder="yyyy/mm/dd" aria-label="' + esc(lab) + '开始日期"></label>' +
-            '<label class="lk-date-part"><span>开始时间</span><input class="lk-fbdate lk-time-start" type="time" placeholder="--:--" aria-label="' + esc(lab) + '开始时间"></label>' +
+            (dateOnly ? '' : '<label class="lk-date-part"><span>开始时间</span><input class="lk-fbdate lk-time-start" type="time" placeholder="--:--" aria-label="' + esc(lab) + '开始时间"></label>') +
             '<span class="lk-date-separator">›</span>' +
             '<label class="lk-date-part"><span>结束日期</span><input class="lk-fbdate lk-date-end" type="text" inputmode="numeric" placeholder="yyyy/mm/dd" aria-label="' + esc(lab) + '结束日期"></label>' +
-            '<label class="lk-date-part"><span>结束时间</span><input class="lk-fbdate lk-time-end" type="time" placeholder="--:--" aria-label="' + esc(lab) + '结束时间"></label>' +
+            (dateOnly ? '' : '<label class="lk-date-part"><span>结束时间</span><input class="lk-fbdate lk-time-end" type="time" placeholder="--:--" aria-label="' + esc(lab) + '结束时间"></label>') +
           '</div>' +
           '<div class="lk-date-calendars"></div>' +
           '<div class="lk-date-footer"><button type="button" class="lk-btn lk-date-ok">确定</button><button type="button" class="lk-btn lk-date-clear">清空</button></div>' +
@@ -1034,9 +1043,9 @@
       }).join('');
 
       var startDate = pop.querySelector('.lk-date-start');
-      var startTime = pop.querySelector('.lk-time-start');
+      var startTime = pop.querySelector('.lk-time-start') || { value: '' };
       var endDate = pop.querySelector('.lk-date-end');
-      var endTime = pop.querySelector('.lk-time-end');
+      var endTime = pop.querySelector('.lk-time-end') || { value: '' };
       var calendarHost = pop.querySelector('.lk-date-calendars');
       var viewMonth = new Date(); viewMonth.setDate(1); viewMonth.setHours(0, 0, 0, 0);
       var val = draft[k] || {};
@@ -1077,9 +1086,13 @@
       function shiftMonth(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, 1); }
       function storedParts(s) {
         var a = String(s || '').replace(' ', 'T').split('T');
-        return { date: a[0] || '', time: (a[1] || '').slice(0, 5) };
+        return { date: a[0] || '', time: dateOnly ? '' : (a[1] || '').slice(0, 5) };
       }
-      function valueFor(date, time, end) { var normalized = normalizeDate(date); return normalized ? normalized + 'T' + (time || (end ? '23:59' : '00:00')) : ''; }
+      function valueFor(date, time, end) {
+        var normalized = normalizeDate(date);
+        if (!normalized) return '';
+        return dateOnly ? normalized : (normalized + 'T' + (time || (end ? '23:59' : '00:00')));
+      }
       function currentRange() {
         return {
           from: valueFor(startDate.value, startTime.value, false),
@@ -1117,8 +1130,8 @@
           s = new Date(now); e = new Date(now);
           if (key === 'yesterday') { s.setDate(s.getDate() - 1); e.setDate(e.getDate() - 1); }
         }
-        startDate.value = fmtDate(s); startTime.value = '00:00';
-        endDate.value = fmtDate(e); endTime.value = '23:59';
+        startDate.value = fmtDate(s).replace(/-/g, '/'); startTime.value = dateOnly ? '' : '00:00';
+        endDate.value = fmtDate(e).replace(/-/g, '/'); endTime.value = dateOnly ? '' : '23:59';
         selectingEnd = false;
         viewMonth = new Date(s.getFullYear(), s.getMonth(), 1);
         writeDraft(); renderCalendars();
@@ -1151,16 +1164,16 @@
       }
       function setInputDate(date) {
         if (!selectingEnd) {
-          startDate.value = date.replace(/-/g, '/'); startTime.value = '00:00';
+          startDate.value = date.replace(/-/g, '/'); startTime.value = dateOnly ? '' : '00:00';
           endDate.value = ''; endTime.value = '';
           selectingEnd = true;
         } else {
           var startIso = normalizeDate(startDate.value);
           if (date < startIso) {
-            endDate.value = startDate.value; endTime.value = '23:59';
-            startDate.value = date.replace(/-/g, '/'); startTime.value = '00:00';
+            endDate.value = startDate.value; endTime.value = dateOnly ? '' : '23:59';
+            startDate.value = date.replace(/-/g, '/'); startTime.value = dateOnly ? '' : '00:00';
           } else {
-            endDate.value = date.replace(/-/g, '/'); endTime.value = '23:59';
+            endDate.value = date.replace(/-/g, '/'); endTime.value = dateOnly ? '' : '23:59';
           }
           selectingEnd = false;
         }
@@ -1171,14 +1184,15 @@
       if (startDate.value) { var vd = asDate(startDate.value); if (vd) viewMonth = new Date(vd.getFullYear(), vd.getMonth(), 1); }
       renderCalendars();
       [startDate, startTime, endDate, endTime].forEach(function (input) {
+        if (!input || !input.addEventListener) return;
         input.addEventListener('input', function () {
           if (input === startDate) {
             selectingEnd = !!normalizeDate(startDate.value);
             endDate.value = ''; endTime.value = '';
-            if (startDate.value && !startTime.value) startTime.value = '00:00';
+            if (!dateOnly && startDate.value && !startTime.value) startTime.value = '00:00';
           } else if (input === endDate) {
             selectingEnd = false;
-            if (endDate.value && !endTime.value) endTime.value = '23:59';
+            if (!dateOnly && endDate.value && !endTime.value) endTime.value = '23:59';
           }
           pop.querySelectorAll('.lk-date-preset').forEach(function (b) { b.classList.remove('on'); });
           writeDraft(); renderCalendars();
@@ -1229,6 +1243,45 @@
           stopPositionTracking();
         }
       });
+      return wrap;
+    }
+
+    /* 时间段（仅选时分 HH:mm） */
+    function timeItem(col) {
+      var k = col.k, f = col.flt;
+      var wrap = el('div', 'lk-fbi');
+      wrap.dataset.k = k;
+      wrap.appendChild(el('span', 'lk-fb-lb', esc(f.label || col.t)));
+      var field = el('div', 'lk-fb-field');
+      var rbox = el('div', 'lk-fbnums');
+      var inFrom = document.createElement('input');
+      inFrom.type = 'time';
+      inFrom.className = 'lk-fbtext lk-time-from';
+      inFrom.setAttribute('aria-label', (f.label || col.t) + '开始时间');
+      var inTo = document.createElement('input');
+      inTo.type = 'time';
+      inTo.className = 'lk-fbtext lk-time-to';
+      inTo.setAttribute('aria-label', (f.label || col.t) + '结束时间');
+      var pushTime = function () {
+        var fv = inFrom.value.trim(), tv = inTo.value.trim();
+        if (!fv && !tv) delete draft[k];
+        else draft[k] = { op: 'range', value: { from: fv, to: tv } };
+        syncBar();
+      };
+      inFrom.addEventListener('input', pushTime);
+      inFrom.addEventListener('change', pushTime);
+      inTo.addEventListener('input', pushTime);
+      inTo.addEventListener('change', pushTime);
+      [inFrom, inTo].forEach(function (inp) {
+        inp.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); applyF(); }
+        });
+      });
+      rbox.appendChild(inFrom);
+      rbox.appendChild(el('span', 'lk-numsep', '~'));
+      rbox.appendChild(inTo);
+      field.appendChild(rbox);
+      wrap.appendChild(field);
       return wrap;
     }
 
@@ -1432,6 +1485,7 @@
         else if (t === 'person') fbar.appendChild(personItem(c));
         else if (t === 'dept') fbar.appendChild(deptItem(c));
         else if (t === 'date') fbar.appendChild(rangeItem(c));
+        else if (t === 'time') fbar.appendChild(timeItem(c));
         else if (t === 'num') fbar.appendChild(numberItem(c));
         else fbar.appendChild(textItem(c));
       });
@@ -1512,10 +1566,11 @@
           var dpicker = box.querySelector('.lk-dept-filter');
           if (dpicker && dpicker.__filterPicker) dpicker.__filterPicker.set(dMulti ? dArr : (on ? v : ''), true);
         } else if (col.flt.type === 'date') {
+          var dateOnly = !!col.flt.dateOnly;
           on = !!(v && (v.from || v.to));
           var parts = function (s) {
             var p = String(s || '').replace(' ', 'T').split('T');
-            return { date: p[0] || '', time: (p[1] || '').slice(0, 5) };
+            return { date: p[0] || '', time: dateOnly ? '' : (p[1] || '').slice(0, 5) };
           };
           var a = parts(v && v.from), b = parts(v && v.to);
           var fields = [
@@ -1526,16 +1581,23 @@
             if (entry[0] && document.activeElement !== entry[0]) entry[0].value = entry[1];
           });
           var fmt = function (x) {
-            var d = x.date ? x.date.slice(5).replace(/-/g, '/') : '';
+            var d = x.date ? (dateOnly ? x.date.replace(/-/g, '/') : x.date.slice(5).replace(/-/g, '/')) : '';
             return d + (x.time ? ' ' + x.time : '');
           };
           var summary = box.querySelector('.lk-date-summary');
           if (summary) {
             summary.textContent = (a.date && b.date) ? fmt(a) + ' ~ ' + fmt(b)
               : a.date ? fmt(a) + ' 起'
-              : b.date ? '至 ' + fmt(b) : '开始时间 — 结束时间';
+              : b.date ? '至 ' + fmt(b) : (dateOnly ? '开始日期 — 结束日期' : '开始时间 — 结束时间');
             summary.classList.toggle('is-ph', !a.date && !b.date);
           }
+        } else if (col.flt.type === 'time') {
+          var tFromV = v && v.from ? String(v.from).slice(0, 5) : '';
+          var tToV = v && v.to ? String(v.to).slice(0, 5) : '';
+          on = tFromV !== '' || tToV !== '';
+          var elTFrom = box.querySelector('.lk-time-from'), elTTo = box.querySelector('.lk-time-to');
+          if (elTFrom && document.activeElement !== elTFrom) elTFrom.value = tFromV;
+          if (elTTo && document.activeElement !== elTTo) elTTo.value = tToV;
         } else if (col.flt.type === 'num' && col.flt.range) {
           var rFromV = v && v.from != null ? String(v.from) : '';
           var rToV = v && v.to != null ? String(v.to) : '';
