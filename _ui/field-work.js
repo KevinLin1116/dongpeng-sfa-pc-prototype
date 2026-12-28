@@ -454,7 +454,14 @@
       '.fw-diff-tbl th,.fw-diff-tbl td{padding:7px 10px;border:1px solid #EBEEF5;text-align:left}' +
       '.fw-diff-tbl th{background:#FAFAFC;color:#606266;font-weight:500}' +
       '.fw-diff-new{color:#E21413;font-weight:500}' +
-      '.fw-lightbox-img{display:block;width:100%;max-height:68vh;object-fit:contain;border-radius:6px;border:1px solid #EBEEF5;background:#F5F7FA}' +
+      '.fw-lb-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:240px;background:#F5F7FA;border-radius:6px;border:1px solid #EBEEF5;padding:12px 52px;overflow:hidden}' +
+      '.fw-lightbox-img{display:block;max-width:100%;max-height:66vh;object-fit:contain;border-radius:4px}' +
+      '.fw-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid #DCDFE6;background:rgba(255,255,255,.92);color:#303133;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:all .15s}' +
+      '.fw-lb-nav.prev{left:10px}.fw-lb-nav.next{right:10px}' +
+      '.fw-lb-nav:hover:not(:disabled){border-color:#E21413;color:#E21413;background:#FFF5F5}' +
+      '.fw-lb-nav:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}' +
+      '.fw-lb-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px;color:#909399}' +
+      '.fw-lb-cnt{margin-left:auto;font-variant-numeric:tabular-nums;color:#606266;font-weight:500}' +
       '.fw-btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;border-radius:4px;font:inherit;font-size:13px;cursor:pointer;border:1px solid #DCDFE6;background:#fff;color:#303133}' +
       '.fw-btn:hover{border-color:#C0C4CC}' +
       '.fw-btn.pri{border:0;background:linear-gradient(148.66deg,#F96766 0%,#E21413 100%);color:#fff;font-weight:500}' +
@@ -515,13 +522,67 @@
     });
   }
 
-  function openLightbox(photo) {
+  function openLightbox(photosOrSingle, startIdx) {
+    var list = Array.isArray(photosOrSingle)
+      ? photosOrSingle.filter(function (p) { return p && p.url; })
+      : (photosOrSingle ? [photosOrSingle] : []);
+    if (!list.length) return;
+    var idx = Math.max(0, Math.min(list.length - 1, Number(startIdx) || 0));
+    var multi = list.length > 1;
+    var cur = list[idx];
+    var onArrow = null;
+
     openModalBox({
-      title: photo.name || '照片预览',
+      title: cur.name || '照片预览',
       wide: true,
-      html: '<img class="fw-lightbox-img" src="' + esc(photo.url) + '" alt="' + esc(photo.name || '现场照片') + '">' +
-        (photo.size ? '<div style="margin-top:8px;font-size:12px;color:#909399">文件大小：' + (photo.size / 1024 / 1024).toFixed(2) + ' MB</div>' : ''),
-      buttons: [{ label: '关闭' }]
+      html:
+        '<div class="fw-lb-stage">' +
+          (multi ? '<button type="button" class="fw-lb-nav prev" data-fw-lb-nav="-1" aria-label="上一张">‹</button>' : '') +
+          '<img class="fw-lightbox-img" data-fw-lb-img src="' + esc(cur.url) + '" alt="' + esc(cur.name || '现场照片') + '">' +
+          (multi ? '<button type="button" class="fw-lb-nav next" data-fw-lb-nav="1" aria-label="下一张">›</button>' : '') +
+        '</div>' +
+        '<div class="fw-lb-meta">' +
+          '<span data-fw-lb-size>' + (cur.size ? ('文件大小：' + (cur.size / 1024 / 1024).toFixed(2) + ' MB') : '') + '</span>' +
+          (multi ? '<span class="fw-lb-cnt" data-fw-lb-cnt>' + (idx + 1) + ' / ' + list.length + '</span>' : '') +
+        '</div>',
+      buttons: [{ label: '关闭' }],
+      onMount: function (mask) {
+        var titleEl = mask.querySelector('.fw-d-head h3');
+        var imgEl = mask.querySelector('[data-fw-lb-img]');
+        var sizeEl = mask.querySelector('[data-fw-lb-size]');
+        var cntEl = mask.querySelector('[data-fw-lb-cnt]');
+        var prevBtn = mask.querySelector('[data-fw-lb-nav="-1"]');
+        var nextBtn = mask.querySelector('[data-fw-lb-nav="1"]');
+
+        function sync() {
+          var p = list[idx];
+          if (titleEl) titleEl.textContent = p.name || '照片预览';
+          if (imgEl) { imgEl.src = p.url; imgEl.alt = p.name || '现场照片'; }
+          if (sizeEl) sizeEl.textContent = p.size ? ('文件大小：' + (p.size / 1024 / 1024).toFixed(2) + ' MB') : '';
+          if (cntEl) cntEl.textContent = (idx + 1) + ' / ' + list.length;
+          if (prevBtn) prevBtn.disabled = idx <= 0;
+          if (nextBtn) nextBtn.disabled = idx >= list.length - 1;
+        }
+        function step(delta) {
+          var next = idx + delta;
+          if (next < 0 || next >= list.length) return;
+          idx = next;
+          sync();
+        }
+        sync();
+        if (prevBtn) prevBtn.onclick = function () { step(-1); };
+        if (nextBtn) nextBtn.onclick = function () { step(1); };
+        if (multi) {
+          onArrow = function (e) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+          };
+          document.addEventListener('keydown', onArrow);
+        }
+      },
+      onClose: function () {
+        if (onArrow) document.removeEventListener('keydown', onArrow);
+      }
     });
   }
 
@@ -1131,7 +1192,7 @@
         };
       }
       host.querySelectorAll('[data-ph-view]').forEach(function (img) {
-        img.onclick = function () { openLightbox(state.photos[+img.dataset.phView]); };
+        img.onclick = function () { openLightbox(state.photos, +img.dataset.phView); };
       });
       host.querySelectorAll('[data-ph-del]').forEach(function (b) {
         b.onclick = function () { state.photos.splice(+b.dataset.phDel, 1); delete errors.photos; render(); };
@@ -1423,7 +1484,7 @@
   function bindDetailEvents(container, r) {
     var photos = Array.isArray(r.photos) ? r.photos : (r.photo && r.photo !== '—' ? [{ name: r.photo, url: makePhotoSvg(r.subject || r.workType || '外勤照片', (r.date || '') + ' · 现场记录') }] : []);
     container.querySelectorAll('[data-fw-dphoto]').forEach(function (btn) {
-      btn.onclick = function () { openLightbox(photos[+btn.dataset.fwDphoto]); };
+      btn.onclick = function () { openLightbox(photos, +btn.dataset.fwDphoto); };
     });
   }
 

@@ -1451,22 +1451,59 @@
       +'</svg>';
     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   }
-  function openImageLightbox(src,title){
+  let caLbCtx=null;
+  function renderCaLightbox(){
+    const mask=document.getElementById('ca-img-lightbox');
+    if(!mask||!caLbCtx)return;
+    const {list,idx}=caLbCtx;
+    const cur=list[idx];
+    const multi=list.length>1;
+    const img=mask.querySelector('#ca-lb-img');
+    const tit=mask.querySelector('#ca-lb-title');
+    const cnt=mask.querySelector('#ca-lb-cnt');
+    const prev=mask.querySelector('[data-ca-lb-nav="-1"]');
+    const next=mask.querySelector('[data-ca-lb-nav="1"]');
+    if(img){img.src=cur.src||demoImageDataUrl('图片',cur.title);img.alt=cur.title||'图片预览';}
+    if(tit)tit.textContent=cur.title||'图片预览';
+    if(cnt){cnt.textContent=(idx+1)+' / '+list.length;cnt.hidden=!multi;}
+    if(prev){prev.hidden=!multi;prev.disabled=idx<=0;}
+    if(next){next.hidden=!multi;next.disabled=idx>=list.length-1;}
+  }
+  function stepCaLightbox(delta){
+    if(!caLbCtx)return;
+    const next=caLbCtx.idx+delta;
+    if(next<0||next>=caLbCtx.list.length)return;
+    caLbCtx.idx=next;
+    renderCaLightbox();
+  }
+  function openImageLightbox(itemsOrSrc,titleOrIdx){
+    const list=Array.isArray(itemsOrSrc)
+      ?itemsOrSrc.filter(Boolean).map(x=>({src:x.src,title:x.title||'图片预览'}))
+      :[{src:itemsOrSrc,title:titleOrIdx||'图片预览'}];
+    if(!list.length)return;
+    const idx=Array.isArray(itemsOrSrc)?Math.max(0,Math.min(list.length-1,Number(titleOrIdx)||0)):0;
     let mask=document.getElementById('ca-img-lightbox');
     if(!mask){
       mask=document.createElement('div');
       mask.id='ca-img-lightbox';
       mask.className='ca-lightbox-mask';
       mask.hidden=true;
-      mask.innerHTML='<div class="ca-lightbox-box"><div class="ca-lightbox-head"><span id="ca-lb-title">图片预览</span><button type="button" class="ca-lightbox-close" aria-label="关闭预览">×</button></div><div class="ca-lightbox-body"><img id="ca-lb-img" alt="图片预览"></div></div>';
+      mask.innerHTML='<div class="ca-lightbox-box"><div class="ca-lightbox-head"><span id="ca-lb-title">图片预览</span><div class="ca-lb-head-r"><span id="ca-lb-cnt" class="ca-lb-cnt" hidden></span><button type="button" class="ca-lightbox-close" aria-label="关闭预览">×</button></div></div><div class="ca-lightbox-body"><button type="button" class="ca-lb-nav prev" data-ca-lb-nav="-1" aria-label="上一张" hidden>‹</button><img id="ca-lb-img" alt="图片预览"><button type="button" class="ca-lb-nav next" data-ca-lb-nav="1" aria-label="下一张" hidden>›</button></div></div>';
       document.body.appendChild(mask);
-      mask.addEventListener('click',e=>{if(e.target===mask||e.target.closest('.ca-lightbox-close'))mask.hidden=true;});
-      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mask.hidden)mask.hidden=true;});
+      mask.addEventListener('click',e=>{
+        const nav=e.target.closest('[data-ca-lb-nav]');
+        if(nav){stepCaLightbox(+nav.dataset.caLbNav);return;}
+        if(e.target===mask||e.target.closest('.ca-lightbox-close')){mask.hidden=true;caLbCtx=null;}
+      });
+      document.addEventListener('keydown',e=>{
+        if(mask.hidden)return;
+        if(e.key==='Escape'){mask.hidden=true;caLbCtx=null;}
+        else if(e.key==='ArrowLeft'){e.preventDefault();stepCaLightbox(-1);}
+        else if(e.key==='ArrowRight'){e.preventDefault();stepCaLightbox(1);}
+      });
     }
-    const img=mask.querySelector('#ca-lb-img');
-    const tit=mask.querySelector('#ca-lb-title');
-    if(img)img.src=src||demoImageDataUrl('图片',title);
-    if(tit)tit.textContent=title||'图片预览';
+    caLbCtx={list,idx};
+    renderCaLightbox();
     mask.hidden=false;
   }
 
@@ -1758,7 +1795,13 @@
       }).join('')+'</div></section>').join('');
       bindMapViewLinks(host);
       host.querySelectorAll('[data-ca-img-preview]').forEach(btn=>{
-        btn.onclick=()=>openImageLightbox(demoImageDataUrl(btn.dataset.caImgLabel,btn.dataset.caImgPreview),btn.dataset.caImgPreview);
+        btn.onclick=()=>{
+          const group=btn.closest('.ca-img-thumbs');
+          const peers=group?[...group.querySelectorAll('[data-ca-img-preview]')]:[btn];
+          const gallery=peers.map(el=>({src:demoImageDataUrl(el.dataset.caImgLabel,el.dataset.caImgPreview),title:el.dataset.caImgPreview}));
+          const startIdx=Math.max(0,peers.indexOf(btn));
+          openImageLightbox(gallery,startIdx);
+        };
       });
       bindSectionCollapses(host);
       return;
@@ -2300,8 +2343,8 @@
         });
         row.querySelectorAll('.ca-img-item').forEach(item=>{
           item.onclick=()=>{
-            const f=files[+item.dataset.imgIdx];
-            if(f)openImageLightbox(f.src||demoImageDataUrl(lbl,f.name),f.name);
+            const gallery=files.map(x=>({src:x.src||demoImageDataUrl(lbl,x.name),title:x.name}));
+            if(gallery.length)openImageLightbox(gallery,+item.dataset.imgIdx);
           };
         });
         if(box){
