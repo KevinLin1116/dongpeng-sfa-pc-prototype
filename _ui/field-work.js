@@ -1351,9 +1351,6 @@
     var rule = getRule(bt, r.workType);
     var chText = formatChannels(r.channels || r.channel);
     var tText = formatTargetSummary(r);
-    if (r.targetName && !r.targetUnfiled && r.targetType) {
-      tText = r.targetName + '（' + r.targetType + (r.targetRegion ? ' · ' + r.targetRegion : '') + '）';
-    }
     var photos = Array.isArray(r.photos) ? r.photos : (r.photo && r.photo !== '—' ? [{ name: r.photo, url: makePhotoSvg(r.subject || r.workType || '外勤照片', (r.date || '') + ' · 现场记录') }] : []);
     var photosHtml = photos.length
       ? '<div class="fw-detail-photos">' + photos.map(function (ph, i) {
