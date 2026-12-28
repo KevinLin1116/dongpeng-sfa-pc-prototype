@@ -656,7 +656,6 @@
     } : null;
 
     var photoTipOpen = false;
-    var dailyOpen = false;
     var errors = {};
     var errorList = [];
 
@@ -823,7 +822,7 @@
           '</div>' +
           '<div class="fw-field' + (errors.subject ? ' has-err' : '') + '" data-f="subject">' +
             '<label class="fw-label"><span class="fw-req">*</span>主题</label>' +
-            '<input class="fw-inp" data-bind="subject" maxlength="255" placeholder="2～255 字，用作日报会议标题" value="' + esc(state.subject) + '">' +
+            '<input class="fw-inp" data-bind="subject" maxlength="255" placeholder="请输入会议主题（2～255 字）" value="' + esc(state.subject) + '">' +
             (errors.subject ? '<div class="fw-err-msg">' + esc(errors.subject) + '</div>' : '') +
           '</div>';
       }
@@ -832,7 +831,6 @@
       var isOnlineMeeting = !!(rule && rule.hasMeeting && state.meetingForm === '线上');
       var tipText = rule ? rule.photoTip : '请选择工作类型以查看对应拍照要求';
       var tipDetail = rule ? rule.photoDetail : '支持 JPG / JPEG / PNG / GIF，2～9 张，单张不超过 20 MB。';
-      var previewLines = buildDailyPreviewLines(state);
       var isDraft = state.status === '草稿';
 
       host.innerHTML =
@@ -903,19 +901,9 @@
               '</div>' +
               '<div class="fw-field fw-full' + (errors.supplement ? ' has-err' : '') + '" data-f="supplement">' +
                 '<label class="fw-label">补充内容</label>' +
-                '<textarea class="fw-ta" style="height:64px" data-bind="supplement" maxlength="200" placeholder="选填，最多 200 字（属于本条外勤，与日报页全日补充分开）">' + esc(state.supplement) + '</textarea>' +
+                '<textarea class="fw-ta" style="height:64px" data-bind="supplement" maxlength="200" placeholder="选填，最多 200 字">' + esc(state.supplement) + '</textarea>' +
                 '<span class="fw-count" data-cnt="supplement">' + state.supplement.length + ' / 200</span>' +
                 (errors.supplement ? '<div class="fw-err-msg">' + esc(errors.supplement) + '</div>' : '') +
-              '</div>' +
-              '<div class="fw-field fw-full">' +
-                '<button type="button" class="fw-fold-btn" data-fw-daily-tg>' +
-                  '<span>' + (dailyOpen ? '▾' : '▸') + ' 工作日报预览</span>' +
-                  (isDraft ? '<span class="tag">尚未计入</span>' : '') +
-                '</button>' +
-                (dailyOpen
-                  ? '<div class="fw-daily-body"><div><b>本次拟新增内容：</b><ul>' + previewLines.map(function (ln) { return '<li>' + esc(ln) + '</li>'; }).join('') + '</ul></div>' +
-                    '<div class="fw-daily-done"><b>当日已完成条目：</b>上午已完成 1 条门店拜访（09:58 签到）</div></div>'
-                  : '') +
               '</div>' +
             '</div>' +
           '</section>' +
@@ -1104,8 +1092,6 @@
 
       var tipEl = host.querySelector('[data-fw-tip]');
       if (tipEl) tipEl.onclick = function () { photoTipOpen = !photoTipOpen; render(); };
-      var dailyTg = host.querySelector('[data-fw-daily-tg]');
-      if (dailyTg) dailyTg.onclick = function () { dailyOpen = !dailyOpen; render(); };
 
       var fileInp = host.querySelector('[data-fw-file]');
       var repInp = host.querySelector('[data-fw-file-rep]');
@@ -1395,7 +1381,6 @@
           return '<button type="button" class="fw-detail-photo" data-fw-dphoto="' + i + '"><img src="' + esc(ph.url) + '" alt="' + esc(ph.name || '现场照片') + '"></button>';
         }).join('') + '</div>'
       : '—';
-    var previewLines = buildDailyPreviewLines(r);
     var sec = function (title, items) {
       return '<section class="section"><h2 class="section-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + (secChevSvg || '') + '<span>' + esc(title) + '</span></span></h2>' +
         '<div class="kv-grid cols-2">' + items.map(function (f) {
@@ -1446,12 +1431,6 @@
       ['当日是否达标', r.dayStandard || '达标']
     ];
 
-    var dailyHtml =
-      '<div data-fw-ddaily>' +
-        '<button type="button" class="fw-fold-btn" data-fw-ddaily-tg><span>▸ 展开工作日报预览</span>' + (stVal === '草稿' ? '<span class="tag">尚未计入</span>' : '') + '</button>' +
-        '<div class="fw-daily-body" hidden><ul>' + previewLines.map(function (ln) { return '<li>' + esc(ln) + '</li>'; }).join('') + '</ul></div>' +
-      '</div>';
-
     return (
       sec('基本信息', [
         ['业务类型', bt],
@@ -1465,7 +1444,6 @@
         ['内容', r.content || '—', { wide: true }],
         ['补充内容', r.supplement || '—', { wide: true }]
       ]) +
-      sec('工作日报预览', [['日报汇总', '', { html: dailyHtml, wide: true }]]) +
       sec('归属与现场信息', sceneItems) +
       sec('系统信息与结果', sysItems)
     );
@@ -1476,15 +1454,6 @@
     container.querySelectorAll('[data-fw-dphoto]').forEach(function (btn) {
       btn.onclick = function () { openLightbox(photos[+btn.dataset.fwDphoto]); };
     });
-    var tg = container.querySelector('[data-fw-ddaily-tg]');
-    if (tg) {
-      tg.onclick = function () {
-        var body = container.querySelector('[data-fw-ddaily] .fw-daily-body');
-        if (!body) return;
-        body.hidden = !body.hidden;
-        tg.querySelector('span').textContent = body.hidden ? '▸ 展开工作日报预览' : '▾ 收起工作日报预览';
-      };
-    }
   }
 
   window.FieldWork = {
