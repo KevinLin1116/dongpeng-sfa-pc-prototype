@@ -56,7 +56,7 @@
       { name: '头部装企拜访', channelMode: 'fixed', fixedChannel: ['家装'], targetMode: 'required', targetScope: 'home_store_bath',
         photoTip: '装企公司门头 / 办公环境照＋与装企负责人沟通洽谈场景照', photoDetail: '固定「家装」渠道，候选对象为家装门店（卫浴）。' },
       { name: '意向客户拜访', channelMode: 'multi', targetMode: 'intent', targetScope: 'intent_bath', hasIntent: true,
-        photoTip: '客户办公 / 经营场所门头照＋与意向客户沟通洽谈场景照', photoDetail: '可选已有意向客户或标记「尚未建档」，并完善品牌、联系人、联系电话与拜访进度。' }
+        photoTip: '客户办公 / 经营场所门头照＋与意向客户沟通洽谈场景照', photoDetail: '外勤对象选填（可选择已有意向客户），并完善品牌、联系人、联系电话与拜访进度。' }
     ],
     '会议': [
       { name: '客户会议', channelMode: 'multi', targetMode: 'none', hasMeeting: true,
@@ -183,7 +183,6 @@
     return arr.length ? arr.join('、') : '—';
   }
   function formatTargetSummary(r) {
-    if (r.targetUnfiled) return '尚未建档';
     if (r.targetName && r.targetName !== '—') return r.targetName;
     if (r.targetId) {
       var c = findCustomer(r.targetId);
@@ -325,7 +324,7 @@
       id: 'FW-20261108-008', code: '2026110800008', date: '2026-11-08', reportDate: '2026-11-08',
       employee: '韩雪', owner: '韩雪', department: '华南大区',
       bizType: '客户拜访', workType: '意向客户拜访', channels: ['家装'], channel: '家装',
-      targetId: '', targetName: '', targetType: '', targetRegion: '', targetUnfiled: true,
+      targetId: '', targetName: '', targetType: '', targetRegion: '', targetUnfiled: false,
       brand: '其他', brandOther: '地方高端定制卫浴（美雅）', contact: '周总', phone: '13755668899', visitProgress: '初次拜访',
       photos: [
         { name: '客户门头.jpg', size: 1820000, url: makePhotoSvg('未建档客户门头', '2026-11-08 10:30 · 海珠区', '#FCEEF0') },
@@ -809,9 +808,19 @@
   /* ── 外勤对象选择器弹窗 ────────────────────────────────────── */
   function openCustomerPicker(rule, selectedChannels, currentState, onPick) {
     var list = getCandidateCustomers(rule, selectedChannels);
-    var allowUnfiled = rule && rule.targetMode === 'intent';
+    var optional = !!(rule && rule.targetMode === 'intent');
     var kw = '';
-    var chosen = currentState.targetUnfiled ? '__UNFILED__' : (currentState.targetId || '');
+    var chosen = currentState.targetId || '';
+    var buttons = [];
+    if (optional) {
+      buttons.push({ label: '清空', onClick: function () { onPick({ unfiled: false, customer: null }); } });
+    }
+    buttons.push({ label: '取消' });
+    buttons.push({ label: '确定', primary: true, onClick: function () {
+      if (chosen) onPick({ unfiled: false, customer: findCustomer(chosen) });
+      else if (optional) onPick({ unfiled: false, customer: null });
+      else return false;
+    }});
 
     openModalBox({
       title: '选择外勤对象',
@@ -819,14 +828,7 @@
       html:
         '<input class="fw-inp" data-fw-csearch placeholder="按客户名称、业务类型或所属地区搜索">' +
         '<div class="fw-cust-list" data-fw-clist></div>',
-      buttons: [
-        { label: '取消' },
-        { label: '确定', primary: true, onClick: function () {
-          if (chosen === '__UNFILED__') onPick({ unfiled: true, customer: null });
-          else if (chosen) onPick({ unfiled: false, customer: findCustomer(chosen) });
-          else return false;
-        }}
-      ],
+      buttons: buttons,
       onMount: function (mask) {
         var inp = mask.querySelector('[data-fw-csearch]');
         var host = mask.querySelector('[data-fw-clist]');
@@ -837,16 +839,10 @@
             return (c.name + ' ' + c.type + ' ' + c.region).toLowerCase().indexOf(q) >= 0;
           });
           var html = '';
-          if (allowUnfiled) {
-            html += '<button type="button" class="fw-cust-item' + (chosen === '__UNFILED__' ? ' sel' : '') + '" data-pick="__UNFILED__">' +
-              '<span class="fw-cust-name">尚未建档（新意向客户）</span>' +
-              '<span class="fw-cust-sub"><span>提交后可快速新建意向客户档案</span></span>' +
-            '</button>';
-          }
-          if (!rows.length && !allowUnfiled) {
+          if (!rows.length) {
             html = '<div style="padding:28px;text-align:center;color:#909399">当前渠道下暂无匹配的外勤对象</div>';
           } else {
-            html += rows.map(function (c) {
+            html = rows.map(function (c) {
               return '<button type="button" class="fw-cust-item' + (chosen === c.id ? ' sel' : '') + '" data-pick="' + esc(c.id) + '">' +
                 '<span class="fw-cust-name">' + esc(c.name) + '</span>' +
                 '<span class="fw-cust-sub"><span>' + esc(c.type) + '</span><span>' + esc(c.region) + '</span></span>' +
@@ -856,7 +852,8 @@
           host.innerHTML = html;
           host.querySelectorAll('[data-pick]').forEach(function (b) {
             b.onclick = function () {
-              chosen = b.getAttribute('data-pick');
+              var next = b.getAttribute('data-pick');
+              chosen = (optional && chosen === next) ? '' : next;
               draw();
             };
           });
@@ -1009,16 +1006,17 @@
       if (rule && rule.targetMode !== 'none') {
         var needCh = rule.channelMode === 'multi' && !state.channels.length;
         var disabled = !state.workType || needCh;
-        var tLabel = state.targetUnfiled ? '尚未建档（新意向客户）' : (state.targetName || '');
+        var tReq = rule.targetMode === 'required';
+        var tLabel = state.targetName || '';
         targetHtml = '<div class="fw-field' + (errors.target ? ' has-err' : '') + '" data-f="target">' +
-          '<label class="fw-label"><span class="fw-req">*</span>外勤对象</label>' +
+          '<label class="fw-label">' + (tReq ? '<span class="fw-req">*</span>' : '') + '外勤对象</label>' +
           '<button type="button" class="fw-target-btn" data-fw-pick-target' + (disabled ? ' disabled' : '') + '>' +
             (disabled ? '<span class="fw-t-ph">请先选择工作类型或渠道</span>'
               : tLabel ? '<span>' + esc(tLabel) + '</span>'
-              : '<span class="fw-t-ph">' + (rule.targetMode === 'intent' ? '请选择已有意向客户或「尚未建档」' : '搜索并选择外勤对象') + '</span>') +
+              : '<span class="fw-t-ph">' + (rule.targetMode === 'intent' ? '选填，搜索并选择意向客户' : '搜索并选择外勤对象') + '</span>') +
             '<span style="color:#909399;font-size:12px">' + (disabled ? '' : '选择') + '</span>' +
           '</button>' +
-          (!disabled && state.targetName && !state.targetUnfiled ? '<div class="fw-target-meta">' + esc(state.targetType) + ' · ' + esc(state.targetRegion) + '</div>' : '') +
+          (!disabled && state.targetName ? '<div class="fw-target-meta">' + esc(state.targetType) + ' · ' + esc(state.targetRegion) + '</div>' : '') +
           (errors.target ? '<div class="fw-err-msg">' + esc(errors.target) + '</div>' : '') +
         '</div>';
       } else if (!state.workType) {
@@ -1320,7 +1318,7 @@
             var cands = next.length ? getCandidateCustomers(rule, next) : [];
             if (!cands.some(function (c) { return c.id === state.targetId; })) {
               var msg = next.length
-                ? '移除/变更「' + esc(ch) + '」后，当前外勤对象「' + esc(state.targetName) + '」超出所选渠道范围，请重新选择' + (rule.targetMode === 'intent' ? '（也可改为「尚未建档」）' : '') + '。'
+                ? '移除/变更「' + esc(ch) + '」后，当前外勤对象「' + esc(state.targetName) + '」超出所选渠道范围，请重新选择。'
                 : '取消全部渠道后，当前外勤对象「' + esc(state.targetName) + '」已失效，请重新选择渠道及外勤对象。';
               openConfirm('外勤对象超出范围', msg, function () {
                 state.channels = next;
@@ -1346,11 +1344,11 @@
           var rule = getRule(state.bizType, state.workType);
           openCustomerPicker(rule, state.channels, state, function (picked) {
             var applyPick = function () {
-              if (picked.unfiled) {
+              if (!picked || !picked.customer) {
                 state.targetId = state.targetName = state.targetType = state.targetRegion = '';
-                state.targetUnfiled = true;
+                state.targetUnfiled = false;
                 origIntentSnapshot = null;
-              } else if (picked.customer) {
+              } else {
                 state.targetId = picked.customer.id;
                 state.targetName = picked.customer.name;
                 state.targetType = picked.customer.type;
@@ -1540,9 +1538,6 @@
           if (!cands.some(function (c) { return c.id === state.targetId; })) addErr('target', '所选外勤对象超出当前适用范围，请重选');
         }
       }
-      if (rule && rule.targetMode === 'intent' && !state.targetUnfiled && !state.targetId) {
-        addErr('target', '请选择已有意向客户或标记「尚未建档」');
-      }
       if (rule && rule.hasActivityCount) {
         if (state.activityCount === '' || !/^\d{1,3}$/.test(state.activityCount)) addErr('activityCount', '请填写活动人数（0～999 的整数）');
       }
@@ -1593,11 +1588,11 @@
         workType: state.workType,
         channels: chOut,
         channel: chOut.length ? chOut.join('、') : '—',
-        targetId: rule && rule.targetMode !== 'none' && !state.targetUnfiled ? state.targetId : '',
-        targetName: rule && rule.targetMode !== 'none' && !state.targetUnfiled ? state.targetName : '',
-        targetType: rule && rule.targetMode !== 'none' && !state.targetUnfiled ? state.targetType : '',
-        targetRegion: rule && rule.targetMode !== 'none' && !state.targetUnfiled ? state.targetRegion : '',
-        targetUnfiled: !!(rule && rule.targetMode === 'intent' && state.targetUnfiled),
+        targetId: rule && rule.targetMode !== 'none' ? state.targetId : '',
+        targetName: rule && rule.targetMode !== 'none' ? state.targetName : '',
+        targetType: rule && rule.targetMode !== 'none' ? state.targetType : '',
+        targetRegion: rule && rule.targetMode !== 'none' ? state.targetRegion : '',
+        targetUnfiled: false,
         activityCount: rule && rule.hasActivityCount ? Number(state.activityCount) : undefined,
         accompanyTarget: rule && rule.hasAccompany ? state.accompanyTarget.trim() : '',
         researchConclusion: rule && rule.hasResearch ? state.researchConclusion.trim() : '',
