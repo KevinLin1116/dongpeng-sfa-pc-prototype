@@ -33,6 +33,7 @@
     prev: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>',
     next: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
     clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
     empty: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M9 13h6"/></svg>'
   };
 
@@ -1006,7 +1007,7 @@
       trigger.type = 'button'; trigger.className = 'lk-date-trigger';
       trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-expanded', 'false');
       trigger.setAttribute('aria-label', lab + (dateOnly ? '日期范围' : '时间范围'));
-      trigger.innerHTML = SVG.clock + '<span class="lk-date-summary is-ph">' + phEmpty + '</span>' + SVG.dn;
+      trigger.innerHTML = (dateOnly ? SVG.cal : SVG.clock) + '<span class="lk-date-summary is-ph">' + phEmpty + '</span>' + SVG.dn;
       ctl.appendChild(trigger);
 
       var pop = el('div', 'lk-fbpop lk-date-pop');
@@ -1016,7 +1017,7 @@
       pop.innerHTML =
         '<div class="lk-date-presets"></div>' +
         '<div class="lk-date-main">' +
-          '<div class="lk-date-fields">' +
+          '<div class="lk-date-fields' + (dateOnly ? ' is-date-only' : '') + '">' +
             '<label class="lk-date-part"><span>开始日期</span><input class="lk-fbdate lk-date-start" type="text" inputmode="numeric" placeholder="yyyy/mm/dd" aria-label="' + esc(lab) + '开始日期"></label>' +
             (dateOnly ? '' : '<label class="lk-date-part"><span>开始时间</span><input class="lk-fbdate lk-time-start" type="time" placeholder="--:--" aria-label="' + esc(lab) + '开始时间"></label>') +
             '<span class="lk-date-separator">›</span>' +

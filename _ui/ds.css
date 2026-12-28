@@ -1285,6 +1285,9 @@ tbody .status.off,tbody .status-tag.off,tbody .status-tag.mute{
   display:grid;grid-template-columns:minmax(104px,1fr) minmax(84px,.82fr) 20px minmax(104px,1fr) minmax(84px,.82fr);
   gap:6px;align-items:end;padding:10px;border-bottom:1px solid var(--c-line);
 }
+.lk-date-fields.is-date-only{
+  grid-template-columns:minmax(140px,1fr) 20px minmax(140px,1fr);
+}
 .lk-date-part{display:flex;flex-direction:column;gap:6px;min-width:0}
 .lk-date-part>span{color:var(--c-text-3);font-size:12px;line-height:1.3}
 .lk-date-part input{
