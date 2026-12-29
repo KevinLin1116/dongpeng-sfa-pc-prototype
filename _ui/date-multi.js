@@ -72,7 +72,9 @@
     opts = opts || {};
     var min = opts.min || '';
     var max = opts.max || '';
-    var sameMonth = !!(min && max && min.slice(0, 7) === max.slice(0, 7));
+    var allowedDates = Array.isArray(opts.allowedDates) ? opts.allowedDates.slice() : null;
+    var disabledReasons = (opts.disabledReasons && typeof opts.disabledReasons === 'object') ? opts.disabledReasons : {};
+    var sameMonth = !allowedDates && !!(min && max && min.slice(0, 7) === max.slice(0, 7));
     var inline = !!opts.inline;
     var value = (opts.value || []).slice().map(String).filter(Boolean).sort();
 
@@ -99,12 +101,15 @@
 
     var view = new Date();
     view.setDate(1); view.setHours(0, 0, 0, 0);
-    if (min) { var d0 = parse(min); if (d0) view = new Date(d0.getFullYear(), d0.getMonth(), 1); }
+    if (value[0]) { var dv = parse(value[0]); if (dv) view = new Date(dv.getFullYear(), dv.getMonth(), 1); }
+    else if (allowedDates && allowedDates.length) { var da = parse(allowedDates[0]); if (da) view = new Date(da.getFullYear(), da.getMonth(), 1); }
+    else if (min) { var d0 = parse(min); if (d0) view = new Date(d0.getFullYear(), d0.getMonth(), 1); }
     var anchor = '';
 
     function selected() { return value.slice().sort(); }
     function has(v) { return value.indexOf(v) >= 0; }
     function allowed(v) {
+      if (allowedDates) return allowedDates.indexOf(v) >= 0;
       if (min && v < min) return false;
       if (max && v > max) return false;
       return true;
@@ -137,21 +142,25 @@
         '<div class="dm-nav-group right"><button type="button" class="dm-nav" data-shift="1"' + (sameMonth ? ' disabled' : '') + ' aria-label="下一个月">›</button>' +
         '<button type="button" class="dm-nav" data-shift="12"' + (sameMonth ? ' disabled' : '') + ' aria-label="下一年">»</button></div>' +
         '</header>';
-      var win = sameMonth
-        ? '<p class="dm-win">仅限本月可选（' + md(min) + ' ~ ' + md(max) + '）</p>'
-        : ((min || max) ? '<p class="dm-win">' + (min ? md(min) : '不限') + ' ~ ' + (max ? md(max) : '不限') + ' 可选范围</p>' : '');
+      var win = allowedDates
+        ? '<p class="dm-win">仅可选择已批准的未来休假日期（共 ' + allowedDates.length + ' 天可销）</p>'
+        : (sameMonth
+          ? '<p class="dm-win">仅限本月可选（' + md(min) + ' ~ ' + md(max) + '）</p>'
+          : ((min || max) ? '<p class="dm-win">' + (min ? md(min) : '不限') + ' ~ ' + (max ? md(max) : '不限') + ' 可选范围</p>' : ''));
       var week = '<div class="dm-week">' + WEEK.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>';
       var days = '<div class="dm-days">';
       for (var i = 0; i < 42; i++) {
         var day = new Date(year, month, i - offset + 1), v = iso(day);
         var other = day.getMonth() !== month;
+        var ok = allowed(v);
+        var disTitle = (!ok && disabledReasons[v]) ? ' title="' + String(disabledReasons[v]).replace(/"/g, '&quot;') + '"' : '';
         days += '<button type="button" class="dm-day' +
           (other ? ' other' : '') +
           (v === today ? ' today' : '') +
           (has(v) ? ' on' : '') + '"' +
-          ' data-date="' + v + '" aria-label="' + v + '"' +
+          ' data-date="' + v + '" aria-label="' + v + '"' + disTitle +
           (has(v) ? ' aria-pressed="true"' : '') +
-          (allowed(v) ? '' : ' disabled') + '>' + day.getDate() + '</button>';
+          (ok ? '' : ' disabled') + '>' + day.getDate() + '</button>';
       }
       days += '</div>';
       var foot = '<div class="dm-foot"><span class="dm-sum"></span><span class="dm-grow"></span>' +
