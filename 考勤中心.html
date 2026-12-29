@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>考勤中心 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261229100308">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261229101926">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#303133;background:#F5F7FA}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:center;padding:0 20px;gap:20px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:#909399}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFF5F5;color:#E21413}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid #EBEEF5;display:flex;flex-direction:column}.sb-nav{flex:1;min-height:0;overflow:auto;padding:12px}.tenant-slot{margin-bottom:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;color:#606266;text-decoration:none;position:relative}.nav-i svg{width:16px;height:16px;flex:none}.nav-i.on{background:#FFF5F5;color:#E21413;font-weight:500}.nav-i.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:#E21413;border-radius:1px}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid #EBEEF5;background:#fff;color:#909399}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;gap:0;padding:0;font-size:0}.sb.min .nav-sub{margin:0}.main{flex:1;min-width:0;display:flex;flex-direction:column}.tabs{height:34px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:flex-end;gap:4px;padding:0 16px}.tab{height:30px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px 4px 0 0;background:#E5E8ED;color:#606266;text-decoration:none;font-size:13px}.tab.on{height:34px;background:#fff;color:#E21413}.ws{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;padding:16px;background:#fff;border:1px solid #EBEEF5;border-radius:8px}.pg-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pg-title{margin:0;font-size:18px;line-height:1.4;font-weight:600}.pg-heading{display:flex;align-items:center;gap:12px;min-width:0}.category-divider{width:1px;height:16px;background:#DCDFE6;flex:none}.category-divider[hidden]{display:none!important}
 .pg-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -57,10 +57,10 @@
 @media(max-width:720px){.modal-body .data-grid{grid-template-columns:1fr}.modal-body .data-item.full{grid-column:auto}}
 #modal.report-edit{padding:0;place-items:stretch;background:#F5F7FA;backdrop-filter:none}#modal.report-edit .modal-box{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}#modal.report-edit #modal-form{display:flex;flex:1;min-height:0;flex-direction:column}#modal.report-edit .modal-body{flex:1;padding:20px 24px 28px}
 </style>
-<script src="_ui/shell.js?v=20261229100308" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261229100308">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261229100308">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261229100308">
+<script src="_ui/shell.js?v=20261229101926" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261229101926">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261229101926">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261229101926">
 <style>
 /* 抽屉里：标题与返回交给抽屉头；详情框铺满，去掉页内负边距与边框 */
 html.ds-embed .record-frame{margin:0;border:0;border-radius:0;min-height:100%}
@@ -84,11 +84,58 @@ html.ds-embed body.editing #list-panel{display:none!important}
 /* #modal 是 .shell 的兄弟节点：.shell 仍撑满一屏就会把表单顶到首屏之外，
    编辑时整块让位，抽屉里只留表单 */
 html.ds-embed body.editing .shell{display:none!important}
+/* ── 销假申请（分月多选日历 / 逐日明细 / 额度返还预览） ── */
+.cl-wrap{display:flex;flex-direction:column;gap:14px;width:100%}
+.cl-month-card{border:1px solid #EBEEF5;border-radius:6px;background:#fff;overflow:hidden}
+.cl-month-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:#FAFAFC;border-bottom:1px solid #EBEEF5;font-size:13px;color:#303133}
+.cl-month-head strong{font-weight:600}
+.cl-month-stat{color:#606266;font-size:12.5px}
+.cl-month-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.cl-link-btn{border:0;background:transparent;padding:0;color:#2878E5;font:inherit;font-size:12.5px;cursor:pointer}
+.cl-link-btn:hover{color:#1D63C9}
+.cl-link-btn.mute{color:#909399}
+.cl-month-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:12px 14px}
+.cl-date-chip{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;border:1px solid #DCDFE6;border-radius:6px;background:#fff;cursor:pointer;font:inherit;transition:all .14s;position:relative}
+.cl-date-chip:hover:not(.disabled){border-color:#E21413;background:#FFFBFB}
+.cl-date-chip.on{border-color:#E21413;background:#FFF5F5;box-shadow:0 0 0 1px rgba(226,20,19,.18)}
+.cl-date-chip.disabled{background:#F5F7FA;border-color:#EBEEF5;color:#909399;cursor:not-allowed}
+.cl-chip-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13.5px;font-weight:600;color:#303133}
+.cl-date-chip.on .cl-chip-top{color:#E21413}
+.cl-date-chip.disabled .cl-chip-top{color:#909399;font-weight:500}
+.cl-chip-wk{font-size:12px;font-weight:400;color:#909399}
+.cl-chip-sub{font-size:12px;color:#606266;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-chip-reason{font-size:11.5px;color:#909399;line-height:1.35}
+.cl-check{width:14px;height:14px;border-radius:3px;border:1px solid #C0C4CC;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:10px;color:transparent;background:#fff}
+.cl-date-chip.on .cl-check{background:#E21413;border-color:#E21413;color:#fff}
+.cl-ineligible-box{border-top:1px dashed #EBEEF5;padding:10px 14px;background:#FCFCFE;display:flex;flex-direction:column;gap:6px}
+.cl-ineligible-title{font-size:12px;color:#909399;font-weight:500}
+.cl-ineligible-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px;color:#606266}
+.cl-ineligible-row .lk-mono{color:#606266}
+.cl-quota-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;width:100%}
+.cl-quota-card{border:1px solid #EBEEF5;border-radius:6px;background:#FAFAFC;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.cl-quota-card h4{margin:0;font-size:13px;font-weight:600;color:#303133}
+.cl-quota-line{font-size:13.5px;color:#303133;font-variant-numeric:tabular-nums}
+.cl-quota-line strong{color:#E21413;font-weight:600}
+.cl-quota-line .arrow{color:#909399;margin:0 6px}
+.cl-quota-line .after{color:#1E7E34;font-weight:600}
+.cl-quota-sub{font-size:12px;color:#909399}
+.cl-empty{padding:20px;border:1px dashed #DCDFE6;border-radius:6px;background:#FAFAFC;text-align:center;color:#606266;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cl-note{font-size:12px;color:#909399;line-height:1.45;margin-top:4px}
+.cl-cnt{font-size:12px;color:#909399;text-align:right;margin-top:4px;font-variant-numeric:tabular-nums}
+.cl-cnt.err{color:#E21413}
+.cl-ro-err{color:#E21413!important;font-weight:600}
+.cl-tbl-wrap{width:100%;overflow-x:auto;border:1px solid #EBEEF5;border-radius:6px}
+.cl-tbl-wrap .related-table{margin:0;border:0}
+.cl-tbl-wrap .related-table th,.cl-tbl-wrap .related-table td{padding:8px 12px;font-size:13px;border-bottom:1px solid #EBEEF5;white-space:nowrap}
+.cl-tbl-wrap .related-table tr:last-child td{border-bottom:0}
+.cl-tbl-wrap .related-table td.wrap{white-space:normal;min-width:160px}
+.cl-src-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:4px;background:#EEF5FF;color:#2878E5;font-size:12.5px}
+.cl-src-tag button{border:0;background:transparent;color:#2878E5;cursor:pointer;font-size:12px;padding:0}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261229100308" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261229101926" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd">
 <aside class="sb" id="sb"><div class="sb-nav"><div id="tenant-slot" class="tenant-slot"></div><div class="nav-gap"></div>
 <a class="nav-i" href="#" data-tip="任务中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a><div class="nav-sub"><a class="nav-i" href="任务类型列表.html">任务类型</a><a class="nav-i" href="任务项列表.html">任务项</a><a class="nav-i" href="任务发布列表.html">任务发布</a><a class="nav-i" href="任务清单.html">任务清单</a><a class="nav-i" href="任务项执行结果.html">任务执行结果</a></div>
@@ -209,7 +256,7 @@ html.ds-embed body.editing .shell{display:none!important}
   </section>
 </div>
 <div class="modal-mask" id="modal" hidden><section class="modal-box" role="dialog" aria-modal="true"><header class="modal-head"><h2 id="modal-title">新建</h2><button class="crumb" type="button" onclick="closeModal()" aria-label="关闭">×</button></header><form id="modal-form"><div class="modal-body" id="modal-body"></div><footer class="modal-foot"><button class="btn btn-tertiary" type="button" onclick="closeModal()">取消</button><button class="btn btn-primary" id="modal-submit" type="submit">保存</button></footer></form></section></div>
-<script src="_ui/orgdata.js?v=20261229100308"></script><script src="_ui/org-picker.js?v=20261229100308"></script><script src="_ui/listkit.js?v=20261229100308"></script><script src="_ui/select-picker.js?v=20261229100308"></script><script src="_ui/date-picker.js?v=20261229100308"></script><script src="_ui/tenant.js?v=20261229100308"></script><script src="_ui/date-multi.js?v=20261229100308"></script><script src="_ui/region-rule-picker.js?v=20261229100308"></script><script src="_ui/field-work.js?v=20261229100308"></script><script src="_ui/approval-panel.js?v=20261229100308"></script>
+<script src="_ui/orgdata.js?v=20261229101926"></script><script src="_ui/org-picker.js?v=20261229101926"></script><script src="_ui/listkit.js?v=20261229101926"></script><script src="_ui/select-picker.js?v=20261229101926"></script><script src="_ui/date-picker.js?v=20261229101926"></script><script src="_ui/tenant.js?v=20261229101926"></script><script src="_ui/date-multi.js?v=20261229101926"></script><script src="_ui/region-rule-picker.js?v=20261229101926"></script><script src="_ui/field-work.js?v=20261229101926"></script><script src="_ui/approval-panel.js?v=20261229101926"></script>
 <script>
 Tenant.renderSwitcher(document.getElementById('tenant-slot'));
 var q = new URLSearchParams(location.search);
@@ -419,6 +466,7 @@ function loadAttendanceState() {
       if (m && m.leaveQuota == null) m.leaveQuota = 7;
     });
   }
+  if (typeof seedCurrentUserFutureLeaves === 'function') seedCurrentUserFutureLeaves();
   if (window.FieldWork && Array.isArray(db.field)) {
     var hasV1Field = db.field.some(function(x) { return x && x.bizType; });
     if (!hasV1Field) {
@@ -456,6 +504,8 @@ function editorDrawer(mode, o) {
   var p = '?view=' + encodeURIComponent(view) + (kind ? '&kind=' + encodeURIComponent(kind) : '') + '&edit=' + encodeURIComponent(mode);
   if (o.kind) p += '&ekind=' + encodeURIComponent(o.kind);
   if (o.record) p += '&record=' + encodeURIComponent(o.record);
+  if (o.source) p += '&source=' + encodeURIComponent(o.source);
+  if (o.copy) p += '&copy=' + encodeURIComponent(o.copy);
   var sub = '';
   if (o.record) {
     var r = findActive(o.record), st = r ? statusOf(view, r) : '';
@@ -496,9 +546,9 @@ function hideEditor() {
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function badge(s) {
-  var cls = (s === '正常' || s === '已通过' || s === '已归档' || s === '已完成' || s === '是' || s === '辖区内') ? 'done'
-    : (s === '已签到' || s === '进行中') ? 'info'
-    : (s === '填报中' || s === '审批中' || s === '待审批' || s === '待提交' || s === '非辖区') ? 'wait'
+  var cls = (s === '正常' || s === '已通过' || s === '已归档' || s === '已完成' || s === '是' || s === '辖区内' || s === '有效休假') ? 'done'
+    : (s === '已签到' || s === '进行中' || s === '已销假') ? 'info'
+    : (s === '填报中' || s === '审批中' || s === '待审批' || s === '待提交' || s === '非辖区' || s === '部分通过' || s === '销假审批中') ? 'wait'
     : (s === '迟到' || s === '早退' || s === '异常' || s === '已驳回' || s === '已作废' || s === '流程异常') ? 'err'
     : 'off';
   return '<span class="lk-st ' + cls + '">' + esc(s || '—') + '</span>';
@@ -593,6 +643,619 @@ function validateLeaveDatesAndQuota(employeeName, dateArr, isLeaveApply, exclude
     return { ok: false, msg: '本次休假天数超出本月可用天数（可用 ' + q.availableDays + ' 天）' };
   }
   return { ok: true, quota: q };
+}
+
+/* ── 销假申请产品方案 V1.0：法定假日、资格判定、分月预览、详情明细与流转 ── */
+var STATUTORY_HOLIDAYS = {
+  '01-01': '元旦',
+  '05-01': '劳动节',
+  '05-02': '劳动节',
+  '10-01': '国庆节',
+  '10-02': '国庆节',
+  '10-03': '国庆节'
+};
+function fmtIsoDate(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function todayIso() { return fmtIsoDate(new Date()); }
+function addDaysIso(iso, delta) {
+  var p = String(iso || todayIso()).split('-').map(Number);
+  var d = new Date(p[0], (p[1] || 1) - 1, (p[2] || 1) + delta);
+  return fmtIsoDate(d);
+}
+function weekdayLabel(iso) {
+  var p = String(iso || '').split('-').map(Number);
+  if (p.length !== 3) return '';
+  var d = new Date(p[0], p[1] - 1, p[2]);
+  return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()];
+}
+function holidayNameOf(iso) {
+  return STATUTORY_HOLIDAYS[String(iso || '').slice(5, 10)] || '';
+}
+function personMetaOf(empName) {
+  var p = (Array.isArray(db.personnel) ? db.personnel : []).find(function(x) { return x.employee === empName; })
+    || (Array.isArray(personList) ? personList : []).find(function(x) { return x.employee === empName; });
+  var mgr = managerOf(empName);
+  return {
+    division: (p && p.belongDept) || '卫浴事业部',
+    department: (p && p.department) || (empName === CURRENT_USER.name ? CURRENT_USER.dept : deptOf(empName)),
+    punchRequired: Number(p && p.punchRequired != null ? p.punchRequired : 2) || 2,
+    periods: (p && p.periods) || '08:00–10:00 · 16:30–20:00',
+    approver: (p && p.manager) || (mgr && mgr.name) || '陈仁开'
+  };
+}
+function recoverySummaryFor(empName) {
+  var m = personMetaOf(empName);
+  var timesText = m.punchRequired <= 1 ? '恢复当日 1 次打卡（' + m.periods.split('·')[0].trim() + '）' : '恢复上午、下午打卡（' + m.periods + '）';
+  return timesText + '，按当日人员规则执行外勤要求';
+}
+function seedCurrentUserFutureLeaves() {
+  if (!Array.isArray(db.leave)) db.leave = [];
+  var today = todayIso();
+  var alreadySeeded = db.leave.some(function(x) {
+    return x && x.employee === CURRENT_USER.name && x.opType !== '销假申请' && String(x.id || '').indexOf('LV-DEMO-') === 0;
+  });
+  if (alreadySeeded) return;
+  var d0 = today;
+  var d1 = addDaysIso(today, 1);
+  var d2 = addDaysIso(today, 2);
+  var d4 = addDaysIso(today, 4);
+  var d6 = addDaysIso(today, 6);
+  var nextJan1 = (new Date().getFullYear() + 1) + '-01-01';
+  var holDate = (nextJan1 > today && nextJan1 <= addDaysIso(today, 45)) ? nextJan1 : (new Date().getFullYear() + 1) + '-01-01';
+  var ord1Dates = [d0, d1, d2].sort();
+  var ord2Dates = [d4, d6, holDate].filter(function(v, i, a) { return a.indexOf(v) === i; }).sort();
+  var meta = personMetaOf(CURRENT_USER.name);
+  var ym1 = d1.slice(0, 7).replace('-', '');
+  db.leave.push({
+    id: 'LV-DEMO-' + ym1 + '01',
+    opType: '休假申请',
+    employee: CURRENT_USER.name,
+    employeeNo: CURRENT_USER.no,
+    division: meta.division,
+    department: meta.department,
+    dates: ord1Dates.join(','),
+    start: ord1Dates[0],
+    end: ord1Dates[ord1Dates.length - 1],
+    days: ord1Dates.length,
+    dateText: ord1Dates.join('、'),
+    reason: '家庭事务调休安排',
+    availableDays: 7, remainingDays: 4, applyableDays: 4, remainingApplyableDays: 4,
+    approver: meta.approver,
+    approveTime: addDaysIso(today, -2) + ' 10:20',
+    approvalOpinion: '同意',
+    approval: '已通过',
+    status: '已归档',
+    owner: CURRENT_USER.name
+  });
+  db.leave.push({
+    id: 'LV-DEMO-' + ym1 + '02',
+    opType: '休假申请',
+    employee: CURRENT_USER.name,
+    employeeNo: CURRENT_USER.no,
+    division: meta.division,
+    department: meta.department,
+    dates: ord2Dates.join(','),
+    start: ord2Dates[0],
+    end: ord2Dates[ord2Dates.length - 1],
+    days: ord2Dates.length,
+    dateText: ord2Dates.join('、'),
+    reason: '跨月调休计划（含节假日演示）',
+    availableDays: 7, remainingDays: 4, applyableDays: 4, remainingApplyableDays: 4,
+    approver: meta.approver,
+    approveTime: addDaysIso(today, -1) + ' 15:40',
+    approvalOpinion: '同意',
+    approval: '已通过',
+    status: '已归档',
+    owner: CURRENT_USER.name
+  });
+  db.leave.push({
+    id: 'CL-DEMO-' + ym1 + '01',
+    opType: '销假申请',
+    employee: CURRENT_USER.name,
+    employeeNo: CURRENT_USER.no,
+    division: meta.division,
+    department: meta.department,
+    dates: d2,
+    start: d2,
+    end: d2,
+    days: 1,
+    dateText: d2,
+    sourceLeaveIds: ['LV-DEMO-' + ym1 + '01'],
+    earliestDeadline: d2 + ' 00:00',
+    items: [{
+      date: d2, weekday: weekdayLabel(d2), sourceLeaveId: 'LV-DEMO-' + ym1 + '01',
+      recoveryReq: recoverySummaryFor(CURRENT_USER.name), deadline: d2 + ' 00:00',
+      status: '待审批', refundDays: 0
+    }],
+    reason: '临时需参与华南客户复盘会，申请取消当日调休',
+    approver: meta.approver,
+    approvalOpinion: '待审批',
+    approval: '审批中',
+    status: '审批中',
+    owner: CURRENT_USER.name
+  });
+}
+function getCancelLeaveCandidates(empName, opts) {
+  opts = opts || {};
+  var today = opts.today || todayIso();
+  var excludeCancelId = opts.excludeCancelId || '';
+  var sourceLeaveId = opts.sourceLeaveId || '';
+  var recovery = recoverySummaryFor(empName);
+  var closedMonths = Array.isArray(opts.closedMonths) ? opts.closedMonths : [];
+  var rows = Array.isArray(db.leave) ? db.leave : [];
+
+  var canceledByDate = {};
+  var pendingByDate = {};
+  rows.forEach(function(x) {
+    if (!x || x.employee !== empName || x.opType !== '销假申请') return;
+    if (excludeCancelId && x.id === excludeCancelId) return;
+    var items = Array.isArray(x.items) && x.items.length
+      ? x.items
+      : String(x.dates || '').split(',').filter(Boolean).map(function(d) { return { date: d, status: x.approval === '已通过' || x.status === '已归档' ? '已通过' : x.status }; });
+    items.forEach(function(it) {
+      if (!it || !it.date) return;
+      if (it.status === '已通过') canceledByDate[it.date] = x.id;
+      else if (it.status === '待审批' || ((x.approval === '审批中' || x.status === '审批中') && !it.status)) pendingByDate[it.date] = x.id;
+    });
+  });
+
+  var byDate = {};
+  rows.forEach(function(x) {
+    if (!x || x.employee !== empName || x.opType === '销假申请') return;
+    if (sourceLeaveId && x.id !== sourceLeaveId) return;
+    var isApproved = x.status === '已归档' || x.approval === '已归档' || x.approval === '已通过';
+    var isPending = x.approval === '审批中' || x.status === '审批中';
+    if (!isApproved && !isPending) return;
+    var ds = String(x.dates || '').split(',').filter(Boolean);
+    ds.forEach(function(d) {
+      if (!byDate[d]) byDate[d] = { date: d, approved: isApproved, pending: isPending, sourceLeaveId: x.id, sourceIds: [x.id] };
+      else {
+        if (byDate[d].sourceIds.indexOf(x.id) < 0) byDate[d].sourceIds.push(x.id);
+        if (isApproved && !byDate[d].approved) { byDate[d].approved = true; byDate[d].sourceLeaveId = x.id; }
+      }
+    });
+  });
+
+  var eligible = [], ineligible = [], byMonth = {};
+  Object.keys(byDate).sort().forEach(function(d) {
+    var rec = byDate[d];
+    var ym = d.slice(0, 7);
+    var hol = holidayNameOf(d);
+    var item = {
+      date: d,
+      ym: ym,
+      weekday: weekdayLabel(d),
+      sourceLeaveId: rec.sourceLeaveId,
+      recoveryReq: recovery,
+      deadline: d + ' 00:00',
+      eligible: false,
+      statusTag: '',
+      reason: '',
+      pendingCancelId: pendingByDate[d] || '',
+      canceledById: canceledByDate[d] || ''
+    };
+    /* 严格按方案 §3 顺序判定 5 项条件 */
+    if (!rec.approved) {
+      item.statusTag = '休假审批中';
+      item.reason = '休假审批中，暂不可销假';
+    } else if (canceledByDate[d]) {
+      item.statusTag = '已销假';
+      item.reason = '已销假（' + canceledByDate[d] + '）或无有效休假';
+    } else if (d <= today) {
+      item.statusTag = '已过期';
+      item.reason = '今天及以前不能自助销假，实际已工作可申请考勤更正';
+    } else if (hol) {
+      item.statusTag = '法定假日';
+      item.reason = '法定假日（' + hol + '）不可销假。如原休假仍占额度，请联系管理员核对';
+    } else if (!rec.sourceLeaveId || closedMonths.indexOf(ym) >= 0) {
+      item.statusTag = '不可调整';
+      item.reason = '月份已关账或原单归属不清，转管理员核对';
+    } else if (pendingByDate[d]) {
+      item.statusTag = '销假审批中';
+      item.reason = '销假审批中（' + pendingByDate[d] + '），可查看进度或撤回';
+    } else {
+      item.eligible = true;
+      item.statusTag = '可销假';
+    }
+    if (item.eligible) eligible.push(item);
+    else ineligible.push(item);
+    if (!byMonth[ym]) byMonth[ym] = { ym: ym, eligible: [], ineligible: [] };
+    if (item.eligible) byMonth[ym].eligible.push(item);
+    else byMonth[ym].ineligible.push(item);
+  });
+  return { eligible: eligible, ineligible: ineligible, byMonth: byMonth, all: eligible.concat(ineligible) };
+}
+function buildCancelLeavePreview(empName, selectedDates, cand, excludeCancelId) {
+  var map = {};
+  cand.eligible.forEach(function(it) { map[it.date] = it; });
+  var picked = (selectedDates || []).slice().sort().map(function(d) { return map[d]; }).filter(Boolean);
+  var perMonthMap = {};
+  picked.forEach(function(it) {
+    if (!perMonthMap[it.ym]) perMonthMap[it.ym] = [];
+    perMonthMap[it.ym].push(it);
+  });
+  var months = Object.keys(perMonthMap).sort().map(function(ym) {
+    var q = calcLeaveQuota(empName, 0, excludeCancelId, ym);
+    var refundDays = perMonthMap[ym].length;
+    return {
+      ym: ym,
+      label: ym.replace('-', ' 年 ') + ' 月',
+      refundDays: refundDays,
+      currentApplyable: q.applyableDays,
+      afterApplyable: q.applyableDays + refundDays
+    };
+  });
+  return {
+    items: picked,
+    totalDays: picked.length,
+    earliestDeadline: picked.length ? picked[0].deadline : '',
+    months: months
+  };
+}
+function openLeaveById(id) {
+  if (!id) return;
+  if (window.DSDrawer) {
+    var rec = (Array.isArray(db.leave) ? db.leave : []).find(function(x) { return x.id === id; });
+    var t = rec ? (rec.employee + ' · ' + (rec.opType || '休假申请')) : id;
+    var st = rec ? (rec.approval || rec.status || '—') : '正常';
+    DSDrawer.open({
+      title: t,
+      side: 'right',
+      sub: drawerSubForAtt(id, st),
+      src: '考勤中心.html?view=leave&kind=leave&record=' + encodeURIComponent(id)
+    });
+    return;
+  }
+  view = 'leave'; kind = 'leave';
+  openRecord(id);
+}
+function openCancelFromSource(sourceLeaveId) {
+  if (editorDrawer('create', { kind: 'cancel_leave', title: '新建休假/报备', source: sourceLeaveId })) return;
+  openCreate('cancel_leave', { sourceLeaveId: sourceLeaveId });
+}
+function copyResubmitCancel(cancelId) {
+  if (editorDrawer('create', { kind: 'cancel_leave', title: '新建休假/报备', copy: cancelId })) return;
+  openCreate('cancel_leave', { copyFromId: cancelId });
+}
+function renderCancelLeaveFormHtml(ctx) {
+  var isEdit = !!ctx.isEdit;
+  var empName = ctx.empName;
+  var meta = personMetaOf(empName);
+  var opControl = isEdit
+    ? '<div class="data-item readonly"><span class="k">操作类型</span><div class="v">销假申请</div></div>'
+    : '<div class="data-item"><label class="k"><span class="req-star">*</span>操作类型</label><div class="v"><select name="opType">' +
+        '<option value="leave">休假申请</option>' +
+        '<option value="cancel_leave" selected>销假申请</option>' +
+        '<option value="report">考勤报备</option>' +
+        '<option value="single_city">单一城市报备</option>' +
+      '</select></div></div>';
+  var srcBanner = ctx.sourceLeaveId
+    ? '<div style="margin-bottom:10px"><span class="cl-src-tag">已按原休假单 <b class="lk-mono">' + esc(ctx.sourceLeaveId) + '</b> 筛选可销日期 <button type="button" data-cl-clear-src>查看全部可销日期</button></span></div>'
+    : '';
+  var selfApproveErr = !meta.approver || meta.approver === empName;
+  return (
+    '<section class="sec-card"><h3 class="sec-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + SEC_CHEV_SVG + '<span>申请信息</span></span></h3>' +
+      '<div class="data-grid">' +
+        opControl +
+        '<div class="data-item readonly"><span class="k">申请人</span><div class="v">' + esc(empName) + '</div></div>' +
+        '<div class="data-item readonly"><span class="k">事业部</span><div class="v">' + esc(meta.division) + '</div></div>' +
+        '<div class="data-item readonly"><span class="k">所属部门</span><div class="v">' + esc(meta.department) + '</div></div>' +
+        '<div class="data-item full" data-field-key="clDates">' +
+          '<label class="k"><span class="req-star">*</span>销假日期</label>' +
+          srcBanner +
+          '<div class="cl-wrap" data-cl-picker></div>' +
+          '<div class="field-err-msg" data-cl-err="dates" hidden></div>' +
+        '</div>' +
+        '<div class="data-item full" data-field-key="clReason">' +
+          '<label class="k"><span class="req-star">*</span>销假说明</label>' +
+          '<div class="v"><textarea name="reason" maxlength="200" data-cl-reason placeholder="请填写销假说明（去掉首尾空格后 1～200 字，无需附件）">' + esc(ctx.reason || '') + '</textarea></div>' +
+          '<div class="cl-cnt" data-cl-rcnt>' + String(ctx.reason || '').trim().length + ' / 200</div>' +
+          '<div class="field-err-msg" data-cl-err="reason" hidden></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+    '<section class="sec-card"><h3 class="sec-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + SEC_CHEV_SVG + '<span>日期明细</span></span></h3>' +
+      '<div data-cl-details></div>' +
+    '</section>' +
+    '<section class="sec-card"><h3 class="sec-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + SEC_CHEV_SVG + '<span>额度预览</span></span></h3>' +
+      '<div data-cl-quota></div>' +
+    '</section>' +
+    '<section class="sec-card"><h3 class="sec-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + SEC_CHEV_SVG + '<span>审批信息</span></span></h3>' +
+      '<div class="data-grid">' +
+        '<div class="data-item readonly"><span class="k">审批人</span><div class="v' + (selfApproveErr ? ' cl-ro-err' : '') + '">' +
+          esc(selfApproveErr ? '未配置有效上级或与本人相同，请联系管理员改派' : meta.approver) +
+        '</div></div>' +
+        '<div class="data-item readonly"><span class="k">最早截止时间</span><div class="v" data-cl-deadline>—</div><div class="ro-formula" data-cl-deadline-sub></div></div>' +
+      '</div>' +
+      '<div class="cl-note">审批通过前不返还额度，未获批准前原休假继续有效。</div>' +
+    '</section>'
+  );
+}
+function mountCancelLeaveForm(bodyEl, ctx) {
+  var submitBtn = document.getElementById('modal-submit');
+  var selected = (ctx.initialDates || []).slice();
+  var sourceLeaveId = ctx.sourceLeaveId || '';
+  var empName = ctx.empName;
+  var meta = personMetaOf(empName);
+  var invalidSelected = [];
+
+  function setErr(k, msg) {
+    var el = bodyEl.querySelector('[data-cl-err="' + k + '"]');
+    if (el) { el.textContent = msg || ''; el.hidden = !msg; }
+  }
+  function paint() {
+    var cand = getCancelLeaveCandidates(empName, { excludeCancelId: ctx.excludeCancelId, sourceLeaveId: sourceLeaveId });
+    var eligMap = {};
+    cand.eligible.forEach(function(it) { eligMap[it.date] = it; });
+    invalidSelected = selected.filter(function(d) { return !eligMap[d]; });
+
+    var pickerHost = bodyEl.querySelector('[data-cl-picker]');
+    var monthKeys = Object.keys(cand.byMonth).sort();
+    if (!cand.eligible.length && !cand.ineligible.length) {
+      pickerHost.innerHTML = '<div class="cl-empty"><span>当前暂无可销的未来已批准休假日期。</span><button type="button" class="btn btn-tertiary" data-cl-goto-leave>查看我的休假</button></div>';
+    } else {
+      pickerHost.innerHTML = (!cand.eligible.length
+        ? '<div class="cl-empty"><span>当前筛选下无可销假日期（原因见下方列表）。</span><button type="button" class="btn btn-tertiary" data-cl-goto-leave>查看我的休假</button></div>'
+        : '') +
+      monthKeys.map(function(ym) {
+        var bucket = cand.byMonth[ym];
+        var mTitle = ym.replace('-', ' 年 ') + ' 月';
+        var mSelCount = bucket.eligible.filter(function(it) { return selected.indexOf(it.date) >= 0; }).length;
+        var allPicked = bucket.eligible.length > 0 && mSelCount === bucket.eligible.length;
+        var gridHtml = bucket.eligible.length
+          ? '<div class="cl-month-grid">' + bucket.eligible.map(function(it) {
+              var on = selected.indexOf(it.date) >= 0;
+              return '<button type="button" class="cl-date-chip' + (on ? ' on' : '') + '" data-cl-date="' + esc(it.date) + '">' +
+                '<span class="cl-chip-top"><span>' + esc(it.date.slice(5)) + ' <span class="cl-chip-wk">' + esc(it.weekday) + '</span></span><span class="cl-check">✓</span></span>' +
+                '<span class="cl-chip-sub">原单：' + esc(it.sourceLeaveId) + '</span>' +
+              '</button>';
+            }).join('') + '</div>'
+          : '';
+        var ineligHtml = bucket.ineligible.length
+          ? '<div class="cl-ineligible-box"><div class="cl-ineligible-title">不可选日期（' + bucket.ineligible.length + ' 天）</div>' +
+              bucket.ineligible.map(function(it) {
+                return '<div class="cl-ineligible-row">' +
+                  '<span class="lk-mono">' + esc(it.date) + ' ' + esc(it.weekday) + '</span>' +
+                  badge(it.statusTag) +
+                  '<span>' + esc(it.reason) + '</span>' +
+                  (it.pendingCancelId ? '<button type="button" class="cl-link-btn" data-open-leave-id="' + esc(it.pendingCancelId) + '">查看进度</button>' : '') +
+                '</div>';
+              }).join('') +
+            '</div>'
+          : '';
+        return '<div class="cl-month-card">' +
+          '<div class="cl-month-head"><strong>' + esc(mTitle) + '</strong>' +
+            '<span class="cl-month-stat">可销 ' + bucket.eligible.length + ' 天，已选 ' + mSelCount + ' 天</span>' +
+            (bucket.eligible.length ? '<div class="cl-month-acts"><button type="button" class="cl-link-btn" data-cl-toggle-month="' + esc(ym) + '">' + (allPicked ? '取消全选' : '全选本月可销') + '</button></div>' : '') +
+          '</div>' + gridHtml + ineligHtml +
+        '</div>';
+      }).join('');
+    }
+
+    var preview = buildCancelLeavePreview(empName, selected, cand, ctx.excludeCancelId);
+    var detHost = bodyEl.querySelector('[data-cl-details]');
+    detHost.innerHTML = preview.items.length
+      ? '<div class="cl-tbl-wrap"><table class="related-table"><thead><tr><th>销假日期</th><th>原休假单</th><th>恢复后要求</th><th>审批截止时间</th></tr></thead><tbody>' +
+          preview.items.map(function(it) {
+            return '<tr>' +
+              '<td class="lk-mono">' + esc(it.date) + '（' + esc(it.weekday) + '）</td>' +
+              '<td><button type="button" class="cl-link-btn lk-mono" data-open-leave-id="' + esc(it.sourceLeaveId) + '">' + esc(it.sourceLeaveId) + '</button></td>' +
+              '<td class="wrap">' + esc(it.recoveryReq) + '</td>' +
+              '<td class="lk-mono">' + esc(it.deadline) + '</td>' +
+            '</tr>';
+          }).join('') +
+        '</tbody></table></div>'
+      : '<div class="relation-empty">请先在上方勾选要销假的日期</div>';
+
+    var qHost = bodyEl.querySelector('[data-cl-quota]');
+    var monthSubText = preview.months.length > 1
+      ? '（' + preview.months.map(function(m) { return m.ym.slice(5) + '月 ' + m.refundDays + ' 天'; }).join('，') + '）'
+      : '';
+    qHost.innerHTML =
+      '<div class="data-grid" style="margin-bottom:12px">' +
+        '<div class="data-item readonly"><span class="k">本次销假天数</span><div class="v">' + preview.totalDays + ' 天' + esc(monthSubText) + '</div></div>' +
+      '</div>' +
+      (preview.months.length
+        ? '<div class="cl-quota-grid">' + preview.months.map(function(m) {
+            return '<div class="cl-quota-card">' +
+              '<h4>' + esc(m.label) + ' · 通过后可申请休假</h4>' +
+              '<div class="cl-quota-line"><strong>' + m.currentApplyable + ' 天</strong><span class="arrow">→</span><span class="after">' + m.afterApplyable + ' 天</span></div>' +
+              '<div class="cl-quota-sub">预计返还 ' + m.refundDays + ' 天（审批通过前不返还，原休假继续有效）</div>' +
+            '</div>';
+          }).join('') + '</div>'
+        : '<div class="cl-note">选择销假日期后，将按原休假归属月预览预计返还额度。审批通过前不返还额度。</div>');
+
+    var dlEl = bodyEl.querySelector('[data-cl-deadline]');
+    var dlSub = bodyEl.querySelector('[data-cl-deadline-sub]');
+    if (dlEl) dlEl.textContent = preview.earliestDeadline ? (preview.earliestDeadline + ' 前') : '—';
+    if (dlSub) dlSub.textContent = preview.items.length > 1 ? ('共 ' + preview.items.length + ' 个日期，按休假日当天 00:00 分别到期') : (preview.items.length === 1 ? '到期仍未批准则自动保留原休假' : '');
+
+    if (submitBtn) {
+      submitBtn.textContent = (ctx.isEdit ? '保存销假申请' : '提交销假申请') + '（' + preview.totalDays + ' 天）';
+    }
+    if (invalidSelected.length) {
+      setErr('dates', '以下已选日期资格已变更：' + invalidSelected.join('、') + '，请取消勾选或重新确认后再提交');
+    } else {
+      setErr('dates', '');
+    }
+
+    pickerHost.querySelectorAll('[data-cl-date]').forEach(function(btn) {
+      btn.onclick = function() {
+        var d = btn.getAttribute('data-cl-date');
+        var idx = selected.indexOf(d);
+        if (idx >= 0) selected.splice(idx, 1); else selected.push(d);
+        selected.sort();
+        paint();
+      };
+    });
+    pickerHost.querySelectorAll('[data-cl-toggle-month]').forEach(function(btn) {
+      btn.onclick = function() {
+        var ym = btn.getAttribute('data-cl-toggle-month');
+        var bucket = cand.byMonth[ym];
+        if (!bucket) return;
+        var allDates = bucket.eligible.map(function(it) { return it.date; });
+        var allOn = allDates.length > 0 && allDates.every(function(d) { return selected.indexOf(d) >= 0; });
+        if (allOn) selected = selected.filter(function(d) { return allDates.indexOf(d) < 0; });
+        else allDates.forEach(function(d) { if (selected.indexOf(d) < 0) selected.push(d); });
+        selected.sort();
+        paint();
+      };
+    });
+    var gotoBtn = pickerHost.querySelector('[data-cl-goto-leave]');
+    if (gotoBtn) {
+      gotoBtn.onclick = function() {
+        if (isEmbed()) { try { parent.postMessage({ type: 'ds:close' }, '*'); } catch (e) {} }
+        else { closeModal(); view = 'leave'; kind = 'leave'; setupPage(); }
+      };
+    }
+    bodyEl.querySelectorAll('[data-open-leave-id]').forEach(function(btn) {
+      btn.onclick = function() { openLeaveById(btn.getAttribute('data-open-leave-id')); };
+    });
+  }
+
+  var clearSrcBtn = bodyEl.querySelector('[data-cl-clear-src]');
+  if (clearSrcBtn) {
+    clearSrcBtn.onclick = function() {
+      sourceLeaveId = '';
+      clearSrcBtn.closest('.cl-src-tag').parentNode.remove();
+      paint();
+    };
+  }
+  var reasonTa = bodyEl.querySelector('[data-cl-reason]');
+  var reasonCnt = bodyEl.querySelector('[data-cl-rcnt]');
+  if (reasonTa) {
+    reasonTa.oninput = function() {
+      var len = reasonTa.value.trim().length;
+      if (reasonCnt) { reasonCnt.textContent = len + ' / 200'; reasonCnt.classList.toggle('err', len > 200); }
+      if (len >= 1 && len <= 200) setErr('reason', '');
+    };
+  }
+  paint();
+
+  return {
+    getSubmitPayload: function() {
+      var cand = getCancelLeaveCandidates(empName, { excludeCancelId: ctx.excludeCancelId, sourceLeaveId: sourceLeaveId });
+      var eligMap = {};
+      cand.eligible.forEach(function(it) { eligMap[it.date] = it; });
+      var reason = reasonTa ? reasonTa.value.trim() : '';
+      var ok = true;
+      if (!meta.approver || meta.approver === empName) {
+        showToast('未配置有效审批人或审批人与本人相同，请联系管理员改派');
+        return null;
+      }
+      if (!selected.length) { setErr('dates', '请至少选择 1 个可销假日期'); ok = false; }
+      else {
+        var bad = selected.filter(function(d) { return !eligMap[d]; });
+        if (bad.length) {
+          setErr('dates', '以下日期已不可销假：' + bad.join('、') + '，请确认剩余日期后再提交');
+          ok = false;
+        }
+      }
+      if (reason.length < 1 || reason.length > 200) {
+        setErr('reason', '请填写销假说明（去掉首尾空格后 1～200 字）');
+        ok = false;
+      }
+      if (!ok) { paint(); return null; }
+      var preview = buildCancelLeavePreview(empName, selected, cand, ctx.excludeCancelId);
+      var sourceIds = [];
+      preview.items.forEach(function(it) { if (sourceIds.indexOf(it.sourceLeaveId) < 0) sourceIds.push(it.sourceLeaveId); });
+      return {
+        dates: selected.slice().sort().join(','),
+        start: selected[0],
+        end: selected[selected.length - 1],
+        days: preview.totalDays,
+        dateText: selected.slice().sort().join('、'),
+        reason: reason,
+        division: meta.division,
+        department: meta.department,
+        approver: meta.approver,
+        sourceLeaveIds: sourceIds,
+        earliestDeadline: preview.earliestDeadline,
+        items: preview.items.map(function(it) {
+          return {
+            date: it.date,
+            weekday: it.weekday,
+            sourceLeaveId: it.sourceLeaveId,
+            recoveryReq: it.recoveryReq,
+            deadline: it.deadline,
+            status: '待审批',
+            refundDays: 0
+          };
+        })
+      };
+    }
+  };
+}
+function renderCancelLeaveDetailSections(r) {
+  var items = Array.isArray(r.items) && r.items.length
+    ? r.items
+    : String(r.dates || '').split(',').filter(Boolean).map(function(d) {
+        var isPass = r.approval === '已通过' || r.status === '已归档';
+        return {
+          date: d, weekday: weekdayLabel(d), sourceLeaveId: (r.sourceLeaveIds && r.sourceLeaveIds[0]) || '',
+          recoveryReq: recoverySummaryFor(r.employee), deadline: d + ' 00:00',
+          status: isPass ? '已通过' : (r.approval === '已驳回' || r.status === '已驳回' ? '已驳回' : (r.status === '已撤回' ? '已撤回' : '待审批')),
+          refundDays: isPass ? 1 : 0
+        };
+      });
+  var byMonth = {};
+  items.forEach(function(it) {
+    var ym = String(it.date || '').slice(0, 7);
+    if (!byMonth[ym]) byMonth[ym] = { ym: ym, total: 0, refunded: 0, pending: 0 };
+    byMonth[ym].total += 1;
+    if (it.status === '已通过') byMonth[ym].refunded += (it.refundDays || 1);
+    if (it.status === '待审批') byMonth[ym].pending += 1;
+  });
+  var detailsHtml = '<section class="section"><h2 class="section-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + SEC_CHEV_SVG + '<span>日期明细</span></span></h2>' +
+    '<div class="cl-tbl-wrap"><table class="related-table"><thead><tr><th>销假日期</th><th>原休假单</th><th>日期状态</th><th>截止时间</th><th>恢复后要求</th><th>返还额度</th></tr></thead><tbody>' +
+    items.map(function(it) {
+      var srcHtml = it.sourceLeaveId ? '<button type="button" class="cl-link-btn lk-mono" data-open-leave-id="' + esc(it.sourceLeaveId) + '">' + esc(it.sourceLeaveId) + '</button>' : '—';
+      return '<tr>' +
+        '<td class="lk-mono">' + esc(it.date) + (it.weekday ? '（' + esc(it.weekday) + '）' : '') + '</td>' +
+        '<td>' + srcHtml + '</td>' +
+        '<td>' + badge(it.status || '待审批') + '</td>' +
+        '<td class="lk-mono">' + esc(it.deadline || (it.date + ' 00:00')) + '</td>' +
+        '<td class="wrap">' + esc(it.recoveryReq || recoverySummaryFor(r.employee)) + '</td>' +
+        '<td>' + (it.refundDays ? ('原月 +' + it.refundDays + ' 天') : '0 天') + '</td>' +
+      '</tr>';
+    }).join('') +
+    '</tbody></table></div></section>';
+  var quotaCards = Object.keys(byMonth).sort().map(function(ym) {
+    var b = byMonth[ym];
+    var q = calcLeaveQuota(r.employee, 0, r.id, ym);
+    return '<div class="cl-quota-card">' +
+      '<h4>' + esc(ym.replace('-', ' 年 ') + ' 月') + '</h4>' +
+      (b.refunded > 0
+        ? '<div class="cl-quota-line">已返还 <span class="after">+' + b.refunded + ' 天</span></div><div class="cl-quota-sub">当前可申请休假：' + q.applyableDays + ' 天</div>'
+        : '<div class="cl-quota-line"><strong>' + q.applyableDays + ' 天</strong><span class="arrow">→</span><span class="after">' + (q.applyableDays + b.pending) + ' 天</span></div><div class="cl-quota-sub">' + (b.pending ? ('预计返还 ' + b.pending + ' 天（审批通过前不返还）') : '本次未产生额度返还') + '</div>') +
+    '</div>';
+  }).join('');
+  var quotaHtml = '<section class="section"><h2 class="section-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + SEC_CHEV_SVG + '<span>额度预览</span></span></h2>' +
+    '<div class="cl-quota-grid">' + quotaCards + '</div></section>';
+  return detailsHtml + quotaHtml;
+}
+function renderOriginalLeaveDatesSection(r) {
+  var isApproved = r.status === '已归档' || r.approval === '已归档' || r.approval === '已通过';
+  if (!isApproved) return '';
+  var ds = String(r.dates || '').split(',').filter(Boolean).sort();
+  if (!ds.length) return '';
+  var cand = getCancelLeaveCandidates(r.employee, { sourceLeaveId: r.id });
+  var byDate = {};
+  cand.all.forEach(function(it) { byDate[it.date] = it; });
+  return '<section class="section"><h2 class="section-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + SEC_CHEV_SVG + '<span>休假日期明细</span></span></h2>' +
+    '<div class="cl-tbl-wrap"><table class="related-table"><thead><tr><th>休假日期</th><th>星期</th><th>状态</th><th>说明 / 关联销假单</th></tr></thead><tbody>' +
+    ds.map(function(d) {
+      var info = byDate[d];
+      var st = info ? (info.eligible ? '有效休假' : info.statusTag) : '有效休假';
+      var relHtml = '';
+      if (info && info.canceledById) relHtml = '<button type="button" class="cl-link-btn lk-mono" data-open-leave-id="' + esc(info.canceledById) + '">销假单 ' + esc(info.canceledById) + '</button>';
+      else if (info && info.pendingCancelId) relHtml = '<button type="button" class="cl-link-btn lk-mono" data-open-leave-id="' + esc(info.pendingCancelId) + '">在途 ' + esc(info.pendingCancelId) + '</button>';
+      else if (info && info.eligible) relHtml = '可发起销假';
+      else relHtml = esc((info && info.reason) || '—');
+      return '<tr><td class="lk-mono">' + esc(d) + '</td><td>' + esc(weekdayLabel(d)) + '</td><td>' + badge(st) + '</td><td>' + relHtml + '</td></tr>';
+    }).join('') +
+    '</tbody></table></div></section>';
 }
 function reportsForMonth() {
   return db.personnel.map(function(p, idx) {
@@ -877,7 +1540,7 @@ function mountList(rows) {
 }
 
 function statusOf(type, r) { return r.approval || r.status || r.life || '正常'; }
-function statusTone(st) { return (st === '正常' || st === '已通过' || st === '已归档' || st === '已完成') ? 'ok' : (st === '已签到' || st === '进行中') ? 'info' : (st === '填报中' || st === '审批中' || st === '待提交') ? 'warn' : (st === '已驳回' || st === '驳回' || st === '已作废' || st === '流程异常') ? 'err' : 'mute'; }
+function statusTone(st) { return (st === '正常' || st === '已通过' || st === '已归档' || st === '已完成' || st === '有效休假') ? 'ok' : (st === '已签到' || st === '进行中' || st === '已销假') ? 'info' : (st === '填报中' || st === '审批中' || st === '待提交' || st === '部分通过') ? 'warn' : (st === '已驳回' || st === '驳回' || st === '已作废' || st === '流程异常') ? 'err' : 'mute'; }
 function dataForActive() {
   return view === 'config' ? (kind === 'person' ? db.personnel : db.monthly)
     : view === 'daily' ? db.daily
@@ -1006,13 +1669,30 @@ function detailGroups(r) {
     g('系统信息', [['编码', r.code], ['业务类型', r.workType], ['生命状态', r.status], ['汇报日期', r.reportDate], ['部门', r.department], ['定位', r.location]]);
   } else if (view === 'leave' && kind === 'leave') {
     var isCancel = r.opType === '销假申请';
-    g('基本信息', [
-      ['操作类型', r.opType || '休假申请'],
-      ['申请人', r.employee],
-      [isCancel ? '销假日期' : '休假日期', r.dateText || r.dates],
-      [isCancel ? '销假说明' : '休假事由', r.reason]
-    ]);
-    if (!isCancel) {
+    if (isCancel) {
+      var cm = personMetaOf(r.employee);
+      g('申请信息', [
+        ['操作类型', '销假申请'],
+        ['申请人', r.employee],
+        ['事业部', r.division || cm.division],
+        ['所属部门', r.department || cm.department],
+        ['销假日期', r.dateText || r.dates],
+        ['销假说明', r.reason]
+      ]);
+      g('审批信息', [
+        ['审批状态', r.approval || r.status],
+        ['审批人', r.approver || cm.approver],
+        ['最早截止时间', r.earliestDeadline ? (r.earliestDeadline + ' 前') : '—'],
+        ['审批时间', r.approveTime || '—'],
+        ['审批意见', r.approvalOpinion || '—']
+      ]);
+    } else {
+      g('基本信息', [
+        ['操作类型', r.opType || '休假申请'],
+        ['申请人', r.employee],
+        ['休假日期', r.dateText || r.dates],
+        ['休假事由', r.reason]
+      ]);
       var apVal = r.applyableDays != null ? r.applyableDays : 4;
       var remApVal = r.remainingApplyableDays != null ? r.remainingApplyableDays : (apVal - (r.days || 0));
       g('额度信息', [
@@ -1022,13 +1702,13 @@ function detailGroups(r) {
         ['本月可申请天数', apVal + ' 天'],
         ['本月剩余可申请天数', remApVal + ' 天']
       ]);
+      g('审批信息', [
+        ['审批状态', r.approval],
+        ['审批人', r.approver || managerOf(r.employee).name],
+        ['审批时间', r.approveTime || '—'],
+        ['审批意见', r.approvalOpinion || '—']
+      ]);
     }
-    g('审批信息', [
-      ['审批状态', r.approval],
-      ['审批人', r.approver || managerOf(r.employee).name],
-      ['审批时间', r.approveTime || '—'],
-      ['审批意见', r.approvalOpinion || '—']
-    ]);
   } else if (view === 'leave') {
     if (r.opType === '单一城市报备') {
       g('基本信息', [
@@ -1472,10 +2152,17 @@ function selectDetailTab(tab) {
       return;
     }
     var html = renderGroups(detailGroups(activeRecord));
+    if (view === 'leave' && kind === 'leave') {
+      if (activeRecord.opType === '销假申请') html += renderCancelLeaveDetailSections(activeRecord);
+      else html += renderOriginalLeaveDatesSection(activeRecord);
+    }
     if (view === 'leave' && kind === 'report' && activeRecord.opType !== '单一城市报备') {
       html += '<section class="section"><h2 class="section-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + SEC_CHEV_SVG + '<span>报备明细表</span></span></h2>' + childTable(activeRecord) + '</section>';
     }
     content.innerHTML = html;
+    content.querySelectorAll('[data-open-leave-id]').forEach(function(btn) {
+      btn.onclick = function() { openLeaveById(btn.getAttribute('data-open-leave-id')); };
+    });
     setupCollapses(content);
     bindRelatedRowClicks(content, activeRecord);
     bindDetailRefClicks(content, activeRecord);
@@ -1537,8 +2224,56 @@ function submitApproval(decision, txtArg) {
   if (decision === 'reject' && !txt) { showToast('请先填写驳回原因'); return; }
   r.approveTime = nowStamp();
   r.approvalOpinion = txt || '同意';
-  if (kind === 'report') r.status = decision === 'approve' ? '已通过' : '已驳回';
-  else { r.approval = decision === 'approve' ? '已通过' : '已驳回'; r.status = decision === 'approve' ? '已归档' : '已驳回'; }
+  if (kind === 'report') {
+    r.status = decision === 'approve' ? '已通过' : '已驳回';
+  } else if (r.opType === '销假申请') {
+    var today = todayIso();
+    var items = Array.isArray(r.items) && r.items.length
+      ? r.items
+      : String(r.dates || '').split(',').filter(Boolean).map(function(d) {
+          return { date: d, weekday: weekdayLabel(d), sourceLeaveId: (r.sourceLeaveIds && r.sourceLeaveIds[0]) || '', recoveryReq: recoverySummaryFor(r.employee), deadline: d + ' 00:00', status: '待审批', refundDays: 0 };
+        });
+    var passCnt = 0, expCnt = 0;
+    items.forEach(function(it) {
+      if (it.status && it.status !== '待审批') {
+        if (it.status === '已通过') passCnt++;
+        else if (it.status === '已到期') expCnt++;
+        return;
+      }
+      if (decision === 'reject') {
+        it.status = '已驳回';
+        it.refundDays = 0;
+      } else if (it.date <= today) {
+        it.status = '已到期';
+        it.refundDays = 0;
+        expCnt++;
+      } else {
+        it.status = '已通过';
+        it.refundDays = 1;
+        passCnt++;
+      }
+    });
+    r.items = items;
+    if (decision === 'reject') {
+      r.approval = '已驳回'; r.status = '已驳回';
+    } else if (passCnt > 0 && expCnt === 0) {
+      r.approval = '已通过'; r.status = '已归档';
+    } else if (passCnt > 0 && expCnt > 0) {
+      r.approval = '部分通过'; r.status = '部分通过';
+    } else {
+      r.approval = '已结束，未生效'; r.status = '已结束，未生效';
+    }
+    persistAttendanceState();
+    openRecord(r.id);
+    showToast(decision === 'reject' ? '已驳回，原休假继续有效，不返还额度'
+      : (passCnt > 0 && expCnt === 0 ? '已通过，' + passCnt + ' 天已取消并返还至原休假月份'
+      : (passCnt > 0 ? '部分通过：' + passCnt + ' 天已返还，' + expCnt + ' 天已到期保留原休假'
+      : '所选日期均已到期，保留原休假未返还额度')));
+    return;
+  } else {
+    r.approval = decision === 'approve' ? '已通过' : '已驳回';
+    r.status = decision === 'approve' ? '已归档' : '已驳回';
+  }
   persistAttendanceState();
   openRecord(r.id);
   showToast(decision === 'approve' ? '已通过，审批流程已归档' : '已驳回，已退回申请人');
@@ -1547,10 +2282,15 @@ function urgeApprover(btn) { var r = activeRecord; if (!r) return; showToast('�
 function recallApproval() {
   var r = activeRecord; if (!r) return;
   if (kind === 'report') r.status = '已撤回';
-  else { r.approval = '已撤回'; r.status = '已撤回'; }
+  else {
+    r.approval = '已撤回'; r.status = '已撤回';
+    if (r.opType === '销假申请' && Array.isArray(r.items)) {
+      r.items.forEach(function(it) { if (!it.status || it.status === '待审批') { it.status = '已撤回'; it.refundDays = 0; } });
+    }
+  }
   persistAttendanceState();
   openRecord(r.id);
-  showToast('已撤回，单据退回待提交');
+  showToast(r.opType === '销假申请' ? '已撤回，原休假保留且未返还额度' : '已撤回，单据退回待提交');
 }
 function openTransfer() {
   if (editorDrawer('transfer', { title: '转办', record: activeRecord && activeRecord.id })) return;
@@ -1603,8 +2343,18 @@ function openRecord(id) {
   var actions = '';
   if (view === 'reports') actions = '<button class="btn btn-tertiary" type="button" onclick="adjustReport()">编辑</button>';
   else if (view === 'config' || view === 'leave' || view === 'field') {
-    var canEdit = !(view === 'leave' && (activeRecord.approval === '已通过' || activeRecord.status === '已通过'));
+    var canEdit = !(view === 'leave' && (activeRecord.approval === '已通过' || activeRecord.status === '已通过' || activeRecord.status === '部分通过' || activeRecord.status === '已结束，未生效'));
     if (canEdit) actions = '<button class="btn btn-tertiary" type="button" onclick="openRecordEditor()">编辑</button>';
+    if (view === 'leave' && kind === 'leave') {
+      if (activeRecord.opType !== '销假申请' && (activeRecord.status === '已归档' || activeRecord.approval === '已通过')) {
+        var srcCand = getCancelLeaveCandidates(activeRecord.employee, { sourceLeaveId: activeRecord.id });
+        if (srcCand.eligible.length) {
+          actions += '<button class="btn btn-primary" type="button" onclick="openCancelFromSource(\'' + esc(activeRecord.id) + '\')">申请销假</button>';
+        }
+      } else if (activeRecord.opType === '销假申请' && (activeRecord.approval === '已驳回' || activeRecord.status === '已驳回' || activeRecord.status === '已撤回')) {
+        actions += '<button class="btn btn-primary" type="button" onclick="copyResubmitCancel(\'' + esc(activeRecord.id) + '\')">复制重提</button>';
+      }
+    }
     if (view === 'config' && kind === 'person') {
       var isOn = activeRecord.attendanceEnabled !== '否';
       actions += '<button class="btn btn-tertiary" type="button" onclick="togglePersonEnabled(\'' + esc(activeRecord.id) + '\',true)">' + (isOn ? '禁用' : '启用') + '</button>';
@@ -2206,6 +2956,33 @@ function openRecordEditor() {
     };
     return;
   }
+  if (view === 'leave' && recordKind === 'cancel_leave') {
+    var clEditBody = document.getElementById('modal-body');
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-submit').disabled = false;
+    var clEditCtx = {
+      isEdit: true,
+      empName: record.employee || CURRENT_USER.name,
+      excludeCancelId: record.id,
+      initialDates: String(record.dates || '').split(',').filter(Boolean),
+      reason: record.reason || ''
+    };
+    clEditBody.innerHTML = renderCancelLeaveFormHtml(clEditCtx);
+    setupCollapses(clEditBody);
+    var clEditApi = mountCancelLeaveForm(clEditBody, clEditCtx);
+    showEditor('detail');
+    document.getElementById('modal-form').onsubmit = function(e) {
+      e.preventDefault();
+      var payload = clEditApi.getSubmitPayload();
+      if (!payload) return;
+      Object.assign(record, payload);
+      persistAttendanceState();
+      closeModal();
+      openRecord(record.id);
+      showToast('销假申请已保存');
+    };
+    return;
+  }
   var defs = editDefsFor(record, recordKind);
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-submit').textContent = '保存';
@@ -2333,13 +3110,14 @@ function doImport(impKind) {
   showToast(impKind === 'month' ? '已导入 1 条月度考勤配置' : '已导入 1 条人员考勤配置');
 }
 
-function openCreate(requestedKind) {
+function openCreate(requestedKind, extraOpts) {
+  extraOpts = extraOpts || {};
   var createKind = requestedKind || (view === 'config' ? (kind === 'person' ? 'person' : 'month') : view === 'leave' ? (kind === 'report' ? 'report' : 'leave') : kind);
   var title = view === 'config'
     ? (createKind === 'month' ? '新建月度考勤配置' : '新建人员考勤配置')
     : view === 'field' ? '新建外勤工作'
     : '新建休假/报备';
-  if (editorDrawer('create', { kind: createKind, title: title })) return;
+  if (editorDrawer('create', { kind: createKind, title: title, source: extraOpts.sourceLeaveId, copy: extraOpts.copyFromId })) return;
   if (view === 'field' && window.FieldWork) {
     var fwCreateBody = document.getElementById('modal-body');
     document.getElementById('modal-title').textContent = '新建外勤工作';
@@ -2376,20 +3154,37 @@ function openCreate(requestedKind) {
     return;
   }
   var defs = [];
+  var clCreateApi = null;
   var bodyEl = document.getElementById('modal-body');
   document.getElementById('modal-submit').textContent = view === 'leave' ? '提交审批' : '保存';
   document.getElementById('modal-submit').disabled = false;
   document.getElementById('modal-title').textContent = title;
   function renderCreateBody(nextKind) {
     createKind = nextKind;
-    defs = createDefs(createKind, false);
-    var extra = (view === 'leave' && createKind === 'report') ? renderReportSubTableSection([]) : '';
-    bodyEl.innerHTML = modalFields(defs, null, false, extra);
-    setupCollapses(bodyEl);
-    mountOrgPickers(bodyEl);
-    mountDatePickers(bodyEl);
-    mountRegionPickers(bodyEl);
-    bindFormEnhancements(bodyEl, createKind);
+    clCreateApi = null;
+    if (view === 'leave' && createKind === 'cancel_leave') {
+      var copyRec = extraOpts.copyFromId ? (db.leave.find(function(x) { return x.id === extraOpts.copyFromId; }) || null) : null;
+      var clCtx = {
+        isEdit: false,
+        empName: CURRENT_USER.name,
+        sourceLeaveId: extraOpts.sourceLeaveId || '',
+        initialDates: copyRec ? String(copyRec.dates || '').split(',').filter(Boolean) : [],
+        reason: copyRec ? (copyRec.reason || '') : ''
+      };
+      bodyEl.innerHTML = renderCancelLeaveFormHtml(clCtx);
+      setupCollapses(bodyEl);
+      clCreateApi = mountCancelLeaveForm(bodyEl, clCtx);
+    } else {
+      document.getElementById('modal-submit').textContent = view === 'leave' ? '提交审批' : '保存';
+      defs = createDefs(createKind, false);
+      var extra = (view === 'leave' && createKind === 'report') ? renderReportSubTableSection([]) : '';
+      bodyEl.innerHTML = modalFields(defs, null, false, extra);
+      setupCollapses(bodyEl);
+      mountOrgPickers(bodyEl);
+      mountDatePickers(bodyEl);
+      mountRegionPickers(bodyEl);
+      bindFormEnhancements(bodyEl, createKind);
+    }
     if (view === 'leave') {
       var opSel = bodyEl.querySelector('select[name="opType"]');
       if (opSel) {
@@ -2403,6 +3198,26 @@ function openCreate(requestedKind) {
   showEditor('list');
   document.getElementById('modal-form').onsubmit = function(e) {
     e.preventDefault();
+    var seq = String(Date.now()).slice(-6), stamp = nowStamp();
+    if (view === 'leave' && createKind === 'cancel_leave' && clCreateApi) {
+      var clPayload = clCreateApi.getSubmitPayload();
+      if (!clPayload) return;
+      db.leave.unshift(Object.assign({
+        id: 'CL-' + seq,
+        opType: '销假申请',
+        employee: CURRENT_USER.name,
+        employeeNo: CURRENT_USER.no,
+        approval: '审批中',
+        approvalOpinion: '待审批',
+        status: '审批中',
+        owner: CURRENT_USER.name
+      }, clPayload));
+      persistAttendanceState();
+      closeModal();
+      setupPage();
+      showToast('已提交销假申请（' + clPayload.days + ' 天），审批通过前原休假继续有效');
+      return;
+    }
     var fd = new FormData(e.currentTarget), o = {};
     defs.forEach(function(d) {
       if (d.type === 'readonly') { o[d.key] = d.value; return; }
@@ -2417,7 +3232,6 @@ function openCreate(requestedKind) {
       var value = fd.get(d.key) || '';
       o[d.key] = (d.type === 'orgPerson' || d.type === 'orgDepartment') ? orgNames(value, d.type === 'orgPerson' ? 'person' : 'department') : value;
     });
-    var seq = String(Date.now()).slice(-6), stamp = nowStamp();
     if (view === 'config' && createKind === 'month') {
       if (!o.start || !o.end || !o.department) { showToast('请完善开始日期、结束日期与归属部门'); return; }
       if (o.reportTypes && (!o.reportStart || !o.reportEnd)) { showToast('填写可报备类型时，请成对填写报备开始与截止日期'); return; }
@@ -2663,7 +3477,7 @@ var editMode = q.get('edit');
 if (editMode) {
   var ekind = q.get('ekind') || '';
   var editJobs = {
-    create: function() { openCreate(ekind || undefined); },
+    create: function() { openCreate(ekind || undefined, { sourceLeaveId: q.get('source') || '', copyFromId: q.get('copy') || '' }); },
     edit: openRecordEditor,
     transfer: openTransfer,
     adjust: adjustReport,
@@ -2672,7 +3486,7 @@ if (editMode) {
   if (editJobs[editMode]) editJobs[editMode]();
 }
 </script>
-<script src="_ui/ds.js?v=20261229100308"></script>
-<script src="_ui/detail-actions.js?v=20261229100308"></script>
-<script src="_ui/drawer.js?v=20261229100308"></script>
+<script src="_ui/ds.js?v=20261229101926"></script>
+<script src="_ui/detail-actions.js?v=20261229101926"></script>
+<script src="_ui/drawer.js?v=20261229101926"></script>
 </body></html>
