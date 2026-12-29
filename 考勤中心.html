@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>考勤中心 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261229105501">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261229111810">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#303133;background:#F5F7FA}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:center;padding:0 20px;gap:20px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:#909399}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFF5F5;color:#E21413}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid #EBEEF5;display:flex;flex-direction:column}.sb-nav{flex:1;min-height:0;overflow:auto;padding:12px}.tenant-slot{margin-bottom:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;color:#606266;text-decoration:none;position:relative}.nav-i svg{width:16px;height:16px;flex:none}.nav-i.on{background:#FFF5F5;color:#E21413;font-weight:500}.nav-i.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:#E21413;border-radius:1px}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid #EBEEF5;background:#fff;color:#909399}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;gap:0;padding:0;font-size:0}.sb.min .nav-sub{margin:0}.main{flex:1;min-width:0;display:flex;flex-direction:column}.tabs{height:34px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:flex-end;gap:4px;padding:0 16px}.tab{height:30px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px 4px 0 0;background:#E5E8ED;color:#606266;text-decoration:none;font-size:13px}.tab.on{height:34px;background:#fff;color:#E21413}.ws{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;padding:16px;background:#fff;border:1px solid #EBEEF5;border-radius:8px}.pg-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pg-title{margin:0;font-size:18px;line-height:1.4;font-weight:600}.pg-heading{display:flex;align-items:center;gap:12px;min-width:0}.category-divider{width:1px;height:16px;background:#DCDFE6;flex:none}.category-divider[hidden]{display:none!important}
 .pg-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -57,10 +57,10 @@
 @media(max-width:720px){.modal-body .data-grid{grid-template-columns:1fr}.modal-body .data-item.full{grid-column:auto}}
 #modal.report-edit{padding:0;place-items:stretch;background:#F5F7FA;backdrop-filter:none}#modal.report-edit .modal-box{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}#modal.report-edit #modal-form{display:flex;flex:1;min-height:0;flex-direction:column}#modal.report-edit .modal-body{flex:1;padding:20px 24px 28px}
 </style>
-<script src="_ui/shell.js?v=20261229105501" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261229105501">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261229105501">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261229105501">
+<script src="_ui/shell.js?v=20261229111810" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261229111810">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261229111810">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261229111810">
 <style>
 /* 抽屉里：标题与返回交给抽屉头；详情框铺满，去掉页内负边距与边框 */
 html.ds-embed .record-frame{margin:0;border:0;border-radius:0;min-height:100%}
@@ -120,7 +120,7 @@ html.ds-embed body.editing .shell{display:none!important}
 </head>
 <body>
 <div class="shell">
-<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261229105501" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261229111810" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd">
 <aside class="sb" id="sb"><div class="sb-nav"><div id="tenant-slot" class="tenant-slot"></div><div class="nav-gap"></div>
 <a class="nav-i" href="#" data-tip="任务中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a><div class="nav-sub"><a class="nav-i" href="任务类型列表.html">任务类型</a><a class="nav-i" href="任务项列表.html">任务项</a><a class="nav-i" href="任务发布列表.html">任务发布</a><a class="nav-i" href="任务清单.html">任务清单</a><a class="nav-i" href="任务项执行结果.html">任务执行结果</a></div>
@@ -226,6 +226,72 @@ html.ds-embed body.editing .shell{display:none!important}
 .att-map-addr svg{width:16px;height:16px;color:#E21413;flex:none;fill:none;stroke:currentColor;stroke-width:2}
 .att-photo-full{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;border-radius:6px;border:1px solid #EBEEF5;background:#F5F7FA}
 .att-photo-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#606266}
+/* 考勤报备明细弹窗、日常考勤选择弹窗与图片组件 */
+.subtbl-ops{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.subtbl-op{border:0;background:transparent;padding:2px 0;color:#2878E5;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none}
+.subtbl-op:hover{color:#1D63C9}
+.subtbl-op.del{color:#909399}
+.subtbl-op.del:hover{color:#E21413}
+.rp-mini-photos{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.rp-mini-ph{width:36px;height:26px;padding:0;border:1px solid #E5E6EB;border-radius:4px;overflow:hidden;background:#F5F7FA;cursor:pointer;flex:none}
+.rp-mini-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.rp-mini-ph:hover{border-color:#E21413}
+.rp-mini-more{font-size:11.5px;color:#909399}
+.rp-mask{z-index:2600}
+.rp-picker-mask{z-index:2700}
+.rp-modal-box{width:min(860px,calc(100vw - 32px));max-height:90vh}
+.rp-picker-box{width:min(980px,calc(100vw - 32px));max-height:88vh}
+.rp-modal-body{padding:16px 20px;overflow:auto;display:flex;flex-direction:column;gap:18px;min-height:0;flex:1}
+.rp-modal-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #EBEEF5;background:#fff;flex:none}
+.rp-picker-foot{justify-content:space-between}
+.rp-sec{display:flex;flex-direction:column;gap:10px}
+.rp-sec-h{margin:0;padding-bottom:6px;border-bottom:1px solid #EBEEF5;font-size:14px;font-weight:600;color:#303133;display:flex;align-items:center;gap:6px}
+.rp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.rp-grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rp-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.rp-field.full{grid-column:1/-1}
+.rp-label{font-size:12.5px;color:#606266;display:flex;align-items:center;gap:3px}
+.rp-input,.rp-select,.rp-textarea{width:100%;box-sizing:border-box;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;font:inherit;font-size:13px;padding:0 10px;height:34px}
+.rp-textarea{height:auto;min-height:68px;padding:8px 10px;resize:vertical;line-height:1.5}
+.rp-input:focus,.rp-select:focus,.rp-textarea:focus{outline:none;border-color:#E21413}
+.rp-field.has-err .rp-input,.rp-field.has-err .rp-select,.rp-field.has-err .rp-textarea,.rp-field.has-err .rp-pick-box{border-color:#E21413}
+.rp-err{font-size:12px;color:#E21413}
+.rp-ro{min-height:34px;padding:6px 10px;border-radius:4px;background:#F5F7FA;border:1px solid #EBEEF5;color:#303133;font-size:13px;line-height:20px;display:flex;align-items:center;word-break:break-word}
+.rp-ro.empty{color:#909399}
+.rp-pick-box{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px 0 10px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;cursor:pointer}
+.rp-pick-box:hover{border-color:#C0C4CC}
+.rp-pick-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#2878E5}
+.rp-pick-val.ph{color:#909399}
+.rp-pick-clear{border:0;background:transparent;color:#909399;font-size:15px;line-height:1;padding:2px 4px;cursor:pointer}
+.rp-pick-clear:hover{color:#E21413}
+.rp-pick-btn{border:0;background:transparent;color:#2878E5;font:inherit;font-size:12.5px;padding:2px 4px;cursor:pointer;white-space:nowrap}
+.rp-pick-btn:hover{color:#1D63C9}
+.rp-photo-box{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid #EBEEF5;border-radius:6px;background:#FAFAFC}
+.rp-photo-grid{display:flex;flex-wrap:wrap;gap:10px}
+.rp-photo-card{position:relative;width:110px;height:82px;border:1px solid #E5E6EB;border-radius:6px;overflow:hidden;background:#F5F7FA}
+.rp-photo-card img{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.rp-photo-ops{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:2px 4px;background:rgba(16,24,40,.58)}
+.rp-photo-ops button{border:0;background:transparent;color:#fff;font-size:11px;cursor:pointer;padding:1px 3px}
+.rp-photo-ops button:hover{color:#FCA5A5}
+.rp-photo-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:110px;height:82px;border:1px dashed #CBD5E1;border-radius:6px;background:#FAFAFC;color:#606266;font:inherit;font-size:12px;cursor:pointer}
+.rp-photo-add:hover{border-color:#E21413;color:#E21413;background:#FFF8F8}
+.rp-photo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#909399}
+.rp-photo-quick{border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;font:inherit;font-size:12px;height:26px;padding:0 9px;cursor:pointer}
+.rp-photo-quick:hover{border-color:#E21413;color:#E21413}
+.rp-pick-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid #EBEEF5;background:#FAFAFC;flex:none}
+.rp-pick-bar .rp-input{flex:1;min-width:200px}
+.rp-pick-bar .rp-select{width:140px;flex:none}
+.rp-pick-scroll{flex:1;min-height:260px;max-height:56vh;overflow:auto}
+.rp-pick-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.rp-pick-tbl th{position:sticky;top:0;z-index:1;height:36px;padding:0 10px;background:#FAFAFA;border-bottom:1px solid #E5E6EB;color:#606266;font-size:12.5px;font-weight:500;text-align:left;white-space:nowrap}
+.rp-pick-tbl td{padding:8px 10px;border-bottom:1px solid #EBEEF5;white-space:nowrap;color:#303133}
+.rp-pick-tbl tbody tr{cursor:pointer}
+.rp-pick-tbl tbody tr:hover{background:#F5F7FA}
+.rp-pick-tbl tbody tr.sel{background:#FFF5F5}
+.rp-pick-tbl tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 #E21413}
+.rp-pick-empty{padding:36px 16px;text-align:center;color:#909399;font-size:13px}
+.rp-pick-sum{font-size:12.5px;color:#606266;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+@media(max-width:720px){.rp-grid,.rp-grid.c4{grid-template-columns:1fr}}
 .att-overlay-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #EBEEF5;flex:none}
 </style>
 <div class="chooser-mask" id="chooser-modal" hidden>
@@ -241,7 +307,7 @@ html.ds-embed body.editing .shell{display:none!important}
   </section>
 </div>
 <div class="modal-mask" id="modal" hidden><section class="modal-box" role="dialog" aria-modal="true"><header class="modal-head"><h2 id="modal-title">新建</h2><button class="crumb" type="button" onclick="closeModal()" aria-label="关闭">×</button></header><form id="modal-form"><div class="modal-body" id="modal-body"></div><footer class="modal-foot"><button class="btn btn-tertiary" type="button" onclick="closeModal()">取消</button><button class="btn btn-primary" id="modal-submit" type="submit">保存</button></footer></form></section></div>
-<script src="_ui/orgdata.js?v=20261229105501"></script><script src="_ui/org-picker.js?v=20261229105501"></script><script src="_ui/listkit.js?v=20261229105501"></script><script src="_ui/select-picker.js?v=20261229105501"></script><script src="_ui/date-picker.js?v=20261229105501"></script><script src="_ui/tenant.js?v=20261229105501"></script><script src="_ui/date-multi.js?v=20261229105501"></script><script src="_ui/region-rule-picker.js?v=20261229105501"></script><script src="_ui/field-work.js?v=20261229105501"></script><script src="_ui/approval-panel.js?v=20261229105501"></script>
+<script src="_ui/orgdata.js?v=20261229111810"></script><script src="_ui/org-picker.js?v=20261229111810"></script><script src="_ui/listkit.js?v=20261229111810"></script><script src="_ui/select-picker.js?v=20261229111810"></script><script src="_ui/date-picker.js?v=20261229111810"></script><script src="_ui/tenant.js?v=20261229111810"></script><script src="_ui/date-multi.js?v=20261229111810"></script><script src="_ui/region-rule-picker.js?v=20261229111810"></script><script src="_ui/field-work.js?v=20261229111810"></script><script src="_ui/approval-panel.js?v=20261229111810"></script>
 <script>
 Tenant.renderSwitcher(document.getElementById('tenant-slot'));
 var q = new URLSearchParams(location.search);
@@ -278,7 +344,7 @@ var db = {
   ],
   reports: [
     { id: 'AR-202611-001', opType: '考勤报备', employee: '徐磊', employeeNo: 'DP00522', action: '考勤报备', requests: 1, remaining: 2, status: '审批中', owner: '徐磊', start: '2026-11-10', children: [{ date: '2026-11-10', type: '辖区异常补卡', reason: '上午拜访客户，未及时打卡', image: '补充说明.png', country: '中国', province: '广东省', city: '惠州市', district: '惠城区', owner: '徐磊' }] },
-    { id: 'AR-202611-002', opType: '考勤报备', employee: '韩雪', employeeNo: 'DP00530', action: '考勤报备', requests: 1, remaining: 2, status: '已归档', owner: '韩雪', start: '2026-11-07', children: [{ date: '2026-11-07', type: '辖区外会议', reason: '经销商门店现场季度经营会议', image: '现场照片.jpg', country: '中国', province: '广东省', city: '汕头市', district: '龙湖区', owner: '韩雪' }] },
+    { id: 'AR-202611-002', opType: '考勤报备', employee: '韩雪', employeeNo: 'DP00530', action: '考勤报备', requests: 1, remaining: 2, status: '已归档', owner: '韩雪', start: '2026-11-06', children: [{ date: '2026-11-06', type: '辖区外会议', reason: '经销商门店现场季度经营会议', image: '现场照片.jpg', country: '中国', province: '广东省', city: '汕头市', district: '龙湖区', owner: '韩雪' }] },
     { id: 'SC-202611-001', opType: '单一城市报备', employee: '郑凯', employeeNo: 'DP00631', action: '单一城市报备', reportRef: 'MR-202611-003', reportRefTitle: '【2026年11月】郑凯(1036)', cityADays: 12.5, cityBDays: 4.0, singleReason: '本月重点支援佛山旗舰展厅重装开业验收，需连续驻点跟进。', attachment: '佛山展厅驻点派工单.pdf', requests: 1, remaining: 2, status: '审批中', owner: '郑凯', start: '2026-11-12', children: [] }
   ],
   adjustments: {}
@@ -345,16 +411,18 @@ var punches = [];
 employeeNames.forEach(function(name, ei) {
   weekdays.slice(0, 20).forEach(function(date, di) {
     ['上午', '下午'].forEach(function(half, hi) {
-      var abnormal = ((ei * 7 + di * 3 + hi * 5) % 29 === 0);
+      var missing = ((ei * 5 + di * 7 + hi * 3) % 37 === 0);
+      var abnormal = !missing && ((ei * 7 + di * 3 + hi * 5) % 29 === 0);
       var c = cities[(ei + di) % cities.length];
+      var regionVal = missing ? '' : (c[1] === '佛山市' ? '佛山市' : (ei % 3 === 0 ? '非辖区' : '辖区'));
       punches.push({
         id: 'AT-' + date.slice(5, 7) + date.slice(8, 10) + '-' + String(ei + 1).padStart(2, '0') + String(hi + 1),
         date: date,
-        time: half === '上午' ? '08:' + String(43 + (di % 16)).padStart(2, '0') : '17:' + String(38 + (ei % 18)).padStart(2, '0'),
-        punchCount: 1,
-        punchDays: 0.5,
-        photo: '打卡现场照片',
-        status: abnormal ? '迟到' : '正常',
+        time: missing ? '—' : (half === '上午' ? '08:' + String(43 + (di % 16)).padStart(2, '0') : '17:' + String(38 + (ei % 18)).padStart(2, '0')),
+        punchCount: missing ? 0 : 1,
+        punchDays: missing ? 0 : 0.5,
+        photo: missing ? '—' : '打卡现场照片',
+        status: missing ? '缺卡' : (abnormal ? '迟到' : '正常'),
         employee: name,
         employeeNo: personList[ei].employeeNo,
         personnelId: personList[ei].id,
@@ -364,18 +432,18 @@ employeeNames.forEach(function(name, ei) {
         half: half,
         startTime: half === '上午' ? '08:00' : '16:30',
         endTime: half === '上午' ? '10:00' : '20:00',
-        inRegion: ei % 3 !== 0,
-        region: ei % 3 === 0 ? '非辖区' : '辖区内',
-        customer: di % 4 === 0 ? '东鹏惠州旗舰店' : '—',
-        reportId: abnormal ? 'AR-202611-' + String(ei + 1).padStart(3, '0') : '—',
+        inRegion: regionVal === '辖区',
+        region: regionVal,
+        customer: (!missing && di % 4 === 0) ? '东鹏惠州旗舰店' : '—',
+        reportId: (abnormal || missing) ? 'AR-202611-' + String(ei + 1).padStart(3, '0') : '—',
         dailyReport: '—',
-        distance: c[1] === '佛山市' ? String(320 + ((ei * 3 + di) % 8) * 260) : '—',
-        country: '中国',
-        province: c[0],
-        city: c[1],
-        district: c[2],
-        address: c[0] + c[1] + c[2] + '商业街附近',
-        coordinate: '23.0215, 113.1214',
+        distance: (!missing && c[1] === '佛山市') ? String(320 + ((ei * 3 + di) % 8) * 260) : '—',
+        country: missing ? '' : '中国',
+        province: missing ? '' : c[0],
+        city: missing ? '' : c[1],
+        district: missing ? '' : c[2],
+        address: missing ? '' : (c[0] + c[1] + c[2] + '商业街附近'),
+        coordinate: missing ? '' : '23.0215, 113.1214',
         department: personList[ei].department,
         operations: personList[ei].operations,
         channel: personList[ei].channel,
@@ -435,15 +503,46 @@ function loadAttendanceState() {
         if (!r.monthReportId) r.monthReportId = 'MR-202611-' + String(pIdx + 1).padStart(3, '0');
         if (!r.monthReportTitle) r.monthReportTitle = '【2026年11月】' + p.employee + '(' + String(p.employeeNo || '').slice(-4) + ')';
       }
-      if (!r.photo || r.photo === '—') r.photo = '打卡现场照片';
-      if (r.region === '辖区') r.region = '辖区内';
-      if (r.city === '佛山市') {
+      if (r.status === '缺卡') {
+        r.photo = '—';
+        if (!r.region || r.region === '辖区内') r.region = '';
+      } else {
+        if (!r.photo || r.photo === '—') r.photo = '打卡现场照片';
+        if (r.region === '辖区内') r.region = '辖区';
+        if (r.city === '佛山市') {
+          r.region = '佛山市';
+        } else if (r.region !== '辖区' && r.region !== '非辖区' && r.region !== '佛山市') {
+          r.region = r.inRegion === false ? '非辖区' : '辖区';
+        }
+        r.inRegion = (r.region === '辖区');
+      }
+      if (r.city === '佛山市' && r.status !== '缺卡') {
         if (!r.distance || r.distance === '—' || Number(r.distance) < 20) {
           r.distance = String(320 + (Math.abs(String(r.id || '').charCodeAt(4) || 0) % 8) * 260);
         }
       } else {
         r.distance = '—';
       }
+    });
+  }
+  if (Array.isArray(db.reports)) {
+    db.reports.forEach(function(rep) {
+      if (!rep || !Array.isArray(rep.children)) return;
+      rep.children.forEach(function(c) {
+        if (!c) return;
+        if (!c.dailyId && Array.isArray(db.daily) && db.daily.length) {
+          var hit = db.daily.find(function(d) { return d.employee === rep.employee && d.date === c.date; })
+            || db.daily.find(function(d) { return d.date === c.date; });
+          if (hit) {
+            var snap = snapshotDailyToReportRow(hit);
+            Object.keys(snap).forEach(function(k) {
+              if (c[k] === undefined || c[k] === null || c[k] === '') c[k] = snap[k];
+            });
+          }
+        }
+        c.photos = normalizeReportPhotos(c);
+        if (!c.image && c.photos.length) c.image = c.photos[0].name;
+      });
     });
   }
   if (Array.isArray(db.monthly)) {
@@ -530,11 +629,76 @@ function hideEditor() {
 }
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function dailyRegionValue(r) {
+  if (!r) return '—';
+  if (r.region === '辖区' || r.region === '非辖区' || r.region === '佛山市') return r.region;
+  if (r.region === '辖区内') return r.city === '佛山市' ? '佛山市' : '辖区';
+  if (r.status === '缺卡' && !r.region) return '—';
+  if (r.city === '佛山市') return '佛山市';
+  return r.inRegion === false ? '非辖区' : '辖区';
+}
+function formatDailyRefTitle(d) {
+  if (!d) return '';
+  return '【' + (d.date || '') + '】' + (d.employee || '') + (d.half || '') + '考勤-' + (d.id || '');
+}
+function makeReportPhotoSvg(title, sub) {
+  var t = esc(title || '审批图片');
+  var s = esc(sub || '考勤报备凭证');
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">' +
+    '<rect width="480" height="320" fill="#F0F4F8"/>' +
+    '<rect x="24" y="20" width="432" height="280" rx="10" fill="#FFFFFF" stroke="#DCE3EC" stroke-width="2"/>' +
+    '<rect x="48" y="46" width="140" height="16" rx="4" fill="#E6EEF8"/>' +
+    '<rect x="48" y="76" width="384" height="10" rx="3" fill="#F1F5F9"/>' +
+    '<rect x="48" y="96" width="320" height="10" rx="3" fill="#F1F5F9"/>' +
+    '<rect x="48" y="128" width="384" height="110" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>' +
+    '<text x="240" y="176" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" fill="#1F2937">' + t + '</text>' +
+    '<text x="240" y="208" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" fill="#64748B">' + s + '</text>' +
+    '<rect x="332" y="256" width="100" height="24" rx="12" fill="#ECFDF5"/>' +
+    '<text x="382" y="272" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#16A34A">报备凭证图</text>' +
+    '</svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function normalizeReportPhotos(row) {
+  if (!row) return [];
+  if (Array.isArray(row.photos) && row.photos.length) {
+    return row.photos.filter(function(p) { return p && p.url; }).map(function(p) {
+      return { name: p.name || '审批图片.jpg', size: p.size || 0, url: p.url };
+    });
+  }
+  if (row.image && row.image !== '—') {
+    return [{ name: row.image, size: 1240000, url: makeReportPhotoSvg(row.image, (row.date || '') + (row.type ? ' · ' + row.type : '')) }];
+  }
+  return [];
+}
+function snapshotDailyToReportRow(d) {
+  if (!d) {
+    return {
+      dailyId: '', date: '', dailyTitle: '',
+      origRegion: '--', origStatus: '--',
+      origCountry: '--', origProvince: '--', origCity: '--', origDistrict: '--',
+      origAddress: '--', origLocation: '--'
+    };
+  }
+  var rv = dailyRegionValue(d);
+  return {
+    dailyId: d.id || '',
+    date: d.date || '',
+    dailyTitle: formatDailyRefTitle(d),
+    origRegion: (rv && rv !== '—') ? rv : '--',
+    origStatus: d.status || '--',
+    origCountry: d.country || '--',
+    origProvince: d.province || '--',
+    origCity: d.city || '--',
+    origDistrict: d.district || '--',
+    origAddress: d.address || '--',
+    origLocation: d.coordinate || d.address || '--'
+  };
+}
 function badge(s) {
-  var cls = (s === '正常' || s === '已通过' || s === '已归档' || s === '已完成' || s === '是' || s === '辖区内' || s === '有效休假') ? 'done'
-    : (s === '已签到' || s === '进行中' || s === '已销假') ? 'info'
+  var cls = (s === '正常' || s === '已通过' || s === '已归档' || s === '已完成' || s === '是' || s === '辖区' || s === '辖区内' || s === '有效休假') ? 'done'
+    : (s === '已签到' || s === '进行中' || s === '已销假' || s === '佛山市') ? 'info'
     : (s === '填报中' || s === '审批中' || s === '待审批' || s === '待提交' || s === '非辖区' || s === '部分通过' || s === '销假审批中') ? 'wait'
-    : (s === '迟到' || s === '早退' || s === '异常' || s === '已驳回' || s === '已作废' || s === '流程异常') ? 'err'
+    : (s === '迟到' || s === '早退' || s === '缺卡' || s === '异常' || s === '已驳回' || s === '已作废' || s === '流程异常') ? 'err'
     : 'off';
   return '<span class="lk-st ' + cls + '">' + esc(s || '—') + '</span>';
 }
@@ -1210,8 +1374,9 @@ function reportsForMonth() {
       return Object.keys(slots).reduce(function(sum, key) { return sum + slots[key]; }, 0);
     }
     var attend = halfDayTotal(valid);
-    var region = halfDayTotal(valid.filter(function(x) { return x.inRegion; }));
-    var nonRegion = Number((attend - region).toFixed(1));
+    var region = halfDayTotal(valid.filter(function(x) { return dailyRegionValue(x) === '辖区'; }));
+    var foshan = halfDayTotal(valid.filter(function(x) { return dailyRegionValue(x) === '佛山市'; }));
+    var nonRegion = halfDayTotal(valid.filter(function(x) { return dailyRegionValue(x) === '非辖区'; }));
     var cityMap = {};
     valid.forEach(function(x) { var key = x.city || '未标注'; cityMap[key] = cityMap[key] || []; cityMap[key].push(x); });
     var cityTotals = Object.keys(cityMap).map(function(name) { return { name: name, days: halfDayTotal(cityMap[name]) }; }).sort(function(a, b) { return b.days - a.days; });
@@ -1231,7 +1396,7 @@ function reportsForMonth() {
       department: p.belongDept,
       regionDays: Number((region + Number(adj.regionDays || 0)).toFixed(1)),
       nonRegionDays: Number((nonRegion + Number(adj.nonRegionDays || 0)).toFixed(1)),
-      foshanDays: Number((valid.filter(function(x) { return x.city === '佛山市'; }).length * 0.5).toFixed(1)),
+      foshanDays: Number(foshan.toFixed(1)),
       cityA: cityA.name,
       cityADays: Number((cityA.days + Number(adj.cityA || 0)).toFixed(1)),
       cityB: cityB.name,
@@ -1369,10 +1534,10 @@ function mountList(rows) {
     add('date', '考勤日期', '118px', { type: 'date', dateOnly: true, label: '考勤日期' });
     add('half', '考勤时段', '96px', { type: 'enum', ctl: 'multi', label: '时段', opts: [['上午', '上午'], ['下午', '下午']] });
     add('time', '打卡时间', '96px', { type: 'time', label: '打卡时间' });
-    add('status', '考勤状态', '100px', { type: 'enum', ctl: 'multi', label: '考勤状态', opts: [['正常', '正常'], ['迟到', '迟到'], ['早退', '早退']] }, null, function(r) { return badge(r.status); });
-    add('region', '辖区内打卡', '110px', { type: 'enum', ctl: 'multi', label: '辖区内打卡', opts: [['辖区内', '辖区内'], ['非辖区', '非辖区']] }, null, function(r) {
-      var rt = (r.inRegion === false || r.region === '非辖区') ? '非辖区' : '辖区内';
-      return badge(rt);
+    add('status', '考勤状态', '100px', { type: 'enum', ctl: 'multi', label: '考勤状态', opts: [['正常', '正常'], ['迟到', '迟到'], ['早退', '早退'], ['缺卡', '缺卡']] }, null, function(r) { return badge(r.status); });
+    add('region', '辖区内打卡', '110px', { type: 'enum', ctl: 'multi', label: '辖区内打卡', opts: [['辖区', '辖区'], ['非辖区', '非辖区'], ['佛山市', '佛山市']] }, null, function(r) {
+      var rt = dailyRegionValue(r);
+      return rt === '—' ? '—' : badge(rt);
     });
     add('photo', '打卡照片', '100px', false, null, function(r) {
       if (!r.photo || r.photo === '—') return '—';
@@ -1540,7 +1705,7 @@ function detailGroups(r) {
     var photoHtml = hasPhoto
       ? '<div class="att-photo-wrap"><button class="att-photo-thumb" type="button" data-open-photo="1" aria-label="查看打卡照片"><img src="' + makePunchPhotoSvg(r) + '" alt="打卡照片"><span class="att-photo-mask">查看大图</span></button></div>'
       : '—';
-    var regionText = r.inRegion === false ? '非辖区' : (r.region === '非辖区' ? '非辖区' : '辖区内');
+    var regionText = dailyRegionValue(r);
     var locAddr = r.address || [r.province, r.city, r.district].filter(Boolean).join('') || '—';
     var locHtml = locAddr !== '—'
       ? '<button class="att-ref-link" type="button" data-open-map="' + esc(locAddr) + '"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg><span>' + esc(locAddr) + '</span></button>'
@@ -1563,7 +1728,7 @@ function detailGroups(r) {
       ['打卡时间', r.time],
       ['考勤状态', r.status, { html: badge(r.status) }],
       ['上午/下午', r.half],
-      ['辖区内打卡', regionText, { html: badge(regionText) }],
+      ['辖区内打卡', regionText, { html: regionText === '—' ? '—' : badge(regionText) }],
       ['打卡次数', (r.punchCount != null ? r.punchCount : 1) + ' 次'],
       ['打卡天数', (r.punchDays != null ? r.punchDays : 0.5) + ' 天'],
       ['开始时间', r.startTime || '—'],
@@ -1787,18 +1952,48 @@ function renderInlineDetailHtml(sections) {
   return sections.map(function(sec) {
     return '<section class="section"><h2 class="section-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + SEC_CHEV_SVG + '<span>' + esc(sec.title) + '</span></span></h2><div class="kv-grid">' +
       sec.fields.map(function(pair) {
-        var full = String(pair[1] || '').length > 40 ? ' wide' : '';
+        var opts = pair[2] || {};
+        if (opts.html !== undefined) {
+          return '<div class="kv' + (opts.wide ? ' wide' : '') + '"><span class="kv-label">' + esc(pair[0]) + '</span><span class="kv-value">' + opts.html + '</span></div>';
+        }
+        var full = (opts.wide || String(pair[1] || '').length > 40) ? ' wide' : '';
         return '<div class="kv' + full + '"><span class="kv-label">' + esc(pair[0]) + '</span><span class="kv-value">' + esc(pair[1] == null || pair[1] === '' ? '—' : pair[1]) + '</span></div>';
       }).join('') +
       '</div></section>';
   }).join('');
 }
+function renderReportPhotoThumbsHtml(row, childIdx, editable) {
+  var photos = normalizeReportPhotos(row);
+  if (!photos.length) return '—';
+  var shown = photos.slice(0, 3);
+  var attr = editable ? ('data-sub-photo-row="' + childIdx + '"') : ('data-child-photo-row="' + childIdx + '"');
+  return '<div class="rp-mini-photos">' +
+    shown.map(function(p, pi) {
+      return '<button type="button" class="rp-mini-ph" ' + attr + ' data-photo-idx="' + pi + '" title="' + esc(p.name || '查看大图') + '"><img src="' + p.url + '" alt="' + esc(p.name || '审批图片') + '"></button>';
+    }).join('') +
+    (photos.length > 3 ? '<span class="rp-mini-more">+' + (photos.length - 3) + '</span>' : '') +
+    '</div>';
+}
 function childTable(r) {
   var kids = r.children || [];
   if (!kids.length) return '<div class="empty-note">暂无报备明细</div>';
-  return '<div class="related-wrap"><table class="related-table"><thead><tr><th>报备类型</th><th>报备日期</th><th>国家</th><th>省</th><th>市</th><th>区</th><th>审批图片</th></tr></thead><tbody>' +
+  return '<div class="related-wrap"><table class="related-table"><thead><tr><th>报备类型</th><th>考勤日期</th><th>报备原因</th><th>国家</th><th>省</th><th>市</th><th>区</th><th>原考勤状态</th><th>原辖区状态</th><th>审批图片</th></tr></thead><tbody>' +
     kids.map(function(c, i) {
-      return '<tr class="clickable" data-rel-child="' + i + '"><td class="rel-link">' + esc(c.type || '—') + '</td><td>' + esc(c.date || '—') + '</td><td>' + esc(c.country || '中国') + '</td><td>' + esc(c.province || '—') + '</td><td>' + esc(c.city || '—') + '</td><td>' + esc(c.district || '—') + '</td><td>' + esc(c.image || '—') + '</td></tr>';
+      var refLabel = c.dailyTitle || c.date || '—';
+      var origSt = (c.origStatus && c.origStatus !== '--') ? badge(c.origStatus) : '--';
+      var origRg = (c.origRegion && c.origRegion !== '--') ? badge(c.origRegion) : '--';
+      return '<tr class="clickable" data-rel-child="' + i + '">' +
+        '<td class="rel-link">' + esc(c.type || '—') + '</td>' +
+        '<td>' + esc(refLabel) + '</td>' +
+        '<td>' + esc(c.reason || '—') + '</td>' +
+        '<td>' + esc(c.country || '中国') + '</td>' +
+        '<td>' + esc(c.province || '—') + '</td>' +
+        '<td>' + esc(c.city || '—') + '</td>' +
+        '<td>' + esc(c.district || '—') + '</td>' +
+        '<td>' + origSt + '</td>' +
+        '<td>' + origRg + '</td>' +
+        '<td>' + renderReportPhotoThumbsHtml(c, i, false) + '</td>' +
+        '</tr>';
     }).join('') + '</tbody></table></div>';
 }
 function label(k) {
@@ -1994,26 +2189,91 @@ function bindDetailRefClicks(container, r) {
 function bindRelatedRowClicks(container, r) {
   var dr = hostDrawer();
   if (!dr || !r) return;
+  container.querySelectorAll('[data-child-photo-row]').forEach(function(btn) {
+    btn.onclick = function(e) {
+      e.stopPropagation();
+      var ci = +btn.getAttribute('data-child-photo-row');
+      var pi = +btn.getAttribute('data-photo-idx') || 0;
+      var c = (r.children || [])[ci];
+      if (!c) return;
+      var photos = normalizeReportPhotos(c);
+      if (photos.length && window.FieldWork && FieldWork.openLightbox) FieldWork.openLightbox(photos, pi);
+    };
+  });
   container.querySelectorAll('[data-rel-child]').forEach(function(tr) {
     tr.onclick = function() {
       var idx = +tr.dataset.relChild;
       var c = (r.children || [])[idx];
       if (!c) return;
       var st = r.status || '正常';
+      var photos = normalizeReportPhotos(c);
+      var refLabel = c.dailyTitle || c.date || '—';
+      var refHtml = c.dailyId
+        ? '<button type="button" class="att-ref-link" data-drawer-open-daily="' + esc(c.dailyId) + '">' + esc(refLabel) + '</button>'
+        : esc(refLabel);
+      var photoHtml = photos.length
+        ? '<div class="rp-mini-photos">' + photos.map(function(p, pi) {
+            return '<button type="button" class="rp-mini-ph" style="width:64px;height:44px" data-drawer-photo="' + pi + '" title="' + esc(p.name || '查看大图') + '"><img src="' + p.url + '" alt="' + esc(p.name || '审批图片') + '"></button>';
+          }).join('') + '</div>'
+        : '--';
+      var origRgHtml = (c.origRegion && c.origRegion !== '--') ? badge(c.origRegion) : '--';
+      var origStHtml = (c.origStatus && c.origStatus !== '--') ? badge(c.origStatus) : '--';
       dr.open({
         title: (c.type || '报备明细') + ' · 报备明细',
         side: 'right',
         sub: drawerSubForAtt(r.id + '-' + (idx + 1), st),
         html: renderInlineDetailHtml([
-          { title: '报备明细信息', fields: [
-            ['报备类型', c.type], ['报备日期', c.date], ['国家', c.country || '中国'],
-            ['省', c.province], ['市', c.city], ['区', c.district], ['审批图片', c.image]
+          { title: '基本信息', fields: [
+            ['报备类型', c.type || '--'],
+            ['考勤日期', refLabel, { html: refHtml }],
+            ['报备原因', c.reason || '--'],
+            ['审批图片', photos.length + ' 张', { html: photoHtml }]
+          ]},
+          { title: '地区定位', fields: [
+            ['国家', c.country || '中国'],
+            ['省', c.province || '--'],
+            ['市', c.city || '--'],
+            ['区', c.district || '--']
+          ]},
+          { title: '原日常考勤信息', fields: [
+            ['原辖区状态', c.origRegion || '--', { html: origRgHtml }],
+            ['原考勤状态', c.origStatus || '--', { html: origStHtml }]
+          ]},
+          { title: '原地区定位', fields: [
+            ['原国家/地区', c.origCountry || '--'],
+            ['原省', c.origProvince || '--'],
+            ['原市', c.origCity || '--'],
+            ['原区', c.origDistrict || '--'],
+            ['原详细地址', c.origAddress || '--'],
+            ['原定位', c.origLocation || '--']
           ]},
           { title: '所属考勤报备', fields: [
             ['报备单号', r.id], ['报备人', r.employee], ['操作类型', r.opType], ['审批状态', st]
           ]}
         ])
       });
+      setTimeout(function() {
+        var scope = document;
+        try { if (window.top && window.top.document) scope = window.top.document; } catch (e) {}
+        scope.querySelectorAll('[data-drawer-photo]').forEach(function(btn) {
+          btn.onclick = function() {
+            var pi = +btn.getAttribute('data-drawer-photo') || 0;
+            if (window.FieldWork && FieldWork.openLightbox) FieldWork.openLightbox(photos, pi);
+          };
+        });
+        scope.querySelectorAll('[data-drawer-open-daily]').forEach(function(btn) {
+          btn.onclick = function() {
+            var did = btn.getAttribute('data-drawer-open-daily');
+            var hit = db.daily.find(function(x) { return x.id === did; });
+            dr.open({
+              title: hit ? ('【' + hit.date + '】' + hit.employee + ' ' + hit.half + '考勤') : ('日常考勤 · ' + did),
+              side: 'right',
+              sub: drawerSubForAtt(did, hit ? hit.status : '正常'),
+              src: '考勤中心.html?view=daily&record=' + encodeURIComponent(did)
+            });
+          };
+        });
+      }, 40);
     };
   });
   container.querySelectorAll('[data-rel-tab]').forEach(function(tr) {
@@ -2585,59 +2845,463 @@ function bindFormEnhancements(root, formKind, editingRecord) {
     refSel.addEventListener('change', syncReportCities);
     syncReportCities();
   }
-  /* 考勤报备明细子表交互 */
+  /* 考勤报备明细子表交互（弹窗添加/编辑 + 日常考勤关联选择器） */
   var subWrap = root.querySelector('#report-subtable-body');
   if (subWrap) {
-    function bindSubRowEvents() {
-      subWrap.querySelectorAll('[data-sub-del]').forEach(function(btn) {
+    var seedRows = (editingRecord && Array.isArray(editingRecord.children))
+      ? editingRecord.children.map(cloneReportSubRow)
+      : [];
+    root._reportSubRows = seedRows;
+    function rerenderReportSubTable() {
+      var list = root._reportSubRows || [];
+      if (!list.length) {
+        subWrap.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#909399;padding:24px 12px">暂未添加报备明细，请点击下方“+ 添加报备明细”</td></tr>';
+      } else {
+        subWrap.innerHTML = list.map(renderReportSubRow).join('');
+      }
+      subWrap.querySelectorAll('[data-sub-edit]').forEach(function(btn) {
         btn.onclick = function() {
-          if (subWrap.querySelectorAll('tr').length <= 1) { showToast('至少保留一条报备明细'); return; }
-          btn.closest('tr').remove();
+          var idx = +btn.getAttribute('data-sub-edit');
+          var cur = (root._reportSubRows || [])[idx];
+          if (!cur) return;
+          openReportItemModal(cur, function(updated) {
+            root._reportSubRows[idx] = updated;
+            rerenderReportSubTable();
+          });
         };
       });
-      subWrap.querySelectorAll('[data-sub-img]').forEach(function(btn) {
+      subWrap.querySelectorAll('[data-sub-del]').forEach(function(btn) {
         btn.onclick = function() {
-          var tr = btn.closest('tr');
-          var inp = tr.querySelector('input[data-col="image"]');
-          var name = '审批截图_' + String(Date.now()).slice(-4) + '.jpg';
-          if (inp) inp.value = name;
-          btn.textContent = name;
+          var idx = +btn.getAttribute('data-sub-del');
+          root._reportSubRows.splice(idx, 1);
+          rerenderReportSubTable();
+        };
+      });
+      subWrap.querySelectorAll('[data-sub-photo-row]').forEach(function(btn) {
+        btn.onclick = function(e) {
+          e.stopPropagation();
+          var ri = +btn.getAttribute('data-sub-photo-row');
+          var pi = +btn.getAttribute('data-photo-idx') || 0;
+          var item = (root._reportSubRows || [])[ri];
+          if (!item) return;
+          var photos = normalizeReportPhotos(item);
+          if (photos.length && window.FieldWork && FieldWork.openLightbox) FieldWork.openLightbox(photos, pi);
         };
       });
     }
     var addBtn = root.querySelector('#report-subtable-add');
     if (addBtn) {
       addBtn.onclick = function() {
-        subWrap.insertAdjacentHTML('beforeend', renderReportSubRow({ type: REPORT_DETAIL_TYPES[0], date: '2026-11-12', country: '中国', province: '广东省', city: '佛山市', district: '禅城区', image: '' }));
-        bindSubRowEvents();
+        openReportItemModal(null, function(item) {
+          root._reportSubRows.push(item);
+          rerenderReportSubTable();
+        });
       };
     }
-    bindSubRowEvents();
+    rerenderReportSubTable();
   }
 }
 
-function renderReportSubRow(row) {
+function cloneReportSubRow(row) {
   row = row || {};
-  var opts = REPORT_DETAIL_TYPES.map(function(t) {
-    return '<option' + (t === row.type ? ' selected' : '') + '>' + esc(t) + '</option>';
-  }).join('');
+  var copy = {};
+  Object.keys(row).forEach(function(k) { copy[k] = row[k]; });
+  copy.photos = normalizeReportPhotos(row);
+  if (!copy.image && copy.photos.length) copy.image = copy.photos[0].name;
+  return copy;
+}
+function renderReportSubRow(row, idx) {
+  row = row || {};
+  var refLabel = row.dailyTitle || row.date || '—';
+  var origSt = (row.origStatus && row.origStatus !== '--') ? badge(row.origStatus) : '--';
+  var origRg = (row.origRegion && row.origRegion !== '--') ? badge(row.origRegion) : '--';
   return '<tr>' +
-    '<td><select data-col="type">' + opts + '</select></td>' +
-    '<td><input type="date" data-col="date" value="' + esc(row.date || '2026-11-12') + '"></td>' +
-    '<td><input type="text" data-col="country" placeholder="国家" value="' + esc(row.country || '中国') + '"></td>' +
-    '<td><input type="text" data-col="province" placeholder="省" value="' + esc(row.province || '广东省') + '"></td>' +
-    '<td><input type="text" data-col="city" placeholder="市" value="' + esc(row.city || '惠州市') + '"></td>' +
-    '<td><input type="text" data-col="district" placeholder="区" value="' + esc(row.district || '惠城区') + '"></td>' +
-    '<td><input type="hidden" data-col="image" value="' + esc(row.image || '') + '"><button class="file-pick-btn" type="button" data-sub-img>' + esc(row.image || '上传审批图片') + '</button></td>' +
-    '<td><button class="subtbl-del" type="button" data-sub-del>删除</button></td>' +
+    '<td>' + esc(row.type || '—') + '</td>' +
+    '<td>' + esc(refLabel) + '</td>' +
+    '<td>' + esc(row.reason || '—') + '</td>' +
+    '<td>' + esc(row.country || '中国') + '</td>' +
+    '<td>' + esc(row.province || '—') + '</td>' +
+    '<td>' + esc(row.city || '—') + '</td>' +
+    '<td>' + esc(row.district || '—') + '</td>' +
+    '<td>' + origSt + '</td>' +
+    '<td>' + origRg + '</td>' +
+    '<td>' + renderReportPhotoThumbsHtml(row, idx, true) + '</td>' +
+    '<td><div class="subtbl-ops"><button class="subtbl-op" type="button" data-sub-edit="' + idx + '">编辑</button><button class="subtbl-op del" type="button" data-sub-del="' + idx + '">删除</button></div></td>' +
     '</tr>';
 }
 function renderReportSubTableSection(rows) {
-  var list = (rows && rows.length) ? rows : [{ type: REPORT_DETAIL_TYPES[0], date: '2026-11-12', country: '中国', province: '广东省', city: '惠州市', district: '惠城区', image: '审批截图.jpg' }];
+  var list = Array.isArray(rows) ? rows : [];
+  var bodyHtml = list.length
+    ? list.map(renderReportSubRow).join('')
+    : '<tr><td colspan="11" style="text-align:center;color:#909399;padding:24px 12px">暂未添加报备明细，请点击下方“+ 添加报备明细”</td></tr>';
   return '<section class="field-group"><h3 class="field-group-title"><span class="req-star">*</span>报备明细表</h3>' +
-    '<div class="subtbl-wrap"><table class="subtbl"><thead><tr><th style="width:144px"><span class="req-star">*</span>报备类型</th><th style="width:132px"><span class="req-star">*</span>报备日期</th><th style="width:82px"><span class="req-star">*</span>国家</th><th style="width:94px"><span class="req-star">*</span>省</th><th style="width:94px"><span class="req-star">*</span>市</th><th style="width:94px"><span class="req-star">*</span>区</th><th style="width:132px"><span class="req-star">*</span>审批图片</th><th style="width:60px">操作</th></tr></thead>' +
-    '<tbody id="report-subtable-body">' + list.map(renderReportSubRow).join('') + '</tbody></table>' +
+    '<div class="subtbl-wrap"><table class="subtbl" style="min-width:1120px"><thead><tr><th style="width:120px">报备类型</th><th style="width:200px">考勤日期</th><th style="width:150px">报备原因</th><th style="width:72px">国家</th><th style="width:84px">省</th><th style="width:84px">市</th><th style="width:84px">区</th><th style="width:92px">原考勤状态</th><th style="width:92px">原辖区状态</th><th style="width:130px">审批图片</th><th style="width:96px">操作</th></tr></thead>' +
+    '<tbody id="report-subtable-body">' + bodyHtml + '</tbody></table>' +
     '<div class="subtbl-bar"><button class="subtbl-add" type="button" id="report-subtable-add">+ 添加报备明细</button><span class="subtbl-hint">支持同时添加多条异常补卡或辖区外工作报备</span></div></div></section>';
+}
+
+function openDailyAttendancePicker(currentDailyId, onSelect) {
+  var selectedId = currentDailyId || '';
+  var kw = '';
+  var statusFilter = '';
+  var regionFilter = '';
+  var mask = document.createElement('div');
+  mask.className = 'att-overlay-mask rp-picker-mask';
+  mask.innerHTML =
+    '<div class="att-overlay-box rp-picker-box" role="dialog" aria-modal="true" aria-label="选择日常考勤数据">' +
+      '<div class="att-overlay-head"><h3>选择日常考勤数据</h3><button class="att-overlay-close" type="button" data-close aria-label="关闭">×</button></div>' +
+      '<div class="rp-pick-bar">' +
+        '<input class="rp-input" type="text" data-pk-kw placeholder="搜索考勤编号、员工姓名、日期或地址">' +
+        '<select class="rp-select" data-pk-status><option value="">考勤状态：全部</option><option value="正常">正常</option><option value="迟到">迟到</option><option value="早退">早退</option><option value="缺卡">缺卡</option></select>' +
+        '<select class="rp-select" data-pk-region><option value="">辖区内打卡：全部</option><option value="辖区">辖区</option><option value="非辖区">非辖区</option><option value="佛山市">佛山市</option></select>' +
+      '</div>' +
+      '<div class="rp-pick-scroll"><table class="rp-pick-tbl"><thead><tr><th style="width:42px"></th><th>考勤编号</th><th>员工工号</th><th>员工姓名</th><th>考勤日期</th><th>考勤时段</th><th>打卡时间</th><th>考勤状态</th><th>辖区内打卡</th><th>省/市/区</th></tr></thead><tbody data-pk-body></tbody></table></div>' +
+      '<div class="rp-modal-foot rp-picker-foot">' +
+        '<div class="rp-pick-sum" data-pk-sum>未选择记录</div>' +
+        '<div style="display:flex;gap:8px"><button class="btn btn-tertiary" type="button" data-close>取消</button><button class="btn btn-primary" type="button" data-pk-ok>确定</button></div>' +
+      '</div>' +
+    '</div>';
+  function close() {
+    document.removeEventListener('keydown', onKey);
+    if (mask.parentNode) mask.parentNode.removeChild(mask);
+  }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  function getFiltered() {
+    var qKw = kw.trim().toLowerCase();
+    return (db.daily || []).slice().sort(function(a, b) {
+      return String(b.date || '').localeCompare(String(a.date || '')) || String(b.id || '').localeCompare(String(a.id || ''));
+    }).filter(function(d) {
+      if (statusFilter && d.status !== statusFilter) return false;
+      if (regionFilter && dailyRegionValue(d) !== regionFilter) return false;
+      if (qKw) {
+        var hay = [d.id, d.employee, d.employeeNo, d.date, d.half, d.province, d.city, d.district, d.address].join(' ').toLowerCase();
+        if (hay.indexOf(qKw) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function updateSum() {
+    var sumEl = mask.querySelector('[data-pk-sum]');
+    var found = (db.daily || []).find(function(x) { return x.id === selectedId; });
+    if (sumEl) sumEl.textContent = found ? ('已选：' + formatDailyRefTitle(found)) : '未选择记录';
+  }
+  function renderRows() {
+    var tbody = mask.querySelector('[data-pk-body]');
+    var list = getFiltered();
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="10" class="rp-pick-empty">暂无匹配的日常考勤数据</td></tr>';
+      updateSum();
+      return;
+    }
+    tbody.innerHTML = list.map(function(d) {
+      var rg = dailyRegionValue(d);
+      var area = [d.province, d.city, d.district].filter(Boolean).join('/') || '—';
+      var isSel = d.id === selectedId;
+      return '<tr data-pk-id="' + esc(d.id) + '" class="' + (isSel ? 'sel' : '') + '">' +
+        '<td><input type="radio" name="rp-daily-pick"' + (isSel ? ' checked' : '') + '></td>' +
+        '<td class="lk-mono">' + esc(d.id) + '</td>' +
+        '<td class="lk-mono">' + esc(d.employeeNo || '—') + '</td>' +
+        '<td>' + esc(d.employee || '—') + '</td>' +
+        '<td class="lk-mono">' + esc(d.date || '—') + '</td>' +
+        '<td>' + esc(d.half || '—') + '</td>' +
+        '<td class="lk-mono">' + esc(d.time || '—') + '</td>' +
+        '<td>' + badge(d.status) + '</td>' +
+        '<td>' + (rg === '—' ? '—' : badge(rg)) + '</td>' +
+        '<td>' + esc(area) + '</td>' +
+      '</tr>';
+    }).join('');
+    tbody.querySelectorAll('tr[data-pk-id]').forEach(function(tr) {
+      tr.onclick = function() {
+        selectedId = tr.getAttribute('data-pk-id');
+        tbody.querySelectorAll('tr').forEach(function(x) {
+          var on = x.getAttribute('data-pk-id') === selectedId;
+          x.classList.toggle('sel', on);
+          var rd = x.querySelector('input[type="radio"]');
+          if (rd) rd.checked = on;
+        });
+        updateSum();
+      };
+      tr.ondblclick = function() {
+        selectedId = tr.getAttribute('data-pk-id');
+        confirmPick();
+      };
+    });
+    updateSum();
+  }
+  function confirmPick() {
+    var found = (db.daily || []).find(function(x) { return x.id === selectedId; });
+    if (!found) { showToast('请选择一条日常考勤数据'); return; }
+    close();
+    if (onSelect) onSelect(found);
+  }
+  mask.querySelector('[data-pk-kw]').addEventListener('input', function(e) { kw = e.target.value; renderRows(); });
+  mask.querySelector('[data-pk-status]').addEventListener('change', function(e) { statusFilter = e.target.value; renderRows(); });
+  mask.querySelector('[data-pk-region]').addEventListener('change', function(e) { regionFilter = e.target.value; renderRows(); });
+  mask.querySelectorAll('[data-close]').forEach(function(b) { b.onclick = close; });
+  mask.querySelector('[data-pk-ok]').onclick = confirmPick;
+  mask.addEventListener('click', function(e) { if (e.target === mask) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(mask);
+  renderRows();
+}
+
+function openReportItemModal(initialRow, onSave) {
+  var isEdit = !!initialRow;
+  var initPhotos = normalizeReportPhotos(initialRow);
+  var state = {
+    type: (initialRow && initialRow.type) || REPORT_DETAIL_TYPES[0],
+    dailyId: (initialRow && initialRow.dailyId) || '',
+    date: (initialRow && initialRow.date) || '',
+    dailyTitle: (initialRow && initialRow.dailyTitle) || (initialRow && initialRow.date ? initialRow.date : ''),
+    reason: (initialRow && initialRow.reason) || '',
+    country: (initialRow && initialRow.country) || '中国',
+    province: (initialRow && initialRow.province) || '',
+    city: (initialRow && initialRow.city) || '',
+    district: (initialRow && initialRow.district) || '',
+    photos: initPhotos.slice(),
+    origRegion: (initialRow && initialRow.origRegion) || '--',
+    origStatus: (initialRow && initialRow.origStatus) || '--',
+    origCountry: (initialRow && initialRow.origCountry) || '--',
+    origProvince: (initialRow && initialRow.origProvince) || '--',
+    origCity: (initialRow && initialRow.origCity) || '--',
+    origDistrict: (initialRow && initialRow.origDistrict) || '--',
+    origAddress: (initialRow && initialRow.origAddress) || '--',
+    origLocation: (initialRow && initialRow.origLocation) || '--'
+  };
+  var errors = {};
+  var mask = document.createElement('div');
+  mask.className = 'att-overlay-mask rp-mask';
+  var typeOpts = REPORT_DETAIL_TYPES.map(function(t) {
+    return '<option value="' + esc(t) + '"' + (t === state.type ? ' selected' : '') + '>' + esc(t) + '</option>';
+  }).join('');
+  mask.innerHTML =
+    '<div class="att-overlay-box rp-modal-box" role="dialog" aria-modal="true" aria-label="' + (isEdit ? '编辑报备明细' : '添加报备明细') + '">' +
+      '<div class="att-overlay-head"><h3>' + (isEdit ? '编辑报备明细' : '添加报备明细') + '</h3><button class="att-overlay-close" type="button" data-close aria-label="关闭">×</button></div>' +
+      '<div class="rp-modal-body">' +
+        '<section class="rp-sec"><h4 class="rp-sec-h">基本信息</h4><div class="rp-grid">' +
+          '<div class="rp-field" data-f="type"><label class="rp-label"><span class="req-star">*</span>报备类型</label><select class="rp-select" data-rp-type>' + typeOpts + '</select><div class="rp-err" data-rp-err="type" hidden></div></div>' +
+          '<div class="rp-field" data-f="daily"><label class="rp-label"><span class="req-star">*</span>考勤日期</label>' +
+            '<div class="rp-pick-box" data-rp-pick-daily role="button" tabindex="0">' +
+              '<span class="rp-pick-val ph" data-rp-daily-label>请选择日常考勤数据</span>' +
+              '<button type="button" class="rp-pick-clear" data-rp-daily-clear title="清空" hidden>×</button>' +
+              '<button type="button" class="rp-pick-btn" data-rp-daily-btn>选择</button>' +
+            '</div><div class="rp-err" data-rp-err="daily" hidden></div></div>' +
+          '<div class="rp-field full" data-f="reason"><label class="rp-label"><span class="req-star">*</span>报备原因</label><textarea class="rp-textarea" data-rp-reason placeholder="请输入报备原因">' + esc(state.reason) + '</textarea><div class="rp-err" data-rp-err="reason" hidden></div></div>' +
+          '<div class="rp-field full" data-f="photos"><label class="rp-label"><span class="req-star">*</span>审批图片（<span data-rp-pcnt>0</span> / 9）</label>' +
+            '<div class="rp-photo-box">' +
+              '<div class="rp-photo-grid" data-rp-pgrid></div>' +
+              '<div class="rp-photo-bar"><span>支持 JPG / JPEG / PNG / GIF，最多 9 张</span><button type="button" class="rp-photo-quick" data-rp-demo-photo>添加 1 张示例图</button></div>' +
+              '<input type="file" accept="image/*" multiple hidden data-rp-file>' +
+            '</div><div class="rp-err" data-rp-err="photos" hidden></div></div>' +
+        '</div></section>' +
+        '<section class="rp-sec"><h4 class="rp-sec-h">地区定位</h4><div class="rp-grid c4">' +
+          '<div class="rp-field" data-f="country"><label class="rp-label"><span class="req-star">*</span>国家</label><input class="rp-input" type="text" data-rp-country value="' + esc(state.country) + '" placeholder="如 中国"><div class="rp-err" data-rp-err="country" hidden></div></div>' +
+          '<div class="rp-field" data-f="province"><label class="rp-label"><span class="req-star">*</span>省</label><input class="rp-input" type="text" data-rp-province value="' + esc(state.province) + '" placeholder="如 广东省"><div class="rp-err" data-rp-err="province" hidden></div></div>' +
+          '<div class="rp-field" data-f="city"><label class="rp-label"><span class="req-star">*</span>市</label><input class="rp-input" type="text" data-rp-city value="' + esc(state.city) + '" placeholder="如 佛山市"><div class="rp-err" data-rp-err="city" hidden></div></div>' +
+          '<div class="rp-field" data-f="district"><label class="rp-label"><span class="req-star">*</span>区</label><input class="rp-input" type="text" data-rp-district value="' + esc(state.district) + '" placeholder="如 禅城区"><div class="rp-err" data-rp-err="district" hidden></div></div>' +
+        '</div></section>' +
+        '<section class="rp-sec"><h4 class="rp-sec-h">原日常考勤信息</h4><div class="rp-grid">' +
+          '<div class="rp-field"><span class="rp-label">原辖区状态</span><div class="rp-ro" data-rp-ro="origRegion">--</div></div>' +
+          '<div class="rp-field"><span class="rp-label">原考勤状态</span><div class="rp-ro" data-rp-ro="origStatus">--</div></div>' +
+        '</div></section>' +
+        '<section class="rp-sec"><h4 class="rp-sec-h">原地区定位</h4><div class="rp-grid c4">' +
+          '<div class="rp-field"><span class="rp-label">原国家/地区</span><div class="rp-ro" data-rp-ro="origCountry">--</div></div>' +
+          '<div class="rp-field"><span class="rp-label">原省</span><div class="rp-ro" data-rp-ro="origProvince">--</div></div>' +
+          '<div class="rp-field"><span class="rp-label">原市</span><div class="rp-ro" data-rp-ro="origCity">--</div></div>' +
+          '<div class="rp-field"><span class="rp-label">原区</span><div class="rp-ro" data-rp-ro="origDistrict">--</div></div>' +
+        '</div><div class="rp-grid">' +
+          '<div class="rp-field"><span class="rp-label">原详细地址</span><div class="rp-ro" data-rp-ro="origAddress">--</div></div>' +
+          '<div class="rp-field"><span class="rp-label">原定位</span><div class="rp-ro" data-rp-ro="origLocation">--</div></div>' +
+        '</div></section>' +
+      '</div>' +
+      '<div class="rp-modal-foot"><button class="btn btn-tertiary" type="button" data-close>取消</button><button class="btn btn-primary" type="button" data-rp-ok>确定</button></div>' +
+    '</div>';
+
+  function close() {
+    document.removeEventListener('keydown', onKey);
+    if (mask.parentNode) mask.parentNode.removeChild(mask);
+  }
+  function onKey(e) {
+    if (e.key === 'Escape' && !document.querySelector('.rp-picker-mask')) close();
+  }
+  function setErr(key, msg) {
+    errors[key] = msg || '';
+    var fld = mask.querySelector('[data-f="' + key + '"]');
+    var errEl = mask.querySelector('[data-rp-err="' + key + '"]');
+    if (fld) fld.classList.toggle('has-err', !!msg);
+    if (errEl) { errEl.textContent = msg || ''; errEl.hidden = !msg; }
+  }
+  function paintDailyAndOrigin() {
+    var lbl = mask.querySelector('[data-rp-daily-label]');
+    var clr = mask.querySelector('[data-rp-daily-clear]');
+    if (lbl) {
+      if (state.dailyTitle) { lbl.textContent = state.dailyTitle; lbl.classList.remove('ph'); }
+      else { lbl.textContent = '请选择日常考勤数据'; lbl.classList.add('ph'); }
+    }
+    if (clr) clr.hidden = !state.dailyTitle;
+    var rgEl = mask.querySelector('[data-rp-ro="origRegion"]');
+    if (rgEl) {
+      var hasRg = state.origRegion && state.origRegion !== '--';
+      rgEl.innerHTML = hasRg ? badge(state.origRegion) : '--';
+      rgEl.classList.toggle('empty', !hasRg);
+    }
+    var stEl = mask.querySelector('[data-rp-ro="origStatus"]');
+    if (stEl) {
+      var hasSt = state.origStatus && state.origStatus !== '--';
+      stEl.innerHTML = hasSt ? badge(state.origStatus) : '--';
+      stEl.classList.toggle('empty', !hasSt);
+    }
+    ['origCountry', 'origProvince', 'origCity', 'origDistrict', 'origAddress', 'origLocation'].forEach(function(k) {
+      var el = mask.querySelector('[data-rp-ro="' + k + '"]');
+      if (!el) return;
+      var val = state[k] || '--';
+      el.textContent = val;
+      el.classList.toggle('empty', val === '--');
+    });
+  }
+  function paintPhotos() {
+    var grid = mask.querySelector('[data-rp-pgrid]');
+    var cnt = mask.querySelector('[data-rp-pcnt]');
+    if (cnt) cnt.textContent = String(state.photos.length);
+    if (!grid) return;
+    grid.innerHTML = state.photos.map(function(ph, i) {
+      return '<div class="rp-photo-card">' +
+        '<img src="' + ph.url + '" alt="' + esc(ph.name || '审批图片') + '" data-rp-prev="' + i + '">' +
+        '<div class="rp-photo-ops"><button type="button" data-rp-prev="' + i + '">预览</button><button type="button" data-rp-pdel="' + i + '">删除</button></div>' +
+      '</div>';
+    }).join('') + (state.photos.length < 9
+      ? '<button type="button" class="rp-photo-add" data-rp-upload><span>＋ 上传图片</span><span style="font-size:11px;color:#909399">JPG/PNG/GIF</span></button>'
+      : '');
+    grid.querySelectorAll('[data-rp-prev]').forEach(function(el) {
+      el.onclick = function() {
+        var pi = +el.getAttribute('data-rp-prev') || 0;
+        if (window.FieldWork && FieldWork.openLightbox) FieldWork.openLightbox(state.photos, pi);
+      };
+    });
+    grid.querySelectorAll('[data-rp-pdel]').forEach(function(btn) {
+      btn.onclick = function() {
+        var pi = +btn.getAttribute('data-rp-pdel');
+        state.photos.splice(pi, 1);
+        paintPhotos();
+        if (state.photos.length) setErr('photos', '');
+      };
+    });
+    var upBtn = grid.querySelector('[data-rp-upload]');
+    if (upBtn) {
+      upBtn.onclick = function() {
+        var fi = mask.querySelector('[data-rp-file]');
+        if (fi) fi.click();
+      };
+    }
+  }
+  function openPicker() {
+    openDailyAttendancePicker(state.dailyId, function(d) {
+      var snap = snapshotDailyToReportRow(d);
+      Object.assign(state, snap);
+      if (!state.province && d.province) {
+        state.country = d.country || '中国';
+        state.province = d.province;
+        state.city = d.city || '';
+        state.district = d.district || '';
+        mask.querySelector('[data-rp-country]').value = state.country;
+        mask.querySelector('[data-rp-province]').value = state.province;
+        mask.querySelector('[data-rp-city]').value = state.city;
+        mask.querySelector('[data-rp-district]').value = state.district;
+        setErr('country', ''); setErr('province', ''); setErr('city', ''); setErr('district', '');
+      }
+      setErr('daily', '');
+      paintDailyAndOrigin();
+    });
+  }
+  mask.querySelector('[data-rp-type]').addEventListener('change', function(e) { state.type = e.target.value; setErr('type', ''); });
+  mask.querySelector('[data-rp-reason]').addEventListener('input', function(e) { state.reason = e.target.value; if (e.target.value.trim()) setErr('reason', ''); });
+  ['country', 'province', 'city', 'district'].forEach(function(k) {
+    mask.querySelector('[data-rp-' + k + ']').addEventListener('input', function(e) {
+      state[k] = e.target.value;
+      if (e.target.value.trim()) setErr(k, '');
+    });
+  });
+  mask.querySelector('[data-rp-pick-daily]').addEventListener('click', function(e) {
+    if (e.target.closest('[data-rp-daily-clear]')) return;
+    openPicker();
+  });
+  mask.querySelector('[data-rp-pick-daily]').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); }
+  });
+  mask.querySelector('[data-rp-daily-clear]').addEventListener('click', function(e) {
+    e.stopPropagation();
+    Object.assign(state, snapshotDailyToReportRow(null));
+    paintDailyAndOrigin();
+  });
+  mask.querySelector('[data-rp-demo-photo]').onclick = function() {
+    if (state.photos.length >= 9) { showToast('最多上传 9 张图片'); return; }
+    var n = state.photos.length + 1;
+    var name = '审批截图_' + n + '.jpg';
+    state.photos.push({
+      name: name,
+      size: 1280000,
+      url: makeReportPhotoSvg(state.type + ' · 凭证图' + n, (state.date || '2026-11-12') + ' · 审批说明')
+    });
+    setErr('photos', '');
+    paintPhotos();
+  };
+  mask.querySelector('[data-rp-file]').addEventListener('change', function(e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    files.forEach(function(f) {
+      if (state.photos.length >= 9) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        if (state.photos.length >= 9) return;
+        state.photos.push({ name: f.name || '审批图片.jpg', size: f.size || 0, url: ev.target.result });
+        setErr('photos', '');
+        paintPhotos();
+      };
+      reader.readAsDataURL(f);
+    });
+    e.target.value = '';
+  });
+  mask.querySelector('[data-rp-ok]').onclick = function() {
+    var ok = true;
+    if (!state.type) { setErr('type', '请选择报备类型'); ok = false; }
+    if (!state.dailyId && !state.date) { setErr('daily', '请选择关联的日常考勤数据'); ok = false; }
+    if (!String(state.reason || '').trim()) { setErr('reason', '请填写报备原因'); ok = false; }
+    if (!String(state.country || '').trim()) { setErr('country', '必填'); ok = false; }
+    if (!String(state.province || '').trim()) { setErr('province', '必填'); ok = false; }
+    if (!String(state.city || '').trim()) { setErr('city', '必填'); ok = false; }
+    if (!String(state.district || '').trim()) { setErr('district', '必填'); ok = false; }
+    if (!state.photos.length) { setErr('photos', '请至少上传 1 张审批图片'); ok = false; }
+    if (!ok) return;
+    var item = {
+      type: state.type,
+      dailyId: state.dailyId,
+      date: state.date,
+      dailyTitle: state.dailyTitle,
+      reason: state.reason.trim(),
+      country: state.country.trim(),
+      province: state.province.trim(),
+      city: state.city.trim(),
+      district: state.district.trim(),
+      photos: state.photos.slice(),
+      image: state.photos[0] ? state.photos[0].name : '',
+      origRegion: state.origRegion,
+      origStatus: state.origStatus,
+      origCountry: state.origCountry,
+      origProvince: state.origProvince,
+      origCity: state.origCity,
+      origDistrict: state.origDistrict,
+      origAddress: state.origAddress,
+      origLocation: state.origLocation,
+      owner: CURRENT_USER.name
+    };
+    close();
+    if (onSave) onSave(item);
+  };
+  mask.querySelectorAll('[data-close]').forEach(function(b) { b.onclick = close; });
+  mask.addEventListener('click', function(e) { if (e.target === mask) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(mask);
+  paintDailyAndOrigin();
+  paintPhotos();
 }
 
 function modalFields(defs, record, includeReadonly, extraHtml) {
@@ -2817,28 +3481,7 @@ function editDefsFor(record, recordKind) {
 }
 
 function collectReportSubRows(root) {
-  var out = [];
-  root.querySelectorAll('#report-subtable-body tr').forEach(function(tr) {
-    var type = tr.querySelector('[data-col="type"]').value;
-    var date = tr.querySelector('[data-col="date"]').value;
-    var country = tr.querySelector('[data-col="country"]').value.trim();
-    var province = tr.querySelector('[data-col="province"]').value.trim();
-    var city = tr.querySelector('[data-col="city"]').value.trim();
-    var district = tr.querySelector('[data-col="district"]').value.trim();
-    var image = tr.querySelector('[data-col="image"]').value.trim() || '审批截图.jpg';
-    out.push({
-      type: type,
-      date: date,
-      country: country,
-      province: province,
-      city: city,
-      district: district,
-      image: image,
-      reason: type + ' · ' + (date || ''),
-      owner: CURRENT_USER.name
-    });
-  });
-  return out;
+  return (root && Array.isArray(root._reportSubRows)) ? root._reportSubRows.slice() : [];
 }
 
 function openRecordEditor() {
@@ -2984,9 +3627,7 @@ function openRecordEditor() {
       Object.assign(record, updates, { reportRefTitle: rep ? rep.title : updates.reportRef, cityADays: rep ? rep.cityADays : 0, cityBDays: rep ? rep.cityBDays : 0 });
     } else if (view === 'leave' && recordKind === 'report') {
       var editSubRows = collectReportSubRows(bodyEl);
-      if (!editSubRows.length || editSubRows.some(function(r) { return !r.date || !r.country || !r.province || !r.city || !r.district; })) {
-        showToast('请完整填写报备明细表中的日期与国家/省/市/区'); return;
-      }
+      if (!editSubRows.length) { showToast('请至少添加一条报备明细'); return; }
       record.children = editSubRows;
       record.requests = record.children.length;
     }
@@ -3244,9 +3885,7 @@ function openCreate(requestedKind, extraOpts) {
       });
     } else if (view === 'leave') {
       var subRows = collectReportSubRows(bodyEl);
-      if (!subRows.length || subRows.some(function(r) { return !r.date || !r.country || !r.province || !r.city || !r.district; })) {
-        showToast('请完整填写报备明细表中的日期与国家/省/市/区'); return;
-      }
+      if (!subRows.length) { showToast('请至少添加一条报备明细'); return; }
       db.reports.unshift({
         id: 'AR-' + seq,
         opType: '考勤报备',
@@ -3270,12 +3909,14 @@ function openCreate(requestedKind, extraOpts) {
 function closeModal() { hideEditor(); }
 function addReportChild() {
   if (!activeRecord) return;
-  activeRecord.children = activeRecord.children || [];
-  activeRecord.children.push({ date: '2026-11-11', type: '辖区异常补卡', reason: '现场工作未及时打卡', image: '补充说明.jpg', country: '中国', province: '广东省', city: '惠州市', district: '惠城区', owner: activeRecord.employee });
-  activeRecord.requests = activeRecord.children.length;
-  persistAttendanceState();
-  selectDetailTab('报备明细表');
-  showToast('已新增报备明细，主表额度信息同步更新');
+  openReportItemModal(null, function(item) {
+    activeRecord.children = activeRecord.children || [];
+    activeRecord.children.push(item);
+    activeRecord.requests = activeRecord.children.length;
+    persistAttendanceState();
+    selectDetailTab('报备明细表');
+    showToast('已新增报备明细，主表额度信息同步更新');
+  });
 }
 function adjustReport() {
   if (editorDrawer('adjust', { title: '编辑考勤报表', record: activeRecord && activeRecord.id })) return;
@@ -3410,7 +4051,7 @@ if (editMode) {
   if (editJobs[editMode]) editJobs[editMode]();
 }
 </script>
-<script src="_ui/ds.js?v=20261229105501"></script>
-<script src="_ui/detail-actions.js?v=20261229105501"></script>
-<script src="_ui/drawer.js?v=20261229105501"></script>
+<script src="_ui/ds.js?v=20261229111810"></script>
+<script src="_ui/detail-actions.js?v=20261229111810"></script>
+<script src="_ui/drawer.js?v=20261229111810"></script>
 </body></html>
