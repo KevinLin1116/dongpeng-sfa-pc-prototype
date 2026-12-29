@@ -72,6 +72,7 @@
     opts = opts || {};
     var min = opts.min || '';
     var max = opts.max || '';
+    var sameMonth = !!(min && max && min.slice(0, 7) === max.slice(0, 7));
     var inline = !!opts.inline;
     var value = (opts.value || []).slice().map(String).filter(Boolean).sort();
 
@@ -130,15 +131,15 @@
       var first = new Date(year, month, 1), offset = (first.getDay() + 6) % 7;
       var today = iso(new Date());
       var head = '<header class="dm-head">' +
-        '<div class="dm-nav-group"><button type="button" class="dm-nav" data-shift="-12" aria-label="上一年">«</button>' +
-        '<button type="button" class="dm-nav" data-shift="-1" aria-label="上一个月">‹</button></div>' +
+        '<div class="dm-nav-group"><button type="button" class="dm-nav" data-shift="-12"' + (sameMonth ? ' disabled' : '') + ' aria-label="上一年">«</button>' +
+        '<button type="button" class="dm-nav" data-shift="-1"' + (sameMonth ? ' disabled' : '') + ' aria-label="上一个月">‹</button></div>' +
         '<strong>' + year + ' 年 ' + (month + 1) + ' 月</strong>' +
-        '<div class="dm-nav-group right"><button type="button" class="dm-nav" data-shift="1" aria-label="下一个月">›</button>' +
-        '<button type="button" class="dm-nav" data-shift="12" aria-label="下一年">»</button></div>' +
+        '<div class="dm-nav-group right"><button type="button" class="dm-nav" data-shift="1"' + (sameMonth ? ' disabled' : '') + ' aria-label="下一个月">›</button>' +
+        '<button type="button" class="dm-nav" data-shift="12"' + (sameMonth ? ' disabled' : '') + ' aria-label="下一年">»</button></div>' +
         '</header>';
-      var win = (min || max)
-        ? '<p class="dm-win">' + (min ? md(min) : '不限') + ' ~ ' + (max ? md(max) : '不限') + ' 可报备</p>'
-        : '';
+      var win = sameMonth
+        ? '<p class="dm-win">仅限本月可选（' + md(min) + ' ~ ' + md(max) + '）</p>'
+        : ((min || max) ? '<p class="dm-win">' + (min ? md(min) : '不限') + ' ~ ' + (max ? md(max) : '不限') + ' 可选范围</p>' : '');
       var week = '<div class="dm-week">' + WEEK.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>';
       var days = '<div class="dm-days">';
       for (var i = 0; i < 42; i++) {
@@ -177,8 +178,13 @@
 
     function open() {
       if (active && active !== api) active.close();
-      var first = value[0] ? parse(value[0]) : null;
-      if (first) view = new Date(first.getFullYear(), first.getMonth(), 1);
+      if (sameMonth) {
+        var lock = parse(min);
+        if (lock) view = new Date(lock.getFullYear(), lock.getMonth(), 1);
+      } else {
+        var first = value[0] ? parse(value[0]) : null;
+        if (first) view = new Date(first.getFullYear(), first.getMonth(), 1);
+      }
       render(); pop.hidden = false;
       if (box) { box.setAttribute('aria-expanded', 'true'); wrap.classList.add('on'); }
       active = api; place();
@@ -209,7 +215,12 @@
 
     pop.addEventListener('click', function (e) {
       var nav = e.target.closest('[data-shift]');
-      if (nav) { view = new Date(view.getFullYear() + Number(nav.dataset.shift), view.getMonth(), 1); render(); place(); return; }
+      if (nav) {
+        if (sameMonth || nav.disabled) return;
+        view = new Date(view.getFullYear(), view.getMonth() + Number(nav.dataset.shift), 1);
+        render(); place();
+        return;
+      }
       var act = e.target.getAttribute('data-act');
       if (act === 'clear') { value.length = 0; anchor = ''; render(); paint(); return; }
       if (act === 'ok') { close(); return; }
