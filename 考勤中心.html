@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>考勤中心 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261229102820">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261229103908">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#303133;background:#F5F7FA}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:center;padding:0 20px;gap:20px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:#909399}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFF5F5;color:#E21413}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid #EBEEF5;display:flex;flex-direction:column}.sb-nav{flex:1;min-height:0;overflow:auto;padding:12px}.tenant-slot{margin-bottom:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;color:#606266;text-decoration:none;position:relative}.nav-i svg{width:16px;height:16px;flex:none}.nav-i.on{background:#FFF5F5;color:#E21413;font-weight:500}.nav-i.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:#E21413;border-radius:1px}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid #EBEEF5;background:#fff;color:#909399}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;gap:0;padding:0;font-size:0}.sb.min .nav-sub{margin:0}.main{flex:1;min-width:0;display:flex;flex-direction:column}.tabs{height:34px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:flex-end;gap:4px;padding:0 16px}.tab{height:30px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px 4px 0 0;background:#E5E8ED;color:#606266;text-decoration:none;font-size:13px}.tab.on{height:34px;background:#fff;color:#E21413}.ws{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;padding:16px;background:#fff;border:1px solid #EBEEF5;border-radius:8px}.pg-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pg-title{margin:0;font-size:18px;line-height:1.4;font-weight:600}.pg-heading{display:flex;align-items:center;gap:12px;min-width:0}.category-divider{width:1px;height:16px;background:#DCDFE6;flex:none}.category-divider[hidden]{display:none!important}
 .pg-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -57,10 +57,10 @@
 @media(max-width:720px){.modal-body .data-grid{grid-template-columns:1fr}.modal-body .data-item.full{grid-column:auto}}
 #modal.report-edit{padding:0;place-items:stretch;background:#F5F7FA;backdrop-filter:none}#modal.report-edit .modal-box{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}#modal.report-edit #modal-form{display:flex;flex:1;min-height:0;flex-direction:column}#modal.report-edit .modal-body{flex:1;padding:20px 24px 28px}
 </style>
-<script src="_ui/shell.js?v=20261229102820" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261229102820">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261229102820">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261229102820">
+<script src="_ui/shell.js?v=20261229103908" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261229103908">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261229103908">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261229103908">
 <style>
 /* 抽屉里：标题与返回交给抽屉头；详情框铺满，去掉页内负边距与边框 */
 html.ds-embed .record-frame{margin:0;border:0;border-radius:0;min-height:100%}
@@ -84,23 +84,60 @@ html.ds-embed body.editing #list-panel{display:none!important}
 /* #modal 是 .shell 的兄弟节点：.shell 仍撑满一屏就会把表单顶到首屏之外，
    编辑时整块让位，抽屉里只留表单 */
 html.ds-embed body.editing .shell{display:none!important}
-/* ── 销假申请（精简版样式） ── */
+/* ── 销假申请（极简下拉多选 & 原单快捷弹窗） ── */
 .cl-link-btn{border:0;background:transparent;padding:0;color:#2878E5;font:inherit;font-size:13px;cursor:pointer}
 .cl-link-btn:hover{color:#1D63C9}
 .cl-src-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:4px;background:#EEF5FF;color:#2878E5;font-size:12.5px}
 .cl-src-tag button{border:0;background:transparent;color:#2878E5;cursor:pointer;font-size:12px;padding:0}
-.cl-hint{margin-top:4px;font-size:12px;line-height:1.45;color:#909399}
 .cl-cnt{font-size:12px;color:#909399;text-align:right;margin-top:4px;font-variant-numeric:tabular-nums}
 .cl-cnt.err{color:#E21413}
 .cl-tbl-wrap{width:100%;overflow-x:auto;border:1px solid #EBEEF5;border-radius:6px}
 .cl-tbl-wrap .related-table{margin:0;border:0}
 .cl-tbl-wrap .related-table th,.cl-tbl-wrap .related-table td{padding:8px 12px;font-size:13px;border-bottom:1px solid #EBEEF5;white-space:nowrap}
 .cl-tbl-wrap .related-table tr:last-child td{border-bottom:0}
+.cl-ms{position:relative;width:100%}
+.cl-ms-box{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:36px;padding:4px 32px 4px 10px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;cursor:pointer;transition:border-color .15s}
+.cl-ms-box:hover{border-color:#C0C4CC}
+.cl-ms.open .cl-ms-box{border-color:#E21413;box-shadow:0 0 0 2px rgba(226,20,19,.08)}
+.cl-ms-ph{color:#C0C4CC;font-size:13.5px;line-height:24px}
+.cl-ms-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:4px;background:#F5F7FA;border:1px solid #E4E7ED;color:#303133;font-size:12.5px;line-height:1}
+.cl-ms-chip button{border:0;background:transparent;color:#909399;font-size:14px;line-height:1;padding:0;cursor:pointer}
+.cl-ms-chip button:hover{color:#E21413}
+.cl-ms-arrow{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#909399;pointer-events:none;transition:transform .15s}
+.cl-ms.open .cl-ms-arrow{transform:translateY(-50%) rotate(180deg)}
+.cl-ms-pop{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:120;background:#fff;border:1px solid #DCDFE6;border-radius:6px;box-shadow:0 8px 24px rgba(16,24,40,.14);overflow:hidden}
+.cl-ms-pop[hidden]{display:none!important}
+.cl-ms-list{max-height:220px;overflow-y:auto;padding:4px 0}
+.cl-ms-opt{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border:0;background:#fff;text-align:left;cursor:pointer;font:inherit;font-size:13.5px;color:#303133;transition:background .12s}
+.cl-ms-opt:hover{background:#F5F7FA}
+.cl-ms-opt.on{background:#FFF5F5;color:#E21413}
+.cl-ms-opt input[type=checkbox]{margin:0;accent-color:#E21413;width:14px;height:14px;cursor:pointer}
+.cl-ms-opt-sub{margin-left:auto;font-size:12px;color:#909399}
+.cl-ms-foot{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;border-top:1px solid #EBEEF5;background:#FAFAFC;font-size:12.5px}
+.cl-ms-empty{padding:18px 12px;text-align:center;font-size:13px;color:#909399}
+.data-item.has-err .cl-ms-box{border-color:#E21413!important;background:#FFFBFB}
+.cl-quick-mask{position:fixed;inset:0;z-index:2250;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(48,49,51,.42);backdrop-filter:blur(1px)}
+.cl-quick-box{width:min(480px,calc(100vw - 32px));background:#fff;border:1px solid #EBEEF5;border-radius:8px;box-shadow:0 16px 40px rgba(16,24,40,.2);display:flex;flex-direction:column;overflow:hidden}
+.cl-quick-head{padding:14px 20px;border-bottom:1px solid #EBEEF5;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cl-quick-head h3{margin:0;font-size:15.5px;font-weight:600;color:#303133}
+.cl-quick-sub{font-size:12px;color:#909399;margin-top:2px}
+.cl-quick-close{width:28px;height:28px;border:0;border-radius:4px;background:transparent;color:#909399;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.cl-quick-close:hover{background:#F5F7FA;color:#303133}
+.cl-quick-body{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.cl-quick-label{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#606266;margin-bottom:6px}
+.cl-quick-dates{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto}
+.cl-quick-dopt{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #EBEEF5;border-radius:6px;background:#fff;cursor:pointer;font-size:13.5px;color:#303133;transition:all .12s}
+.cl-quick-dopt:hover{border-color:#C0C4CC}
+.cl-quick-dopt.on{border-color:#E21413;background:#FFF5F5;color:#E21413}
+.cl-quick-dopt input[type=checkbox]{margin:0;accent-color:#E21413;width:14px;height:14px}
+.cl-quick-ta{box-sizing:border-box;width:100%;height:78px;padding:8px 10px;border:1px solid #DCDFE6;border-radius:4px;font:inherit;font-size:13.5px;color:#303133;resize:vertical;outline:0}
+.cl-quick-ta:focus{border-color:#E21413;box-shadow:0 0 0 2px rgba(226,20,19,.08)}
+.cl-quick-foot{padding:12px 20px;border-top:1px solid #EBEEF5;background:#FAFAFC;display:flex;align-items:center;justify-content:flex-end;gap:8px}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261229102820" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261229103908" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd">
 <aside class="sb" id="sb"><div class="sb-nav"><div id="tenant-slot" class="tenant-slot"></div><div class="nav-gap"></div>
 <a class="nav-i" href="#" data-tip="任务中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a><div class="nav-sub"><a class="nav-i" href="任务类型列表.html">任务类型</a><a class="nav-i" href="任务项列表.html">任务项</a><a class="nav-i" href="任务发布列表.html">任务发布</a><a class="nav-i" href="任务清单.html">任务清单</a><a class="nav-i" href="任务项执行结果.html">任务执行结果</a></div>
@@ -221,7 +258,7 @@ html.ds-embed body.editing .shell{display:none!important}
   </section>
 </div>
 <div class="modal-mask" id="modal" hidden><section class="modal-box" role="dialog" aria-modal="true"><header class="modal-head"><h2 id="modal-title">新建</h2><button class="crumb" type="button" onclick="closeModal()" aria-label="关闭">×</button></header><form id="modal-form"><div class="modal-body" id="modal-body"></div><footer class="modal-foot"><button class="btn btn-tertiary" type="button" onclick="closeModal()">取消</button><button class="btn btn-primary" id="modal-submit" type="submit">保存</button></footer></form></section></div>
-<script src="_ui/orgdata.js?v=20261229102820"></script><script src="_ui/org-picker.js?v=20261229102820"></script><script src="_ui/listkit.js?v=20261229102820"></script><script src="_ui/select-picker.js?v=20261229102820"></script><script src="_ui/date-picker.js?v=20261229102820"></script><script src="_ui/tenant.js?v=20261229102820"></script><script src="_ui/date-multi.js?v=20261229102820"></script><script src="_ui/region-rule-picker.js?v=20261229102820"></script><script src="_ui/field-work.js?v=20261229102820"></script><script src="_ui/approval-panel.js?v=20261229102820"></script>
+<script src="_ui/orgdata.js?v=20261229103908"></script><script src="_ui/org-picker.js?v=20261229103908"></script><script src="_ui/listkit.js?v=20261229103908"></script><script src="_ui/select-picker.js?v=20261229103908"></script><script src="_ui/date-picker.js?v=20261229103908"></script><script src="_ui/tenant.js?v=20261229103908"></script><script src="_ui/date-multi.js?v=20261229103908"></script><script src="_ui/region-rule-picker.js?v=20261229103908"></script><script src="_ui/field-work.js?v=20261229103908"></script><script src="_ui/approval-panel.js?v=20261229103908"></script>
 <script>
 Tenant.renderSwitcher(document.getElementById('tenant-slot'));
 var q = new URLSearchParams(location.search);
@@ -876,8 +913,131 @@ function openLeaveById(id) {
   openRecord(id);
 }
 function openCancelFromSource(sourceLeaveId) {
-  if (editorDrawer('create', { kind: 'cancel_leave', title: '新建休假/报备', source: sourceLeaveId })) return;
-  openCreate('cancel_leave', { sourceLeaveId: sourceLeaveId });
+  var srcRec = (Array.isArray(db.leave) ? db.leave : []).find(function(x) { return x.id === sourceLeaveId; });
+  var empName = (srcRec && srcRec.employee) || CURRENT_USER.name;
+  var cand = getCancelLeaveCandidates(empName, { sourceLeaveId: sourceLeaveId });
+  if (!cand.eligible.length) {
+    showToast('当前休假单暂无可销假的未来日期');
+    return;
+  }
+  var meta = personMetaOf(empName);
+  var picked = cand.eligible.map(function(it) { return it.date; });
+  var mask = document.createElement('div');
+  mask.className = 'cl-quick-mask';
+  mask.innerHTML =
+    '<div class="cl-quick-box" role="dialog" aria-modal="true" aria-label="申请销假">' +
+      '<div class="cl-quick-head"><div><h3>申请销假</h3><div class="cl-quick-sub">原休假单：<span class="lk-mono">' + esc(sourceLeaveId) + '</span></div></div><button type="button" class="cl-quick-close" data-q-close aria-label="关闭">×</button></div>' +
+      '<div class="cl-quick-body">' +
+        '<div>' +
+          '<div class="cl-quick-label"><span><span class="req-star">*</span>选择要取消的日期</span><button type="button" class="cl-link-btn" data-q-all>取消全选</button></div>' +
+          '<div class="cl-quick-dates" data-q-list></div>' +
+          '<div class="field-err-msg" data-q-err="dates" hidden></div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="cl-quick-label"><span><span class="req-star">*</span>销假说明</span><span class="cl-cnt" style="margin:0" data-q-cnt>0 / 200</span></div>' +
+          '<textarea class="cl-quick-ta" maxlength="200" data-q-reason placeholder="请填写取消休假的原因（1～200 字）"></textarea>' +
+          '<div class="field-err-msg" data-q-err="reason" hidden></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cl-quick-foot"><button type="button" class="btn btn-tertiary" data-q-close>取消</button><button type="button" class="btn btn-primary" data-q-ok>提交销假</button></div>' +
+    '</div>';
+  document.body.appendChild(mask);
+
+  var listEl = mask.querySelector('[data-q-list]');
+  var allBtn = mask.querySelector('[data-q-all]');
+  var reasonTa = mask.querySelector('[data-q-reason]');
+  var cntEl = mask.querySelector('[data-q-cnt]');
+  function setErr(k, msg) {
+    var el = mask.querySelector('[data-q-err="' + k + '"]');
+    if (el) { el.textContent = msg || ''; el.hidden = !msg; }
+  }
+  function close() {
+    document.removeEventListener('keydown', onEsc);
+    mask.remove();
+  }
+  function onEsc(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }
+  function draw() {
+    listEl.innerHTML = cand.eligible.map(function(it) {
+      var on = picked.indexOf(it.date) >= 0;
+      return '<label class="cl-quick-dopt' + (on ? ' on' : '') + '"><input type="checkbox" value="' + esc(it.date) + '"' + (on ? ' checked' : '') + '><span class="lk-mono">' + esc(it.date) + '</span><span>（' + esc(it.weekday) + '）</span></label>';
+    }).join('');
+    listEl.querySelectorAll('input[type=checkbox]').forEach(function(cb) {
+      cb.onchange = function() {
+        var d = cb.value;
+        var idx = picked.indexOf(d);
+        if (cb.checked && idx < 0) picked.push(d);
+        else if (!cb.checked && idx >= 0) picked.splice(idx, 1);
+        picked.sort();
+        setErr('dates', '');
+        draw();
+      };
+    });
+    if (allBtn) allBtn.textContent = picked.length === cand.eligible.length ? '取消全选' : '全选';
+  }
+  if (allBtn) {
+    allBtn.onclick = function() {
+      picked = picked.length === cand.eligible.length ? [] : cand.eligible.map(function(it) { return it.date; });
+      setErr('dates', '');
+      draw();
+    };
+  }
+  if (reasonTa) {
+    reasonTa.oninput = function() {
+      var len = reasonTa.value.trim().length;
+      if (cntEl) { cntEl.textContent = len + ' / 200'; cntEl.classList.toggle('err', len > 200); }
+      if (len >= 1 && len <= 200) setErr('reason', '');
+    };
+  }
+  mask.querySelectorAll('[data-q-close]').forEach(function(b) { b.onclick = close; });
+  mask.addEventListener('click', function(e) { if (e.target === mask) close(); });
+  mask.querySelector('[data-q-ok]').onclick = function() {
+    var reason = reasonTa ? reasonTa.value.trim() : '';
+    if (!meta.approver || meta.approver === empName) {
+      showToast('未配置有效审批人或审批人与本人相同，请联系管理员改派');
+      return;
+    }
+    var ok = true;
+    if (!picked.length) { setErr('dates', '请至少选择 1 个日期'); ok = false; }
+    if (reason.length < 1 || reason.length > 200) { setErr('reason', '请填写销假说明（1～200 字）'); ok = false; }
+    if (!ok) return;
+    var fresh = getCancelLeaveCandidates(empName, { sourceLeaveId: sourceLeaveId });
+    var preview = buildCancelLeavePreview(empName, picked, fresh, '');
+    if (preview.items.length !== picked.length) {
+      setErr('dates', '部分日期已不可销假，请刷新后重试');
+      return;
+    }
+    var seq = String(Date.now()).slice(-6);
+    db.leave.unshift({
+      id: 'CL-' + seq,
+      opType: '销假申请',
+      employee: empName,
+      employeeNo: (srcRec && srcRec.employeeNo) || CURRENT_USER.no,
+      division: meta.division,
+      department: meta.department,
+      dates: picked.join(','),
+      start: picked[0],
+      end: picked[picked.length - 1],
+      days: preview.totalDays,
+      dateText: picked.join('、'),
+      reason: reason,
+      approver: meta.approver,
+      sourceLeaveIds: [sourceLeaveId],
+      earliestDeadline: preview.earliestDeadline,
+      items: preview.items.map(function(it) {
+        return { date: it.date, weekday: it.weekday, sourceLeaveId: it.sourceLeaveId, recoveryReq: it.recoveryReq, deadline: it.deadline, status: '待审批', refundDays: 0 };
+      }),
+      approval: '审批中',
+      approvalOpinion: '待审批',
+      status: '审批中',
+      owner: empName
+    });
+    persistAttendanceState();
+    close();
+    if (activeRecord && activeRecord.id === sourceLeaveId) openRecord(sourceLeaveId);
+    showToast('已提交销假申请（' + preview.totalDays + ' 天）');
+  };
+  document.addEventListener('keydown', onEsc);
+  draw();
 }
 function copyResubmitCancel(cancelId) {
   if (editorDrawer('create', { kind: 'cancel_leave', title: '新建休假/报备', copy: cancelId })) return;
@@ -886,7 +1046,6 @@ function copyResubmitCancel(cancelId) {
 function renderCancelLeaveFormHtml(ctx) {
   var isEdit = !!ctx.isEdit;
   var empName = ctx.empName;
-  var meta = personMetaOf(empName);
   var opControl = isEdit
     ? '<div class="data-item readonly"><span class="k">操作类型</span><div class="v">销假申请</div></div>'
     : '<div class="data-item"><label class="k"><span class="req-star">*</span>操作类型</label><div class="v"><select name="opType">' +
@@ -903,12 +1062,15 @@ function renderCancelLeaveFormHtml(ctx) {
       '<div class="data-grid">' +
         opControl +
         '<div class="data-item readonly"><span class="k">申请人</span><div class="v">' + esc(empName) + '</div></div>' +
-        '<div class="data-item readonly"><span class="k">所属部门</span><div class="v">' + esc(meta.department) + '</div></div>' +
+        '<div class="data-item readonly"><span class="k">销假天数</span><div class="v" data-cl-days>0 天</div></div>' +
         '<div class="data-item full" data-field-key="clDates">' +
           '<label class="k"><span class="req-star">*</span>销假日期</label>' +
           srcBanner +
-          '<div class="v"><div class="dm-host" data-cl-dm></div></div>' +
-          '<div class="cl-hint" data-cl-hint></div>' +
+          '<div class="v"><div class="cl-ms" data-cl-ms>' +
+            '<div class="cl-ms-box" tabindex="0" role="button" aria-haspopup="listbox" aria-expanded="false" data-cl-ms-box></div>' +
+            '<svg class="cl-ms-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>' +
+            '<div class="cl-ms-pop" data-cl-ms-pop hidden></div>' +
+          '</div></div>' +
           '<div class="field-err-msg" data-cl-err="dates" hidden></div>' +
         '</div>' +
         '<div class="data-item full" data-field-key="clReason">' +
@@ -917,14 +1079,6 @@ function renderCancelLeaveFormHtml(ctx) {
           '<div class="cl-cnt" data-cl-rcnt>' + String(ctx.reason || '').trim().length + ' / 200</div>' +
           '<div class="field-err-msg" data-cl-err="reason" hidden></div>' +
         '</div>' +
-      '</div>' +
-    '</section>' +
-    '<section class="sec-card"><h3 class="sec-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + SEC_CHEV_SVG + '<span>额度预览</span></span></h3>' +
-      '<div class="data-grid">' +
-        '<div class="data-item readonly"><span class="k">本次销假天数</span><div class="v" data-cl-days>0 天</div></div>' +
-        '<div class="data-item readonly"><span class="k">当前可申请休假</span><div class="v" data-cl-cur>—</div></div>' +
-        '<div class="data-item readonly"><span class="k">通过后可申请休假</span><div class="v" data-cl-after>—</div><div class="ro-formula" data-cl-formula></div></div>' +
-        '<div class="data-item readonly full"><span class="k">关联原休假单</span><div class="v" data-cl-srcs>—</div></div>' +
       '</div>' +
     '</section>'
   );
@@ -936,7 +1090,11 @@ function mountCancelLeaveForm(bodyEl, ctx) {
   var sourceLeaveId = ctx.sourceLeaveId || '';
   var empName = ctx.empName;
   var meta = personMetaOf(empName);
-  var dmApi = null;
+  var msWrap = bodyEl.querySelector('[data-cl-ms]');
+  var msBox = bodyEl.querySelector('[data-cl-ms-box]');
+  var msPop = bodyEl.querySelector('[data-cl-ms-pop]');
+  var daysEl = bodyEl.querySelector('[data-cl-days]');
+  var isOpen = false;
 
   function setErr(k, msg) {
     var el = bodyEl.querySelector('[data-cl-err="' + k + '"]');
@@ -945,97 +1103,125 @@ function mountCancelLeaveForm(bodyEl, ctx) {
   function getCand() {
     return getCancelLeaveCandidates(empName, { excludeCancelId: ctx.excludeCancelId, sourceLeaveId: sourceLeaveId });
   }
-  function mountPicker(cand) {
-    var host = bodyEl.querySelector('[data-cl-dm]');
-    if (!host) return;
-    host.innerHTML = '';
-    delete host.dataset.dmMounted;
-    var allowedList = cand.eligible.map(function(it) { return it.date; });
-    var disReasons = {};
-    cand.ineligible.forEach(function(it) { disReasons[it.date] = it.reason; });
-    var validInit = selected.filter(function(d) { return allowedList.indexOf(d) >= 0; });
-    if (window.DateMulti) {
-      dmApi = DateMulti.mount(host, {
-        name: 'dates',
-        value: validInit,
-        allowedDates: allowedList,
-        disabledReasons: disReasons,
-        placeholder: allowedList.length ? '请选择销假日期（支持多选）' : '暂无可销假的未来休假日期'
-      });
-    }
-    var inp = host.querySelector('input[name="dates"]');
-    if (inp) {
-      var onChange = function() {
-        selected = String(inp.value || '').split(',').filter(Boolean).sort();
-        paintSummary(getCand());
-      };
-      inp.addEventListener('input', onChange);
-      inp.addEventListener('change', onChange);
-    }
+  function closePop() {
+    isOpen = false;
+    if (msWrap) msWrap.classList.remove('open');
+    if (msBox) msBox.setAttribute('aria-expanded', 'false');
+    if (msPop) msPop.hidden = true;
   }
-  function paintSummary(cand) {
-    var hintEl = bodyEl.querySelector('[data-cl-hint]');
-    if (hintEl) {
-      hintEl.textContent = cand.eligible.length
-        ? '当前共 ' + cand.eligible.length + ' 个可销日期（仅可选已批准的未来休假日期，鼠标悬停不可选日期可查看原因）'
-        : '当前暂无可销假的未来已批准休假日期';
-    }
-    var preview = buildCancelLeavePreview(empName, selected, cand, ctx.excludeCancelId);
-    var daysEl = bodyEl.querySelector('[data-cl-days]');
-    var curEl = bodyEl.querySelector('[data-cl-cur]');
-    var afterEl = bodyEl.querySelector('[data-cl-after]');
-    var formEl = bodyEl.querySelector('[data-cl-formula]');
-    var srcsEl = bodyEl.querySelector('[data-cl-srcs]');
-
-    var monthSubText = preview.months.length > 1
-      ? '（' + preview.months.map(function(m) { return Number(m.ym.slice(5)) + '月 ' + m.refundDays + ' 天'; }).join('，') + '）'
-      : '';
-    if (daysEl) daysEl.textContent = preview.totalDays + ' 天' + monthSubText;
-
-    if (!preview.months.length) {
-      var baseQ = calcLeaveQuota(empName, 0, ctx.excludeCancelId);
-      if (curEl) curEl.textContent = baseQ.applyableDays + ' 天';
-      if (afterEl) afterEl.textContent = baseQ.applyableDays + ' 天';
-      if (formEl) formEl.textContent = '审批通过前不返还额度，未获批准前原休假继续有效';
-    } else if (preview.months.length === 1) {
-      var m0 = preview.months[0];
-      if (curEl) curEl.textContent = m0.currentApplyable + ' 天';
-      if (afterEl) afterEl.textContent = m0.afterApplyable + ' 天';
-      if (formEl) formEl.textContent = '= 当前可申请 ' + m0.currentApplyable + ' + 预计返还 ' + m0.refundDays + '（审批通过后返还至 ' + m0.ym + '）';
-    } else {
-      if (curEl) curEl.textContent = preview.months.map(function(m) { return Number(m.ym.slice(5)) + '月 ' + m.currentApplyable + ' 天'; }).join(' / ');
-      if (afterEl) afterEl.textContent = preview.months.map(function(m) { return Number(m.ym.slice(5)) + '月 ' + m.afterApplyable + ' 天'; }).join(' / ');
-      if (formEl) formEl.textContent = '按原休假归属月分别返还（审批通过前不返还）';
-    }
-
-    var srcIds = [];
-    preview.items.forEach(function(it) { if (srcIds.indexOf(it.sourceLeaveId) < 0) srcIds.push(it.sourceLeaveId); });
-    if (srcsEl) {
-      srcsEl.innerHTML = srcIds.length
-        ? srcIds.map(function(sid) { return '<button type="button" class="cl-link-btn lk-mono" style="margin-right:12px" data-open-leave-id="' + esc(sid) + '">' + esc(sid) + '</button>'; }).join('')
-        : '—';
-      srcsEl.querySelectorAll('[data-open-leave-id]').forEach(function(btn) {
-        btn.onclick = function() { openLeaveById(btn.getAttribute('data-open-leave-id')); };
-      });
-    }
-
+  function openPop() {
+    isOpen = true;
+    if (msWrap) msWrap.classList.add('open');
+    if (msBox) msBox.setAttribute('aria-expanded', 'true');
+    if (msPop) msPop.hidden = false;
+    paintDropdown();
+  }
+  function paintChips() {
+    var cand = getCand();
     var eligMap = {};
     cand.eligible.forEach(function(it) { eligMap[it.date] = it; });
+    if (daysEl) daysEl.textContent = selected.length + ' 天';
+    if (msBox) {
+      if (!selected.length) {
+        msBox.innerHTML = '<span class="cl-ms-ph">' + (cand.eligible.length ? '请选择要取消的休假日期' : '当前暂无可销假日期') + '</span>';
+      } else {
+        msBox.innerHTML = selected.map(function(d) {
+          var info = eligMap[d];
+          var lbl = d + (info ? '（' + info.weekday + '）' : '');
+          return '<span class="cl-ms-chip">' + esc(lbl) + '<button type="button" data-cl-rm="' + esc(d) + '" aria-label="移除 ' + esc(d) + '">×</button></span>';
+        }).join('');
+        msBox.querySelectorAll('[data-cl-rm]').forEach(function(btn) {
+          btn.onclick = function(e) {
+            e.stopPropagation();
+            var d = btn.getAttribute('data-cl-rm');
+            selected = selected.filter(function(x) { return x !== d; });
+            paintChips();
+            if (isOpen) paintDropdown();
+          };
+        });
+      }
+    }
     var bad = selected.filter(function(d) { return !eligMap[d]; });
-    if (bad.length) setErr('dates', '以下日期已不可销假：' + bad.join('、') + '，请重新确认');
-    else setErr('dates', '');
+    setErr('dates', bad.length ? ('以下日期已不可销假：' + bad.join('、') + '，请重新确认') : '');
     var datesItem = bodyEl.querySelector('[data-field-key="clDates"]');
     if (datesItem) datesItem.classList.toggle('has-err', !!bad.length);
   }
+  function paintDropdown() {
+    if (!msPop) return;
+    var cand = getCand();
+    if (!cand.eligible.length) {
+      msPop.innerHTML = '<div class="cl-ms-empty">暂无可销假的未来已批准休假日期</div>';
+      return;
+    }
+    var allOn = cand.eligible.every(function(it) { return selected.indexOf(it.date) >= 0; });
+    msPop.innerHTML =
+      '<div class="cl-ms-list">' +
+        cand.eligible.map(function(it) {
+          var on = selected.indexOf(it.date) >= 0;
+          return '<label class="cl-ms-opt' + (on ? ' on' : '') + '">' +
+            '<input type="checkbox" value="' + esc(it.date) + '"' + (on ? ' checked' : '') + '>' +
+            '<span class="lk-mono">' + esc(it.date) + '</span><span>（' + esc(it.weekday) + '）</span>' +
+            '<span class="cl-ms-opt-sub lk-mono">' + esc(it.sourceLeaveId) + '</span>' +
+          '</label>';
+        }).join('') +
+      '</div>' +
+      '<div class="cl-ms-foot">' +
+        '<button type="button" class="cl-link-btn" data-cl-ms-all>' + (allOn ? '取消全选' : '全选（' + cand.eligible.length + ' 天）') + '</button>' +
+        '<button type="button" class="cl-link-btn" style="color:#606266" data-cl-ms-clear>清空</button>' +
+      '</div>';
+    msPop.querySelectorAll('input[type=checkbox]').forEach(function(cb) {
+      cb.onchange = function() {
+        var d = cb.value;
+        var idx = selected.indexOf(d);
+        if (cb.checked && idx < 0) selected.push(d);
+        else if (!cb.checked && idx >= 0) selected.splice(idx, 1);
+        selected.sort();
+        paintChips();
+        paintDropdown();
+      };
+    });
+    var allBtn = msPop.querySelector('[data-cl-ms-all]');
+    if (allBtn) {
+      allBtn.onclick = function() {
+        selected = allOn ? [] : cand.eligible.map(function(it) { return it.date; });
+        paintChips();
+        paintDropdown();
+      };
+    }
+    var clearBtn = msPop.querySelector('[data-cl-ms-clear]');
+    if (clearBtn) {
+      clearBtn.onclick = function() {
+        selected = [];
+        paintChips();
+        paintDropdown();
+      };
+    }
+  }
+  if (msBox) {
+    msBox.onclick = function() { if (isOpen) closePop(); else openPop(); };
+    msBox.onkeydown = function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (isOpen) closePop(); else openPop(); }
+      else if (e.key === 'Escape') closePop();
+    };
+  }
+  if (window.__clMsDocListener) document.removeEventListener('pointerdown', window.__clMsDocListener);
+  window.__clMsDocListener = function(e) {
+    if (!msWrap || !document.body.contains(msWrap)) {
+      document.removeEventListener('pointerdown', window.__clMsDocListener);
+      window.__clMsDocListener = null;
+      return;
+    }
+    if (isOpen && !msWrap.contains(e.target)) closePop();
+  };
+  document.addEventListener('pointerdown', window.__clMsDocListener);
 
   var clearSrcBtn = bodyEl.querySelector('[data-cl-clear-src]');
   if (clearSrcBtn) {
     clearSrcBtn.onclick = function() {
       sourceLeaveId = '';
       clearSrcBtn.closest('.cl-src-tag').parentNode.remove();
-      var nextCand = getCand();
-      mountPicker(nextCand);
-      paintSummary(nextCand);
+      paintChips();
+      if (isOpen) paintDropdown();
     };
   }
   var reasonTa = bodyEl.querySelector('[data-cl-reason]');
@@ -1047,9 +1233,7 @@ function mountCancelLeaveForm(bodyEl, ctx) {
       if (len >= 1 && len <= 200) setErr('reason', '');
     };
   }
-  var initCand = getCand();
-  mountPicker(initCand);
-  paintSummary(initCand);
+  paintChips();
 
   return {
     getSubmitPayload: function() {
@@ -3381,7 +3565,7 @@ if (editMode) {
   if (editJobs[editMode]) editJobs[editMode]();
 }
 </script>
-<script src="_ui/ds.js?v=20261229102820"></script>
-<script src="_ui/detail-actions.js?v=20261229102820"></script>
-<script src="_ui/drawer.js?v=20261229102820"></script>
+<script src="_ui/ds.js?v=20261229103908"></script>
+<script src="_ui/detail-actions.js?v=20261229103908"></script>
+<script src="_ui/drawer.js?v=20261229103908"></script>
 </body></html>
