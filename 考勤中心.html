@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>考勤中心 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261229111810">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261229112302">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#303133;background:#F5F7FA}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:center;padding:0 20px;gap:20px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:#909399}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFF5F5;color:#E21413}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid #EBEEF5;display:flex;flex-direction:column}.sb-nav{flex:1;min-height:0;overflow:auto;padding:12px}.tenant-slot{margin-bottom:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;color:#606266;text-decoration:none;position:relative}.nav-i svg{width:16px;height:16px;flex:none}.nav-i.on{background:#FFF5F5;color:#E21413;font-weight:500}.nav-i.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:#E21413;border-radius:1px}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid #EBEEF5;background:#fff;color:#909399}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;gap:0;padding:0;font-size:0}.sb.min .nav-sub{margin:0}.main{flex:1;min-width:0;display:flex;flex-direction:column}.tabs{height:34px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:flex-end;gap:4px;padding:0 16px}.tab{height:30px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px 4px 0 0;background:#E5E8ED;color:#606266;text-decoration:none;font-size:13px}.tab.on{height:34px;background:#fff;color:#E21413}.ws{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;padding:16px;background:#fff;border:1px solid #EBEEF5;border-radius:8px}.pg-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pg-title{margin:0;font-size:18px;line-height:1.4;font-weight:600}.pg-heading{display:flex;align-items:center;gap:12px;min-width:0}.category-divider{width:1px;height:16px;background:#DCDFE6;flex:none}.category-divider[hidden]{display:none!important}
 .pg-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -57,10 +57,10 @@
 @media(max-width:720px){.modal-body .data-grid{grid-template-columns:1fr}.modal-body .data-item.full{grid-column:auto}}
 #modal.report-edit{padding:0;place-items:stretch;background:#F5F7FA;backdrop-filter:none}#modal.report-edit .modal-box{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}#modal.report-edit #modal-form{display:flex;flex:1;min-height:0;flex-direction:column}#modal.report-edit .modal-body{flex:1;padding:20px 24px 28px}
 </style>
-<script src="_ui/shell.js?v=20261229111810" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261229111810">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261229111810">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261229111810">
+<script src="_ui/shell.js?v=20261229112302" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261229112302">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261229112302">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261229112302">
 <style>
 /* 抽屉里：标题与返回交给抽屉头；详情框铺满，去掉页内负边距与边框 */
 html.ds-embed .record-frame{margin:0;border:0;border-radius:0;min-height:100%}
@@ -120,7 +120,7 @@ html.ds-embed body.editing .shell{display:none!important}
 </head>
 <body>
 <div class="shell">
-<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261229111810" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261229112302" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd">
 <aside class="sb" id="sb"><div class="sb-nav"><div id="tenant-slot" class="tenant-slot"></div><div class="nav-gap"></div>
 <a class="nav-i" href="#" data-tip="任务中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a><div class="nav-sub"><a class="nav-i" href="任务类型列表.html">任务类型</a><a class="nav-i" href="任务项列表.html">任务项</a><a class="nav-i" href="任务发布列表.html">任务发布</a><a class="nav-i" href="任务清单.html">任务清单</a><a class="nav-i" href="任务项执行结果.html">任务执行结果</a></div>
@@ -291,6 +291,33 @@ html.ds-embed body.editing .shell{display:none!important}
 .rp-pick-tbl tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 #E21413}
 .rp-pick-empty{padding:36px 16px;text-align:center;color:#909399;font-size:13px}
 .rp-pick-sum{font-size:12.5px;color:#606266;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.field-hint{font-size:12px;color:#909399;line-height:1.5;margin-top:4px}
+.ta-cnt{font-size:12px;color:#909399;text-align:right;margin-top:4px;font-variant-numeric:tabular-nums}
+.ta-cnt.err{color:#E21413}
+/* 平台统一附件上传与展示组件 */
+.att-uploader{display:flex;flex-direction:column;gap:8px;width:100%}
+.att-up-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.att-up-add{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border:1px solid #C6DCFA;border-radius:4px;background:#F4F9FF;color:#2878E5;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+.att-up-add:hover{border-color:#2878E5;background:#EAF3FF;color:#1D63C9}
+.att-up-add svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.att-up-demo{height:30px;padding:0 10px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#606266;font:inherit;font-size:12.5px;cursor:pointer}
+.att-up-demo:hover{border-color:#C0C4CC;color:#303133}
+.att-up-hint{font-size:12px;color:#909399}
+.att-file-list{display:flex;flex-direction:column;gap:6px;width:100%}
+.att-file-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #EBEEF5;border-radius:6px;background:#FAFAFC;min-width:0}
+.att-file-ext{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:22px;padding:0 6px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.2px;flex:none;background:#F0F2F5;color:#606266}
+.att-file-ext.pdf{background:#FFF1F1;color:#E21413}
+.att-file-ext.img{background:#EEF5FF;color:#2878E5}
+.att-file-ext.xls{background:#F0FDF4;color:#16A34A}
+.att-file-ext.doc{background:#EEF2FF;color:#4F46E5}
+.att-file-info{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1}
+.att-file-name{font-size:13px;color:#303133;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-file-size{font-size:12px;color:#909399;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
+.att-file-ops{display:inline-flex;align-items:center;gap:10px;flex:none}
+.att-file-op{border:0;background:transparent;padding:2px 0;color:#2878E5;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none}
+.att-file-op:hover{color:#1D63C9}
+.att-file-op.del{color:#909399}
+.att-file-op.del:hover{color:#E21413}
 @media(max-width:720px){.rp-grid,.rp-grid.c4{grid-template-columns:1fr}}
 .att-overlay-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #EBEEF5;flex:none}
 </style>
@@ -307,7 +334,7 @@ html.ds-embed body.editing .shell{display:none!important}
   </section>
 </div>
 <div class="modal-mask" id="modal" hidden><section class="modal-box" role="dialog" aria-modal="true"><header class="modal-head"><h2 id="modal-title">新建</h2><button class="crumb" type="button" onclick="closeModal()" aria-label="关闭">×</button></header><form id="modal-form"><div class="modal-body" id="modal-body"></div><footer class="modal-foot"><button class="btn btn-tertiary" type="button" onclick="closeModal()">取消</button><button class="btn btn-primary" id="modal-submit" type="submit">保存</button></footer></form></section></div>
-<script src="_ui/orgdata.js?v=20261229111810"></script><script src="_ui/org-picker.js?v=20261229111810"></script><script src="_ui/listkit.js?v=20261229111810"></script><script src="_ui/select-picker.js?v=20261229111810"></script><script src="_ui/date-picker.js?v=20261229111810"></script><script src="_ui/tenant.js?v=20261229111810"></script><script src="_ui/date-multi.js?v=20261229111810"></script><script src="_ui/region-rule-picker.js?v=20261229111810"></script><script src="_ui/field-work.js?v=20261229111810"></script><script src="_ui/approval-panel.js?v=20261229111810"></script>
+<script src="_ui/orgdata.js?v=20261229112302"></script><script src="_ui/org-picker.js?v=20261229112302"></script><script src="_ui/listkit.js?v=20261229112302"></script><script src="_ui/select-picker.js?v=20261229112302"></script><script src="_ui/date-picker.js?v=20261229112302"></script><script src="_ui/tenant.js?v=20261229112302"></script><script src="_ui/date-multi.js?v=20261229112302"></script><script src="_ui/region-rule-picker.js?v=20261229112302"></script><script src="_ui/field-work.js?v=20261229112302"></script><script src="_ui/approval-panel.js?v=20261229112302"></script>
 <script>
 Tenant.renderSwitcher(document.getElementById('tenant-slot'));
 var q = new URLSearchParams(location.search);
@@ -345,7 +372,7 @@ var db = {
   reports: [
     { id: 'AR-202611-001', opType: '考勤报备', employee: '徐磊', employeeNo: 'DP00522', action: '考勤报备', requests: 1, remaining: 2, status: '审批中', owner: '徐磊', start: '2026-11-10', children: [{ date: '2026-11-10', type: '辖区异常补卡', reason: '上午拜访客户，未及时打卡', image: '补充说明.png', country: '中国', province: '广东省', city: '惠州市', district: '惠城区', owner: '徐磊' }] },
     { id: 'AR-202611-002', opType: '考勤报备', employee: '韩雪', employeeNo: 'DP00530', action: '考勤报备', requests: 1, remaining: 2, status: '已归档', owner: '韩雪', start: '2026-11-06', children: [{ date: '2026-11-06', type: '辖区外会议', reason: '经销商门店现场季度经营会议', image: '现场照片.jpg', country: '中国', province: '广东省', city: '汕头市', district: '龙湖区', owner: '韩雪' }] },
-    { id: 'SC-202611-001', opType: '单一城市报备', employee: '郑凯', employeeNo: 'DP00631', action: '单一城市报备', reportRef: 'MR-202611-003', reportRefTitle: '【2026年11月】郑凯(1036)', cityADays: 12.5, cityBDays: 4.0, singleReason: '本月重点支援佛山旗舰展厅重装开业验收，需连续驻点跟进。', attachment: '佛山展厅驻点派工单.pdf', requests: 1, remaining: 2, status: '审批中', owner: '郑凯', start: '2026-11-12', children: [] }
+    { id: 'SC-202611-001', opType: '单一城市报备', employee: '郑凯', employeeNo: 'DP00631', action: '单一城市报备', reportRef: 'MR-202611-003', reportRefTitle: '【2026年11月】郑凯(1036)', cityA: '佛山市', cityB: '惠州市', cityADays: 12.5, cityBDays: 4.0, singleReason: '本月重点支援佛山旗舰展厅重装开业验收，需连续驻点跟进。', attachment: '佛山展厅驻点派工单.pdf', attachments: [{ name: '佛山展厅驻点派工单.pdf', size: 1420000 }], requests: 1, remaining: 2, status: '审批中', owner: '郑凯', start: '2026-11-12', children: [] }
   ],
   adjustments: {}
 };
@@ -527,7 +554,12 @@ function loadAttendanceState() {
   }
   if (Array.isArray(db.reports)) {
     db.reports.forEach(function(rep) {
-      if (!rep || !Array.isArray(rep.children)) return;
+      if (!rep) return;
+      if (rep.opType === '单一城市报备') {
+        rep.attachments = normalizeAttachments(rep.attachments, rep.attachment);
+        if (!rep.attachment && rep.attachments.length) rep.attachment = rep.attachments.map(function(f) { return f.name; }).join('、');
+      }
+      if (!Array.isArray(rep.children)) return;
       rep.children.forEach(function(c) {
         if (!c) return;
         if (!c.dailyId && Array.isArray(db.daily) && db.daily.length) {
@@ -693,6 +725,182 @@ function snapshotDailyToReportRow(d) {
     origAddress: d.address || '--',
     origLocation: d.coordinate || d.address || '--'
   };
+}
+function formatFileSize(bytes) {
+  var n = Number(bytes || 0);
+  if (!n) return '';
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+  return (n / 1024 / 1024).toFixed(2) + ' MB';
+}
+function fileExtBadge(name) {
+  var ext = String(name || '').split('.').pop().toLowerCase();
+  if (ext === 'pdf') return { label: 'PDF', cls: 'pdf' };
+  if (/^(jpg|jpeg|png|gif|webp|bmp)$/.test(ext)) return { label: 'IMG', cls: 'img' };
+  if (/^(xls|xlsx|csv)$/.test(ext)) return { label: 'XLS', cls: 'xls' };
+  if (/^(doc|docx)$/.test(ext)) return { label: 'DOC', cls: 'doc' };
+  return { label: (ext && ext.length <= 4 ? ext.toUpperCase() : 'FILE'), cls: '' };
+}
+function normalizeAttachments(rawList, legacyStr) {
+  var list = [];
+  if (Array.isArray(rawList)) {
+    list = rawList;
+  } else if (typeof rawList === 'string' && rawList.trim()) {
+    try {
+      var parsed = JSON.parse(rawList);
+      if (Array.isArray(parsed)) list = parsed;
+    } catch (e) {}
+  }
+  if (!list.length && legacyStr && legacyStr !== '—') {
+    list = String(legacyStr).split(/[、,，]/).map(function(s) { return s.trim(); }).filter(Boolean).map(function(name) {
+      var isImg = /\.(jpg|jpeg|png|gif|webp)$/i.test(name);
+      return { name: name, size: isImg ? 1280000 : 1420000, url: isImg ? makeReportPhotoSvg(name, '报备附件图片') : '' };
+    });
+  }
+  return list.filter(function(x) { return x && x.name; }).map(function(x) {
+    return { name: String(x.name), size: Number(x.size || 0), url: x.url || '' };
+  });
+}
+function renderAttachmentListHtml(files, mode) {
+  if (!files || !files.length) return '';
+  return files.map(function(f, i) {
+    var b = fileExtBadge(f.name);
+    var sz = formatFileSize(f.size);
+    var canDel = mode === 'edit';
+    return '<div class="att-file-item">' +
+      '<span class="att-file-ext ' + b.cls + '">' + esc(b.label) + '</span>' +
+      '<div class="att-file-info"><span class="att-file-name" title="' + esc(f.name) + '">' + esc(f.name) + '</span>' + (sz ? '<span class="att-file-size">' + esc(sz) + '</span>' : '') + '</div>' +
+      '<div class="att-file-ops">' +
+        '<button type="button" class="att-file-op" data-att-prev-idx="' + i + '">预览</button>' +
+        (canDel ? '<button type="button" class="att-file-op del" data-att-del-idx="' + i + '">删除</button>' : '') +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+function openAttachmentPreview(file) {
+  if (!file) return;
+  if (file.url && window.FieldWork && FieldWork.openLightbox) {
+    FieldWork.openLightbox([{ name: file.name, size: file.size, url: file.url }], 0);
+    return;
+  }
+  var b = fileExtBadge(file.name);
+  if (b.cls === 'img' && window.FieldWork && FieldWork.openLightbox) {
+    FieldWork.openLightbox([{ name: file.name, size: file.size, url: makeReportPhotoSvg(file.name, '报备附件预览') }], 0);
+    return;
+  }
+  var sz = formatFileSize(file.size) || '—';
+  var mask = document.createElement('div');
+  mask.className = 'att-overlay-mask rp-picker-mask';
+  mask.innerHTML =
+    '<div class="att-overlay-box" style="width:min(520px,calc(100vw - 32px))" role="dialog" aria-modal="true">' +
+      '<div class="att-overlay-head"><h3>附件预览</h3><button class="att-overlay-close" type="button" data-close aria-label="关闭">×</button></div>' +
+      '<div class="att-overlay-body" style="align-items:center;text-align:center;padding:32px 24px">' +
+        '<span class="att-file-ext ' + b.cls + '" style="height:36px;min-width:60px;font-size:14px">' + esc(b.label) + '</span>' +
+        '<div style="font-size:15px;font-weight:600;color:#303133;word-break:break-all">' + esc(file.name) + '</div>' +
+        '<div style="font-size:12.5px;color:#909399">文件大小：' + esc(sz) + ' · 原型演示暂不解析文档正文</div>' +
+      '</div>' +
+      '<div class="rp-modal-foot"><button class="btn btn-primary" type="button" data-close>关闭</button></div>' +
+    '</div>';
+  var close = function() { if (mask.parentNode) mask.parentNode.removeChild(mask); };
+  mask.querySelectorAll('[data-close]').forEach(function(el) { el.onclick = close; });
+  mask.addEventListener('click', function(e) { if (e.target === mask) close(); });
+  document.body.appendChild(mask);
+}
+function openMonthReportPicker(currentId, onSelect) {
+  var selectedId = currentId || '';
+  var kw = '';
+  var abnOnly = '';
+  var mask = document.createElement('div');
+  mask.className = 'att-overlay-mask rp-picker-mask';
+  mask.innerHTML =
+    '<div class="att-overlay-box rp-picker-box" role="dialog" aria-modal="true" aria-label="选择考勤报表">' +
+      '<div class="att-overlay-head"><h3>选择考勤报表</h3><button class="att-overlay-close" type="button" data-close aria-label="关闭">×</button></div>' +
+      '<div class="rp-pick-bar">' +
+        '<input class="rp-input" type="text" data-mrp-kw placeholder="搜索报表标题、编号、员工姓名或城市">' +
+        '<select class="rp-select" data-mrp-abn style="width:168px"><option value="">城市异常：全部</option><option value="gt0">仅看城市异常 &gt; 0</option></select>' +
+      '</div>' +
+      '<div class="rp-pick-scroll"><table class="rp-pick-tbl"><thead><tr><th style="width:42px"></th><th>报表编号</th><th>报表标题</th><th>员工</th><th>城市A</th><th>A城市出差天数</th><th>城市B</th><th>B城市出差天数</th><th>城市异常次数</th><th>状态</th></tr></thead><tbody data-mrp-body></tbody></table></div>' +
+      '<div class="rp-modal-foot rp-picker-foot">' +
+        '<div class="rp-pick-sum" data-mrp-sum>未选择报表</div>' +
+        '<div style="display:flex;gap:8px"><button class="btn btn-tertiary" type="button" data-close>取消</button><button class="btn btn-primary" type="button" data-mrp-ok>确定</button></div>' +
+      '</div>' +
+    '</div>';
+  function close() {
+    document.removeEventListener('keydown', onKey);
+    if (mask.parentNode) mask.parentNode.removeChild(mask);
+  }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  function getFiltered() {
+    var qKw = kw.trim().toLowerCase();
+    return reportsForMonth().filter(function(r) {
+      if (abnOnly === 'gt0' && !(Number(r.abnormalCityCount || 0) > 0)) return false;
+      if (qKw) {
+        var hay = [r.id, r.title, r.employee, r.cityA, r.cityB].join(' ').toLowerCase();
+        if (hay.indexOf(qKw) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function updateSum() {
+    var sumEl = mask.querySelector('[data-mrp-sum]');
+    var found = reportsForMonth().find(function(x) { return x.id === selectedId; });
+    if (sumEl) sumEl.textContent = found ? ('已选：' + found.title) : '未选择报表';
+  }
+  function renderRows() {
+    var tbody = mask.querySelector('[data-mrp-body]');
+    var list = getFiltered();
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="10" class="rp-pick-empty">暂无匹配的考勤报表</td></tr>';
+      updateSum();
+      return;
+    }
+    tbody.innerHTML = list.map(function(r) {
+      var isSel = r.id === selectedId;
+      return '<tr data-mrp-id="' + esc(r.id) + '" class="' + (isSel ? 'sel' : '') + '">' +
+        '<td><input type="radio" name="mrp-pick"' + (isSel ? ' checked' : '') + '></td>' +
+        '<td class="lk-mono">' + esc(r.id) + '</td>' +
+        '<td>' + esc(r.title) + '</td>' +
+        '<td>' + esc(r.employee) + '</td>' +
+        '<td>' + esc(r.cityA || '—') + '</td>' +
+        '<td class="lk-mono">' + Number(r.cityADays || 0).toFixed(2) + '</td>' +
+        '<td>' + esc(r.cityB || '—') + '</td>' +
+        '<td class="lk-mono">' + Number(r.cityBDays || 0).toFixed(2) + '</td>' +
+        '<td class="lk-mono">' + esc(r.abnormalCityCount != null ? r.abnormalCityCount : 0) + '</td>' +
+        '<td>' + badge(r.life || '正常') + '</td>' +
+      '</tr>';
+    }).join('');
+    tbody.querySelectorAll('tr[data-mrp-id]').forEach(function(tr) {
+      tr.onclick = function() {
+        selectedId = tr.getAttribute('data-mrp-id');
+        tbody.querySelectorAll('tr').forEach(function(x) {
+          var on = x.getAttribute('data-mrp-id') === selectedId;
+          x.classList.toggle('sel', on);
+          var rd = x.querySelector('input[type="radio"]');
+          if (rd) rd.checked = on;
+        });
+        updateSum();
+      };
+      tr.ondblclick = function() {
+        selectedId = tr.getAttribute('data-mrp-id');
+        confirmPick();
+      };
+    });
+    updateSum();
+  }
+  function confirmPick() {
+    var found = reportsForMonth().find(function(x) { return x.id === selectedId; });
+    if (!found) { showToast('请选择一条考勤报表'); return; }
+    close();
+    if (onSelect) onSelect(found);
+  }
+  mask.querySelector('[data-mrp-kw]').addEventListener('input', function(e) { kw = e.target.value; renderRows(); });
+  mask.querySelector('[data-mrp-abn]').addEventListener('change', function(e) { abnOnly = e.target.value; renderRows(); });
+  mask.querySelectorAll('[data-close]').forEach(function(b) { b.onclick = close; });
+  mask.querySelector('[data-mrp-ok]').onclick = confirmPick;
+  mask.addEventListener('click', function(e) { if (e.target === mask) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(mask);
+  renderRows();
 }
 function badge(s) {
   var cls = (s === '正常' || s === '已通过' || s === '已归档' || s === '已完成' || s === '是' || s === '辖区' || s === '辖区内' || s === '有效休假') ? 'done'
@@ -1800,14 +2008,24 @@ function detailGroups(r) {
     }
   } else if (view === 'leave') {
     if (r.opType === '单一城市报备') {
+      var mrLabel = r.reportRefTitle || r.reportRef || '—';
+      var mrLinkHtml = r.reportRef
+        ? '<button class="att-ref-link" type="button" data-open-ref="single-city-report">' + esc(mrLabel) + '</button>'
+        : '—';
+      var scFiles = normalizeAttachments(r.attachments, r.attachment);
+      var scAttHtml = scFiles.length
+        ? '<div class="att-file-list" data-detail-att-list>' + renderAttachmentListHtml(scFiles, 'view') + '</div>'
+        : '—';
       g('基本信息', [
         ['操作类型', '单一城市报备'],
         ['申请人', r.employee],
-        ['考勤报表', r.reportRefTitle || r.reportRef || '—'],
-        ['城市A天数', (r.cityADays != null ? r.cityADays : 0) + ' 天'],
-        ['城市B天数', (r.cityBDays != null ? r.cityBDays : 0) + ' 天'],
-        ['单一城市报备原因', r.singleReason || '—'],
-        ['单一城市报备附件', r.attachment || '—']
+        ['考勤报表', mrLabel, { html: mrLinkHtml }],
+        ['城市A', r.cityA || '—'],
+        ['A城市出差天数', Number(r.cityADays != null ? r.cityADays : 0).toFixed(2) + ' 天'],
+        ['城市B', r.cityB || '—'],
+        ['B城市出差天数', Number(r.cityBDays != null ? r.cityBDays : 0).toFixed(2) + ' 天'],
+        ['原因', r.singleReason || '—', { wide: true }],
+        ['报备附件', r.attachment || '—', { html: scAttHtml, wide: true }]
       ]);
     } else {
       g('基本信息', [
@@ -2133,11 +2351,25 @@ function bindDetailRefClicks(container, r) {
   container.querySelectorAll('[data-open-map]').forEach(function(btn) {
     btn.onclick = function() { openAttendanceMapModal(btn.getAttribute('data-open-map'), '打卡定位'); };
   });
+  container.querySelectorAll('[data-detail-att-list] [data-att-prev-idx]').forEach(function(btn) {
+    btn.onclick = function() {
+      var fi = +btn.getAttribute('data-att-prev-idx') || 0;
+      var files = normalizeAttachments(r.attachments, r.attachment);
+      if (files[fi]) openAttachmentPreview(files[fi]);
+    };
+  });
   var dr = hostDrawer();
   container.querySelectorAll('[data-open-ref]').forEach(function(btn) {
     btn.onclick = function() {
       var kindRef = btn.getAttribute('data-open-ref');
-      if (kindRef === 'personnel' && r.personnelId && dr) {
+      if (kindRef === 'single-city-report' && r.reportRef && dr) {
+        dr.open({
+          title: r.reportRefTitle || (r.employee + ' · 考勤报表'),
+          side: 'right',
+          sub: drawerSubForAtt(r.reportRef, '正常'),
+          src: '考勤中心.html?view=reports&record=' + encodeURIComponent(r.reportRef)
+        });
+      } else if (kindRef === 'personnel' && r.personnelId && dr) {
         dr.open({
           title: r.personnelTitle || (r.employee + ' · 人员考勤配置'),
           side: 'right',
@@ -2703,11 +2935,36 @@ function formControl(def) {
     }).join('');
     return '<div class="data-item ' + (def.full ? 'full' : '') + '"' + condAttr + ' data-field-key="' + esc(def.key) + '"><label class="k">' + reqHtml + esc(def.label) + '</label><div class="v"><select multiple name="' + esc(def.key) + '" data-placeholder="请选择' + esc(def.label) + '">' + opts + '</select></div></div>';
   }
-  if (def.type === 'file') {
-    return '<div class="data-item ' + (def.full ? 'full' : '') + '"' + condAttr + ' data-field-key="' + esc(def.key) + '"><label class="k">' + reqHtml + esc(def.label) + '</label><div class="v"><div class="file-pick"><input type="hidden" name="' + esc(def.key) + '" value="' + esc(fieldValue) + '"><button class="file-pick-btn" type="button" data-file-trigger="' + esc(def.key) + '">选择附件</button><span class="file-pick-name" data-file-label="' + esc(def.key) + '">' + esc(fieldValue || '支持 PDF / JPG / PNG，限 10MB') + '</span></div></div></div>';
+  if (def.type === 'monthReportRef') {
+    var hintHtml = def.hint ? '<div class="field-hint">' + esc(def.hint) + '</div>' : '';
+    return '<div class="data-item ' + (def.full ? 'full' : '') + '"' + condAttr + ' data-field-key="' + esc(def.key) + '"><label class="k">' + reqHtml + esc(def.label) + '</label><div class="v">' +
+      '<input type="hidden" name="' + esc(def.key) + '" value="' + esc(fieldValue) + '">' +
+      '<div class="rp-pick-box" data-mr-pick role="button" tabindex="0">' +
+        '<span class="rp-pick-val ph" data-mr-label>搜索并选择考勤报表</span>' +
+        '<button type="button" class="rp-pick-clear" data-mr-clear title="清空" hidden>×</button>' +
+        '<button type="button" class="rp-pick-btn" data-mr-btn>选择</button>' +
+      '</div>' + hintHtml + '</div></div>';
   }
+  if (def.type === 'file') {
+    return '<div class="data-item ' + (def.full ? 'full' : '') + '"' + condAttr + ' data-field-key="' + esc(def.key) + '"><label class="k">' + reqHtml + esc(def.label) + '</label><div class="v">' +
+      '<div class="att-uploader" data-att-uploader="' + esc(def.key) + '">' +
+        '<input type="hidden" name="' + esc(def.key) + '" value="' + esc(fieldValue) + '">' +
+        '<input type="hidden" name="' + esc(def.key) + '__json" value="">' +
+        '<input type="file" multiple hidden data-att-file>' +
+        '<div class="att-up-bar">' +
+          '<button class="att-up-add" type="button" data-att-add><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>添加附件</span></button>' +
+          '<button class="att-up-demo" type="button" data-att-demo>添加示例附件</button>' +
+          '<span class="att-up-hint">支持 PDF / Word / Excel / 图片，单个 ≤ 20 MB，最多 5 个</span>' +
+        '</div>' +
+        '<div class="att-file-list" data-att-list></div>' +
+      '</div></div></div>';
+  }
+  var maxLenAttr = def.maxlength ? ' maxlength="' + Number(def.maxlength) + '"' : '';
+  var taCntHtml = (def.type === 'textarea' && def.maxlength)
+    ? '<div class="ta-cnt" data-ta-cnt="' + esc(def.key) + '">' + String(fieldValue || '').length + ' / ' + Number(def.maxlength) + '</div>'
+    : '';
   var control = def.type === 'textarea'
-    ? '<textarea name="' + def.key + '" placeholder="' + esc(def.placeholder || '请输入' + def.label) + '">' + esc(fieldValue) + '</textarea>'
+    ? '<textarea name="' + def.key + '"' + maxLenAttr + ' placeholder="' + esc(def.placeholder || '请输入' + def.label) + '">' + esc(fieldValue) + '</textarea>' + taCntHtml
     : (def.type === 'orgPerson' || def.type === 'orgDepartment')
       ? '<div class="attendance-org-picker" data-org-kind="' + (def.type === 'orgPerson' ? 'person' : 'department') + '" data-org-multiple="' + (def.multiple ? 'true' : 'false') + '" data-org-key="' + def.key + '"><input type="hidden" name="' + def.key + '"></div>'
       : def.type === 'select'
@@ -2809,17 +3066,88 @@ function bindFormEnhancements(root, formKind, editingRecord) {
     }
     syncLeaveQuota();
   }
-  /* 附件选择演示按钮 */
-  root.querySelectorAll('[data-file-trigger]').forEach(function(btn) {
-    btn.onclick = function() {
-      var k = btn.getAttribute('data-file-trigger');
-      var sampleName = k === 'attachment' ? '单一城市出差证明_202611.pdf' : '审批凭证照片.jpg';
-      var hid = root.querySelector('input[type=hidden][name="' + k + '"]');
-      var lbl = root.querySelector('[data-file-label="' + k + '"]');
-      if (hid) hid.value = sampleName;
-      if (lbl) { lbl.textContent = sampleName; lbl.style.color = '#303133'; }
-      showToast('已添加附件：' + sampleName);
+  /* 平台统一附件上传组件 */
+  root.querySelectorAll('[data-att-uploader]').forEach(function(wrap) {
+    var k = wrap.getAttribute('data-att-uploader');
+    var hidName = wrap.querySelector('input[type=hidden][name="' + k + '"]');
+    var hidJson = wrap.querySelector('input[type=hidden][name="' + k + '__json"]');
+    var fileInp = wrap.querySelector('[data-att-file]');
+    var listEl = wrap.querySelector('[data-att-list]');
+    var files = (editingRecord && k === 'attachment')
+      ? normalizeAttachments(editingRecord.attachments, editingRecord.attachment)
+      : normalizeAttachments(null, hidName ? hidName.value : '');
+    function syncFiles() {
+      if (hidName) hidName.value = files.map(function(f) { return f.name; }).join('、');
+      if (hidJson) hidJson.value = JSON.stringify(files);
+      if (listEl) {
+        listEl.innerHTML = renderAttachmentListHtml(files, 'edit');
+        listEl.querySelectorAll('[data-att-prev-idx]').forEach(function(btn) {
+          btn.onclick = function() {
+            var fi = +btn.getAttribute('data-att-prev-idx') || 0;
+            if (files[fi]) openAttachmentPreview(files[fi]);
+          };
+        });
+        listEl.querySelectorAll('[data-att-del-idx]').forEach(function(btn) {
+          btn.onclick = function() {
+            var fi = +btn.getAttribute('data-att-del-idx');
+            files.splice(fi, 1);
+            syncFiles();
+          };
+        });
+      }
+    }
+    var addBtn = wrap.querySelector('[data-att-add]');
+    if (addBtn && fileInp) addBtn.onclick = function() { fileInp.click(); };
+    if (fileInp) {
+      fileInp.addEventListener('change', function(e) {
+        var picked = Array.prototype.slice.call(e.target.files || []);
+        picked.forEach(function(f) {
+          if (files.length >= 5) { showToast('最多上传 5 个附件'); return; }
+          if (f.size > 20 * 1024 * 1024) { showToast('单个附件不能超过 20 MB'); return; }
+          var isImg = /^image\//.test(f.type || '') || /\.(jpg|jpeg|png|gif|webp)$/i.test(f.name || '');
+          if (isImg) {
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+              if (files.length >= 5) return;
+              files.push({ name: f.name, size: f.size, url: ev.target.result });
+              syncFiles();
+            };
+            reader.readAsDataURL(f);
+          } else {
+            files.push({ name: f.name, size: f.size, url: '' });
+            syncFiles();
+          }
+        });
+        e.target.value = '';
+      });
+    }
+    var demoBtn = wrap.querySelector('[data-att-demo]');
+    if (demoBtn) {
+      demoBtn.onclick = function() {
+        if (files.length >= 5) { showToast('最多上传 5 个附件'); return; }
+        var n = files.length + 1;
+        var sample = (k === 'attachment' && n === 1)
+          ? { name: '单一城市出差证明_202611.pdf', size: 1420000, url: '' }
+          : { name: '报备佐证图_' + n + '.jpg', size: 1180000, url: makeReportPhotoSvg('报备佐证图 ' + n, '单一城市报备附件') };
+        files.push(sample);
+        syncFiles();
+      };
+    }
+    syncFiles();
+  });
+  /* 文本框字符计数 */
+  root.querySelectorAll('textarea[maxlength]').forEach(function(ta) {
+    var name = ta.getAttribute('name');
+    var max = Number(ta.getAttribute('maxlength') || 0);
+    var cntEl = root.querySelector('[data-ta-cnt="' + name + '"]');
+    if (!cntEl || !max) return;
+    var update = function() {
+      var len = ta.value.length;
+      cntEl.textContent = len + ' / ' + max;
+      cntEl.classList.toggle('err', len > max);
     };
+    ta.addEventListener('input', update);
+    update();
   });
   /* 人员考勤配置：是否独立设置考勤规则 -> 动态显隐「应出勤天数」 */
   var indSel = root.querySelector('select[name="independent"]');
@@ -2831,19 +3159,51 @@ function bindFormEnhancements(root, formKind, editingRecord) {
     indSel.addEventListener('change', syncInd);
     syncInd();
   }
-  /* 单一城市报备：选择考勤报表 -> 自动带出城市A/B天数 */
-  var refSel = root.querySelector('select[name="reportRef"]');
-  if (refSel) {
-    function syncReportCities() {
-      var rs = reportsForMonth();
-      var found = rs.find(function(x) { return x.id === refSel.value; }) || rs[0];
-      var aEl = root.querySelector('[data-ro-val="cityADays"]');
-      var bEl = root.querySelector('[data-ro-val="cityBDays"]');
-      if (aEl) aEl.textContent = found ? (found.cityA + ' · ' + found.cityADays + ' 天') : '—';
-      if (bEl) bEl.textContent = found ? (found.cityB + ' · ' + found.cityBDays + ' 天') : '—';
+  /* 单一城市报备：关联选择考勤报表 -> 自动带出城市A/城市B及出差天数 */
+  var mrPick = root.querySelector('[data-mr-pick]');
+  if (mrPick) {
+    var mrInp = root.querySelector('input[type=hidden][name="reportRef"]');
+    var mrLbl = mrPick.querySelector('[data-mr-label]');
+    var mrClr = mrPick.querySelector('[data-mr-clear]');
+    function applyMonthReport(found) {
+      if (mrInp) mrInp.value = found ? found.id : '';
+      if (mrLbl) {
+        mrLbl.textContent = found ? found.title : '搜索并选择考勤报表';
+        mrLbl.classList.toggle('ph', !found);
+      }
+      if (mrClr) mrClr.hidden = !found;
+      var setRo = function(key, val) {
+        var el = root.querySelector('[data-ro-val="' + key + '"]');
+        if (el) el.textContent = val;
+      };
+      setRo('cityA', found ? (found.cityA || '—') : '—');
+      setRo('cityADays', found ? (Number(found.cityADays || 0).toFixed(2) + ' 天') : '0.00');
+      setRo('cityB', found ? (found.cityB || '—') : '—');
+      setRo('cityBDays', found ? (Number(found.cityBDays || 0).toFixed(2) + ' 天') : '0.00');
     }
-    refSel.addEventListener('change', syncReportCities);
-    syncReportCities();
+    var initMrId = mrInp ? mrInp.value : '';
+    if (initMrId) {
+      var initRep = reportsForMonth().find(function(x) { return x.id === initMrId; });
+      applyMonthReport(initRep || null);
+    }
+    var openMrPicker = function() {
+      openMonthReportPicker(mrInp ? mrInp.value : '', function(picked) {
+        applyMonthReport(picked);
+      });
+    };
+    mrPick.addEventListener('click', function(e) {
+      if (e.target.closest('[data-mr-clear]')) return;
+      openMrPicker();
+    });
+    mrPick.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMrPicker(); }
+    });
+    if (mrClr) {
+      mrClr.addEventListener('click', function(e) {
+        e.stopPropagation();
+        applyMonthReport(null);
+      });
+    }
   }
   /* 考勤报备明细子表交互（弹窗添加/编辑 + 日常考勤关联选择器） */
   var subWrap = root.querySelector('#report-subtable-body');
@@ -3444,15 +3804,16 @@ function createDefs(targetKind, isEdit) {
     ];
   }
   if (view === 'leave' && formKind === 'single_city') {
-    var reportOpts = reportsForMonth().map(function(r) { return { value: r.id, label: r.title }; });
     return [
       leaveOpField,
       { key: 'employee', label: '申请人', type: 'readonly', value: CURRENT_USER.name },
-      { key: 'reportRef', label: '考勤报表', type: 'select', options: reportOpts, value: reportOpts[0] ? reportOpts[0].value : '', req: true, full: true },
-      { key: 'cityADays', label: '城市A天数', type: 'readonly', value: '—' },
-      { key: 'cityBDays', label: '城市B天数', type: 'readonly', value: '—' },
-      { key: 'singleReason', label: '单一城市报备原因', type: 'textarea', req: true, full: true },
-      { key: 'attachment', label: '单一城市报备附件', type: 'file', req: true, full: true }
+      { key: 'reportRef', label: '考勤报表', type: 'monthReportRef', value: '', req: true, full: true, hint: '仅开启城市考勤 且 考勤报表中城市异常 >0 且 可报备类型中包含“单一城市报备” 且 当前时间属于可报备时间段内，方可发起该申请！' },
+      { key: 'cityA', label: '城市A', type: 'readonly', value: '—' },
+      { key: 'cityADays', label: 'A城市出差天数', type: 'readonly', value: '0.00' },
+      { key: 'cityB', label: '城市B', type: 'readonly', value: '—' },
+      { key: 'cityBDays', label: 'B城市出差天数', type: 'readonly', value: '0.00' },
+      { key: 'singleReason', label: '原因', type: 'textarea', maxlength: 200, placeholder: '请填写单一城市报备原因（最多 200 字）', req: true, full: true },
+      { key: 'attachment', label: '报备附件', type: 'file', req: true, full: true }
     ];
   }
   return [
@@ -3623,8 +3984,22 @@ function openRecordEditor() {
         remainingApplyableDays: qEdit.remainingApplyableDays
       });
     } else if (view === 'leave' && recordKind === 'single_city') {
+      var attJsonEdit = fd.get('attachment__json') || '';
+      var editAtts = normalizeAttachments(attJsonEdit, updates.attachment);
+      if (!updates.reportRef) { showToast('请选择关联的考勤报表'); return; }
+      if (!String(updates.singleReason || '').trim()) { showToast('请填写报备原因'); return; }
+      if (String(updates.singleReason || '').length > 200) { showToast('原因最多 200 字'); return; }
+      if (!editAtts.length) { showToast('请至少上传 1 个报备附件'); return; }
       var rep = reportsForMonth().find(function(x) { return x.id === updates.reportRef; });
-      Object.assign(record, updates, { reportRefTitle: rep ? rep.title : updates.reportRef, cityADays: rep ? rep.cityADays : 0, cityBDays: rep ? rep.cityBDays : 0 });
+      Object.assign(record, updates, {
+        reportRefTitle: rep ? rep.title : updates.reportRef,
+        cityA: rep ? (rep.cityA || '—') : (record.cityA || '—'),
+        cityB: rep ? (rep.cityB || '—') : (record.cityB || '—'),
+        cityADays: rep ? rep.cityADays : 0,
+        cityBDays: rep ? rep.cityBDays : 0,
+        attachments: editAtts,
+        attachment: editAtts.map(function(f) { return f.name; }).join('、')
+      });
     } else if (view === 'leave' && recordKind === 'report') {
       var editSubRows = collectReportSubRows(bodyEl);
       if (!editSubRows.length) { showToast('请至少添加一条报备明细'); return; }
@@ -3866,8 +4241,12 @@ function openCreate(requestedKind, extraOpts) {
         approval: '审批中', approvalOpinion: '待审批', status: '审批中', owner: CURRENT_USER.name
       });
     } else if (view === 'leave' && createKind === 'single_city') {
-      if (!o.reportRef || !String(o.singleReason || '').trim()) { showToast('请选择考勤报表并填写报备原因'); return; }
-      if (!o.attachment) { showToast('请上传单一城市报备附件'); return; }
+      var attJsonNew = fd.get('attachment__json') || '';
+      var newAtts = normalizeAttachments(attJsonNew, o.attachment);
+      if (!o.reportRef) { showToast('请选择关联的考勤报表'); return; }
+      if (!String(o.singleReason || '').trim()) { showToast('请填写报备原因'); return; }
+      if (String(o.singleReason || '').length > 200) { showToast('原因最多 200 字'); return; }
+      if (!newAtts.length) { showToast('请至少上传 1 个报备附件'); return; }
       var rep = reportsForMonth().find(function(x) { return x.id === o.reportRef; });
       db.reports.unshift({
         id: 'SC-' + seq,
@@ -3877,10 +4256,13 @@ function openCreate(requestedKind, extraOpts) {
         employeeNo: CURRENT_USER.no,
         reportRef: o.reportRef,
         reportRefTitle: rep ? rep.title : o.reportRef,
+        cityA: rep ? (rep.cityA || '—') : '—',
+        cityB: rep ? (rep.cityB || '—') : '—',
         cityADays: rep ? rep.cityADays : 0,
         cityBDays: rep ? rep.cityBDays : 0,
-        singleReason: o.singleReason,
-        attachment: o.attachment,
+        singleReason: o.singleReason.trim(),
+        attachment: newAtts.map(function(f) { return f.name; }).join('、'),
+        attachments: newAtts,
         requests: 1, remaining: 2, status: '审批中', owner: CURRENT_USER.name, start: '2026-11-12', children: []
       });
     } else if (view === 'leave') {
@@ -4051,7 +4433,7 @@ if (editMode) {
   if (editJobs[editMode]) editJobs[editMode]();
 }
 </script>
-<script src="_ui/ds.js?v=20261229111810"></script>
-<script src="_ui/detail-actions.js?v=20261229111810"></script>
-<script src="_ui/drawer.js?v=20261229111810"></script>
+<script src="_ui/ds.js?v=20261229112302"></script>
+<script src="_ui/detail-actions.js?v=20261229112302"></script>
+<script src="_ui/drawer.js?v=20261229112302"></script>
 </body></html>
