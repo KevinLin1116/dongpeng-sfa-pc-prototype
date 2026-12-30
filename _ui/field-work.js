@@ -392,9 +392,13 @@
       '.fw-sec:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}' +
       '.fw-sec-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:15px;font-weight:600;color:#303133}' +
       '.fw-sec-sub{font-size:12px;font-weight:400;color:#909399}' +
-      '.fw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;align-items:start}' +
+      '.fw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;align-items:start}' +
       '.fw-field{display:flex;flex-direction:column;gap:6px;min-width:0}' +
+      '.fw-field.fw-span2{grid-column:span 2}' +
+      '.fw-field.fw-row-start{grid-column-start:1}' +
       '.fw-field.fw-full{grid-column:1/-1}' +
+      '.fw-kv-span2{grid-column:span 2}' +
+      '.fw-kv-row-start{grid-column-start:1}' +
       '.fw-label{display:flex;align-items:center;gap:4px;font-size:13px;line-height:20px;color:#606266}' +
       '.fw-req{color:#E21413;font-weight:600;margin-right:2px}' +
       '.fw-inp,.fw-sel,.fw-ta{box-sizing:border-box;width:100%;height:36px;padding:0 10px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;font:inherit;font-size:13.5px;outline:0}' +
@@ -409,8 +413,8 @@
       '.fw-err-summary{margin:0 0 14px;padding:10px 12px;border:1px solid #FECACA;border-radius:6px;background:#FFF5F5;color:#B91C1C;font-size:12.5px;line-height:1.6}' +
       '.fw-err-summary b{display:block;margin-bottom:2px;font-weight:600}' +
       '.fw-err-summary ul{margin:0;padding-left:18px}' +
-      '.fw-ch-group{display:flex;flex-wrap:wrap;gap:8px;min-height:36px;align-items:center}' +
-      '.fw-ch-pill{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;font:inherit;font-size:13px;cursor:pointer;user-select:none}' +
+      '.fw-ch-group{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;align-items:center}' +
+      '.fw-ch-pill{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;font:inherit;font-size:13px;cursor:pointer;user-select:none;white-space:nowrap}' +
       '.fw-ch-pill:hover{border-color:#C0C4CC}' +
       '.fw-ch-pill.on{border-color:#E21413;background:#FFF5F5;color:#E21413;font-weight:500}' +
       '.fw-ch-fixed{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid #EBEEF5;border-radius:4px;background:#F5F7FA;color:#606266;font-size:13px}' +
@@ -537,7 +541,8 @@
       '.fw-cp-sum b{color:#303133;font-weight:500}' +
       '.fw-cp-acts{display:flex;align-items:center;gap:8px;flex:none}' +
       '.fw-cp-acts .fw-btn.pri:disabled{opacity:.45;cursor:not-allowed}' +
-      '@media(max-width:720px){.fw-grid{grid-template-columns:1fr}}';
+      '@media(max-width:960px){.fw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fw-field.fw-span2,.fw-kv-span2{grid-column:1/-1}.fw-field.fw-row-start,.fw-kv-row-start{grid-column-start:auto}}' +
+      '@media(max-width:640px){.fw-grid{grid-template-columns:1fr}}';
     document.head.appendChild(st);
   }
 
@@ -1241,31 +1246,52 @@
         : '';
 
       /* 渠道控件 */
+      var showChannel = !rule || rule.channelMode !== 'hidden';
       var chHtml = '';
-      if (rule && rule.channelMode === 'hidden') {
-        chHtml = '';
-      } else if (rule && rule.channelMode === 'fixed') {
-        chHtml = '<div class="fw-field" data-f="channels"><label class="fw-label">业务渠道</label>' +
-          '<div class="fw-ch-group"><span class="fw-ch-fixed">' + esc(rule.fixedChannel.join('、')) + '（只读固定）</span></div></div>';
-      } else {
-        chHtml = '<div class="fw-field' + (errors.channels ? ' has-err' : '') + '" data-f="channels">' +
-          '<label class="fw-label"><span class="fw-req">*</span>业务渠道</label>' +
-          '<div class="fw-ch-group">' + CHANNELS.map(function (ch) {
-            var on = state.channels.indexOf(ch) >= 0;
-            return '<button type="button" class="fw-ch-pill' + (on ? ' on' : '') + '" data-ch="' + esc(ch) + '">' + esc(ch) + '</button>';
-          }).join('') + '</div>' +
-          (errors.channels ? '<div class="fw-err-msg">' + esc(errors.channels) + '</div>' : '') +
-        '</div>';
+      if (showChannel) {
+        if (rule && rule.channelMode === 'fixed') {
+          chHtml = '<div class="fw-field" data-f="channels"><label class="fw-label">业务渠道</label>' +
+            '<div class="fw-ch-group"><span class="fw-ch-fixed">' + esc(rule.fixedChannel.join('、')) + '（只读固定）</span></div></div>';
+        } else {
+          chHtml = '<div class="fw-field' + (errors.channels ? ' has-err' : '') + '" data-f="channels">' +
+            '<label class="fw-label"><span class="fw-req">*</span>业务渠道</label>' +
+            '<div class="fw-ch-group">' + CHANNELS.map(function (ch) {
+              var on = state.channels.indexOf(ch) >= 0;
+              return '<button type="button" class="fw-ch-pill' + (on ? ' on' : '') + '" data-ch="' + esc(ch) + '">' + esc(ch) + '</button>';
+            }).join('') + '</div>' +
+            (errors.channels ? '<div class="fw-err-msg">' + esc(errors.channels) + '</div>' : '') +
+          '</div>';
+        }
       }
 
-      /* 外勤对象控件 */
+      /* 会议形式控件（无渠道的会议放到第一行第 3 列，保证 3 列齐整） */
+      var meetingFormHtml = '';
+      var meetingFormOnRow1 = false;
+      if (rule && rule.hasMeeting) {
+        meetingFormHtml =
+          '<div class="fw-field' + (errors.meetingForm ? ' has-err' : '') + '" data-f="meetingForm">' +
+            '<label class="fw-label"><span class="fw-req">*</span>会议形式</label>' +
+            '<select class="fw-sel" data-bind="meetingForm"><option value="">请选择会议形式</option>' +
+              MEETING_FORMS.map(function (mf) { return '<option value="' + esc(mf) + '"' + (state.meetingForm === mf ? ' selected' : '') + '>' + esc(mf) + '</option>'; }).join('') +
+            '</select>' +
+            (errors.meetingForm ? '<div class="fw-err-msg">' + esc(errors.meetingForm) + '</div>' : '') +
+          '</div>';
+        if (!showChannel) meetingFormOnRow1 = true;
+      }
+
+      /* 外勤对象控件（按同排字段自动分配列宽） */
+      var targetSpanCls = '';
+      if (rule && rule.hasActivityCount) targetSpanCls = ' fw-span2';
+      else if (rule && rule.hasIntent) targetSpanCls = '';
+      else targetSpanCls = ' fw-full';
+
       var targetHtml = '';
       if (rule && rule.targetMode !== 'none') {
         var needCh = rule.channelMode === 'multi' && !state.channels.length;
         var disabled = !state.workType || needCh;
         var tReq = rule.targetMode === 'required';
         var tLabel = state.targetName || '';
-        targetHtml = '<div class="fw-field' + (errors.target ? ' has-err' : '') + '" data-f="target">' +
+        targetHtml = '<div class="fw-field' + targetSpanCls + (errors.target ? ' has-err' : '') + '" data-f="target">' +
           '<label class="fw-label">' + (tReq ? '<span class="fw-req">*</span>' : '') + '外勤对象</label>' +
           '<button type="button" class="fw-target-btn" data-fw-pick-target' + (disabled ? ' disabled' : '') + '>' +
             (disabled ? '<span class="fw-t-ph">请先选择工作类型或渠道</span>'
@@ -1277,11 +1303,11 @@
           (errors.target ? '<div class="fw-err-msg">' + esc(errors.target) + '</div>' : '') +
         '</div>';
       } else if (!state.workType) {
-        targetHtml = '<div class="fw-field" data-f="target"><label class="fw-label">外勤对象</label>' +
+        targetHtml = '<div class="fw-field fw-full" data-f="target"><label class="fw-label">外勤对象</label>' +
           '<button type="button" class="fw-target-btn" disabled><span class="fw-t-ph">请先选择工作类型或渠道</span></button></div>';
       }
 
-      /* 专属条件字段 */
+      /* 专属条件字段（站在业务员视角：对象/联系人/电话 -> 品牌/进度；主题占宽格） */
       var excHtml = '';
       if (rule && rule.hasActivityCount) {
         excHtml += '<div class="fw-field' + (errors.activityCount ? ' has-err' : '') + '" data-f="activityCount">' +
@@ -1297,17 +1323,19 @@
           (errors.accompanyTarget ? '<div class="fw-err-msg">' + esc(errors.accompanyTarget) + '</div>' : '') +
         '</div>';
       }
-      if (rule && rule.hasResearch) {
-        excHtml += '<div class="fw-field fw-full' + (errors.researchConclusion ? ' has-err' : '') + '" data-f="researchConclusion">' +
-          '<label class="fw-label"><span class="fw-req">*</span>调研结论</label>' +
-          '<textarea class="fw-ta" data-bind="researchConclusion" maxlength="200" placeholder="请填写调研发现与建议（10～200 字）">' + esc(state.researchConclusion) + '</textarea>' +
-          '<span class="fw-count' + (state.researchConclusion.trim().length > 200 ? ' err' : '') + '" data-cnt="researchConclusion">' + state.researchConclusion.trim().length + ' / 200</span>' +
-          (errors.researchConclusion ? '<div class="fw-err-msg">' + esc(errors.researchConclusion) + '</div>' : '') +
-        '</div>';
-      }
       if (rule && rule.hasIntent) {
         excHtml +=
-          '<div class="fw-field' + (errors.brand ? ' has-err' : '') + '" data-f="brand">' +
+          '<div class="fw-field' + (errors.contact ? ' has-err' : '') + '" data-f="contact">' +
+            '<label class="fw-label"><span class="fw-req">*</span>联系人</label>' +
+            '<input class="fw-inp" data-bind="contact" maxlength="50" placeholder="2～50 字" value="' + esc(state.contact) + '">' +
+            (errors.contact ? '<div class="fw-err-msg">' + esc(errors.contact) + '</div>' : '') +
+          '</div>' +
+          '<div class="fw-field' + (errors.phone ? ' has-err' : '') + '" data-f="phone">' +
+            '<label class="fw-label"><span class="fw-req">*</span>联系电话</label>' +
+            '<input class="fw-inp" data-bind="phone" maxlength="100" placeholder="支持数字、+、-、;、," value="' + esc(state.phone) + '">' +
+            (errors.phone ? '<div class="fw-err-msg">' + esc(errors.phone) + '</div>' : '') +
+          '</div>' +
+          '<div class="fw-field fw-row-start' + (errors.brand ? ' has-err' : '') + '" data-f="brand">' +
             '<label class="fw-label"><span class="fw-req">*</span>品牌</label>' +
             '<select class="fw-sel" data-bind="brand"><option value="">请选择品牌</option>' +
               BRANDS.map(function (b) { return '<option value="' + esc(b) + '"' + (state.brand === b ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') +
@@ -1321,16 +1349,6 @@
                 (errors.brandOther ? '<div class="fw-err-msg">' + esc(errors.brandOther) + '</div>' : '') +
               '</div>'
             : '') +
-          '<div class="fw-field' + (errors.contact ? ' has-err' : '') + '" data-f="contact">' +
-            '<label class="fw-label"><span class="fw-req">*</span>联系人</label>' +
-            '<input class="fw-inp" data-bind="contact" maxlength="50" placeholder="2～50 字" value="' + esc(state.contact) + '">' +
-            (errors.contact ? '<div class="fw-err-msg">' + esc(errors.contact) + '</div>' : '') +
-          '</div>' +
-          '<div class="fw-field' + (errors.phone ? ' has-err' : '') + '" data-f="phone">' +
-            '<label class="fw-label"><span class="fw-req">*</span>联系电话</label>' +
-            '<input class="fw-inp" data-bind="phone" maxlength="100" placeholder="支持数字、+、-、;、," value="' + esc(state.phone) + '">' +
-            (errors.phone ? '<div class="fw-err-msg">' + esc(errors.phone) + '</div>' : '') +
-          '</div>' +
           '<div class="fw-field' + (errors.visitProgress ? ' has-err' : '') + '" data-f="visitProgress">' +
             '<label class="fw-label"><span class="fw-req">*</span>拜访进度</label>' +
             '<select class="fw-sel" data-bind="visitProgress"><option value="">请选择拜访进度</option>' +
@@ -1340,19 +1358,24 @@
           '</div>';
       }
       if (rule && rule.hasMeeting) {
+        if (!meetingFormOnRow1) excHtml += meetingFormHtml;
         excHtml +=
-          '<div class="fw-field' + (errors.meetingForm ? ' has-err' : '') + '" data-f="meetingForm">' +
-            '<label class="fw-label"><span class="fw-req">*</span>会议形式</label>' +
-            '<select class="fw-sel" data-bind="meetingForm"><option value="">请选择会议形式</option>' +
-              MEETING_FORMS.map(function (mf) { return '<option value="' + esc(mf) + '"' + (state.meetingForm === mf ? ' selected' : '') + '>' + esc(mf) + '</option>'; }).join('') +
-            '</select>' +
-            (errors.meetingForm ? '<div class="fw-err-msg">' + esc(errors.meetingForm) + '</div>' : '') +
-          '</div>' +
-          '<div class="fw-field' + (errors.subject ? ' has-err' : '') + '" data-f="subject">' +
+          '<div class="fw-field ' + (meetingFormOnRow1 ? 'fw-full' : 'fw-span2') + (errors.subject ? ' has-err' : '') + '" data-f="subject">' +
             '<label class="fw-label"><span class="fw-req">*</span>主题</label>' +
             '<input class="fw-inp" data-bind="subject" maxlength="255" placeholder="请输入会议主题（2～255 字）" value="' + esc(state.subject) + '">' +
             (errors.subject ? '<div class="fw-err-msg">' + esc(errors.subject) + '</div>' : '') +
           '</div>';
+      }
+
+      /* 调研结论放在「现场记录」的「内容」正下方，贴合业务员填报动线 */
+      var researchHtml = '';
+      if (rule && rule.hasResearch) {
+        researchHtml = '<div class="fw-field fw-full' + (errors.researchConclusion ? ' has-err' : '') + '" data-f="researchConclusion">' +
+          '<label class="fw-label"><span class="fw-req">*</span>调研结论</label>' +
+          '<textarea class="fw-ta" data-bind="researchConclusion" maxlength="200" placeholder="请填写调研发现与建议（10～200 字）">' + esc(state.researchConclusion) + '</textarea>' +
+          '<span class="fw-count' + (state.researchConclusion.trim().length > 200 ? ' err' : '') + '" data-cnt="researchConclusion">' + state.researchConclusion.trim().length + ' / 200</span>' +
+          (errors.researchConclusion ? '<div class="fw-err-msg">' + esc(errors.researchConclusion) + '</div>' : '') +
+        '</div>';
       }
 
       /* 照片提示语 */
@@ -1379,10 +1402,10 @@
                 '</select>' +
                 (errors.workType ? '<div class="fw-err-msg">' + esc(errors.workType) + '</div>' : '') +
               '</div>' +
-              chHtml +
+              (showChannel ? chHtml : (meetingFormOnRow1 ? meetingFormHtml : '')) +
               targetHtml +
               excHtml +
-              '<div class="fw-field"><label class="fw-label">汇报日期</label><div class="fw-ro">' + esc(state.date) + '</div></div>' +
+              '<div class="fw-field fw-row-start"><label class="fw-label">汇报日期</label><div class="fw-ro">' + esc(state.date) + '</div></div>' +
               '<div class="fw-field"><label class="fw-label">负责人</label><div class="fw-ro">' + esc(state.employee) + '</div></div>' +
               '<div class="fw-field"><label class="fw-label">所属部门</label><div class="fw-ro" data-fw-dept>' + esc(state.department) + '</div></div>' +
             '</div>' +
@@ -1427,6 +1450,7 @@
                 '<span class="fw-count' + (state.content.trim().length > 200 ? ' err' : '') + '" data-cnt="content">' + state.content.trim().length + ' / 200</span>' +
                 (errors.content ? '<div class="fw-err-msg">' + esc(errors.content) + '</div>' : '') +
               '</div>' +
+              researchHtml +
             '</div>' +
           '</section>' +
           '<section class="fw-sec">' +
@@ -1435,7 +1459,7 @@
               (isEdit && state.signInTime
                 ? '<div class="fw-field"><label class="fw-label">签到时间</label><div class="fw-ro">' + esc(state.signInTime) + '</div></div>'
                 : '') +
-              '<div class="fw-field' + (isEdit && state.signInTime ? '' : ' fw-full') + '" data-f="location">' +
+              '<div class="fw-field' + (isEdit && state.signInTime ? ' fw-span2' : ' fw-full') + '" data-f="location">' +
                 '<label class="fw-label">签到定位</label>' +
                 '<div class="fw-loc-wrap">' +
                   '<input class="fw-inp fw-loc-input" data-fw-loc placeholder="输入地址搜索，或点击右侧地球图标地图选点" autocomplete="off" value="' + esc(state.location || state.signInAddr || '') + '">' +
@@ -1947,36 +1971,61 @@
       : '—';
     var sec = function (title, items) {
       return '<section class="section"><h2 class="section-h"><span class="sec-h-trig" role="button" tabindex="0" aria-expanded="true">' + (secChevSvg || '') + '<span>' + esc(title) + '</span></span></h2>' +
-        '<div class="kv-grid cols-2">' + items.map(function (f) {
-          var wide = f[2] && f[2].wide ? ' wide' : '';
-          var val = (f[2] && f[2].html !== undefined) ? f[2].html : esc(f[1] === undefined || f[1] === null || f[1] === '' ? '—' : f[1]);
-          return '<div class="kv' + wide + '"><span class="kv-label">' + esc(f[0]) + '</span><span class="kv-value">' + val + '</span></div>';
+        '<div class="kv-grid">' + items.map(function (f) {
+          var opts = f[2] || {};
+          var cls = (opts.wide ? ' wide' : '') + (opts.span2 ? ' fw-kv-span2' : '') + (opts.rowStart ? ' fw-kv-row-start' : '');
+          var val = (opts.html !== undefined) ? opts.html : esc(f[1] === undefined || f[1] === null || f[1] === '' ? '—' : f[1]);
+          return '<div class="kv' + cls + '"><span class="kv-label">' + esc(f[0]) + '</span><span class="kv-value">' + val + '</span></div>';
         }).join('') + '</div></section>';
     };
 
+    var showChannel = !rule || rule.channelMode !== 'hidden';
+    var hasMeeting = !!(r.meetingForm || (rule && rule.hasMeeting));
+    var hasIntent = !!(r.brand || (rule && rule.hasIntent));
+    var hasActivityCount = r.activityCount !== undefined && r.activityCount !== null && r.activityCount !== '';
+    var hasTarget = !rule || rule.targetMode !== 'none';
+    var meetingFormOnRow1 = hasMeeting && !showChannel;
+
     var basicItems = [
       ['业务类型', bt],
-      ['工作类型', r.workType || '—'],
-      ['业务渠道', chText],
-      ['外勤对象', tText]
+      ['工作类型', r.workType || '—']
     ];
-    if (r.activityCount !== undefined && r.activityCount !== null && r.activityCount !== '') basicItems.push(['活动人数', r.activityCount + ' 人']);
-    if (r.accompanyTarget) basicItems.push(['接待/陪同对象', r.accompanyTarget, { wide: true }]);
-    if (r.researchConclusion) basicItems.push(['调研结论', r.researchConclusion, { wide: true }]);
-    if (r.brand || (rule && rule.hasIntent)) {
-      basicItems.push(['品牌', r.brand || '—']);
-      if (r.brand === '其他' && r.brandOther) basicItems.push(['其他品牌说明', r.brandOther]);
+    if (showChannel) basicItems.push(['业务渠道', chText]);
+    else if (meetingFormOnRow1) basicItems.push(['会议形式', r.meetingForm || '—']);
+
+    if (hasActivityCount) {
+      if (hasTarget) basicItems.push(['外勤对象', tText, { span2: true }]);
+      basicItems.push(['活动人数', r.activityCount + ' 人']);
+    } else if (hasIntent) {
+      basicItems.push(['外勤对象', tText]);
       basicItems.push(['联系人', r.contact || '—']);
       basicItems.push(['联系电话', r.phone || '—']);
+      basicItems.push(['品牌', r.brand || '—', { rowStart: true }]);
+      if (r.brand === '其他' && r.brandOther) basicItems.push(['其他品牌说明', r.brandOther]);
       basicItems.push(['拜访进度', r.visitProgress || '—']);
+    } else if (hasTarget) {
+      basicItems.push(['外勤对象', tText, { wide: true }]);
     }
-    if (r.meetingForm || (rule && rule.hasMeeting)) {
-      basicItems.push(['会议形式', r.meetingForm || '—']);
-      basicItems.push(['主题', r.subject || '—']);
+    if (r.accompanyTarget) basicItems.push(['接待/陪同对象', r.accompanyTarget, { wide: true }]);
+    if (hasMeeting) {
+      if (!meetingFormOnRow1) {
+        basicItems.push(['会议形式', r.meetingForm || '—']);
+        basicItems.push(['主题', r.subject || '—', { span2: true }]);
+      } else {
+        basicItems.push(['主题', r.subject || '—', { wide: true }]);
+      }
     }
-    basicItems.push(['汇报日期', r.reportDate || r.date || '—']);
+    basicItems.push(['汇报日期', r.reportDate || r.date || '—', { rowStart: true }]);
     basicItems.push(['负责人', r.employee || '—']);
     basicItems.push(['所属部门', r.department || '—']);
+
+    var recordItems = [
+      ['照片（' + photos.length + ' 张）', '', { html: photosHtml, wide: true }],
+      ['内容', r.content || '—', { wide: true }]
+    ];
+    if (r.researchConclusion || (rule && rule.hasResearch)) {
+      recordItems.push(['调研结论', r.researchConclusion || '—', { wide: true }]);
+    }
 
     var signInAddr = r.signInAddr || r.location || '';
     var hasMapAddr = signInAddr && signInAddr !== '—' && signInAddr !== '待定位' && signInAddr.indexOf('线上') < 0;
@@ -1985,7 +2034,7 @@
       : esc(signInAddr || '—');
     var signInItems = [
       ['签到时间', r.signInTime || '—'],
-      ['签到定位', signInAddr || '—', { html: signInAddrHtml }]
+      ['签到定位', signInAddr || '—', { html: signInAddrHtml, span2: true }]
     ];
 
     var stVal = STATUS_LIST.indexOf(r.status) >= 0 ? r.status : '已完成';
@@ -1998,10 +2047,7 @@
 
     return (
       sec('基本信息', basicItems) +
-      sec('现场记录', [
-        ['照片（' + photos.length + ' 张）', '', { html: photosHtml, wide: true }],
-        ['内容', r.content || '—', { wide: true }]
-      ]) +
+      sec('现场记录', recordItems) +
       sec('签到信息', signInItems) +
       sec('系统信息', sysItems)
     );
