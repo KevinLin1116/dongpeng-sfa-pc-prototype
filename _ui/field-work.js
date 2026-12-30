@@ -70,25 +70,47 @@
     ]
   };
 
-  /* 候选客户库（故意包含同名不同地区客户以验证辨认字段） */
+  /* 候选客户库（沿用客户资产主档结构与字段；保留原 C-* ID 兼容既有样例数据） */
   var CUSTOMERS = [
-    { id: 'C-R-001', name: '东鹏卫浴·惠州旗舰店', type: '零售门店（卫浴）', region: '广东省 / 惠州市 / 惠城区', channel: '经销' },
-    { id: 'C-R-002', name: '东鹏卫浴·禅城中心店', type: '零售门店（卫浴）', region: '广东省 / 佛山市 / 禅城区', channel: '经销' },
-    { id: 'C-R-003', name: '兴华建材店', type: '零售门店（卫浴）', region: '广东省 / 广州市 / 番禺区', channel: '经销' },
-    { id: 'C-R-004', name: '兴华建材店', type: '零售门店（卫浴）', region: '湖南省 / 长沙市 / 岳麓区', channel: '经销' },
-    { id: 'C-H-001', name: '星艺整装·佛山总部', type: '家装门店（卫浴）', region: '广东省 / 佛山市 / 南海区', channel: '家装' },
-    { id: 'C-H-002', name: '华浔品味装饰·东莞中心', type: '家装门店（卫浴）', region: '广东省 / 东莞市 / 南城街道', channel: '家装' },
-    { id: 'C-N-001', name: '南庄宏达五金水暖网点', type: '流通网点（卫浴）', region: '广东省 / 佛山市 / 禅城区', channel: '乡镇或流通' },
-    { id: 'C-N-002', name: '博罗祥顺建材分销点', type: '流通网点（卫浴）', region: '广东省 / 惠州市 / 博罗县', channel: '乡镇或流通' },
-    { id: 'C-D-001', name: '佛山盛源卫浴经销有限公司', type: '经销商（卫浴）', region: '广东省 / 佛山市 / 顺德区', channel: '' },
-    { id: 'C-D-002', name: '长沙宏景家居商贸有限公司', type: '经销商（卫浴）', region: '湖南省 / 长沙市 / 雨花区', channel: '' },
-    { id: 'C-A-001', name: '华南东鹏代理商（广州宏图）', type: '经销商（通用，含卫浴代理商）', region: '广东省 / 广州市 / 天河区', channel: '' },
-    { id: 'C-A-002', name: '赣州鹏达建材代理商', type: '经销商（通用，含卫浴代理商）', region: '江西省 / 赣州市 / 章贡区', channel: '' },
-    { id: 'C-I-001', name: '顺德美居卫浴体验馆（意向）', type: '意向客户（卫浴）', region: '广东省 / 佛山市 / 顺德区', channel: '经销',
+    /* ── 零售门店（卫浴） ── */
+    { id: 'C-R-001', masterKey: 'retail', code: 'DPWY04501901', name: '东鹏卫浴·惠州旗舰店', type: '零售门店（卫浴）', storeType: '旗舰店', bathGrade: 'S级', channelName: '零售渠道', dealer: '佛山鹏盛建材有限公司', operate: '经营中', state: '生效', updated: '2026-11-09 16:20', region: '广东省 / 惠州市 / 惠城区', channel: '经销' },
+    { id: 'C-R-002', masterKey: 'retail', code: 'DPWY04501902', name: '东鹏卫浴·禅城中心店', type: '零售门店（卫浴）', storeType: '品牌专卖店', bathGrade: 'A级', channelName: '零售渠道', dealer: '佛山鹏盛建材有限公司', operate: '经营中', state: '生效', updated: '2026-11-08 17:10', region: '广东省 / 佛山市 / 禅城区', channel: '经销' },
+    { id: 'C-R-003', masterKey: 'retail', code: 'DPWY04501903', name: '兴华建材店', type: '零售门店（卫浴）', storeType: '标准店', bathGrade: 'B级', channelName: '零售渠道', dealer: '广州筑家装饰有限公司', operate: '经营中', state: '生效', updated: '2026-11-08 11:30', region: '广东省 / 广州市 / 番禺区', channel: '经销' },
+    { id: 'C-R-004', masterKey: 'retail', code: 'DPWY04501904', name: '兴华建材店', type: '零售门店（卫浴）', storeType: '分销店', bathGrade: 'C级', channelName: '零售渠道', dealer: '武汉悦居装饰有限公司', operate: '经营中', state: '生效', updated: '2026-11-07 15:40', region: '湖南省 / 长沙市 / 岳麓区', channel: '经销' },
+    { id: 'R-2607-0218', masterKey: 'retail', code: 'DPWY04501826', name: '东鹏卫浴·滨江体验店', type: '零售门店（卫浴）', storeType: '品牌专卖店', bathGrade: 'S级', channelName: '零售渠道', dealer: '杭州东鹏建材有限公司', operate: '经营中', state: '生效', updated: '2026-11-08 16:20', region: '浙江省 / 杭州市 / 滨江区', channel: '经销' },
+    { id: 'R-2607-0219', masterKey: 'retail', code: 'DPWY04501827', name: '东鹏整装卫浴·星河店', type: '零售门店（卫浴）', storeType: '分销店', bathGrade: 'A级', channelName: '零售渠道', dealer: '佛山鹏盛建材有限公司', operate: '经营中', state: '生效', updated: '2026-11-08 15:42', region: '广东省 / 佛山市 / 南海区', channel: '经销' },
+    { id: 'R-2607-0220', masterKey: 'retail', code: 'DPWY04501828', name: '东鹏洁具·华景专卖店', type: '零售门店（卫浴）', storeType: '品牌专卖店', bathGrade: 'A级', channelName: '零售渠道', dealer: '成都华景商贸有限公司', operate: '经营中', state: '生效', updated: '2026-11-07 18:05', region: '四川省 / 成都市 / 武侯区', channel: '经销' },
+    { id: 'R-2607-0221', masterKey: 'retail', code: 'DPWY04501829', name: '东鹏卫浴·新城店', type: '零售门店（卫浴）', storeType: '标准店', bathGrade: 'C级', channelName: '零售渠道', dealer: '苏州新城建材有限公司', operate: '已关闭', state: '失效', updated: '2026-11-06 11:18', region: '江苏省 / 苏州市 / 吴中区', channel: '经销' },
+    { id: 'R-2607-0222', masterKey: 'retail', code: 'DPWY04501830', name: '东鹏整装卫浴·悦居馆', type: '零售门店（卫浴）', storeType: '旗舰店', bathGrade: 'B级', channelName: '家装渠道', dealer: '武汉悦居装饰有限公司', operate: '建设中', state: '生效', updated: '2026-11-05 14:33', region: '湖北省 / 武汉市 / 洪山区', channel: '经销' },
+    /* ── 家装门店（卫浴） ── */
+    { id: 'C-H-001', masterKey: 'home', code: 'DPJZ02600501', name: '星艺整装·佛山总部', type: '家装门店（卫浴）', storeType: '家装渠道-旗舰', bathGrade: 'S级', channelName: '家装渠道', dealer: '佛山鹏盛建材有限公司', operate: '经营中', state: '生效', updated: '2026-11-09 14:20', region: '广东省 / 佛山市 / 南海区', channel: '家装' },
+    { id: 'C-H-002', masterKey: 'home', code: 'DPJZ02600502', name: '华浔品味装饰·东莞中心', type: '家装门店（卫浴）', storeType: '家装渠道-样板间', bathGrade: 'A级', channelName: '家装渠道', dealer: '广州筑家装饰有限公司', operate: '经营中', state: '生效', updated: '2026-11-08 18:05', region: '广东省 / 东莞市 / 南城街道', channel: '家装' },
+    { id: 'H-2611-0041', masterKey: 'home', code: 'DPJZ02600418', name: '和美整装设计中心', type: '家装门店（卫浴）', storeType: '家装渠道-样板间', bathGrade: 'A级', channelName: '家装渠道', dealer: '宁波和美装饰有限公司', operate: '经营中', state: '生效', updated: '2026-11-09 10:08', region: '浙江省 / 宁波市 / 鄞州区', channel: '家装' },
+    { id: 'H-2611-0042', masterKey: 'home', code: 'DPJZ02600419', name: '筑家空间设计馆', type: '家装门店（卫浴）', storeType: '家装渠道-旗舰', bathGrade: 'S级', channelName: '家装渠道', dealer: '广州筑家装饰有限公司', operate: '经营中', state: '生效', updated: '2026-11-08 16:14', region: '广东省 / 广州市 / 番禺区', channel: '家装' },
+    { id: 'H-2611-0043', masterKey: 'home', code: 'DPJZ02600420', name: '家年华整装门店', type: '家装门店（卫浴）', storeType: '家装渠道-普通', bathGrade: 'B级', channelName: '家装渠道', dealer: '杭州东鹏建材有限公司', operate: '经营中', state: '生效', updated: '2026-11-08 13:02', region: '江苏省 / 南京市 / 建邺区', channel: '家装' },
+    { id: 'H-2611-0044', masterKey: 'home', code: 'DPJZ02600421', name: '优居全案设计', type: '家装门店（卫浴）', storeType: '家装渠道-普通', bathGrade: 'C级', channelName: '家装渠道', dealer: '成都华景商贸有限公司', operate: '建设中', state: '失效', updated: '2026-11-07 09:44', region: '四川省 / 成都市 / 锦江区', channel: '家装' },
+    /* ── 流通网点（卫浴） ── */
+    { id: 'C-N-001', masterKey: 'network', code: 'WD26110201', name: '南庄宏达五金水暖网点', type: '流通网点（卫浴）', networkType: '展区', bizKind: '五金', attribute: '乡镇', dealerName: '佛山鹏盛建材有限公司', dealerCode: '1000018207', repName: '何雨薇', networkState: '生效', region: '广东省 / 佛山市 / 禅城区', channel: '乡镇或流通' },
+    { id: 'C-N-002', masterKey: 'network', code: 'WD26110202', name: '博罗祥顺建材分销点', type: '流通网点（卫浴）', networkType: '惠选店', bizKind: '卫浴', attribute: '县城', dealerName: '广州筑家装饰有限公司', dealerCode: '1000018215', repName: '张帆', networkState: '生效', region: '广东省 / 惠州市 / 博罗县', channel: '乡镇或流通' },
+    { id: 'N-2611-0108', masterKey: 'network', code: 'WD26110108', name: '宏达卫浴经营部', type: '流通网点（卫浴）', networkType: '展区', bizKind: '卫浴', attribute: '乡镇', dealerName: '合肥宏达建材有限公司', dealerCode: '1000018210', repName: '李昊', networkState: '生效', region: '安徽省 / 合肥市 / 蜀山区', channel: '乡镇或流通' },
+    { id: 'N-2611-0109', masterKey: 'network', code: 'WD26110109', name: '新桥建材卫浴店', type: '流通网点（卫浴）', networkType: '中岛', bizKind: '五金', attribute: '县城', dealerName: '郑州新桥商贸有限公司', dealerCode: '1000018211', repName: '赵阳', networkState: '待审批', region: '河南省 / 郑州市 / 新郑市', channel: '乡镇或流通' },
+    { id: 'N-2611-0110', masterKey: 'network', code: 'WD26110110', name: '金盛水暖批发部', type: '流通网点（卫浴）', networkType: '惠选店', bizKind: '卫浴', attribute: '乡镇', dealerName: '临沂金盛建材有限公司', dealerCode: '1000018212', repName: '王强', networkState: '生效', region: '山东省 / 临沂市 / 兰山区', channel: '乡镇或流通' },
+    { id: 'N-2611-0111', masterKey: 'network', code: 'WD26110111', name: '兴隆水电材料店', type: '流通网点（卫浴）', networkType: '待合作', bizKind: '瓷砖', attribute: '乡镇', dealerName: '赣州兴隆建材有限公司', dealerCode: '1000018213', repName: '陈航', networkState: '待提交', region: '江西省 / 赣州市 / 章贡区', channel: '乡镇或流通' },
+    /* ── 经销商 / 代理商（展示 3 列：客户编码、代理商名称、业务员） ── */
+    { id: 'C-D-001', masterKey: 'dealer', code: '1000018301', name: '佛山盛源卫浴经销有限公司', salesman: '林文凯', type: '经销商（卫浴）', region: '广东省 / 佛山市 / 顺德区', channel: '' },
+    { id: 'C-D-002', masterKey: 'dealer', code: '1000018302', name: '长沙宏景家居商贸有限公司', salesman: '韩雪', type: '经销商（卫浴）', region: '湖南省 / 长沙市 / 雨花区', channel: '' },
+    { id: '1000018206', masterKey: 'dealer', code: '1000018206', name: '杭州东鹏建材有限公司', salesman: '沈嘉诚', type: '经销商（卫浴）', region: '浙江省 / 杭州市 / 滨江区', channel: '' },
+    { id: '1000018207', masterKey: 'dealer', code: '1000018207', name: '佛山鹏盛建材有限公司', salesman: '何雨薇', type: '经销商（卫浴）', region: '广东省 / 佛山市 / 南海区', channel: '' },
+    { id: 'C-A-001', masterKey: 'dealer', code: '1000018401', name: '华南东鹏代理商（广州宏图）', salesman: '陈志强', type: '经销商（通用，含卫浴代理商）', region: '广东省 / 广州市 / 天河区', channel: '' },
+    { id: 'C-A-002', masterKey: 'dealer', code: '1000018402', name: '赣州鹏达建材代理商', salesman: '陈航', type: '经销商（通用，含卫浴代理商）', region: '江西省 / 赣州市 / 章贡区', channel: '' },
+    { id: '1000018208', masterKey: 'dealer', code: '1000018208', name: '成都华景商贸有限公司', salesman: '周浩然', type: '经销商（通用，含卫浴代理商）', region: '四川省 / 成都市 / 武侯区', channel: '' },
+    { id: '1000018209', masterKey: 'dealer', code: '1000018209', name: '武汉悦居装饰有限公司', salesman: '许欣', type: '经销商（通用，含卫浴代理商）', region: '湖北省 / 武汉市 / 洪山区', channel: '' },
+    /* ── 意向客户（卫浴） ── */
+    { id: 'C-I-001', masterKey: 'intent', code: 'YX26110001', name: '顺德美居卫浴体验馆（意向）', type: '意向客户（卫浴）', region: '广东省 / 佛山市 / 顺德区', channel: '经销',
       brand: '箭牌', brandOther: '', contact: '陈志强', phone: '13800138201', visitProgress: '二次拜访' },
-    { id: 'C-I-002', name: '天河优家整装设计中心（意向）', type: '意向客户（卫浴）', region: '广东省 / 广州市 / 天河区', channel: '家装',
+    { id: 'C-I-002', masterKey: 'intent', code: 'YX26110002', name: '天河优家整装设计中心（意向）', type: '意向客户（卫浴）', region: '广东省 / 广州市 / 天河区', channel: '家装',
       brand: '九牧', brandOther: '', contact: '林佳慧', phone: '13922114455', visitProgress: '初次拜访' },
-    { id: 'C-I-003', name: '南海乐居建材商行（意向）', type: '意向客户（卫浴）', region: '广东省 / 佛山市 / 南海区', channel: '乡镇或流通',
+    { id: 'C-I-003', masterKey: 'intent', code: 'YX26110003', name: '南海乐居建材商行（意向）', type: '意向客户（卫浴）', region: '广东省 / 佛山市 / 南海区', channel: '乡镇或流通',
       brand: '其他', brandOther: '地方区域品牌（鑫洁）', contact: '黄文斌', phone: '13633229900', visitProgress: '多次拜访' }
   ];
 
@@ -493,6 +515,28 @@
       '.fw-map-picked strong{font-size:13.5px;color:#303133;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '.fw-map-picked span{font-size:12px;color:#909399}' +
       '.fw-map-acts{display:flex;gap:8px;flex:none}' +
+      '.fw-cp-mask{position:fixed;inset:0;z-index:2260;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(48,49,51,.42);backdrop-filter:blur(1px)}' +
+      '.fw-cp-box{width:min(1080px,calc(100vw - 40px));max-height:86vh;background:#fff;border:1px solid #EBEEF5;border-radius:8px;box-shadow:0 16px 40px rgba(16,24,40,.2);display:flex;flex-direction:column;overflow:hidden}' +
+      '.fw-cp-head{height:54px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #EBEEF5;flex:none}' +
+      '.fw-cp-head h3{margin:0;font-size:16px;font-weight:600;color:#303133}' +
+      '.fw-cp-tabs{display:flex;align-items:center;gap:8px;padding:12px 20px 0;flex:none;flex-wrap:wrap}' +
+      '.fw-cp-tabs[hidden]{display:none!important}' +
+      '.fw-cp-tab{height:32px;padding:0 14px;border:1px solid #E5E6EB;border-radius:4px;background:#fff;color:#606266;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,color .15s,background .15s}' +
+      '.fw-cp-tab:hover{border-color:#F3A5A5;color:#E21413}' +
+      '.fw-cp-tab.on{border-color:#E21413;background:#FFF5F5;color:#E21413;font-weight:500}' +
+      '.fw-cp-tab-cnt{font-size:12px;color:#909399;font-variant-numeric:tabular-nums}' +
+      '.fw-cp-tab.on .fw-cp-tab-cnt{color:#E21413}' +
+      '.fw-cp-lk{flex:1;min-height:240px;overflow:auto;padding:12px 20px 8px}' +
+      '.fw-cp-lk .lk-bar{margin-top:0!important}' +
+      '.fw-cp-lk .lk-tbl tbody tr{cursor:pointer}' +
+      '.fw-cp-lk .lk-tbl tbody tr.fw-cp-sel td{background:#FFF5F5!important}' +
+      '.fw-cp-lk .lk-tbl tbody tr.fw-cp-sel td:first-child{box-shadow:inset 3px 0 0 #E21413}' +
+      '.fw-cp-radio{accent-color:#E21413;cursor:pointer;vertical-align:middle;margin:0}' +
+      '.fw-cp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #EBEEF5;background:#FAFAFA;flex:none}' +
+      '.fw-cp-sum{font-size:13px;color:#606266;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '.fw-cp-sum b{color:#303133;font-weight:500}' +
+      '.fw-cp-acts{display:flex;align-items:center;gap:8px;flex:none}' +
+      '.fw-cp-acts .fw-btn.pri:disabled{opacity:.45;cursor:not-allowed}' +
       '@media(max-width:720px){.fw-grid{grid-template-columns:1fr}}';
     document.head.appendChild(st);
   }
@@ -795,63 +839,286 @@
     document.addEventListener('keydown', onEsc);
   }
 
-  /* ── 外勤对象选择器弹窗 ────────────────────────────────────── */
+  /* ── 外勤对象选择器弹窗（沿用各客户资产主档列表结构） ───────── */
+  function assetStatusBadge(s) {
+    var v = String(s || '—');
+    if (v === '—') return '—';
+    var cls = (v === '生效' || v === '经营中') ? 'done'
+      : (v === '待审批' || v === '待提交' || v === '建设中') ? 'wait'
+      : (v === '失效' || v === '已关闭') ? 'off'
+      : 'off';
+    return '<span class="lk-st ' + cls + '">' + esc(v) + '</span>';
+  }
+  var MASTER_ORDER = [
+    { key: 'retail', label: '零售门店' },
+    { key: 'home', label: '家装门店' },
+    { key: 'network', label: '流通网点' },
+    { key: 'dealer', label: '经销商' },
+    { key: 'intent', label: '意向客户' }
+  ];
+  function inferMasterKey(c) {
+    if (c && c.masterKey) return c.masterKey;
+    var t = (c && c.type) || '';
+    if (t.indexOf('零售门店') >= 0) return 'retail';
+    if (t.indexOf('家装门店') >= 0) return 'home';
+    if (t.indexOf('流通网点') >= 0) return 'network';
+    if (t.indexOf('意向客户') >= 0) return 'intent';
+    return 'dealer';
+  }
+  function makeStoreMasterSchema(label) {
+    return {
+      label: label,
+      search: { label: label, ph: '搜索门店名称、编码或经销商', keys: ['name', 'code', 'dealer', 'region'] },
+      filters: ['storeType', 'bathGrade', 'channelName', 'operate', 'state'],
+      cols: [
+        { k: 'name', t: '门店名称', w: '210px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-celltx" title="' + esc(r.name) + '">' + esc(r.name) + '</span>'; } },
+        { k: 'code', t: '门店编码', w: '132px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-mono">' + esc(r.code || '—') + '</span>'; } },
+        { k: 'storeType', t: '店态', w: '124px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '店态', opts: [['品牌专卖店', '品牌专卖店'], ['旗舰店', '旗舰店'], ['标准店', '标准店'], ['分销店', '分销店'], ['家装渠道-样板间', '家装渠道-样板间'], ['家装渠道-旗舰', '家装渠道-旗舰'], ['家装渠道-普通', '家装渠道-普通'], ['社区店', '社区店']] } },
+        { k: 'bathGrade', t: '卫浴门店分级', w: '112px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '卫浴门店分级', opts: [['S级', 'S级'], ['A级', 'A级'], ['B级', 'B级'], ['C级', 'C级'], ['D级', 'D级']] } },
+        { k: 'channelName', t: '客户渠道', w: '100px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '客户渠道', opts: [['零售渠道', '零售渠道'], ['家装渠道', '家装渠道'], ['流通渠道', '流通渠道'], ['工程渠道', '工程渠道']] } },
+        { k: 'dealer', t: '所属经销商', w: '176px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-celltx" title="' + esc(r.dealer || '—') + '">' + esc(r.dealer || '—') + '</span>'; } },
+        { k: 'operate', t: '经营状态', w: '96px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '经营状态', opts: [['经营中', '经营中'], ['已关闭', '已关闭'], ['建设中', '建设中']] }, cell: function (r) { return assetStatusBadge(r.operate); } },
+        { k: 'state', t: '状态', w: '82px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '状态', opts: [['生效', '生效'], ['失效', '失效']] }, cell: function (r) { return assetStatusBadge(r.state); } },
+        { k: 'updated', t: '最后修改时间', w: '148px', sortable: true, searchable: false, cell: function (r) { return '<span class="lk-mono">' + esc(r.updated || '—') + '</span>'; } }
+      ]
+    };
+  }
+  var MASTER_SCHEMAS = {
+    retail: makeStoreMasterSchema('零售门店'),
+    home: makeStoreMasterSchema('家装门店'),
+    network: {
+      label: '流通网点',
+      search: { label: '流通网点', ph: '搜索网点名称、编码、代理商或业务员', keys: ['name', 'code', 'dealerName', 'dealerCode', 'repName'] },
+      filters: ['networkType', 'bizKind', 'attribute', 'networkState'],
+      cols: [
+        { k: 'name', t: '网点名称', w: '188px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-celltx" title="' + esc(r.name) + '">' + esc(r.name) + '</span>'; } },
+        { k: 'code', t: '网点编码', w: '124px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-mono">' + esc(r.code || '—') + '</span>'; } },
+        { k: 'networkType', t: '网点类型', w: '94px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '网点类型', opts: [['五金', '五金'], ['中岛', '中岛'], ['展区', '展区'], ['惠选店', '惠选店'], ['待合作', '待合作']] } },
+        { k: 'bizKind', t: '经营类型', w: '94px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '经营类型', opts: [['瓷砖', '瓷砖'], ['灯具', '灯具'], ['卫浴', '卫浴'], ['厨电', '厨电'], ['五金', '五金'], ['其他', '其他']] } },
+        { k: 'attribute', t: '区域属性', w: '90px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '区域属性', opts: [['县城', '县城'], ['乡镇', '乡镇']] } },
+        { k: 'dealerName', t: '代理商名称', w: '186px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-celltx" title="' + esc(r.dealerName || '—') + '">' + esc(r.dealerName || '—') + '</span>'; } },
+        { k: 'dealerCode', t: '代理商编码', w: '122px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-mono">' + esc(r.dealerCode || '—') + '</span>'; } },
+        { k: 'repName', t: '经销商业务员', w: '112px', sortable: true, searchable: true },
+        { k: 'networkState', t: '网点状态', w: '96px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '网点状态', opts: [['生效', '生效'], ['待审批', '待审批'], ['待提交', '待提交']] }, cell: function (r) { return assetStatusBadge(r.networkState); } }
+      ]
+    },
+    dealer: {
+      label: '经销商',
+      search: { label: '经销商', ph: '搜索客户编码、代理商名称或业务员', keys: ['code', 'name', 'salesman'] },
+      filters: [],
+      cols: [
+        { k: 'code', t: '客户编码', w: '160px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-mono">' + esc(r.code || '—') + '</span>'; } },
+        { k: 'name', t: '代理商名称', w: '320px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-celltx" title="' + esc(r.name) + '">' + esc(r.name) + '</span>'; } },
+        { k: 'salesman', t: '业务员', w: '140px', sortable: true, searchable: true, cell: function (r) { return esc(r.salesman || '—'); } }
+      ]
+    },
+    intent: {
+      label: '意向客户',
+      search: { label: '意向客户', ph: '搜索客户名称、编码、联系人或地区', keys: ['name', 'code', 'contact', 'phone', 'region'] },
+      filters: ['channel', 'visitProgress'],
+      cols: [
+        { k: 'name', t: '意向客户名称', w: '216px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-celltx" title="' + esc(r.name) + '">' + esc(r.name) + '</span>'; } },
+        { k: 'code', t: '客户编码', w: '124px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-mono">' + esc(r.code || '—') + '</span>'; } },
+        { k: 'channel', t: '所属渠道', w: '110px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '所属渠道', opts: [['经销', '经销'], ['家装', '家装'], ['乡镇或流通', '乡镇或流通']] } },
+        { k: 'brand', t: '经营品牌', w: '130px', sortable: true, searchable: true, cell: function (r) { return esc(r.brand === '其他' && r.brandOther ? r.brandOther : (r.brand || '—')); }, text: function (r) { return r.brand === '其他' && r.brandOther ? r.brandOther : (r.brand || ''); } },
+        { k: 'contact', t: '联系人', w: '96px', sortable: true, searchable: true },
+        { k: 'phone', t: '联系电话', w: '128px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-mono">' + esc(r.phone || '—') + '</span>'; } },
+        { k: 'visitProgress', t: '拜访进度', w: '100px', sortable: true, searchable: true, flt: { type: 'enum', ctl: 'select', label: '拜访进度', opts: [['初次拜访', '初次拜访'], ['二次拜访', '二次拜访'], ['多次拜访', '多次拜访']] } },
+        { k: 'region', t: '所属地区', w: '190px', sortable: true, searchable: true }
+      ]
+    }
+  };
+
   function openCustomerPicker(rule, selectedChannels, currentState, onPick) {
+    injectStyle();
     var list = getCandidateCustomers(rule, selectedChannels);
     var optional = !!(rule && rule.targetMode === 'intent');
-    var kw = '';
-    var chosen = currentState.targetId || '';
-    var buttons = [];
-    if (optional) {
-      buttons.push({ label: '清空', onClick: function () { onPick({ unfiled: false, customer: null }); } });
-    }
-    buttons.push({ label: '取消' });
-    buttons.push({ label: '确定', primary: true, onClick: function () {
-      if (chosen) onPick({ unfiled: false, customer: findCustomer(chosen) });
-      else if (optional) onPick({ unfiled: false, customer: null });
-      else return false;
-    }});
+    var chosen = (currentState && currentState.targetId) || '';
 
-    openModalBox({
-      title: '选择外勤对象',
-      wide: true,
-      html:
-        '<input class="fw-inp" data-fw-csearch placeholder="按客户名称、业务类型或所属地区搜索">' +
-        '<div class="fw-cust-list" data-fw-clist></div>',
-      buttons: buttons,
-      onMount: function (mask) {
-        var inp = mask.querySelector('[data-fw-csearch]');
-        var host = mask.querySelector('[data-fw-clist]');
-        function draw() {
-          var q = kw.trim().toLowerCase();
-          var rows = list.filter(function (c) {
-            if (!q) return true;
-            return (c.name + ' ' + c.type + ' ' + c.region).toLowerCase().indexOf(q) >= 0;
+    var buckets = {};
+    list.forEach(function (c) {
+      var mk = inferMasterKey(c);
+      if (!buckets[mk]) buckets[mk] = [];
+      buckets[mk].push(c);
+    });
+    var tabs = MASTER_ORDER.filter(function (m) { return buckets[m.key] && buckets[m.key].length; })
+      .map(function (m) { return { key: m.key, label: m.label, rows: buckets[m.key] }; });
+
+    if (!tabs.length) {
+      openModalBox({
+        title: '选择外勤对象',
+        html: '<div style="padding:28px 16px;text-align:center;color:#909399">当前渠道下暂无匹配的外勤对象</div>',
+        buttons: [{ label: '知道了', primary: true }]
+      });
+      return;
+    }
+
+    var activeTabKey = tabs[0].key;
+    if (chosen) {
+      for (var ti = 0; ti < tabs.length; ti++) {
+        if (tabs[ti].rows.some(function (r) { return r.id === chosen; })) { activeTabKey = tabs[ti].key; break; }
+      }
+    }
+
+    var mask = document.createElement('div');
+    mask.className = 'fw-cp-mask';
+    var singleTitle = tabs.length === 1 ? ('选择外勤对象 · ' + tabs[0].label) : '选择外勤对象';
+    mask.innerHTML =
+      '<div class="fw-cp-box" role="dialog" aria-modal="true" aria-label="' + esc(singleTitle) + '">' +
+        '<header class="fw-cp-head"><h3>' + esc(singleTitle) + '</h3><button class="fw-d-close" type="button" data-cp-close aria-label="关闭">×</button></header>' +
+        '<div class="fw-cp-tabs" data-cp-tabs' + (tabs.length <= 1 ? ' hidden' : '') + '></div>' +
+        '<div class="fw-cp-lk" data-cp-lk></div>' +
+        '<footer class="fw-cp-foot">' +
+          '<div class="fw-cp-sum" data-cp-sum>未选择对象</div>' +
+          '<div class="fw-cp-acts">' +
+            (optional ? '<button type="button" class="fw-btn" data-cp-clear>清空</button>' : '') +
+            '<button type="button" class="fw-btn" data-cp-close>取消</button>' +
+            '<button type="button" class="fw-btn pri" data-cp-ok>确定</button>' +
+          '</div>' +
+        '</footer>' +
+      '</div>';
+
+    var tabsEl = mask.querySelector('[data-cp-tabs]');
+    var lkHost = mask.querySelector('[data-cp-lk]');
+    var sumEl = mask.querySelector('[data-cp-sum]');
+    var okBtn = mask.querySelector('[data-cp-ok]');
+    var dummyColsHost = document.createElement('div');
+    var obs = null;
+
+    function close() {
+      if (obs) { obs.disconnect(); obs = null; }
+      document.removeEventListener('keydown', onKey);
+      mask.remove();
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+    }
+    function confirmPick() {
+      if (chosen) { onPick({ unfiled: false, customer: findCustomer(chosen) }); close(); }
+      else if (optional) { onPick({ unfiled: false, customer: null }); close(); }
+    }
+    function updateFoot() {
+      var found = chosen ? findCustomer(chosen) : null;
+      if (sumEl) {
+        sumEl.innerHTML = found
+          ? ('已选：<b>' + esc(found.name) + '</b>' + (found.code ? '（' + esc(found.code) + '）' : ''))
+          : '未选择对象';
+      }
+      if (okBtn) okBtn.disabled = !found && !optional;
+    }
+    function syncSelectionUi() {
+      lkHost.querySelectorAll('tbody tr').forEach(function (tr) {
+        var rd = tr.querySelector('input[name="fw-cp-radio"]');
+        var on = !!(rd && rd.value === chosen);
+        if (rd) rd.checked = on;
+        tr.classList.toggle('fw-cp-sel', on);
+      });
+      updateFoot();
+    }
+    function selectRow(id) {
+      chosen = (optional && chosen === id) ? '' : id;
+      syncSelectionUi();
+    }
+    function renderTabs() {
+      if (tabs.length <= 1) return;
+      tabsEl.innerHTML = tabs.map(function (t) {
+        return '<button type="button" class="fw-cp-tab' + (t.key === activeTabKey ? ' on' : '') + '" data-cp-tab="' + esc(t.key) + '">' +
+          esc(t.label) + '<span class="fw-cp-tab-cnt">' + t.rows.length + '</span></button>';
+      }).join('');
+      tabsEl.querySelectorAll('[data-cp-tab]').forEach(function (b) {
+        b.onclick = function () {
+          var next = b.getAttribute('data-cp-tab');
+          if (next === activeTabKey) return;
+          activeTabKey = next;
+          renderTabs();
+          mountTabList();
+        };
+      });
+    }
+    function mountTabList() {
+      if (obs) { obs.disconnect(); obs = null; }
+      var tab = tabs.find(function (t) { return t.key === activeTabKey; }) || tabs[0];
+      var schema = MASTER_SCHEMAS[tab.key] || MASTER_SCHEMAS.dealer;
+      lkHost.innerHTML = '';
+
+      if (window.ListKit && typeof window.ListKit.mount === 'function') {
+        var radioCol = {
+          k: '_pick', t: '', w: '44px', align: 'center', sortable: false, searchable: false,
+          cell: function (r) {
+            return '<input type="radio" class="fw-cp-radio" name="fw-cp-radio" value="' + esc(r.id) + '"' + (r.id === chosen ? ' checked' : '') + ' aria-label="选择">';
+          },
+          text: function () { return ''; }
+        };
+        var cols = [radioCol].concat(schema.cols.map(function (c) {
+          return Object.assign({
+            cell: function (r) { return esc(r[c.k] == null || r[c.k] === '' ? '—' : r[c.k]); },
+            text: function (r) { return String(r[c.k] == null ? '' : r[c.k]); }
+          }, c);
+        }));
+        window.ListKit.mount({
+          el: lkHost,
+          key: 'fw-cp-' + tab.key + '-v1',
+          name: schema.label,
+          pageSize: 10,
+          rows: function () { return tab.rows; },
+          select: false,
+          rowKey: function (r) { return r.id; },
+          exportBtn: false,
+          colsBtn: dummyColsHost,
+          search: schema.search,
+          filters: schema.filters,
+          columns: cols,
+          onRowClick: function (r) { selectRow(r.id); }
+        });
+        if (window.MutationObserver) {
+          obs = new MutationObserver(function () {
+            lkHost.querySelectorAll('tbody tr').forEach(function (tr) {
+              var rd = tr.querySelector('input[name="fw-cp-radio"]');
+              var on = !!(rd && rd.value === chosen);
+              if (rd && rd.checked !== on) rd.checked = on;
+              if (tr.classList.contains('fw-cp-sel') !== on) tr.classList.toggle('fw-cp-sel', on);
+            });
           });
-          var html = '';
-          if (!rows.length) {
-            html = '<div style="padding:28px;text-align:center;color:#909399">当前渠道下暂无匹配的外勤对象</div>';
-          } else {
-            html = rows.map(function (c) {
-              return '<button type="button" class="fw-cust-item' + (chosen === c.id ? ' sel' : '') + '" data-pick="' + esc(c.id) + '">' +
-                '<span class="fw-cust-name">' + esc(c.name) + '</span>' +
-                '<span class="fw-cust-sub"><span>' + esc(c.type) + '</span><span>' + esc(c.region) + '</span></span>' +
-              '</button>';
-            }).join('');
-          }
-          host.innerHTML = html;
-          host.querySelectorAll('[data-pick]').forEach(function (b) {
-            b.onclick = function () {
-              var next = b.getAttribute('data-pick');
-              chosen = (optional && chosen === next) ? '' : next;
-              draw();
-            };
-          });
+          obs.observe(lkHost, { childList: true, subtree: true });
         }
-        inp.oninput = function () { kw = inp.value; draw(); };
-        draw();
+        syncSelectionUi();
+      } else {
+        lkHost.innerHTML = tab.rows.map(function (c) {
+          return '<button type="button" class="fw-cust-item' + (chosen === c.id ? ' sel' : '') + '" data-pick="' + esc(c.id) + '">' +
+            '<span class="fw-cust-name">' + esc(c.name) + '</span>' +
+            '<span class="fw-cust-sub"><span>' + esc(c.code || '—') + '</span><span>' + esc(c.salesman || c.region || '') + '</span></span>' +
+          '</button>';
+        }).join('');
+        lkHost.querySelectorAll('[data-pick]').forEach(function (b) {
+          b.onclick = function () {
+            chosen = b.getAttribute('data-pick');
+            lkHost.querySelectorAll('[data-pick]').forEach(function (x) { x.classList.toggle('sel', x === b); });
+            updateFoot();
+          };
+        });
+      }
+      updateFoot();
+    }
+
+    lkHost.addEventListener('dblclick', function (e) {
+      var tr = e.target.closest('tbody tr');
+      if (!tr) return;
+      var rd = tr.querySelector('input[name="fw-cp-radio"]');
+      if (rd && rd.value) {
+        chosen = rd.value;
+        confirmPick();
       }
     });
+    mask.querySelectorAll('[data-cp-close]').forEach(function (b) { b.onclick = close; });
+    var clrBtn = mask.querySelector('[data-cp-clear]');
+    if (clrBtn) clrBtn.onclick = function () { onPick({ unfiled: false, customer: null }); close(); };
+    if (okBtn) okBtn.onclick = confirmPick;
+    mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(mask);
+
+    renderTabs();
+    mountTabList();
   }
 
   function nowDateTimeStr() {
