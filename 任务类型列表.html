@@ -195,17 +195,17 @@ table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
 #cols-slot{display:inline-flex;align-items:center}
 #cols-slot .lk-btn{height:36px}
 </style>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261230112137">
-<link rel="stylesheet" href="_ui/formkit.css?v=20261230112137">
-<script src="_ui/shell.js?v=20261230112137" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261230112137">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261230112137">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261230112549">
+<link rel="stylesheet" href="_ui/formkit.css?v=20261230112549">
+<script src="_ui/shell.js?v=20261230112549" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261230112549">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261230112549">
 </head>
 <body>
 <div class="shell">
 
   <header class="hd">
-    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261230112137" alt="东鹏">
+    <img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261230112549" alt="东鹏">
     <div class="hd-right">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -314,9 +314,9 @@ table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
   </div>
 </div>
 
-<script src="_ui/listkit.js?v=20261230112137"></script>
-<script src="_ui/formkit.js?v=20261230112137"></script>
-<script src="_ui/tenant.js?v=20261230112137"></script><script src="_ui/resident.js?v=20261230112137"></script>
+<script src="_ui/listkit.js?v=20261230112549"></script>
+<script src="_ui/formkit.js?v=20261230112549"></script>
+<script src="_ui/tenant.js?v=20261230112549"></script><script src="_ui/resident.js?v=20261230112549"></script>
 <script>Tenant.renderSwitcher(document.getElementById('tenant-slot'));</script>
 <script>
 const TYPES = [
@@ -341,6 +341,36 @@ const TYPE_ITEMS = {
   'store-empowerment':['到店赋能工作清单']
 };
 
+const META_KEY = 'sfa.tasktype.meta.v1';
+function readMetaAll(){
+  try{ return JSON.parse(localStorage.getItem(META_KEY) || '{}') || {}; }catch(e){ return {}; }
+}
+function writeMetaOverride(id, patch){
+  if(!id || !patch) return;
+  try{
+    const all = readMetaAll();
+    all[id] = Object.assign({}, all[id] || {}, patch);
+    localStorage.setItem(META_KEY, JSON.stringify(all));
+  }catch(e){}
+}
+function nowStr(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function hydrateTypes(){
+  const all = readMetaAll();
+  TYPES.forEach(t => {
+    const ov = all[t.id];
+    if(!ov || typeof ov !== 'object') return;
+    if(ov.name) t.name = ov.name;
+    if(ov.status === 'on' || ov.status === 'off') t.status = ov.status;
+    if(ov.up) t.up = ov.up;
+    if(ov.editor) t.editor = ov.editor;
+  });
+}
+hydrateTypes();
+
 let LK = null;
 
 /* 列表 → 详情：右侧滑出抽屉，底下的列表筛选、滚动位置全部保留 */
@@ -353,6 +383,11 @@ function typeSub(t){
 function openType(src, title, sub){
   DSDrawer.open({ title: title || '任务类型', side: 'right', sub: sub || '', src: src });
 }
+function viewType(id){
+  const t = TYPES.find(x=>x.id===id);
+  if(!t) return;
+  openType('任务类型编辑.html?mode=view&id='+encodeURIComponent(id), t.name, typeSub(t));
+}
 function edit(id, name){
   const t = TYPES.find(x=>x.id===id);
   if(t && t.preset){ if(window.LK&&LK.toast)LK.toast('系统预置任务类型，不允许编辑、复制或停用'); return; }
@@ -363,7 +398,13 @@ let offTarget = null;
 function askOff(id){
   const t = TYPES.find(x=>x.id===id);
   if(t && t.preset){ if(window.LK&&LK.toast)LK.toast('系统预置任务类型，不允许停用'); return; }
-  if(t.status==='off'){ t.status='on'; t.up='2026-11-09'; LK.render(); return; }
+  if(t.status==='off'){
+    const up = nowStr();
+    t.status='on'; t.up=up; t.editor='林文凯';
+    writeMetaOverride(t.id, {status:'on', up, editor:'林文凯'});
+    LK.render();
+    return;
+  }
   offTarget = id;
   document.getElementById('off-name').textContent = t.name + ' · ' + t.code;
   document.getElementById('off-pub').textContent = t.pub;
@@ -372,9 +413,18 @@ function askOff(id){
 function closeM(id){ document.getElementById(id).hidden = true; }
 document.getElementById('off-ok').onclick = ()=>{
   const t = TYPES.find(x=>x.id===offTarget);
-  t.status = 'off'; t.up = '2026-11-09';
+  const up = nowStr();
+  t.status = 'off'; t.up = up; t.editor = '林文凯';
+  writeMetaOverride(t.id, {status:'off', up, editor:'林文凯'});
   closeM('m-off'); LK.render();
 };
+window.addEventListener('message', e=>{
+  const d = e.data;
+  if(d && d.type === 'sfa:type-updated'){
+    hydrateTypes();
+    if(window.LK && LK.render) LK.render();
+  }
+});
 
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape') document.querySelectorAll('.mask:not([hidden])').forEach(m=>m.hidden=true);
@@ -401,6 +451,7 @@ function itemCell(r){
 LK = ListKit.mount({
   el:'#lk', key:'tasktype2', name:'任务类型', pageSize:20,
   rows: () => Tenant.scoped(TYPES),
+  onRowClick: r => viewType(r.id),
   search:{label:'任务类型', ph:'包含名称或编码', keys:['name','code']},
   exportBtn:false,
   colsBtn:'#cols-slot',
@@ -439,8 +490,8 @@ LK = ListKit.mount({
             <button class="lk-a" disabled>停用</button>
           </div>`
        : `<div class="lk-acts">
-            <button class="lk-a pri" onclick="edit('${r.id}','${r.name}')">编辑</button>
-            <button class="lk-a" onclick="askOff('${r.id}')">${r.status==='on'?'停用':'启用'}</button>
+            <button class="lk-a pri" onclick="event.stopPropagation();edit('${r.id}','${r.name}')">编辑</button>
+            <button class="lk-a" onclick="event.stopPropagation();askOff('${r.id}')">${r.status==='on'?'停用':'启用'}</button>
           </div>`}
   ]
 });
@@ -488,7 +539,7 @@ LK = ListKit.mount({
   });
 })();
 </script>
-<script src="_ui/ds.js?v=20261230112137"></script>
-<script src="_ui/drawer.js?v=20261230112137"></script>
+<script src="_ui/ds.js?v=20261230112549"></script>
+<script src="_ui/drawer.js?v=20261230112549"></script>
 </body>
 </html>
