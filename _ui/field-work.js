@@ -419,7 +419,6 @@
       '.fw-target-btn .fw-t-ph{color:#909399}' +
       '.fw-target-meta{font-size:12px;color:#909399;margin-top:2px}' +
       '.fw-photo-tip{padding:8px 12px;border:1px solid #E5E7EB;border-radius:6px;background:#F8FAFC;font-size:12.5px;color:#475569;line-height:1.5}' +
-      '.fw-photo-tip.online{background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF}' +
       '.fw-photo-box{border:1px solid #E5E6EB;border-radius:6px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px}' +
       '.fw-photo-grid{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}' +
       '.fw-photo-card{position:relative;width:110px;height:82px;border:1px solid #E5E6EB;border-radius:6px;overflow:hidden;background:#F5F7FA}' +
@@ -1370,7 +1369,6 @@
       }
 
       /* 拍摄要点提示 */
-      var isOnlineMeeting = !!(rule && rule.hasMeeting && state.meetingForm === '线上');
       var tipText = rule ? ('拍摄要点：' + rule.photoTip) : '请选择工作类型以查看对应拍摄要点';
 
       host.innerHTML =
@@ -1405,9 +1403,8 @@
             '<div class="fw-grid">' +
               '<div class="fw-field fw-full' + (errors.photos ? ' has-err' : '') + '" data-f="photos">' +
                 '<label class="fw-label"><span class="fw-req">*</span>照片（' + state.photos.length + ' / 9，至少 2 张）</label>' +
-                '<div class="fw-photo-tip' + (isOnlineMeeting ? ' online' : '') + '">' +
+                '<div class="fw-photo-tip">' +
                   '<div>' + esc(tipText) + '</div>' +
-                  (isOnlineMeeting ? '<div style="margin-top:4px;font-size:12px">线上会议仍需 2～9 张图片，允许上传会议主题 / 参会画面 / 授课交流截图，并请避开不必要的个人信息。</div>' : '') +
                 '</div>' +
                 '<div class="fw-photo-box">' +
                   '<div class="fw-photo-grid">' +
