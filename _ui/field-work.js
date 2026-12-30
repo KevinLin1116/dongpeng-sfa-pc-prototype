@@ -790,7 +790,7 @@
       };
     });
     mask.querySelectorAll('[data-fw-mclose]').forEach(function (btn) { btn.onclick = close; });
-    mask.querySelector('[data-fw-mok]').onclick = function () { if (onPick) onPick(selected.addr); close(); };
+    mask.querySelector('[data-fw-mok]').onclick = function () { if (onPick) onPick(selected.addr, selected); close(); };
     mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
     document.addEventListener('keydown', onEsc);
   }
@@ -1763,6 +1763,10 @@
     showUnfiledFollowup: showUnfiledFollowup,
     renderDetailHtml: renderDetailHtml,
     bindDetailEvents: bindDetailEvents,
-    openLightbox: openLightbox
+    openLightbox: openLightbox,
+    ensureStyle: ensureStyle,
+    openMapPicker: openMapPicker,
+    searchPois: searchPois,
+    highlightAddr: highlightAddr
   };
 })();

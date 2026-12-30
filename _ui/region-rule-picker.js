@@ -317,6 +317,55 @@
           ]
         }
       ]
+    },
+    {
+      code: '650000', name: '新疆维吾尔自治区', level: 1, children: [
+        { code: '650100', name: '乌鲁木齐市', level: 2 },
+        { code: '653100', name: '喀什地区', level: 2 },
+        { code: '654000', name: '伊犁哈萨克自治州', level: 2 }
+      ]
+    },
+    {
+      code: '540000', name: '西藏自治区', level: 1, children: [
+        { code: '540100', name: '拉萨市', level: 2 },
+        { code: '540400', name: '林芝市', level: 2 }
+      ]
+    },
+    {
+      code: '630000', name: '青海省', level: 1, children: [
+        { code: '630100', name: '西宁市', level: 2 }
+      ]
+    },
+    {
+      code: '620000', name: '甘肃省', level: 1, children: [
+        { code: '620100', name: '兰州市', level: 2 }
+      ]
+    },
+    {
+      code: '640000', name: '宁夏回族自治区', level: 1, children: [
+        { code: '640100', name: '银川市', level: 2 }
+      ]
+    },
+    {
+      code: '150000', name: '内蒙古自治区', level: 1, children: [
+        { code: '150100', name: '呼和浩特市', level: 2 },
+        { code: '150200', name: '包头市', level: 2 }
+      ]
+    },
+    {
+      code: '230000', name: '黑龙江省', level: 1, children: [
+        { code: '230100', name: '哈尔滨市', level: 2 }
+      ]
+    },
+    {
+      code: '220000', name: '吉林省', level: 1, children: [
+        { code: '220100', name: '长春市', level: 2 }
+      ]
+    },
+    {
+      code: '210000', name: '辽宁省', level: 1, children: [
+        { code: '210100', name: '沈阳市', level: 2 }
+      ]
     }
   ];
 
@@ -508,7 +557,7 @@
       '.rrp-text-exc{color:#D91B1A;font-size:13px;font-weight:400}' +
       '.rrp-text-all{color:#909399;font-size:12.5px;font-weight:400}' +
       /* 弹窗 */
-      '.rrp-mask{position:fixed;inset:0;z-index:2600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(32,36,42,.42);backdrop-filter:blur(1px)}' +
+      '.rrp-mask{position:fixed;inset:0;z-index:2900;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(32,36,42,.42);backdrop-filter:blur(1px)}' +
       '.rrp-dialog{display:flex;flex-direction:column;width:min(820px,calc(100vw - 32px));height:min(620px,calc(100vh - 40px));border:1px solid #EBEEF5;border-radius:8px;background:#fff;box-shadow:0 12px 36px rgba(16,24,40,.18);overflow:hidden;font-family:inherit}' +
       '.rrp-d-head{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 20px;border-bottom:1px solid #EBEEF5;flex:none}' +
       '.rrp-d-head h3{margin:0;font-size:16px;font-weight:600;color:#303133;display:flex;align-items:center;gap:8px}' +
@@ -585,7 +634,7 @@
     mask.innerHTML =
       '<div class="rrp-dialog" role="dialog" aria-modal="true">' +
         '<header class="rrp-d-head">' +
-          '<h3>' + (mode === 'exclude' ? '选择排除行政区划' : '选择包含行政区划') + '<span class="rrp-d-tag">RTM 行政区划</span></h3>' +
+          '<h3>' + esc(opts.title || (mode === 'exclude' ? '选择排除行政区划' : '选择包含行政区划')) + '<span class="rrp-d-tag">RTM 行政区划</span></h3>' +
           '<button class="rrp-d-close" type="button" aria-label="关闭">×</button>' +
         '</header>' +
         '<div class="rrp-d-bar">' +
@@ -864,6 +913,24 @@
     };
   }
 
+  function namesForCodes(codes) {
+    return (Array.isArray(codes) ? codes : []).map(function (c) {
+      return byCode[c] ? byCode[c].path : String(c || '');
+    }).filter(Boolean);
+  }
+  function codesFromNames(names) {
+    var arr = Array.isArray(names) ? names : String(names || '').split(/[、,，;；]+/);
+    var out = [];
+    arr.forEach(function (raw) {
+      var part = String(raw || '').trim();
+      if (!part) return;
+      var exact = allNodes.find(function (m) { return m.name === part || m.path === part; });
+      if (exact) { out.push(exact.code); return; }
+      var fuzzy = allNodes.find(function (m) { return m.name.indexOf(part) >= 0 || part.indexOf(m.name) >= 0; });
+      if (fuzzy) out.push(fuzzy.code);
+    });
+    return collapseSet(out);
+  }
   injectStyle();
   window.RegionRulePicker = {
     TREE: TREE,
@@ -872,6 +939,8 @@
     formatSummary: formatSummary,
     renderDetailHtml: renderDetailHtml,
     fromLegacyText: fromLegacyText,
+    namesForCodes: namesForCodes,
+    codesFromNames: codesFromNames,
     openDialog: openDialog,
     mount: mount
   };
