@@ -408,16 +408,11 @@
       '.fw-ta{height:82px;padding:8px 10px;line-height:1.5;resize:vertical}' +
       '.fw-count{align-self:flex-end;font-size:11.5px;color:#909399;line-height:1}' +
       '.fw-count.err{color:#E21413}' +
-      '.fw-field.has-err .fw-inp,.fw-field.has-err .fw-sel,.fw-field.has-err .fw-ta,.fw-field.has-err .fw-target-btn,.fw-field.has-err .fw-photo-box{border-color:#E21413!important}' +
+      '.fw-field.has-err .fw-inp,.fw-field.has-err .fw-sel,.fw-field.has-err .fw-ta,.fw-field.has-err .fw-target-btn,.fw-field.has-err .fw-photo-box,.fw-field.has-err .sp-trigger,.fw-field.has-err .sp-multi-trigger{border-color:#E21413!important}' +
       '.fw-err-msg{font-size:12px;color:#E21413;line-height:1.4}' +
       '.fw-err-summary{margin:0 0 14px;padding:10px 12px;border:1px solid #FECACA;border-radius:6px;background:#FFF5F5;color:#B91C1C;font-size:12.5px;line-height:1.6}' +
       '.fw-err-summary b{display:block;margin-bottom:2px;font-weight:600}' +
       '.fw-err-summary ul{margin:0;padding-left:18px}' +
-      '.fw-ch-group{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;align-items:center}' +
-      '.fw-ch-pill{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;font:inherit;font-size:13px;cursor:pointer;user-select:none;white-space:nowrap}' +
-      '.fw-ch-pill:hover{border-color:#C0C4CC}' +
-      '.fw-ch-pill.on{border-color:#E21413;background:#FFF5F5;color:#E21413;font-weight:500}' +
-      '.fw-ch-fixed{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid #EBEEF5;border-radius:4px;background:#F5F7FA;color:#606266;font-size:13px}' +
       '.fw-target-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;width:100%;min-height:36px;padding:6px 10px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#303133;font:inherit;font-size:13px;text-align:left;cursor:pointer}' +
       '.fw-target-btn:hover:not(:disabled){border-color:#C0C4CC}' +
       '.fw-target-btn:disabled{background:#F5F7FA;color:#909399;cursor:not-allowed}' +
@@ -1245,20 +1240,20 @@
         ? '<div class="fw-err-summary" data-fw-errsum><b>请先完善以下必填或合规项（共 ' + errorList.length + ' 项）：</b><ul>' + errorList.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>'
         : '';
 
-      /* 渠道控件 */
+      /* 渠道控件（统一走平台 select-picker 多选下拉组件，固定渠道走只读文本框） */
       var showChannel = !rule || rule.channelMode !== 'hidden';
       var chHtml = '';
       if (showChannel) {
         if (rule && rule.channelMode === 'fixed') {
           chHtml = '<div class="fw-field" data-f="channels"><label class="fw-label">业务渠道</label>' +
-            '<div class="fw-ch-group"><span class="fw-ch-fixed">' + esc(rule.fixedChannel.join('、')) + '（只读固定）</span></div></div>';
+            '<div class="fw-ro">' + esc(rule.fixedChannel.join('、')) + '</div></div>';
         } else {
           chHtml = '<div class="fw-field' + (errors.channels ? ' has-err' : '') + '" data-f="channels">' +
             '<label class="fw-label"><span class="fw-req">*</span>业务渠道</label>' +
-            '<div class="fw-ch-group">' + CHANNELS.map(function (ch) {
+            '<select multiple class="fw-sel" data-fw-channels data-placeholder="请选择业务渠道">' + CHANNELS.map(function (ch) {
               var on = state.channels.indexOf(ch) >= 0;
-              return '<button type="button" class="fw-ch-pill' + (on ? ' on' : '') + '" data-ch="' + esc(ch) + '">' + esc(ch) + '</button>';
-            }).join('') + '</div>' +
+              return '<option value="' + esc(ch) + '"' + (on ? ' selected' : '') + '>' + esc(ch) + '</option>';
+            }).join('') + '</select>' +
             (errors.channels ? '<div class="fw-err-msg">' + esc(errors.channels) + '</div>' : '') +
           '</div>';
         }
@@ -1581,19 +1576,17 @@
         };
       }
 
-      host.querySelectorAll('[data-ch]').forEach(function (btn) {
-        btn.onclick = function () {
-          var ch = btn.getAttribute('data-ch');
+      var chSel = host.querySelector('[data-fw-channels]');
+      if (chSel) {
+        chSel.onchange = function () {
           var rule = getRule(state.bizType, state.workType);
-          var next = state.channels.slice();
-          var idx = next.indexOf(ch);
-          if (idx >= 0) next.splice(idx, 1); else next.push(ch);
+          var next = Array.prototype.filter.call(chSel.options, function (o) { return o.selected; }).map(function (o) { return o.value; });
 
           if (state.targetId && rule && rule.targetMode !== 'none') {
             var cands = next.length ? getCandidateCustomers(rule, next) : [];
             if (!cands.some(function (c) { return c.id === state.targetId; })) {
               var msg = next.length
-                ? '移除/变更「' + esc(ch) + '」后，当前外勤对象「' + esc(state.targetName) + '」超出所选渠道范围，请重新选择。'
+                ? '变更渠道后，当前外勤对象「' + esc(state.targetName) + '」超出所选渠道范围，请重新选择。'
                 : '取消全部渠道后，当前外勤对象「' + esc(state.targetName) + '」已失效，请重新选择渠道及外勤对象。';
               openConfirm('外勤对象超出范围', msg, function () {
                 state.channels = next;
@@ -1603,15 +1596,40 @@
                 delete errors.target;
                 delete errors.channels;
                 render();
-              }, null, '确认移除');
+              }, function () {
+                Array.prototype.forEach.call(chSel.options, function (o) {
+                  o.selected = state.channels.indexOf(o.value) >= 0;
+                });
+                if (chSel.__selectPicker && typeof chSel.__selectPicker.sync === 'function') {
+                  chSel.__selectPicker.sync();
+                }
+              }, '确认移除');
               return;
             }
           }
           state.channels = next;
           delete errors.channels;
-          render();
+          /* 就地更新校验态与外勤对象按钮，不重绘整表单以免关闭多选下拉弹层 */
+          var chField = host.querySelector('[data-f="channels"]');
+          if (chField) {
+            chField.classList.remove('has-err');
+            var errMsg = chField.querySelector('.fw-err-msg');
+            if (errMsg) errMsg.remove();
+          }
+          var tBtn = host.querySelector('[data-fw-pick-target]');
+          if (tBtn && rule && rule.targetMode !== 'none') {
+            var needCh = rule.channelMode === 'multi' && !state.channels.length;
+            var disabled = !state.workType || needCh;
+            tBtn.disabled = disabled;
+            var tLabel = state.targetName || '';
+            tBtn.innerHTML =
+              (disabled ? '<span class="fw-t-ph">请先选择工作类型或渠道</span>'
+                : tLabel ? '<span>' + esc(tLabel) + '</span>'
+                : '<span class="fw-t-ph">' + (rule.targetMode === 'intent' ? '选填，搜索并选择意向客户' : '搜索并选择外勤对象') + '</span>') +
+              '<span style="color:#909399;font-size:12px">' + (disabled ? '' : '选择') + '</span>';
+          }
         };
-      });
+      }
 
       var pickBtn = host.querySelector('[data-fw-pick-target]');
       if (pickBtn) {
