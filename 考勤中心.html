@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>考勤中心 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261230085148">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261230112137">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#303133;background:#F5F7FA}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:center;padding:0 20px;gap:20px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:#909399}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFF5F5;color:#E21413}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid #EBEEF5;display:flex;flex-direction:column}.sb-nav{flex:1;min-height:0;overflow:auto;padding:12px}.tenant-slot{margin-bottom:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;color:#606266;text-decoration:none;position:relative}.nav-i svg{width:16px;height:16px;flex:none}.nav-i.on{background:#FFF5F5;color:#E21413;font-weight:500}.nav-i.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:#E21413;border-radius:1px}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid #EBEEF5;background:#fff;color:#909399}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;gap:0;padding:0;font-size:0}.sb.min .nav-sub{margin:0}.main{flex:1;min-width:0;display:flex;flex-direction:column}.tabs{height:34px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:flex-end;gap:4px;padding:0 16px}.tab{height:30px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px 4px 0 0;background:#E5E8ED;color:#606266;text-decoration:none;font-size:13px}.tab.on{height:34px;background:#fff;color:#E21413}.ws{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;padding:16px;background:#fff;border:1px solid #EBEEF5;border-radius:8px}.pg-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pg-title{margin:0;font-size:18px;line-height:1.4;font-weight:600}.pg-heading{display:flex;align-items:center;gap:12px;min-width:0}.category-divider{width:1px;height:16px;background:#DCDFE6;flex:none}.category-divider[hidden]{display:none!important}
 .pg-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -57,10 +57,10 @@
 @media(max-width:720px){.modal-body .data-grid{grid-template-columns:1fr}.modal-body .data-item.full{grid-column:auto}}
 #modal.report-edit{padding:0;place-items:stretch;background:#F5F7FA;backdrop-filter:none}#modal.report-edit .modal-box{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}#modal.report-edit #modal-form{display:flex;flex:1;min-height:0;flex-direction:column}#modal.report-edit .modal-body{flex:1;padding:20px 24px 28px}
 </style>
-<script src="_ui/shell.js?v=20261230085148" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261230085148">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261230085148">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261230085148">
+<script src="_ui/shell.js?v=20261230112137" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261230112137">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261230112137">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261230112137">
 <style>
 /* 抽屉里：标题与返回交给抽屉头；详情框铺满，去掉页内负边距与边框 */
 html.ds-embed .record-frame{margin:0;border:0;border-radius:0;min-height:100%}
@@ -120,7 +120,7 @@ html.ds-embed body.editing .shell{display:none!important}
 </head>
 <body>
 <div class="shell">
-<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261230085148" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261230112137" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd">
 <aside class="sb" id="sb"><div class="sb-nav"><div id="tenant-slot" class="tenant-slot"></div><div class="nav-gap"></div>
 <a class="nav-i" href="#" data-tip="任务中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a><div class="nav-sub"><a class="nav-i" href="任务类型列表.html">任务类型</a><a class="nav-i" href="任务项列表.html">任务项</a><a class="nav-i" href="任务发布列表.html">任务发布</a><a class="nav-i" href="任务清单.html">任务清单</a><a class="nav-i" href="任务项执行结果.html">任务执行结果</a></div>
@@ -595,7 +595,7 @@ html.ds-embed body.editing .shell{display:none!important}
   </section>
 </div>
 <div class="modal-mask" id="modal" hidden><section class="modal-box" role="dialog" aria-modal="true"><header class="modal-head"><h2 id="modal-title">新建</h2><button class="crumb" type="button" onclick="closeModal()" aria-label="关闭">×</button></header><form id="modal-form"><div class="modal-body" id="modal-body"></div><footer class="modal-foot"><button class="btn btn-tertiary" type="button" onclick="closeModal()">取消</button><button class="btn btn-primary" id="modal-submit" type="submit">保存</button></footer></form></section></div>
-<script src="_ui/orgdata.js?v=20261230085148"></script><script src="_ui/org-picker.js?v=20261230085148"></script><script src="_ui/listkit.js?v=20261230085148"></script><script src="_ui/select-picker.js?v=20261230085148"></script><script src="_ui/date-picker.js?v=20261230085148"></script><script src="_ui/tenant.js?v=20261230085148"></script><script src="_ui/date-multi.js?v=20261230085148"></script><script src="_ui/region-rule-picker.js?v=20261230085148"></script><script src="_ui/field-work.js?v=20261230085148"></script><script src="_ui/approval-panel.js?v=20261230085148"></script>
+<script src="_ui/orgdata.js?v=20261230112137"></script><script src="_ui/org-picker.js?v=20261230112137"></script><script src="_ui/listkit.js?v=20261230112137"></script><script src="_ui/select-picker.js?v=20261230112137"></script><script src="_ui/date-picker.js?v=20261230112137"></script><script src="_ui/tenant.js?v=20261230112137"></script><script src="_ui/date-multi.js?v=20261230112137"></script><script src="_ui/region-rule-picker.js?v=20261230112137"></script><script src="_ui/field-work.js?v=20261230112137"></script><script src="_ui/approval-panel.js?v=20261230112137"></script>
 <script>
 Tenant.renderSwitcher(document.getElementById('tenant-slot'));
 var q = new URLSearchParams(location.search);
@@ -700,17 +700,29 @@ employeeNames.forEach(function(name, ei) {
   weekdays.slice(0, 20).forEach(function(date, di) {
     ['上午', '下午'].forEach(function(half, hi) {
       var missing = ((ei * 5 + di * 7 + hi * 3) % 37 === 0);
-      var abnormal = !missing && ((ei * 7 + di * 3 + hi * 5) % 29 === 0);
-      var c = cities[(ei + di) % cities.length];
-      var regionVal = missing ? '' : (c[1] === '佛山市' ? '佛山市' : (ei % 3 === 0 ? '非辖区' : '辖区'));
+      var late = !missing && ((ei * 7 + di * 3 + hi * 5) % 29 === 0);
+      var isLeaveOff = !missing && !late && ((ei === 0 && di === 17 && hi === 0) || (ei === 2 && di === 14 && hi === 1) || (ei === 4 && di === 12));
+      var isAbnormal = !missing && !late && !isLeaveOff && ((ei === 1 && di === 18 && hi === 0) || (ei === 3 && di === 16 && hi === 1) || (ei === 5 && di === 15 && hi === 0));
+      var c = isAbnormal && ei === 1 ? ['广东省', '佛山市', '禅城区'] : cities[(ei + di) % cities.length];
+      var noPunch = missing || isLeaveOff;
+      var statusVal = missing ? '缺卡' : (isLeaveOff ? '调休' : (isAbnormal ? '异常' : (late ? '迟到' : '正常')));
+      var abnReason = missing ? '未完成打卡'
+        : isAbnormal ? (c[1] === '佛山市' ? '超时打卡 / 总部范围外' : '总部范围外')
+        : late ? '超时打卡'
+        : '';
+      var regionVal = noPunch ? '' : (c[1] === '佛山市' ? '佛山市' : (ei % 3 === 0 ? '非辖区' : '辖区'));
+      var punchDaysVal = (missing || isAbnormal || late) ? 0 : (isLeaveOff ? (ei === 4 ? 0.5 : 0.5) : 0.5);
+      var repIdVal = (late || missing || isAbnormal) ? 'KQ-261110-0001' : '—';
       punches.push({
         id: 'AT-' + date.slice(5, 7) + date.slice(8, 10) + '-' + String(ei + 1).padStart(2, '0') + String(hi + 1),
         date: date,
-        time: missing ? '—' : (half === '上午' ? '08:' + String(43 + (di % 16)).padStart(2, '0') : '17:' + String(38 + (ei % 18)).padStart(2, '0')),
-        punchCount: missing ? 0 : 1,
-        punchDays: missing ? 0 : 0.5,
-        photo: missing ? '—' : '打卡现场照片',
-        status: missing ? '缺卡' : (abnormal ? '迟到' : '正常'),
+        time: noPunch ? '—' : (half === '上午' ? (isAbnormal ? '10:' + String(12 + di % 15).padStart(2, '0') : '08:' + String(43 + (di % 16)).padStart(2, '0')) : (isAbnormal ? '20:' + String(18 + ei % 12).padStart(2, '0') : '17:' + String(38 + (ei % 18)).padStart(2, '0'))),
+        punchCount: noPunch ? 0 : 1,
+        punchDays: punchDaysVal,
+        photo: noPunch ? '—' : '打卡现场照片',
+        status: statusVal,
+        abnormalReason: abnReason,
+        origStatus: repIdVal !== '—' ? statusVal : '—',
         employee: name,
         employeeNo: personList[ei].employeeNo,
         personnelId: personList[ei].id,
@@ -722,16 +734,16 @@ employeeNames.forEach(function(name, ei) {
         endTime: half === '上午' ? '10:00' : '20:00',
         inRegion: regionVal === '辖区',
         region: regionVal,
-        customer: (!missing && di % 4 === 0) ? '东鹏惠州旗舰店' : '—',
-        reportId: (abnormal || missing) ? 'KQ-261110-0001' : '—',
+        customer: (!noPunch && di % 4 === 0) ? '东鹏惠州旗舰店' : '—',
+        reportId: repIdVal,
         dailyReport: '—',
-        distance: (!missing && c[1] === '佛山市') ? String(320 + ((ei * 3 + di) % 8) * 260) : '—',
-        country: missing ? '' : '中国',
-        province: missing ? '' : c[0],
-        city: missing ? '' : c[1],
-        district: missing ? '' : c[2],
-        address: missing ? '' : (c[0] + c[1] + c[2] + '商业街附近'),
-        coordinate: missing ? '' : '23.0215, 113.1214',
+        distance: (!noPunch && c[1] === '佛山市') ? String(isAbnormal ? 680 : (320 + ((ei * 3 + di) % 8) * 260)) : '—',
+        country: noPunch ? '' : '中国',
+        province: noPunch ? '' : c[0],
+        city: noPunch ? '' : c[1],
+        district: noPunch ? '' : c[2],
+        address: noPunch ? '' : (c[0] + c[1] + c[2] + '商业街附近'),
+        coordinate: noPunch ? '' : '23.0215, 113.1214',
         department: personList[ei].department,
         operations: personList[ei].operations,
         channel: personList[ei].channel,
@@ -908,6 +920,33 @@ function loadAttendanceState() {
     });
   }
   if (Array.isArray(db.daily) && Array.isArray(db.personnel)) {
+    var hasAbnDemo = db.daily.some(function(x) { return x && x.status === '异常'; });
+    var hasLeaveDemo = db.daily.some(function(x) { return x && x.status === '调休'; });
+    if (!hasAbnDemo && db.daily.length > 10) {
+      [db.daily[3], db.daily[12]].forEach(function(x, idx) {
+        if (!x || x.status === '缺卡') return;
+        x.status = '异常';
+        x.abnormalReason = idx === 0 ? '超时打卡 / 总部范围外' : '总部范围外';
+        x.punchDays = 0;
+        x.reportId = x.reportId && x.reportId !== '—' ? x.reportId : 'KQ-261110-0001';
+        x.origStatus = x.origStatus && x.origStatus !== '—' ? x.origStatus : '异常';
+        if (idx === 0) { x.city = '佛山市'; x.province = '广东省'; x.district = '禅城区'; x.address = '广东省佛山市禅城区商业街附近'; x.distance = '680'; x.region = '佛山市'; }
+      });
+    }
+    if (!hasLeaveDemo && db.daily.length > 15) {
+      [db.daily[6], db.daily[15]].forEach(function(x, idx) {
+        if (!x) return;
+        x.status = '调休';
+        x.abnormalReason = '';
+        x.time = '—';
+        x.photo = '—';
+        x.punchCount = 0;
+        x.punchDays = idx === 0 ? 1 : 0.5;
+        x.region = '';
+        x.inRegion = false;
+        x.distance = '—';
+      });
+    }
     db.daily.forEach(function(r) {
       var pIdx = db.personnel.findIndex(function(p) { return p.employee === r.employee; });
       if (pIdx >= 0) {
@@ -917,7 +956,7 @@ function loadAttendanceState() {
         if (!r.monthReportId) r.monthReportId = 'MR-202611-' + String(pIdx + 1).padStart(3, '0');
         if (!r.monthReportTitle) r.monthReportTitle = '【2026年11月】' + p.employee + '(' + String(p.employeeNo || '').slice(-4) + ')';
       }
-      if (r.status === '缺卡') {
+      if (r.status === '缺卡' || r.status === '调休' || r.status === '节假日') {
         r.photo = '—';
         if (!r.region || r.region === '辖区内') r.region = '';
       } else {
@@ -930,7 +969,19 @@ function loadAttendanceState() {
         }
         r.inRegion = (r.region === '辖区');
       }
-      if (r.city === '佛山市' && r.status !== '缺卡') {
+      if (r.status === '正常' || r.status === '调休' || r.status === '节假日') {
+        r.abnormalReason = '';
+      } else if (!r.abnormalReason) {
+        r.abnormalReason = r.status === '缺卡' ? '未完成打卡'
+          : r.status === '异常' ? '超时打卡 / 总部范围外'
+          : r.status === '迟到' ? '超时打卡'
+          : r.status === '早退' ? '提前打卡'
+          : '';
+      }
+      if (r.origStatus == null || r.origStatus === '') {
+        r.origStatus = (r.reportId && r.reportId !== '—') ? r.status : '—';
+      }
+      if (r.city === '佛山市' && r.status !== '缺卡' && r.status !== '调休' && r.status !== '节假日') {
         if (!r.distance || r.distance === '—' || Number(r.distance) < 20) {
           r.distance = String(320 + (Math.abs(String(r.id || '').charCodeAt(4) || 0) % 8) * 260);
         }
@@ -1368,7 +1419,7 @@ function openMonthReportPicker(currentId, onSelect) {
 }
 function badge(s) {
   var cls = (s === '正常' || s === '已通过' || s === '已归档' || s === '已完成' || s === '是' || s === '辖区' || s === '辖区内' || s === '有效休假' || s === '已达标' || s === '无异常') ? 'done'
-    : (s === '已签到' || s === '进行中' || s === '已销假' || s === '佛山市') ? 'info'
+    : (s === '已签到' || s === '进行中' || s === '已销假' || s === '佛山市' || s === '调休') ? 'run'
     : (s === '填报中' || s === '审批中' || s === '待审批' || s === '待提交' || s === '非辖区' || s === '部分通过' || s === '销假审批中' || s === '未达标') ? 'wait'
     : (s === '迟到' || s === '早退' || s === '缺卡' || s === '异常' || s === '已驳回' || s === '已作废' || s === '流程异常' || s === '存在违规') ? 'err'
     : 'off';
@@ -2829,12 +2880,16 @@ function mountList(rows) {
     /* 8 项筛选：已移除考勤上级 */
     filterKeys = ['employee', 'department', 'attendanceEnabled', 'punchRequired', 'region', 'cityAttendance', 'independent', 'customWorkDays'];
   } else if (view === 'daily') {
+    var dailyStatusOpts = [['正常', '正常'], ['缺卡', '缺卡'], ['异常', '异常'], ['调休', '调休'], ['迟到', '迟到'], ['早退', '早退'], ['节假日', '节假日']];
     add('employeeNo', '员工工号', '110px', 'text');
     add('employee', '员工姓名', '100px', { type: 'person', multi: true, label: '员工姓名' });
     add('date', '考勤日期', '118px', { type: 'date', dateOnly: true, label: '考勤日期' });
-    add('half', '考勤时段', '96px', { type: 'enum', ctl: 'multi', label: '时段', opts: [['上午', '上午'], ['下午', '下午']] });
+    add('half', '考勤时段', '96px', { type: 'enum', ctl: 'multi', label: '考勤时段', opts: [['当日', '当日'], ['上午', '上午'], ['下午', '下午']] });
     add('time', '打卡时间', '96px', { type: 'time', label: '打卡时间' });
-    add('status', '考勤状态', '100px', { type: 'enum', ctl: 'multi', label: '考勤状态', opts: [['正常', '正常'], ['迟到', '迟到'], ['早退', '早退'], ['缺卡', '缺卡']] }, null, function(r) { return badge(r.status); });
+    add('status', '考勤状态', '100px', { type: 'enum', ctl: 'multi', label: '考勤状态', opts: dailyStatusOpts }, null, function(r) { return badge(r.status); });
+    add('abnormalReason', '异常原因', '168px', { type: 'text', label: '异常原因' }, null, function(r) {
+      return (r.status === '正常' || r.status === '调休' || r.status === '节假日' || !r.abnormalReason) ? '—' : esc(r.abnormalReason);
+    });
     add('region', '辖区内打卡', '110px', { type: 'enum', ctl: 'multi', label: '辖区内打卡', opts: [['辖区', '辖区'], ['非辖区', '非辖区'], ['佛山市', '佛山市']] }, null, function(r) {
       var rt = dailyRegionValue(r);
       return rt === '—' ? '—' : badge(rt);
@@ -2843,6 +2898,23 @@ function mountList(rows) {
       if (!r.photo || r.photo === '—') return '—';
       return '<button class="att-photo-mini" type="button" title="查看打卡照片" onclick="event.stopPropagation();openDailyPhotoById(\'' + esc(r.id) + '\')"><img src="' + makePunchPhotoSvg(r) + '" alt="打卡照片"></button>';
     });
+    /* 默认收起列（列设置中可展开） */
+    [
+      ['punchDays', '打卡天数', '92px', null, function(r) { return (r.punchDays != null ? r.punchDays : 0) + ' 天'; }],
+      ['distance', '距总部距离', '108px', null, function(r) { return (r.city === '佛山市' && r.distance && r.distance !== '—') ? (String(r.distance).replace(/米$/, '') + ' 米') : '—'; }],
+      ['address', '定位地址', '220px', null, null],
+      ['customer', '拜访客户', '148px', null, null],
+      ['reportId', '关联报备单', '140px', null, function(r) { return (r.reportId && r.reportId !== '—') ? ('<span class="lk-mono">' + esc(r.reportId) + '</span>') : '—'; }],
+      ['department', '所属部门', '128px', { type: 'dept', multi: true, label: '所属部门' }, null],
+      ['operations', '所属大区 / 运营中心', '150px', null, null],
+      ['attendanceSuperior', '直属上级', '104px', null, null],
+      ['origStatus', '原考勤状态', '104px', null, function(r) { return (r.origStatus && r.origStatus !== '—') ? badge(r.origStatus) : '—'; }]
+    ].forEach(function(hc) {
+      var c = mkcol(hc[0], hc[1], hc[2], hc[3], hc[4]);
+      c.hide = true;
+      cols.push(c);
+    });
+    filterKeys = ['employeeNo', 'employee', 'department', 'date', 'half', 'time', 'status', 'region', 'abnormalReason'];
   } else if (view === 'field') {
     var fwWorkOpts = [];
     if (window.FieldWork) {
@@ -2970,6 +3042,7 @@ function mountList(rows) {
   var lkKey = view === 'leave' ? 'attendance-leave-all-v3'
     : view === 'reports' ? 'attendance-reports-grid-v4'
     : (view === 'config' && kind === 'person') ? 'attendance-config-person-v4'
+    : view === 'daily' ? 'attendance-daily-v3'
     : ('attendance-' + view + '-' + kind + (view === 'field' ? '-v3' : '-v2'));
   var host = document.getElementById('lk');
   if (window.LK && window.LK.render) host.innerHTML = '';
@@ -3004,7 +3077,7 @@ function mountList(rows) {
 function isReportRecord(r) { return !!(r && (r.opType === '考勤报备' || r.opType === '单一城市报备')); }
 function allLeaveReportRows() { return (db.leave || []).concat(db.reports || []); }
 function statusOf(type, r) { return r.approval || r.status || r.life || '正常'; }
-function statusTone(st) { return (st === '正常' || st === '已通过' || st === '已归档' || st === '已完成' || st === '有效休假') ? 'ok' : (st === '已签到' || st === '进行中' || st === '已销假') ? 'info' : (st === '填报中' || st === '审批中' || st === '待提交' || st === '部分通过') ? 'warn' : (st === '已驳回' || st === '驳回' || st === '已作废' || st === '流程异常') ? 'err' : 'mute'; }
+function statusTone(st) { return (st === '正常' || st === '已通过' || st === '已归档' || st === '已完成' || st === '有效休假') ? 'ok' : (st === '已签到' || st === '进行中' || st === '已销假' || st === '调休') ? 'info' : (st === '填报中' || st === '审批中' || st === '待提交' || st === '部分通过') ? 'warn' : (st === '迟到' || st === '早退' || st === '缺卡' || st === '异常' || st === '已驳回' || st === '驳回' || st === '已作废' || st === '流程异常') ? 'err' : 'mute'; }
 function dataForActive() {
   return view === 'config' ? (kind === 'person' ? db.personnel : db.monthly)
     : view === 'daily' ? db.daily
@@ -3095,11 +3168,13 @@ function detailGroups(r) {
       ? '<button class="att-ref-link" type="button" data-open-ref="leave-report">' + esc(r.reportId) + '</button>'
       : '—';
     var distText = (r.distance && r.distance !== '—') ? (String(r.distance).replace(/米$/, '') + ' 米') : '—';
+    var abnText = (r.status === '正常' || r.status === '调休' || r.status === '节假日' || !r.abnormalReason) ? '—' : r.abnormalReason;
     g('打卡信息', [
       ['考勤日期', r.date],
       ['打卡时间', r.time],
       ['考勤状态', r.status, { html: badge(r.status) }],
-      ['上午/下午', r.half],
+      ['异常原因', abnText],
+      ['考勤时段', r.half],
       ['辖区内打卡', regionText, { html: regionText === '—' ? '—' : badge(regionText) }],
       ['打卡次数', (r.punchCount != null ? r.punchCount : 1) + ' 次'],
       ['打卡天数', (r.punchDays != null ? r.punchDays : 0.5) + ' 天'],
@@ -3119,17 +3194,16 @@ function detailGroups(r) {
     g('关联信息', [
       ['人员考勤配置', r.personnelTitle || '—', { html: cfgHtml }],
       ['考勤报表', r.monthReportTitle || '—', { html: mrHtml }],
+      ['关联报备单', r.reportId || '—', { html: repHtml }],
       ['拜访客户', r.customer || '—', { html: custHtml }]
     ]);
     g('人员信息', [
       ['员工姓名', r.employee],
       ['员工工号', r.employeeCode || r.employeeNo || '—'],
       ['岗位', r.position || '—'],
-      ['运营中心/子公司', r.operations || '—'],
-      ['部门', r.department || '—'],
-      ['销区', r.channel || '—'],
-      ['线组', r.line || '—'],
-      ['考勤上级', r.attendanceSuperior || '—']
+      ['所属部门', r.department || '—'],
+      ['所属大区 / 运营中心', r.operations || '—'],
+      ['直属上级', r.attendanceSuperior || '—']
     ]);
   } else if (view === 'field') {
     g('基本信息', [['工作类型', r.workType], ['业务渠道', r.channel], ['会议形式', r.meetingForm], ['主题', r.subject], ['照片', r.photo], ['内容', r.content], ['负责人', r.employee]]);
@@ -3260,7 +3334,7 @@ function detailGroups(r) {
 
 function tabsForDetail(r) {
   if (view === 'config') return ['详细信息'];
-  if (view === 'daily') return ['详细信息', '考勤打卡', '考勤报表'];
+  if (view === 'daily') return ['详细信息'];
   if (view === 'field') return ['详细信息'];
   if (view === 'leave') return (isReportRecord(r) && r.opType !== '单一城市报备') ? ['详细信息', '报备明细表', '审批记录'] : ['详细信息', '审批记录'];
   return ['详细信息', '休假/报备', '日常考勤', '外勤工作'];
@@ -3721,7 +3795,7 @@ function bindDetailRefClicks(container, r) {
             { title: '本次打卡关联', fields: [
               ['考勤日期', r.date || '—'],
               ['打卡时间', r.time || '—'],
-              ['上午/下午', r.half || '—'],
+              ['考勤时段', r.half || '—'],
               ['考勤状态', r.status || '—']
             ]}
           ])
@@ -5482,7 +5556,7 @@ function openDailyAttendancePicker(currentDailyId, onSelect) {
     { k: 'time', t: '打卡时间', w: '96px', sortable: true, searchable: true },
     {
       k: 'status', t: '考勤状态', w: '100px', sortable: true, searchable: true,
-      flt: { type: 'enum', ctl: 'multi', label: '考勤状态', opts: [['正常', '正常'], ['迟到', '迟到'], ['早退', '早退'], ['缺卡', '缺卡']] },
+      flt: { type: 'enum', ctl: 'multi', label: '考勤状态', opts: [['正常', '正常'], ['缺卡', '缺卡'], ['异常', '异常'], ['调休', '调休'], ['迟到', '迟到'], ['早退', '早退'], ['节假日', '节假日']] },
       cell: function(r) { return badge(r.status); }
     },
     {
@@ -6616,7 +6690,7 @@ if (editMode) {
   if (editJobs[editMode]) editJobs[editMode]();
 }
 </script>
-<script src="_ui/ds.js?v=20261230085148"></script>
-<script src="_ui/detail-actions.js?v=20261230085148"></script>
-<script src="_ui/drawer.js?v=20261230085148"></script>
+<script src="_ui/ds.js?v=20261230112137"></script>
+<script src="_ui/detail-actions.js?v=20261230112137"></script>
+<script src="_ui/drawer.js?v=20261230112137"></script>
 </body></html>
