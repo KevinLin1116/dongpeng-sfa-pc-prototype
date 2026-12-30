@@ -1765,7 +1765,7 @@
     renderDetailHtml: renderDetailHtml,
     bindDetailEvents: bindDetailEvents,
     openLightbox: openLightbox,
-    ensureStyle: ensureStyle,
+    ensureStyle: injectStyle,
     openMapPicker: openMapPicker,
     searchPois: searchPois,
     highlightAddr: highlightAddr
