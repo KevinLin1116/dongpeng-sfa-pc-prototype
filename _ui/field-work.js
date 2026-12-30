@@ -418,10 +418,7 @@
       '.fw-target-btn:disabled{background:#F5F7FA;color:#909399;cursor:not-allowed}' +
       '.fw-target-btn .fw-t-ph{color:#909399}' +
       '.fw-target-meta{font-size:12px;color:#909399;margin-top:2px}' +
-      '.fw-photo-tip{padding:8px 12px;border:1px solid #E5E7EB;border-radius:6px;background:#F8FAFC;font-size:12.5px;color:#475569;line-height:1.5;cursor:pointer}' +
-      '.fw-photo-tip-h{display:flex;align-items:center;justify-content:space-between;gap:8px}' +
-      '.fw-photo-tip-more{color:#2878E5;font-size:12px;white-space:nowrap}' +
-      '.fw-photo-tip-detail{margin-top:6px;padding-top:6px;border-top:1px dashed #E2E8F0;color:#64748B;font-size:12px}' +
+      '.fw-photo-tip{padding:8px 12px;border:1px solid #E5E7EB;border-radius:6px;background:#F8FAFC;font-size:12.5px;color:#475569;line-height:1.5}' +
       '.fw-photo-tip.online{background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF}' +
       '.fw-photo-box{border:1px solid #E5E6EB;border-radius:6px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px}' +
       '.fw-photo-grid{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}' +
@@ -1182,7 +1179,6 @@
       brand: state.brand, brandOther: state.brandOther, contact: state.contact, phone: state.phone, visitProgress: state.visitProgress
     } : null;
 
-    var photoTipOpen = false;
     var errors = {};
     var errorList = [];
 
@@ -1373,10 +1369,9 @@
         '</div>';
       }
 
-      /* 照片提示语 */
+      /* 拍摄要点提示 */
       var isOnlineMeeting = !!(rule && rule.hasMeeting && state.meetingForm === '线上');
-      var tipText = rule ? rule.photoTip : '请选择工作类型以查看对应拍照要求';
-      var tipDetail = rule ? rule.photoDetail : '支持 JPG / JPEG / PNG / GIF，2～9 张，单张不超过 20 MB。';
+      var tipText = rule ? ('拍摄要点：' + rule.photoTip) : '请选择工作类型以查看对应拍摄要点';
 
       host.innerHTML =
         '<div class="fw-form">' +
@@ -1410,10 +1405,9 @@
             '<div class="fw-grid">' +
               '<div class="fw-field fw-full' + (errors.photos ? ' has-err' : '') + '" data-f="photos">' +
                 '<label class="fw-label"><span class="fw-req">*</span>照片（' + state.photos.length + ' / 9，至少 2 张）</label>' +
-                '<div class="fw-photo-tip' + (isOnlineMeeting ? ' online' : '') + '" data-fw-tip>' +
-                  '<div class="fw-photo-tip-h"><span>拍照要求：' + esc(tipText) + '</span><span class="fw-photo-tip-more">' + (photoTipOpen ? '收起示例' : '展开示例要求') + '</span></div>' +
+                '<div class="fw-photo-tip' + (isOnlineMeeting ? ' online' : '') + '">' +
+                  '<div>' + esc(tipText) + '</div>' +
                   (isOnlineMeeting ? '<div style="margin-top:4px;font-size:12px">线上会议仍需 2～9 张图片，允许上传会议主题 / 参会画面 / 授课交流截图，并请避开不必要的个人信息。</div>' : '') +
-                  (photoTipOpen ? '<div class="fw-photo-tip-detail">' + esc(tipDetail) + '</div>' : '') +
                 '</div>' +
                 '<div class="fw-photo-box">' +
                   '<div class="fw-photo-grid">' +
@@ -1660,9 +1654,6 @@
           });
         };
       }
-
-      var tipEl = host.querySelector('[data-fw-tip]');
-      if (tipEl) tipEl.onclick = function () { photoTipOpen = !photoTipOpen; render(); };
 
       var fileInp = host.querySelector('[data-fw-file]');
       var repInp = host.querySelector('[data-fw-file-rep]');
