@@ -134,6 +134,61 @@
   function findCustomer(id) {
     return CUSTOMERS.find(function (c) { return c.id === id; }) || null;
   }
+  function normalizePhone(s) {
+    return String(s || '').replace(/[\s+\-;,]/g, '');
+  }
+  function findDuplicateIntents(contact, phone) {
+    var cPhone = normalizePhone(phone);
+    var cContact = String(contact || '').trim();
+    if (!cPhone && !cContact) return [];
+    return CUSTOMERS.filter(function (c) {
+      if (c.type !== '意向客户（卫浴）') return false;
+      var hitPhone = cPhone && normalizePhone(c.phone) === cPhone;
+      var hitContact = cContact && String(c.contact || '').trim() === cContact;
+      return !!(hitPhone || hitContact);
+    });
+  }
+  var autoIntentSeq = 10;
+  function createIntentCustomerFromState(st, chOut) {
+    var d = new Date();
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    var seq = autoIntentSeq++;
+    var ym = String(d.getFullYear()).slice(-2) + p2(d.getMonth() + 1);
+    var chList = Array.isArray(chOut) ? chOut.slice() : [];
+    var contactName = String(st.contact || '').trim();
+    var newCust = {
+      id: 'C-I-' + Date.now() + '-' + seq,
+      masterKey: 'intent',
+      code: 'YX' + ym + String(1000 + seq),
+      type: '意向客户（卫浴）',
+      name: contactName,
+      contact: contactName,
+      brand: st.brand || '',
+      brandOther: st.brand === '其他' ? String(st.brandOther || '').trim() : '',
+      phone: String(st.phone || '').trim(),
+      visitProgress: st.visitProgress || '',
+      channel: chList.join('、'),
+      channels: chList,
+      owner: st.employee || '',
+      department: st.department || '',
+      region: (st.location && st.location !== '—') ? st.location : '待补充地区'
+    };
+    CUSTOMERS.unshift(newCust);
+    return newCust;
+  }
+  function updateIntentCustomerFromState(cust, st, chOut) {
+    if (!cust) return;
+    /* 保留原客户名称 cust.name 不被覆盖 */
+    cust.contact = String(st.contact || '').trim();
+    cust.brand = st.brand || '';
+    cust.brandOther = st.brand === '其他' ? String(st.brandOther || '').trim() : '';
+    cust.phone = String(st.phone || '').trim();
+    cust.visitProgress = st.visitProgress || '';
+    if (Array.isArray(chOut) && chOut.length) {
+      cust.channels = chOut.slice();
+      cust.channel = chOut.join('、');
+    }
+  }
   function channelToStoreType(ch) {
     if (ch === '经销') return '零售门店（卫浴）';
     if (ch === '家装') return '家装门店（卫浴）';
@@ -160,7 +215,11 @@
         case 'home_store_bath':
           ok = c.type === '家装门店（卫浴）'; break;
         case 'intent_bath':
-          ok = c.type === '意向客户（卫浴）' && (!chs.length || !c.channel || chs.indexOf(c.channel) >= 0); break;
+          var cChs = Array.isArray(c.channels) && c.channels.length
+            ? c.channels
+            : String(c.channel || '').split(/[、,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+          ok = c.type === '意向客户（卫浴）' && (!chs.length || !cChs.length || chs.some(function (x) { return cChs.indexOf(x) >= 0; }));
+          break;
         default:
           ok = false;
       }
@@ -532,6 +591,18 @@
       '.fw-cp-sum b{color:#303133;font-weight:500}' +
       '.fw-cp-acts{display:flex;align-items:center;gap:8px;flex:none}' +
       '.fw-cp-acts .fw-btn.pri:disabled{opacity:.45;cursor:not-allowed}' +
+      '.fw-dup-bar{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;padding:9px 12px;border:1px solid #FDE68A;border-radius:6px;background:#FFFBEB;font-size:12.5px;color:#92400E;line-height:1.5}' +
+      '.fw-dup-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center}' +
+      '.fw-dup-btn{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:1px solid #F59E0B;border-radius:4px;background:#fff;color:#92400E;font:inherit;font-size:12px;cursor:pointer}' +
+      '.fw-dup-btn:hover{border-color:#E21413;color:#E21413;background:#FFF5F5}' +
+      '.fw-dup-modal-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:320px;overflow-y:auto}' +
+      '.fw-dup-card{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #E5E6EB;border-radius:6px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}' +
+      '.fw-dup-card:hover{border-color:#F3A5A5}' +
+      '.fw-dup-card.sel{border-color:#E21413;background:#FFF5F5}' +
+      '.fw-dup-card input[type=radio]{margin-top:3px;accent-color:#E21413;flex:none}' +
+      '.fw-dup-card-bd{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:12.5px;color:#606266}' +
+      '.fw-dup-card-tt{font-size:13.5px;font-weight:600;color:#303133}' +
+      '.fw-dup-card-meta{display:flex;flex-wrap:wrap;gap:4px 12px}' +
       '@media(max-width:960px){.fw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fw-field.fw-span2,.fw-kv-span2{grid-column:1/-1}.fw-field.fw-row-start,.fw-kv-row-start{grid-column-start:auto}}' +
       '@media(max-width:640px){.fw-grid{grid-template-columns:1fr}}';
     document.head.appendChild(st);
@@ -1174,19 +1245,9 @@
       signInTime: rec ? (rec.signInTime || '') : '',
       signInAddr: rec ? (rec.signInAddr || rec.location || '') : ''
     };
-    var origIntentSnapshot = (state.targetId && !state.targetUnfiled && initRule && initRule.hasIntent) ? {
-      brand: state.brand, brandOther: state.brandOther, contact: state.contact, phone: state.phone, visitProgress: state.visitProgress
-    } : null;
-
     var errors = {};
     var errorList = [];
 
-    function intentModified() {
-      if (!origIntentSnapshot || !state.targetId || state.targetUnfiled) return false;
-      return ['brand', 'brandOther', 'contact', 'phone', 'visitProgress'].some(function (k) {
-        return String(state[k] || '') !== String(origIntentSnapshot[k] || '');
-      });
-    }
     function exclusiveFilledLabels() {
       var list = [];
       if (state.activityCount !== '') list.push('活动人数');
@@ -1210,12 +1271,10 @@
       state.researchConclusion = '';
       state.brand = state.brandOther = state.contact = state.phone = state.visitProgress = '';
       state.meetingForm = state.subject = '';
-      origIntentSnapshot = null;
     }
     function applyIntentCustomer(c) {
       if (!c) {
         state.brand = state.brandOther = state.contact = state.phone = state.visitProgress = '';
-        origIntentSnapshot = null;
         return;
       }
       state.brand = c.brand || '';
@@ -1223,9 +1282,6 @@
       state.contact = c.contact || '';
       state.phone = c.phone || '';
       state.visitProgress = c.visitProgress || '';
-      origIntentSnapshot = {
-        brand: state.brand, brandOther: state.brandOther, contact: state.contact, phone: state.phone, visitProgress: state.visitProgress
-      };
     }
 
     function render() {
@@ -1325,6 +1381,7 @@
             '<input class="fw-inp" data-bind="phone" maxlength="100" placeholder="支持数字、+、-、;、," value="' + esc(state.phone) + '">' +
             (errors.phone ? '<div class="fw-err-msg">' + esc(errors.phone) + '</div>' : '') +
           '</div>' +
+          '<div data-fw-dup-bar class="fw-dup-bar" hidden></div>' +
           '<div class="fw-field fw-row-start' + (errors.brand ? ' has-err' : '') + '" data-f="brand">' +
             '<label class="fw-label"><span class="fw-req">*</span>品牌</label>' +
             '<select class="fw-sel" data-bind="brand"><option value="">请选择品牌</option>' +
@@ -1480,7 +1537,50 @@
       return { ok: ok, err: bad };
     }
 
+    function updateDupBar() {
+      var bar = host.querySelector('[data-fw-dup-bar]');
+      if (!bar) return;
+      var rule = getRule(state.bizType, state.workType);
+      if (!(rule && rule.hasIntent) || state.targetId) {
+        bar.hidden = true;
+        bar.innerHTML = '';
+        return;
+      }
+      var dups = findDuplicateIntents(state.contact, state.phone);
+      if (!dups.length) {
+        bar.hidden = true;
+        bar.innerHTML = '';
+        return;
+      }
+      bar.hidden = false;
+      bar.innerHTML =
+        '<div>发现疑似重复意向客户（<b>' + dups.length + '</b> 条），点击可直接关联并带出已有资料：</div>' +
+        '<div class="fw-dup-list">' +
+          dups.map(function (c) {
+            return '<button type="button" class="fw-dup-btn" data-dup-pick="' + esc(c.id) + '">' +
+              '<span>' + esc(c.name) + '（' + esc(c.contact || '—') + ' / ' + esc(c.phone || '—') + '）</span>' +
+              '<b>关联</b>' +
+            '</button>';
+          }).join('') +
+        '</div>';
+      bar.querySelectorAll('[data-dup-pick]').forEach(function (btn) {
+        btn.onclick = function () {
+          var hit = findCustomer(btn.getAttribute('data-dup-pick'));
+          if (!hit) return;
+          state.targetId = hit.id;
+          state.targetName = hit.name;
+          state.targetType = hit.type;
+          state.targetRegion = hit.region;
+          state.targetUnfiled = false;
+          applyIntentCustomer(hit);
+          delete errors.target;
+          render();
+        };
+      });
+    }
+
     function bindEvents() {
+      updateDupBar();
       var bizSel = host.querySelector('[data-fw-biz]');
       if (bizSel) {
         bizSel.onchange = function () {
@@ -1546,11 +1646,9 @@
             if (dropTarget) {
               state.targetId = state.targetName = state.targetType = state.targetRegion = '';
               state.targetUnfiled = false;
-              origIntentSnapshot = null;
             }
             if (!(nextRule && nextRule.hasIntent)) {
               state.brand = state.brandOther = state.contact = state.phone = state.visitProgress = '';
-              origIntentSnapshot = null;
             }
             if (!(nextRule && nextRule.hasActivityCount)) state.activityCount = '';
             if (!(nextRule && nextRule.hasAccompany)) state.accompanyTarget = '';
@@ -1583,7 +1681,6 @@
                 state.channels = next;
                 state.targetId = state.targetName = state.targetType = state.targetRegion = '';
                 state.targetUnfiled = false;
-                origIntentSnapshot = null;
                 delete errors.target;
                 delete errors.channels;
                 render();
@@ -1627,27 +1724,19 @@
         pickBtn.onclick = function () {
           var rule = getRule(state.bizType, state.workType);
           openCustomerPicker(rule, state.channels, state, function (picked) {
-            var applyPick = function () {
-              if (!picked || !picked.customer) {
-                state.targetId = state.targetName = state.targetType = state.targetRegion = '';
-                state.targetUnfiled = false;
-                origIntentSnapshot = null;
-              } else {
-                state.targetId = picked.customer.id;
-                state.targetName = picked.customer.name;
-                state.targetType = picked.customer.type;
-                state.targetRegion = picked.customer.region;
-                state.targetUnfiled = false;
-                if (rule && rule.hasIntent) applyIntentCustomer(picked.customer);
-              }
-              delete errors.target;
-              render();
-            };
-            if (rule && rule.hasIntent && intentModified() && (!picked.customer || picked.customer.id !== state.targetId)) {
-              openConfirm('重新带入客户资料', '更换后将重新带入客户资料，当前已修改的品牌、联系人、电话及进度将被覆盖。是否继续？', applyPick, null, '确认更换');
+            if (!picked || !picked.customer) {
+              state.targetId = state.targetName = state.targetType = state.targetRegion = '';
+              state.targetUnfiled = false;
             } else {
-              applyPick();
+              state.targetId = picked.customer.id;
+              state.targetName = picked.customer.name;
+              state.targetType = picked.customer.type;
+              state.targetRegion = picked.customer.region;
+              state.targetUnfiled = false;
+              if (rule && rule.hasIntent) applyIntentCustomer(picked.customer);
             }
+            delete errors.target;
+            render();
           });
         };
       }
@@ -1749,6 +1838,7 @@
             var len = state[k].trim().length;
             cnt.textContent = len + ' / 200';
           }
+          if (k === 'contact' || k === 'phone') updateDupBar();
           if (errors[k]) {
             delete errors[k];
             var field = host.querySelector('[data-f="' + k + '"]');
@@ -1835,7 +1925,7 @@
         if (state.brand === '其他' && !state.brandOther.trim()) addErr('brandOther', '请填写其他品牌说明');
         var clen = state.contact.trim().length;
         if (clen < 2 || clen > 50) addErr('contact', '请填写联系人（2～50 字）');
-        if (!state.phone.trim() || !/^[0-9+\-;,]{5,100}$/.test(state.phone.trim())) addErr('phone', '请填写有效的联系电话（允许数字、+、-、;、,）');
+        if (!state.phone.trim() || !/^[0-9+\-;,\s]{5,100}$/.test(state.phone.trim()) || normalizePhone(state.phone).length < 5) addErr('phone', '请填写有效的联系电话（允许数字、空格、+、-、;、,）');
         if (!state.visitProgress) addErr('visitProgress', '请选择拜访进度');
       }
       if (rule && rule.hasMeeting) {
@@ -1860,7 +1950,8 @@
       return true;
     }
 
-    function buildOutput(updateCustomer) {
+    function buildOutput(opts) {
+      opts = typeof opts === 'object' && opts ? opts : { updateCustomer: !!opts };
       var rule = getRule(state.bizType, state.workType);
       var chOut = rule && rule.channelMode === 'hidden' ? [] : (rule && rule.channelMode === 'fixed' ? rule.fixedChannel.slice() : state.channels.slice());
       return {
@@ -1893,42 +1984,117 @@
         reportDate: state.date,
         location: (state.location || state.signInAddr || '').trim() || '—',
         signInAddr: (state.location || state.signInAddr || '').trim() || '—',
-        updateCustomer: !!updateCustomer
+        updateCustomer: !!opts.updateCustomer,
+        autoCreatedCustomer: !!opts.autoCreatedCustomer,
+        linkedCustomerName: opts.linkedCustomerName || ''
       };
     }
 
     function submit(done) {
       if (!validate()) return;
       var rule = getRule(state.bizType, state.workType);
-      if (rule && rule.hasIntent && intentModified()) {
-        var labels = { brand: '品牌', brandOther: '其他品牌说明', contact: '联系人', phone: '联系电话', visitProgress: '拜访进度' };
-        var diffs = Object.keys(labels).filter(function (k) {
-          return String(state[k] || '') !== String(origIntentSnapshot[k] || '');
-        }).map(function (k) {
-          return '<tr><td>' + labels[k] + '</td><td>' + esc(origIntentSnapshot[k] || '—') + '</td><td class="fw-diff-new">' + esc(state[k] || '—') + '</td></tr>';
-        }).join('');
-        openModalBox({
-          title: '确认意向客户资料变更',
-          html: '<div>检测到您修改了已有意向客户「<b>' + esc(state.targetName) + '</b>」的资料，请选择保存方式：</div>' +
-            '<table class="fw-diff-tbl"><thead><tr><th>字段</th><th>原客户值</th><th>本次修改值</th></tr></thead><tbody>' + diffs + '</tbody></table>',
-          buttons: [
-            { label: '仅记本次', onClick: function () { done(buildOutput(false)); } },
-            { label: '确认更新客户', primary: true, onClick: function () {
-              var c = findCustomer(state.targetId);
-              if (c) {
-                c.brand = state.brand;
-                c.brandOther = state.brand === '其他' ? state.brandOther : '';
-                c.contact = state.contact;
-                c.phone = state.phone;
-                c.visitProgress = state.visitProgress;
-              }
-              done(buildOutput(true));
-            }}
-          ]
-        });
+      if (rule && rule.hasIntent) {
+        var chOut = rule.channelMode === 'hidden' ? [] : (rule.channelMode === 'fixed' ? rule.fixedChannel.slice() : state.channels.slice());
+
+        /* 场景二：已选择外勤对象 → 直接同步更新已有意向客户档案（保留原客户名称） */
+        if (state.targetId) {
+          var existing = findCustomer(state.targetId);
+          if (existing) updateIntentCustomerFromState(existing, state, chOut);
+          done(buildOutput({
+            updateCustomer: !!existing,
+            autoCreatedCustomer: false,
+            linkedCustomerName: existing ? existing.name : state.targetName
+          }));
+          return;
+        }
+
+        /* 场景一：未选择外勤对象 → 提交前主动查重 */
+        var dups = findDuplicateIntents(state.contact, state.phone);
+        if (dups.length) {
+          var pickedId = dups[0].id;
+          var listHtml = dups.map(function (c) {
+            var brandTxt = c.brand === '其他' && c.brandOther ? (c.brand + '（' + c.brandOther + '）') : (c.brand || '—');
+            var chTxt = Array.isArray(c.channels) && c.channels.length ? c.channels.join('、') : (c.channel || '—');
+            return '<label class="fw-dup-card' + (c.id === pickedId ? ' sel' : '') + '" data-dup-card="' + esc(c.id) + '">' +
+              '<input type="radio" name="fw-dup-pick" value="' + esc(c.id) + '"' + (c.id === pickedId ? ' checked' : '') + '>' +
+              '<span class="fw-dup-card-bd">' +
+                '<span class="fw-dup-card-tt">' + esc(c.name) + ' <span style="font-weight:400;color:#909399;font-size:12px">' + esc(c.code || '') + '</span></span>' +
+                '<span class="fw-dup-card-meta">' +
+                  '<span>联系人：' + esc(c.contact || '—') + '</span>' +
+                  '<span>联系电话：' + esc(c.phone || '—') + '</span>' +
+                  '<span>竞品品牌：' + esc(brandTxt) + '</span>' +
+                  '<span>拜访进度：' + esc(c.visitProgress || '—') + '</span>' +
+                  '<span>适用渠道：' + esc(chTxt) + '</span>' +
+                '</span>' +
+              '</span>' +
+            '</label>';
+          }).join('');
+          openModalBox({
+            title: '发现疑似重复意向客户',
+            wide: true,
+            html: '<div>检测到以下已有「意向客户（卫浴）」与本次填写的联系人或联系电话一致，请选择处理方式：</div>' +
+              '<div class="fw-dup-modal-list">' + listHtml + '</div>',
+            buttons: [
+              { label: '忽略重复，继续新建并关联', onClick: function () {
+                var newCust = createIntentCustomerFromState(state, chOut);
+                state.targetId = newCust.id;
+                state.targetName = newCust.name;
+                state.targetType = newCust.type;
+                state.targetRegion = newCust.region;
+                state.targetUnfiled = false;
+                done(buildOutput({
+                  updateCustomer: false,
+                  autoCreatedCustomer: true,
+                  linkedCustomerName: newCust.name
+                }));
+              }},
+              { label: '关联已有客户并更新', primary: true, onClick: function () {
+                var hit = findCustomer(pickedId) || dups[0];
+                state.targetId = hit.id;
+                state.targetName = hit.name;
+                state.targetType = hit.type;
+                state.targetRegion = hit.region;
+                state.targetUnfiled = false;
+                updateIntentCustomerFromState(hit, state, chOut);
+                done(buildOutput({
+                  updateCustomer: true,
+                  autoCreatedCustomer: false,
+                  linkedCustomerName: hit.name
+                }));
+              }}
+            ],
+            onMount: function (mask) {
+              mask.querySelectorAll('[data-dup-card]').forEach(function (card) {
+                card.onclick = function () {
+                  pickedId = card.getAttribute('data-dup-card');
+                  mask.querySelectorAll('[data-dup-card]').forEach(function (el) {
+                    var on = el.getAttribute('data-dup-card') === pickedId;
+                    el.classList.toggle('sel', on);
+                    var rd = el.querySelector('input[type=radio]');
+                    if (rd) rd.checked = on;
+                  });
+                };
+              });
+            }
+          });
+          return;
+        }
+
+        /* 未命中重复 → 自动创建意向客户并回写关联 */
+        var created = createIntentCustomerFromState(state, chOut);
+        state.targetId = created.id;
+        state.targetName = created.name;
+        state.targetType = created.type;
+        state.targetRegion = created.region;
+        state.targetUnfiled = false;
+        done(buildOutput({
+          updateCustomer: false,
+          autoCreatedCustomer: true,
+          linkedCustomerName: created.name
+        }));
         return;
       }
-      done(buildOutput(false));
+      done(buildOutput({ updateCustomer: false, autoCreatedCustomer: false }));
     }
 
     render();
@@ -1938,28 +2104,9 @@
     };
   }
 
-  /* ── 提交后：未建档意向客户提示（含疑似重复客户） ───────────── */
+  /* 兼容保留：旧版「提交后手工建档」弹窗已移除，改为提交时自动建档并关联 */
   function showUnfiledFollowup(rec, onClose) {
-    var dups = CUSTOMERS.filter(function (c) {
-      return c.type === '意向客户（卫浴）' && (
-        (rec.phone && c.phone && c.phone.indexOf(rec.phone.slice(-6)) >= 0) ||
-        (rec.contact && c.contact && c.contact === rec.contact)
-      );
-    });
-    var dupHtml = dups.length
-      ? '<div style="margin-top:10px;padding:8px 12px;border:1px solid #FDE68A;border-radius:6px;background:#FFFBEB;font-size:12.5px;color:#92400E"><b>发现疑似重复客户：</b>' + dups.map(function (d) { return esc(d.name + '（' + d.contact + ' / ' + d.phone + '）'); }).join('；') + '</div>'
-      : '';
-    openModalBox({
-      title: '外勤已提交 · 对象尚未建档',
-      html: '<div>本次意向客户拜访已提交。建议尽快为该客户完成建档以便后续跟进与统计。</div>' + dupHtml,
-      onClose: onClose,
-      buttons: [
-        { label: '稍后处理' },
-        { label: '新建意向客户', primary: true, onClick: function () {
-          openConfirm('新建意向客户', '已带入本次拜访的联系人「<b>' + esc(rec.contact || '—') + '</b>」与联系电话「<b>' + esc(rec.phone || '—') + '</b>」，原型中已模拟跳转至意向客户建档页。', null, null, '知道了');
-        }}
-      ]
-    });
+    if (typeof onClose === 'function') onClose();
   }
 
   /* ── 详情页完整分组 HTML ───────────────────────────────────── */
