@@ -869,7 +869,8 @@
     var currentUser = opts.currentUser || { name: '林文凯', dept: '华南大区' };
     var persons = (typeof opts.persons === 'function' ? opts.persons() : opts.persons) || [{ name: currentUser.name, dept: currentUser.dept }];
 
-    var initBiz = rec ? (rec.bizType || inferBizType(rec.workType) || '客户拜访') : '客户拜访';
+    var initBiz = rec ? (rec.bizType || inferBizType(rec.workType) || '客户拜访') : (BIZ_TYPES.indexOf(opts.bizType) >= 0 ? opts.bizType : '客户拜访');
+    var lockBiz = isEdit || !!opts.lockBizType || (!rec && BIZ_TYPES.indexOf(opts.bizType) >= 0);
     var initWork = rec ? (rec.workType || '') : '';
     var initRule = getRule(initBiz, initWork);
     var initChannels = rec ? normalizeChannels(rec.channels || rec.channel) : [];
@@ -1100,7 +1101,7 @@
             '<div class="fw-grid">' +
               '<div class="fw-field" data-f="bizType">' +
                 '<label class="fw-label"><span class="fw-req">*</span>业务类型</label>' +
-                (isEdit
+                (lockBiz
                   ? '<div class="fw-ro">' + esc(state.bizType) + '</div>'
                   : '<select class="fw-sel" data-fw-biz>' + BIZ_TYPES.map(function (bt) { return '<option value="' + esc(bt) + '"' + (bt === state.bizType ? ' selected' : '') + '>' + esc(bt) + '</option>'; }).join('') + '</select>') +
               '</div>' +
