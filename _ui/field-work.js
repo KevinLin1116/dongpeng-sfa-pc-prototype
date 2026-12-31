@@ -10,27 +10,27 @@
   var BIZ_TYPES = ['促销活动', '渠道拓展', '客户拜访', '会议'];
 
   var BIZ_CONTENT_PLACEHOLDER = {
-    '促销活动': '请填写活动结果（10～200 字）',
-    '渠道拓展': '请填写开发进展或调研过程（10～200 字）',
-    '客户拜访': '请填写拜访结论（10～200 字）',
-    '会议': '请填写会议决定（10～200 字）'
+    '促销活动': '请填写活动结果',
+    '渠道拓展': '请填写开发进展',
+    '客户拜访': '请填写拜访结论',
+    '会议': '请填写会议决定'
   };
 
   /* 4 大业务类型 × 21 种工作类型规则字典 */
   var WORK_TYPES = {
     '促销活动': [
       { name: '集训', channelMode: 'multi', targetMode: 'required', targetScope: 'channel_plus_dealers', hasActivityCount: true,
-        photoTip: '集训现场大合照＋培训授课 / 互动环节特写照', photoDetail: '建议包含能体现参训人员与品牌主题的现场全景，以及授课讲解或互动交流的特写画面。' },
+        photoTip: '集训现场大合照＋培训授课 / 互动环节特写照', photoDetail: '候选对象为所选渠道门店/网点及代理商（卫浴）。建议包含能体现参训人员与品牌主题的现场全景，以及授课讲解或互动交流的特写画面。' },
       { name: '订货会', channelMode: 'multi', targetMode: 'required', targetScope: 'channel_plus_dealers', hasActivityCount: true,
-        photoTip: '订货会现场全景照＋客户订货沟通 / 签约场景照', photoDetail: '建议清晰展示活动主题物料、到场规模及客户沟通或签约动作。' },
+        photoTip: '订货会现场全景照＋客户订货沟通 / 签约场景照', photoDetail: '候选对象为所选渠道门店/网点及代理商（卫浴）。建议清晰展示活动主题物料、到场规模及客户沟通或签约动作。' },
       { name: '新店开业', channelMode: 'multi', targetMode: 'required', targetScope: 'channel_stores_only', hasActivityCount: true,
-        photoTip: '门店开业现场全景照＋活动现场人流 / 签单场景照', photoDetail: '仅支持选择对应渠道门店或网点（不含经销商）。建议拍摄门头开业布置与现场客流。' },
+        photoTip: '门店开业现场全景照＋活动现场人流 / 签单场景照', photoDetail: '仅支持选择对应渠道门店或网点（不含代理商）。建议拍摄门头开业布置与现场客流。' },
       { name: '三工活动', channelMode: 'multi', targetMode: 'required', targetScope: 'channel_plus_dealers', hasActivityCount: true,
-        photoTip: '活动现场施工 / 服务场景照＋活动现场品牌物料 / 宣传布置照', photoDetail: '建议体现现场服务动作与品牌宣传物料布置情况。' },
+        photoTip: '活动现场施工 / 服务场景照＋活动现场品牌物料 / 宣传布置照', photoDetail: '候选对象为所选渠道门店/网点及代理商（卫浴）。建议体现现场服务动作与品牌宣传物料布置情况。' },
       { name: '设计师活动', channelMode: 'multi', targetMode: 'required', targetScope: 'channel_plus_dealers', hasActivityCount: true,
-        photoTip: '设计师活动现场全景照＋设计师交流 / 方案讲解场景照', photoDetail: '建议体现活动环境全景及方案讲解、互动交流场景。' },
+        photoTip: '设计师活动现场全景照＋设计师交流 / 方案讲解场景照', photoDetail: '候选对象为所选渠道门店/网点及代理商（卫浴）。建议体现活动环境全景及方案讲解、互动交流场景。' },
       { name: '其他动销活动', channelMode: 'multi', targetMode: 'required', targetScope: 'channel_plus_dealers', hasActivityCount: true,
-        photoTip: '活动现场全景照＋活动执行 / 客户互动场景照', photoDetail: '建议展示活动现场布置与实际客户互动执行情况。' }
+        photoTip: '活动现场全景照＋活动执行 / 客户互动场景照', photoDetail: '候选对象为所选渠道门店/网点及代理商（卫浴）。建议展示活动现场布置与实际客户互动执行情况。' }
     ],
     '渠道拓展': [
       { name: '零售招商', channelMode: 'fixed', fixedChannel: ['经销'], targetMode: 'none',
@@ -42,15 +42,15 @@
       { name: '工程跟进', channelMode: 'hidden', targetMode: 'none',
         photoTip: '工程项目现场全景照＋工程对接 / 验收场景照', photoDetail: '无需填写业务渠道与外勤对象，重点记录工程现场进展。' },
       { name: '客户接待陪同', channelMode: 'hidden', targetMode: 'none', hasAccompany: true,
-        photoTip: '客户接待现场照＋客户参观展厅 / 门店场景照', photoDetail: '无需填写业务渠道与外勤对象，须填写接待/陪同对象（2～100 字）。' },
+        photoTip: '客户接待现场照＋客户参观展厅 / 门店场景照', photoDetail: '无需填写业务渠道与外勤对象，须填写接待/陪同对象。' },
       { name: '市场调研', channelMode: 'hidden', targetMode: 'none', hasResearch: true,
         photoTip: '调研门店 / 市场全景照＋调研现场竞品陈列 / 市场环境特写照', photoDetail: '「内容」记录调研过程，「调研结论」记录发现与建议，两项均必填。' }
     ],
     '客户拜访': [
-      { name: '代理商拜访', channelMode: 'multi', targetMode: 'required', targetScope: 'dealer_common',
-        photoTip: '代理商门头/办公环境照/与代理商负责人沟通洽谈场景照', photoDetail: '候选对象为经销商（通用，含卫浴代理商）。' },
-      { name: '经销商拜访', channelMode: 'multi', targetMode: 'required', targetScope: 'dealer_bath',
-        photoTip: '经销商门店门头全景照＋与经销商沟通洽谈场景照', photoDetail: '候选对象为经销商（卫浴）。' },
+      { name: '代理商拜访', channelMode: 'multi', targetMode: 'required', targetScope: 'dealer_bath',
+        photoTip: '代理商门头/办公环境照/与代理商负责人沟通洽谈场景照', photoDetail: '候选对象为代理商（卫浴）。' },
+      { name: '经销商拜访', channelMode: 'multi', targetMode: 'none',
+        photoTip: '经销商门店门头全景照＋与经销商沟通洽谈场景照', photoDetail: '业务渠道多选必填，无需选择外勤对象。' },
       { name: '门店拜访', channelMode: 'multi', targetMode: 'required', targetScope: 'channel_stores_only',
         photoTip: '门店门头全景照＋与门店负责人沟通 / 店内陈列检查场景照', photoDetail: '候选对象按所选渠道对应门店或网点合并。' },
       { name: '头部装企拜访', channelMode: 'fixed', fixedChannel: ['家装'], targetMode: 'required', targetScope: 'home_store_bath',
@@ -60,13 +60,13 @@
     ],
     '会议': [
       { name: '客户会议', channelMode: 'multi', targetMode: 'none', hasMeeting: true,
-        photoTip: '会议现场全景照（体现会议主题、参会人员）＋客户参会 / 交流场景照', photoDetail: '线上会议仍需 2～9 张图片，可上传会议主题/参会画面/授课交流截图，注意避开不必要个人信息。' },
+        photoTip: '会议现场全景照（体现会议主题、参会人员）＋客户参会 / 交流场景照', photoDetail: '线上会议仍需至少 1 张图片，可上传会议主题/参会画面/授课交流截图，注意避开不必要个人信息。' },
       { name: '培训会议', channelMode: 'hidden', targetMode: 'none', hasMeeting: true,
         photoTip: '培训现场全景照（体现培训主题、参训人员）＋培训授课 / 学员互动场景照', photoDetail: '线上培训可上传会议主题/参会画面/授课截图，并提醒避开不必要个人信息。' },
       { name: '公司内部会议', channelMode: 'hidden', targetMode: 'none', hasMeeting: true,
         photoTip: '会议现场全景照（体现会议主题、参会人员）＋会议发言 / 讨论环节特写照', photoDetail: '线上会议可上传会议主题与参会截图，注意避开不必要个人信息。' },
       { name: '其他会议', channelMode: 'hidden', targetMode: 'none', hasMeeting: true,
-        photoTip: '会议现场全景照＋会议核心环节 / 参会人员场景照', photoDetail: '线上会议仍需 2～9 张图片，并避免展示无关个人信息。' }
+        photoTip: '会议现场全景照＋会议核心环节 / 参会人员场景照', photoDetail: '线上会议仍需至少 1 张图片，并避免展示无关个人信息。' }
     ]
   };
 
@@ -96,15 +96,15 @@
     { id: 'N-2611-0109', masterKey: 'network', code: 'WD26110109', name: '新桥建材卫浴店', type: '流通网点（卫浴）', networkType: '中岛', bizKind: '五金', attribute: '县城', dealerName: '郑州新桥商贸有限公司', dealerCode: '1000018211', repName: '赵阳', networkState: '待审批', region: '河南省 / 郑州市 / 新郑市', channel: '乡镇或流通' },
     { id: 'N-2611-0110', masterKey: 'network', code: 'WD26110110', name: '金盛水暖批发部', type: '流通网点（卫浴）', networkType: '惠选店', bizKind: '卫浴', attribute: '乡镇', dealerName: '临沂金盛建材有限公司', dealerCode: '1000018212', repName: '王强', networkState: '生效', region: '山东省 / 临沂市 / 兰山区', channel: '乡镇或流通' },
     { id: 'N-2611-0111', masterKey: 'network', code: 'WD26110111', name: '兴隆水电材料店', type: '流通网点（卫浴）', networkType: '待合作', bizKind: '瓷砖', attribute: '乡镇', dealerName: '赣州兴隆建材有限公司', dealerCode: '1000018213', repName: '陈航', networkState: '待提交', region: '江西省 / 赣州市 / 章贡区', channel: '乡镇或流通' },
-    /* ── 经销商 / 代理商（展示 3 列：客户编码、代理商名称、业务员） ── */
-    { id: 'C-D-001', masterKey: 'dealer', code: '1000018301', name: '佛山盛源卫浴经销有限公司', salesman: '林文凯', type: '经销商（卫浴）', region: '广东省 / 佛山市 / 顺德区', channel: '' },
-    { id: 'C-D-002', masterKey: 'dealer', code: '1000018302', name: '长沙宏景家居商贸有限公司', salesman: '韩雪', type: '经销商（卫浴）', region: '湖南省 / 长沙市 / 雨花区', channel: '' },
-    { id: '1000018206', masterKey: 'dealer', code: '1000018206', name: '杭州东鹏建材有限公司', salesman: '沈嘉诚', type: '经销商（卫浴）', region: '浙江省 / 杭州市 / 滨江区', channel: '' },
-    { id: '1000018207', masterKey: 'dealer', code: '1000018207', name: '佛山鹏盛建材有限公司', salesman: '何雨薇', type: '经销商（卫浴）', region: '广东省 / 佛山市 / 南海区', channel: '' },
-    { id: 'C-A-001', masterKey: 'dealer', code: '1000018401', name: '华南东鹏代理商（广州宏图）', salesman: '陈志强', type: '经销商（通用，含卫浴代理商）', region: '广东省 / 广州市 / 天河区', channel: '' },
-    { id: 'C-A-002', masterKey: 'dealer', code: '1000018402', name: '赣州鹏达建材代理商', salesman: '陈航', type: '经销商（通用，含卫浴代理商）', region: '江西省 / 赣州市 / 章贡区', channel: '' },
-    { id: '1000018208', masterKey: 'dealer', code: '1000018208', name: '成都华景商贸有限公司', salesman: '周浩然', type: '经销商（通用，含卫浴代理商）', region: '四川省 / 成都市 / 武侯区', channel: '' },
-    { id: '1000018209', masterKey: 'dealer', code: '1000018209', name: '武汉悦居装饰有限公司', salesman: '许欣', type: '经销商（通用，含卫浴代理商）', region: '湖北省 / 武汉市 / 洪山区', channel: '' },
+    /* ── 代理商（卫浴）（展示 3 列：客户编码、代理商名称、业务员） ── */
+    { id: 'C-D-001', masterKey: 'dealer', code: '1000018301', name: '佛山盛源卫浴经销有限公司', salesman: '林文凯', type: '代理商（卫浴）', region: '广东省 / 佛山市 / 顺德区', channel: '' },
+    { id: 'C-D-002', masterKey: 'dealer', code: '1000018302', name: '长沙宏景家居商贸有限公司', salesman: '韩雪', type: '代理商（卫浴）', region: '湖南省 / 长沙市 / 雨花区', channel: '' },
+    { id: '1000018206', masterKey: 'dealer', code: '1000018206', name: '杭州东鹏建材有限公司', salesman: '沈嘉诚', type: '代理商（卫浴）', region: '浙江省 / 杭州市 / 滨江区', channel: '' },
+    { id: '1000018207', masterKey: 'dealer', code: '1000018207', name: '佛山鹏盛建材有限公司', salesman: '何雨薇', type: '代理商（卫浴）', region: '广东省 / 佛山市 / 南海区', channel: '' },
+    { id: 'C-A-001', masterKey: 'dealer', code: '1000018401', name: '华南东鹏代理商（广州宏图）', salesman: '陈志强', type: '代理商（卫浴）', region: '广东省 / 广州市 / 天河区', channel: '' },
+    { id: 'C-A-002', masterKey: 'dealer', code: '1000018402', name: '赣州鹏达建材代理商', salesman: '陈航', type: '代理商（卫浴）', region: '江西省 / 赣州市 / 章贡区', channel: '' },
+    { id: '1000018208', masterKey: 'dealer', code: '1000018208', name: '成都华景商贸有限公司', salesman: '周浩然', type: '代理商（卫浴）', region: '四川省 / 成都市 / 武侯区', channel: '' },
+    { id: '1000018209', masterKey: 'dealer', code: '1000018209', name: '武汉悦居装饰有限公司', salesman: '许欣', type: '代理商（卫浴）', region: '湖北省 / 武汉市 / 洪山区', channel: '' },
     /* ── 意向客户（卫浴） ── */
     { id: 'C-I-001', masterKey: 'intent', code: 'YX26110001', name: '顺德美居卫浴体验馆（意向）', type: '意向客户（卫浴）', region: '广东省 / 佛山市 / 顺德区', channel: '经销',
       brand: '箭牌', brandOther: '', contact: '陈志强', phone: '13800138201', visitProgress: '二次拜访' },
@@ -251,11 +251,10 @@
         case 'channel_stores_only':
           ok = storeTypes.indexOf(c.type) >= 0; break;
         case 'channel_plus_dealers':
-          ok = storeTypes.indexOf(c.type) >= 0 || c.type === '经销商（卫浴）' || c.type === '经销商（通用，含卫浴代理商）'; break;
+          ok = storeTypes.indexOf(c.type) >= 0 || c.type === '代理商（卫浴）'; break;
         case 'dealer_common':
-          ok = c.type === '经销商（通用，含卫浴代理商）'; break;
         case 'dealer_bath':
-          ok = c.type === '经销商（卫浴）'; break;
+          ok = c.type === '代理商（卫浴）'; break;
         case 'home_store_bath':
           ok = c.type === '家装门店（卫浴）'; break;
         case 'intent_bath':
@@ -342,14 +341,14 @@
       id: 'FW-20261112-001', code: '2026111200001', date: '2026-11-12', reportDate: '2026-11-12',
       employee: '杜鹏', owner: '杜鹏', department: '华南大区',
       bizType: '促销活动', workType: '订货会', channels: ['经销'], channel: '经销',
-      targetId: 'C-D-001', targetName: '佛山盛源卫浴经销有限公司', targetType: '经销商（卫浴）', targetRegion: '广东省 / 佛山市 / 顺德区', targetUnfiled: false,
+      targetId: 'C-D-001', targetName: '佛山盛源卫浴经销有限公司', targetType: '代理商（卫浴）', targetRegion: '广东省 / 佛山市 / 顺德区', targetUnfiled: false,
       activityCount: 68,
       photos: [
         { name: '订货会全景.jpg', size: 2450000, url: makePhotoSvg('订货会现场全景', '2026-11-12 10:15 · 顺德区', '#D6E6F5') },
         { name: '签约现场.jpg', size: 1980000, url: makePhotoSvg('客户订货签约场景', '2026-11-12 11:02 · 顺德区', '#E3EAE1') }
       ],
       content: '共到场 68 位核心客户，现场达成智能坐便器套系订货 142 万元，超额完成目标 18%。',
-      signInTime: '2026-11-12 09:20', signInAddr: '广东省佛山市顺德区大良国际会展中心',
+      signInTime: '2026-11-12 09:20', signInCountry: '中国', signInProvince: '广东省', signInCity: '佛山市', signInDistrict: '顺德区', signInAddr: '广东省佛山市顺德区大良国际会展中心',
       status: '已完成',
       updatedBy: '杜鹏', updated: '2026-11-12 16:48', location: '广东省佛山市顺德区大良国际会展中心'
     },
@@ -364,7 +363,7 @@
         { name: '现场人流.jpg', size: 2210000, url: makePhotoSvg('开业人流与签单区', '2026-11-12 10:50 · 惠城区', '#E8F0FE') }
       ],
       content: '惠州旗舰店盛大开业，上午进店客户 45 组，成交 11 单，现场氛围良好。',
-      signInTime: '2026-11-12 09:10', signInAddr: '广东省惠州市惠城区江北东鹏旗舰店',
+      signInTime: '2026-11-12 09:10', signInCountry: '中国', signInProvince: '广东省', signInCity: '惠州市', signInDistrict: '惠城区', signInAddr: '广东省惠州市惠城区江北东鹏旗舰店',
       status: '已签到',
       updatedBy: '徐磊', updated: '2026-11-12 11:10', location: '广东省惠州市惠城区江北东鹏旗舰店'
     },
@@ -378,7 +377,7 @@
         { name: '竞品陈列.jpg', size: 2040000, url: makePhotoSvg('竞品陈列特写调研', '2026-11-11 14:55 · 天河区', '#F3EFE6') }
       ],
       content: '走访天河区 3 家主流建材卖场，记录箭牌、九牧及恒洁主推型号价格带与促销话术。',
-      signInTime: '2026-11-11 13:55', signInAddr: '广东省广州市天河区黄埔大道马会家居',
+      signInTime: '2026-11-11 13:55', signInCountry: '中国', signInProvince: '广东省', signInCity: '广州市', signInDistrict: '天河区', signInAddr: '广东省广州市天河区黄埔大道马会家居',
       status: '已完成',
       updatedBy: '韩雪', updated: '2026-11-11 17:20', location: '广东省广州市天河区黄埔大道马会家居'
     },
@@ -392,7 +391,7 @@
         { name: '洽谈室合影.jpg', size: 1620000, url: makePhotoSvg('门店参观与洽谈', '2026-11-11 11:20 · 禅城区', '#EAF1F8') }
       ],
       content: '陪同客户参观总部智能卫浴展厅并介绍招商支持政策，客户对整装渠道政策兴趣浓厚。',
-      signInTime: '2026-11-11 09:45', signInAddr: '广东省佛山市禅城区东鹏总部展厅',
+      signInTime: '2026-11-11 09:45', signInCountry: '中国', signInProvince: '广东省', signInCity: '佛山市', signInDistrict: '禅城区', signInAddr: '广东省佛山市禅城区东鹏总部展厅',
       status: '填报中',
       updatedBy: '郑凯', updated: '2026-11-11 12:15', location: '广东省佛山市禅城区东鹏总部展厅'
     },
@@ -405,7 +404,7 @@
         { name: '招商沟通.jpg', size: 1490000, url: makePhotoSvg('招商政策洽谈现场', '2026-11-10 15:48 · 南海区', '#E5EEF8') }
       ],
       content: '初步对接桂城片区意向经销商门店选址与装修面积要求，预计下周回访确认。',
-      signInTime: '2026-11-10 15:10', signInAddr: '广东省佛山市南海区桂城万科广场周边',
+      signInTime: '2026-11-10 15:10', signInCountry: '中国', signInProvince: '广东省', signInCity: '佛山市', signInDistrict: '南海区', signInAddr: '广东省佛山市南海区桂城万科广场周边',
       status: '填报中',
       updatedBy: '林文凯', updated: '2026-11-10 16:00', location: '广东省佛山市南海区桂城万科广场周边'
     },
@@ -419,7 +418,7 @@
         { name: '陈列检查.jpg', size: 1840000, url: makePhotoSvg('店内陈列检查现场', '2026-11-09 10:36 · 禅城区', '#E8F2E8') }
       ],
       content: '完成店内新品上样陈列巡检，核对价格签与促销物料，已沟通下月双十二蓄客方案。',
-      signInTime: '2026-11-09 09:58', signInAddr: '广东省佛山市禅城区季华五路东鹏中心店',
+      signInTime: '2026-11-09 09:58', signInCountry: '中国', signInProvince: '广东省', signInCity: '佛山市', signInDistrict: '禅城区', signInAddr: '广东省佛山市禅城区季华五路东鹏中心店',
       status: '已完成',
       updatedBy: '徐磊', updated: '2026-11-09 11:50', location: '广东省佛山市禅城区季华五路东鹏中心店'
     },
@@ -434,7 +433,7 @@
         { name: '沟通洽谈.jpg', size: 1710000, url: makePhotoSvg('客户沟通洽谈现场', '2026-11-08 14:42 · 顺德区', '#E5EEF8') }
       ],
       content: '二次拜访沟通门店换装补贴方案与首批提货清单，老板预计本月底给出明确签约意向。',
-      signInTime: '2026-11-08 14:00', signInAddr: '广东省佛山市顺德区乐从家居城 B 座',
+      signInTime: '2026-11-08 14:00', signInCountry: '中国', signInProvince: '广东省', signInCity: '佛山市', signInDistrict: '顺德区', signInAddr: '广东省佛山市顺德区乐从家居城 B 座',
       status: '已完成',
       updatedBy: '杜鹏', updated: '2026-11-08 15:36', location: '广东省佛山市顺德区乐从家居城 B 座'
     },
@@ -449,7 +448,7 @@
         { name: '初次洽谈.jpg', size: 1580000, url: makePhotoSvg('初次拜访洽谈现场', '2026-11-08 11:05 · 海珠区', '#E6EFF8') }
       ],
       content: '陌生拜访海珠区新开业整装设计馆，对方暂无主推卫浴品牌，已留存画册并约下周详谈。',
-      signInTime: '2026-11-08 10:20', signInAddr: '广东省广州市海珠区琶洲保利世贸中心',
+      signInTime: '2026-11-08 10:20', signInCountry: '中国', signInProvince: '广东省', signInCity: '广州市', signInDistrict: '海珠区', signInAddr: '广东省广州市海珠区琶洲保利世贸中心',
       status: '填报中',
       updatedBy: '韩雪', updated: '2026-11-08 11:35', location: '广东省广州市海珠区琶洲保利世贸中心'
     },
@@ -463,7 +462,7 @@
         { name: '参会交流截图.png', size: 860000, url: makePhotoSvg('客户交流画面截图', '2026-11-07 20:05 · 线上', '#EEF2FF') }
       ],
       content: '确认 11 月末前各核心经销商及装企冲量阶梯返利政策，各区域周三前提报活动排期。',
-      signInTime: '2026-11-07 19:25', signInAddr: '线上会议（无线下定位）',
+      signInTime: '2026-11-07 19:25', signInCountry: '', signInProvince: '', signInCity: '', signInDistrict: '', signInAddr: '线上会议（无线下定位）',
       status: '已完成',
       updatedBy: '杜鹏', updated: '2026-11-07 20:45', location: '线上会议'
     },
@@ -477,7 +476,7 @@
         { name: '会议讨论.jpg', size: 1650000, url: makePhotoSvg('会议讨论环节特写', '2026-11-06 10:15 · 禅城区', '#E5E7EB') }
       ],
       content: '复盘 10 月各销区出货及回款达成率，明确 11 月重点改善区域与帮扶计划。',
-      signInTime: '2026-11-06 09:15', signInAddr: '广东省佛山市禅城区东鹏总部 3 楼会议室',
+      signInTime: '2026-11-06 09:15', signInCountry: '中国', signInProvince: '广东省', signInCity: '佛山市', signInDistrict: '禅城区', signInAddr: '广东省佛山市禅城区东鹏总部 3 楼会议室',
       status: '已签到',
       updatedBy: '王敏', updated: '2026-11-06 11:30', location: '广东省佛山市禅城区东鹏总部 3 楼会议室'
     }
@@ -770,16 +769,46 @@
 
   /* ── 定位组件与地图选点弹窗 ────────────────────────────────── */
   var FW_POI_CATALOG = [
-    { name: '东鹏控股总部大厦', addr: '广东省佛山市禅城区石湾镇街道季华西路东鹏控股总部大厦', city: '佛山市禅城区', lng: 113.0468, lat: 23.0096, x: 56, y: 62 },
-    { name: '中国陶瓷城', addr: '广东省佛山市禅城区江湾三路2号中国陶瓷城', city: '佛山市禅城区', lng: 113.0892, lat: 23.0084, x: 72, y: 32 },
-    { name: '大良国际会展中心', addr: '广东省佛山市顺德区大良国际会展中心', city: '佛山市顺德区', lng: 113.2815, lat: 22.8388, x: 42, y: 46 },
-    { name: '乐从家居城 B 座', addr: '广东省佛山市顺德区乐从家居城 B 座', city: '佛山市顺德区', lng: 113.1052, lat: 22.9524, x: 34, y: 64 },
-    { name: '桂城万科广场', addr: '广东省佛山市南海区桂城万科广场周边', city: '佛山市南海区', lng: 113.1512, lat: 23.0358, x: 64, y: 28 },
-    { name: '绿岛湖国际中心', addr: '广东省佛山市禅城区绿岛湖都市产业区绿岛湖国际中心', city: '佛山市禅城区', lng: 113.0086, lat: 23.0094, x: 46, y: 34 },
-    { name: '黄埔大道马会家居', addr: '广东省广州市天河区黄埔大道马会家居', city: '广州市天河区', lng: 113.3462, lat: 23.1246, x: 26, y: 40 },
-    { name: '琶洲保利世贸中心', addr: '广东省广州市海珠区琶洲保利世贸中心', city: '广州市海珠区', lng: 113.3638, lat: 23.0992, x: 76, y: 58 },
-    { name: '江北东鹏旗舰店', addr: '广东省惠州市惠城区江北东鹏旗舰店', city: '惠州市惠城区', lng: 114.4165, lat: 23.1118, x: 52, y: 48 }
+    { name: '东鹏控股总部大厦', addr: '广东省佛山市禅城区石湾镇街道季华西路东鹏控股总部大厦', city: '佛山市禅城区', country: '中国', province: '广东省', cityName: '佛山市', district: '禅城区', lng: 113.0468, lat: 23.0096, x: 56, y: 62 },
+    { name: '中国陶瓷城', addr: '广东省佛山市禅城区江湾三路2号中国陶瓷城', city: '佛山市禅城区', country: '中国', province: '广东省', cityName: '佛山市', district: '禅城区', lng: 113.0892, lat: 23.0084, x: 72, y: 32 },
+    { name: '大良国际会展中心', addr: '广东省佛山市顺德区大良国际会展中心', city: '佛山市顺德区', country: '中国', province: '广东省', cityName: '佛山市', district: '顺德区', lng: 113.2815, lat: 22.8388, x: 42, y: 46 },
+    { name: '乐从家居城 B 座', addr: '广东省佛山市顺德区乐从家居城 B 座', city: '佛山市顺德区', country: '中国', province: '广东省', cityName: '佛山市', district: '顺德区', lng: 113.1052, lat: 22.9524, x: 34, y: 64 },
+    { name: '桂城万科广场', addr: '广东省佛山市南海区桂城万科广场周边', city: '佛山市南海区', country: '中国', province: '广东省', cityName: '佛山市', district: '南海区', lng: 113.1512, lat: 23.0358, x: 64, y: 28 },
+    { name: '绿岛湖国际中心', addr: '广东省佛山市禅城区绿岛湖都市产业区绿岛湖国际中心', city: '佛山市禅城区', country: '中国', province: '广东省', cityName: '佛山市', district: '禅城区', lng: 113.0086, lat: 23.0094, x: 46, y: 34 },
+    { name: '黄埔大道马会家居', addr: '广东省广州市天河区黄埔大道马会家居', city: '广州市天河区', country: '中国', province: '广东省', cityName: '广州市', district: '天河区', lng: 113.3462, lat: 23.1246, x: 26, y: 40 },
+    { name: '琶洲保利世贸中心', addr: '广东省广州市海珠区琶洲保利世贸中心', city: '广州市海珠区', country: '中国', province: '广东省', cityName: '广州市', district: '海珠区', lng: 113.3638, lat: 23.0992, x: 76, y: 58 },
+    { name: '江北东鹏旗舰店', addr: '广东省惠州市惠城区江北东鹏旗舰店', city: '惠州市惠城区', country: '中国', province: '广东省', cityName: '惠州市', district: '惠城区', lng: 114.4165, lat: 23.1118, x: 52, y: 48 }
   ];
+  function parseSignInRegion(addr, poi) {
+    if (poi && (poi.province || poi.cityName || poi.district)) {
+      return {
+        country: poi.country || '中国',
+        province: poi.province || '',
+        city: poi.cityName || '',
+        district: poi.district || ''
+      };
+    }
+    var raw = String(addr || '').trim();
+    if (!raw || raw === '—' || raw === '待定位' || raw.indexOf('线上') >= 0) {
+      return { country: '', province: '', city: '', district: '' };
+    }
+    var hit = FW_POI_CATALOG.find(function (p) { return raw === p.addr || (p.name && raw.indexOf(p.name) >= 0); });
+    if (hit) {
+      return { country: hit.country || '中国', province: hit.province, city: hit.cityName, district: hit.district };
+    }
+    var res = { country: '中国', province: '', city: '', district: '' };
+    var pm = raw.match(/(北京市|上海市|天津市|重庆市|[^省市区县\s]+(?:省|自治区|特别行政区))/);
+    if (pm) res.province = pm[1];
+    var rest1 = pm ? raw.slice(raw.indexOf(pm[1]) + pm[1].length) : raw;
+    var cm = rest1.match(/([^省市区县镇\s]+(?:市|州|盟|地区))/);
+    if (cm) res.city = cm[1];
+    else if (/^(北京市|上海市|天津市|重庆市)$/.test(res.province)) res.city = res.province;
+    var rest2 = cm ? rest1.slice(rest1.indexOf(cm[1]) + cm[1].length) : rest1;
+    var dm = rest2.match(/([^市区县镇\s]+?(?:高新区|新区|区|县|旗|市))/);
+    if (dm) res.district = dm[1];
+    if (!res.province && !res.city && !res.district) res.country = '';
+    return res;
+  }
   function searchPois(keyword) {
     var q = String(keyword || '').trim();
     var ql = q.toLowerCase();
@@ -798,7 +827,7 @@
       ];
       suffixes.forEach(function (it) {
         if (list.length < 8 && !list.some(function (x) { return x.addr === it.s; })) {
-          list.push({ name: it.n, addr: it.s, city: prefix, lng: +(113.005 + it.dx).toFixed(4), lat: +(23.006 + it.dy).toFixed(4), x: it.x, y: it.y });
+          list.push({ name: it.n, addr: it.s, city: prefix, country: '中国', province: '广东省', cityName: '佛山市', district: '禅城区', lng: +(113.005 + it.dx).toFixed(4), lat: +(23.006 + it.dy).toFixed(4), x: it.x, y: it.y });
         }
       });
     }
@@ -934,7 +963,9 @@
       var y = Math.max(12, Math.min(88, +(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)));
       var lng = +(112.990 + (x / 100) * 0.032).toFixed(4);
       var lat = +(23.020 - (y / 100) * 0.026).toFixed(4);
-      syncSelected({ name: '地图自选位置', addr: (selected.city || '广东省佛山市禅城区') + '（' + lng.toFixed(4) + ', ' + lat.toFixed(4) + '）', city: selected.city || '广东省佛山市禅城区', lng: lng, lat: lat, x: x, y: y });
+      var pickedCity = selected.city || '广东省佛山市禅城区';
+      var pickedReg = parseSignInRegion(pickedCity, selected);
+      syncSelected({ name: '地图自选位置', addr: pickedCity + '（' + lng.toFixed(4) + ', ' + lat.toFixed(4) + '）', city: pickedCity, country: pickedReg.country || '中国', province: pickedReg.province, cityName: pickedReg.city, district: pickedReg.district, lng: lng, lat: lat, x: x, y: y });
     };
     mask.querySelectorAll('[data-fw-mz]').forEach(function (btn) {
       btn.onclick = function (e) {
@@ -964,7 +995,7 @@
     { key: 'retail', label: '零售门店' },
     { key: 'home', label: '家装门店' },
     { key: 'network', label: '流通网点' },
-    { key: 'dealer', label: '经销商' },
+    { key: 'dealer', label: '代理商（卫浴）' },
     { key: 'intent', label: '意向客户' }
   ];
   function inferMasterKey(c) {
@@ -1014,8 +1045,8 @@
       ]
     },
     dealer: {
-      label: '经销商',
-      search: { label: '经销商', ph: '搜索客户编码、代理商名称或业务员', keys: ['code', 'name', 'salesman'] },
+      label: '代理商（卫浴）',
+      search: { label: '代理商（卫浴）', ph: '搜索客户编码、代理商名称或业务员', keys: ['code', 'name', 'salesman'] },
       filters: [],
       cols: [
         { k: 'code', t: '客户编码', w: '160px', sortable: true, searchable: true, cell: function (r) { return '<span class="lk-mono">' + esc(r.code || '—') + '</span>'; } },
@@ -1260,6 +1291,8 @@
       initPhotos = [{ name: rec.photo, size: 1620000, url: makePhotoSvg(rec.subject || rec.workType || '外勤照片', (rec.date || '2026-11-12') + ' · 现场记录') }];
     }
 
+    var initAddr = rec ? (rec.signInAddr || rec.location || '') : '';
+    var initReg = parseSignInRegion(initAddr);
     var state = {
       bizType: initBiz,
       workType: initWork,
@@ -1287,7 +1320,11 @@
       status: rec ? (STATUS_LIST.indexOf(rec.status) >= 0 ? rec.status : '填报中') : '填报中',
       location: rec ? (rec.location || rec.signInAddr || '') : '',
       signInTime: rec ? (rec.signInTime || '') : '',
-      signInAddr: rec ? (rec.signInAddr || rec.location || '') : ''
+      signInAddr: initAddr,
+      signInCountry: rec && rec.signInCountry !== undefined ? rec.signInCountry : initReg.country,
+      signInProvince: rec && rec.signInProvince !== undefined ? rec.signInProvince : initReg.province,
+      signInCity: rec && rec.signInCity !== undefined ? rec.signInCity : initReg.city,
+      signInDistrict: rec && rec.signInDistrict !== undefined ? rec.signInDistrict : initReg.district
     };
     var errors = {};
     var errorList = [];
@@ -1402,14 +1439,14 @@
       if (rule && rule.hasActivityCount) {
         excHtml += '<div class="fw-field' + (errors.activityCount ? ' has-err' : '') + '" data-f="activityCount">' +
           '<label class="fw-label"><span class="fw-req">*</span>活动人数</label>' +
-          '<input class="fw-inp" data-bind="activityCount" type="text" inputmode="numeric" maxlength="3" placeholder="请输入 0～999 的整数" value="' + esc(state.activityCount) + '">' +
+          '<input class="fw-inp" data-bind="activityCount" type="text" inputmode="numeric" placeholder="请输入大于 0 的整数" value="' + esc(state.activityCount) + '">' +
           (errors.activityCount ? '<div class="fw-err-msg">' + esc(errors.activityCount) + '</div>' : '') +
         '</div>';
       }
       if (rule && rule.hasAccompany) {
         excHtml += '<div class="fw-field fw-full' + (errors.accompanyTarget ? ' has-err' : '') + '" data-f="accompanyTarget">' +
           '<label class="fw-label"><span class="fw-req">*</span>接待/陪同对象</label>' +
-          '<input class="fw-inp" data-bind="accompanyTarget" maxlength="100" placeholder="2～100 字，允许填未建档单位或人员" value="' + esc(state.accompanyTarget) + '">' +
+          '<input class="fw-inp" data-bind="accompanyTarget" placeholder="请填写接待/陪同对象" value="' + esc(state.accompanyTarget) + '">' +
           (errors.accompanyTarget ? '<div class="fw-err-msg">' + esc(errors.accompanyTarget) + '</div>' : '') +
         '</div>';
       }
@@ -1417,12 +1454,12 @@
         excHtml +=
           '<div class="fw-field' + (errors.contact ? ' has-err' : '') + '" data-f="contact">' +
             '<label class="fw-label"><span class="fw-req">*</span>联系人</label>' +
-            '<input class="fw-inp" data-bind="contact" maxlength="50" placeholder="2～50 字" value="' + esc(state.contact) + '">' +
+            '<input class="fw-inp" data-bind="contact" placeholder="请填写联系人" value="' + esc(state.contact) + '">' +
             (errors.contact ? '<div class="fw-err-msg">' + esc(errors.contact) + '</div>' : '') +
           '</div>' +
           '<div class="fw-field' + (errors.phone ? ' has-err' : '') + '" data-f="phone">' +
             '<label class="fw-label"><span class="fw-req">*</span>联系电话</label>' +
-            '<input class="fw-inp" data-bind="phone" maxlength="100" value="' + esc(state.phone) + '">' +
+            '<input class="fw-inp" data-bind="phone" value="' + esc(state.phone) + '">' +
             (errors.phone ? '<div class="fw-err-msg">' + esc(errors.phone) + '</div>' : '') +
           '</div>' +
           '<div data-fw-dup-bar class="fw-dup-bar" hidden></div>' +
@@ -1436,7 +1473,7 @@
           (state.brand === '其他'
             ? '<div class="fw-field' + (errors.brandOther ? ' has-err' : '') + '" data-f="brandOther">' +
                 '<label class="fw-label"><span class="fw-req">*</span>其他品牌说明</label>' +
-                '<input class="fw-inp" data-bind="brandOther" maxlength="100" placeholder="请说明其他品牌名称" value="' + esc(state.brandOther) + '">' +
+                '<input class="fw-inp" data-bind="brandOther" placeholder="请说明其他品牌名称" value="' + esc(state.brandOther) + '">' +
                 (errors.brandOther ? '<div class="fw-err-msg">' + esc(errors.brandOther) + '</div>' : '') +
               '</div>'
             : '') +
@@ -1453,7 +1490,7 @@
         excHtml +=
           '<div class="fw-field ' + (meetingFormOnRow1 ? 'fw-full' : 'fw-span2') + (errors.subject ? ' has-err' : '') + '" data-f="subject">' +
             '<label class="fw-label"><span class="fw-req">*</span>主题</label>' +
-            '<input class="fw-inp" data-bind="subject" maxlength="255" placeholder="请输入会议主题（2～255 字）" value="' + esc(state.subject) + '">' +
+            '<input class="fw-inp" data-bind="subject" placeholder="请输入会议主题" value="' + esc(state.subject) + '">' +
             (errors.subject ? '<div class="fw-err-msg">' + esc(errors.subject) + '</div>' : '') +
           '</div>';
       }
@@ -1463,8 +1500,7 @@
       if (rule && rule.hasResearch) {
         researchHtml = '<div class="fw-field fw-full' + (errors.researchConclusion ? ' has-err' : '') + '" data-f="researchConclusion">' +
           '<label class="fw-label"><span class="fw-req">*</span>调研结论</label>' +
-          '<textarea class="fw-ta" data-bind="researchConclusion" maxlength="200" placeholder="请填写调研发现与建议（10～200 字）">' + esc(state.researchConclusion) + '</textarea>' +
-          '<span class="fw-count' + (state.researchConclusion.trim().length > 200 ? ' err' : '') + '" data-cnt="researchConclusion">' + state.researchConclusion.trim().length + ' / 200</span>' +
+          '<textarea class="fw-ta" data-bind="researchConclusion" placeholder="请填写调研发现与建议">' + esc(state.researchConclusion) + '</textarea>' +
           (errors.researchConclusion ? '<div class="fw-err-msg">' + esc(errors.researchConclusion) + '</div>' : '') +
         '</div>';
       }
@@ -1478,12 +1514,6 @@
           '<section class="fw-sec">' +
             '<h3 class="fw-sec-h">基本信息</h3>' +
             '<div class="fw-grid">' +
-              '<div class="fw-field" data-f="bizType">' +
-                '<label class="fw-label"><span class="fw-req">*</span>业务类型</label>' +
-                (lockBiz
-                  ? '<div class="fw-ro">' + esc(state.bizType) + '</div>'
-                  : '<select class="fw-sel" data-fw-biz>' + BIZ_TYPES.map(function (bt) { return '<option value="' + esc(bt) + '"' + (bt === state.bizType ? ' selected' : '') + '>' + esc(bt) + '</option>'; }).join('') + '</select>') +
-              '</div>' +
               '<div class="fw-field' + (errors.workType ? ' has-err' : '') + '" data-f="workType">' +
                 '<label class="fw-label"><span class="fw-req">*</span>工作类型</label>' +
                 '<select class="fw-sel" data-fw-work><option value="">请选择工作类型</option>' +
@@ -1503,7 +1533,7 @@
             '<h3 class="fw-sec-h">现场记录<span class="fw-sec-sub">' + esc(state.bizType) + '</span></h3>' +
             '<div class="fw-grid">' +
               '<div class="fw-field fw-full' + (errors.photos ? ' has-err' : '') + '" data-f="photos">' +
-                '<label class="fw-label"><span class="fw-req">*</span>照片（' + state.photos.length + ' / 9，至少 2 张）</label>' +
+                '<label class="fw-label"><span class="fw-req">*</span>照片（' + state.photos.length + ' 张，至少 1 张）</label>' +
                 '<div class="fw-photo-tip">' +
                   '<div>' + esc(tipText) + '</div>' +
                 '</div>' +
@@ -1518,23 +1548,20 @@
                         '</div>' +
                       '</div>';
                     }).join('') +
-                    (state.photos.length < 9
-                      ? '<button type="button" class="fw-photo-add" data-fw-upload><span>＋ 上传照片</span><span style="font-size:11px;color:#909399">JPG/PNG/GIF</span></button>'
-                      : '') +
+                    '<button type="button" class="fw-photo-add" data-fw-upload><span>＋ 上传照片</span><span style="font-size:11px;color:#909399">JPG/PNG</span></button>' +
                   '</div>' +
                   '<div class="fw-photo-bar">' +
-                    '<span>支持 JPG / JPEG / PNG / GIF，2～9 张，单张 ≤ 20 MB</span>' +
+                    '<span>支持 JPG / JPEG / PNG，至少 1 张</span>' +
                     '<button type="button" class="fw-photo-quick" data-fw-demo-photo>添加 1 张示例图</button>' +
                   '</div>' +
-                  '<input type="file" accept=".jpg,.jpeg,.png,.gif,image/jpeg,image/png,image/gif" multiple hidden data-fw-file>' +
-                  '<input type="file" accept=".jpg,.jpeg,.png,.gif,image/jpeg,image/png,image/gif" hidden data-fw-file-rep>' +
+                  '<input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden data-fw-file>' +
+                  '<input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden data-fw-file-rep>' +
                 '</div>' +
                 (errors.photos ? '<div class="fw-err-msg">' + esc(errors.photos) + '</div>' : '') +
               '</div>' +
               '<div class="fw-field fw-full' + (errors.content ? ' has-err' : '') + '" data-f="content">' +
                 '<label class="fw-label"><span class="fw-req">*</span>内容</label>' +
-                '<textarea class="fw-ta" data-bind="content" maxlength="200" placeholder="' + esc(BIZ_CONTENT_PLACEHOLDER[state.bizType] || '请输入 10～200 字') + '">' + esc(state.content) + '</textarea>' +
-                '<span class="fw-count' + (state.content.trim().length > 200 ? ' err' : '') + '" data-cnt="content">' + state.content.trim().length + ' / 200</span>' +
+                '<textarea class="fw-ta" data-bind="content" placeholder="' + esc(BIZ_CONTENT_PLACEHOLDER[state.bizType] || '请填写内容') + '">' + esc(state.content) + '</textarea>' +
                 (errors.content ? '<div class="fw-err-msg">' + esc(errors.content) + '</div>' : '') +
               '</div>' +
               researchHtml +
@@ -1546,7 +1573,11 @@
               (isEdit && state.signInTime
                 ? '<div class="fw-field"><label class="fw-label">签到时间</label><div class="fw-ro">' + esc(state.signInTime) + '</div></div>'
                 : '') +
-              '<div class="fw-field' + (isEdit && state.signInTime ? ' fw-span2' : ' fw-full') + '" data-f="location">' +
+              '<div class="fw-field"><label class="fw-label">签到国家</label><div class="fw-ro" data-fw-reg="country">' + esc(state.signInCountry || '—') + '</div></div>' +
+              '<div class="fw-field"><label class="fw-label">签到省</label><div class="fw-ro" data-fw-reg="province">' + esc(state.signInProvince || '—') + '</div></div>' +
+              '<div class="fw-field"><label class="fw-label">签到市</label><div class="fw-ro" data-fw-reg="city">' + esc(state.signInCity || '—') + '</div></div>' +
+              '<div class="fw-field"><label class="fw-label">签到区</label><div class="fw-ro" data-fw-reg="district">' + esc(state.signInDistrict || '—') + '</div></div>' +
+              '<div class="fw-field fw-full" data-f="location">' +
                 '<label class="fw-label">签到定位</label>' +
                 '<div class="fw-loc-wrap">' +
                   '<input class="fw-inp fw-loc-input" data-fw-loc placeholder="输入地址搜索，或点击右侧地球图标地图选点" autocomplete="off" value="' + esc(state.location || state.signInAddr || '') + '">' +
@@ -1568,12 +1599,8 @@
       var ok = [];
       for (var i = 0; i < files.length; i++) {
         var f = files[i];
-        if (!/\.(jpe?g|png|gif)$/i.test(f.name) && !/^image\/(jpeg|png|gif)$/i.test(f.type || '')) {
-          bad = '仅支持上传 JPG / JPEG / PNG / GIF 图片';
-          continue;
-        }
-        if (f.size > 20 * 1024 * 1024) {
-          bad = '单张图片不能超过 20 MB，请更换图片';
+        if (!/\.(jpe?g|png)$/i.test(f.name) && !/^image\/(jpeg|png)$/i.test(f.type || '')) {
+          bad = '仅支持上传 JPG / JPEG / PNG 图片';
           continue;
         }
         ok.push(f);
@@ -1793,10 +1820,7 @@
       if (fileInp) {
         fileInp.onchange = function () {
           var res = validateFiles(fileInp.files || []);
-          if (state.photos.length + res.ok.length > 9) {
-            errors.photos = '最多上传 9 张照片';
-            res.ok = res.ok.slice(0, Math.max(0, 9 - state.photos.length));
-          } else if (res.err) {
+          if (res.err) {
             errors.photos = res.err;
           } else {
             delete errors.photos;
@@ -1831,7 +1855,6 @@
       var demoBtn = host.querySelector('[data-fw-demo-photo]');
       if (demoBtn) {
         demoBtn.onclick = function () {
-          if (state.photos.length >= 9) { errors.photos = '最多上传 9 张照片'; render(); return; }
           var n = state.photos.length + 1;
           var colors = ['#DCE8F5', '#E3EAE1', '#F3EFE6', '#EFEAF8', '#FCEEF0'];
           state.photos.push({
@@ -1858,7 +1881,7 @@
         var ev = el.tagName === 'SELECT' ? 'change' : 'input';
         el.addEventListener(ev, function () {
           if (k === 'activityCount') {
-            el.value = el.value.replace(/\D/g, '').slice(0, 3);
+            el.value = el.value.replace(/\D/g, '');
           }
           state[k] = el.value;
           if (k === 'employee') {
@@ -1898,6 +1921,17 @@
       var locInp = host.querySelector('[data-fw-loc]');
       var locSug = host.querySelector('[data-fw-loc-suggest]');
       var locGlobe = host.querySelector('[data-fw-loc-globe]');
+      function syncSignInRegionFromLoc(addr, poi) {
+        var reg = parseSignInRegion(addr, poi);
+        state.signInCountry = reg.country;
+        state.signInProvince = reg.province;
+        state.signInCity = reg.city;
+        state.signInDistrict = reg.district;
+        ['country', 'province', 'city', 'district'].forEach(function (rk) {
+          var el = host.querySelector('[data-fw-reg="' + rk + '"]');
+          if (el) el.textContent = reg[rk] || '—';
+        });
+      }
       function renderLocSug() {
         if (!locInp || !locSug) return;
         var list = searchPois(locInp.value);
@@ -1913,6 +1947,7 @@
               locInp.value = p.addr;
               state.location = p.addr;
               state.signInAddr = p.addr;
+              syncSignInRegionFromLoc(p.addr, p);
             }
             locSug.hidden = true;
           };
@@ -1922,6 +1957,7 @@
         locInp.oninput = function () {
           state.location = locInp.value;
           state.signInAddr = locInp.value;
+          syncSignInRegionFromLoc(locInp.value);
           renderLocSug();
         };
         locInp.onfocus = function () { renderLocSug(); };
@@ -1929,10 +1965,11 @@
       }
       if (locGlobe) {
         locGlobe.onclick = function () {
-          openMapPicker(state.location || state.signInAddr, function (addr) {
+          openMapPicker(state.location || state.signInAddr, function (addr, poi) {
             state.location = addr;
             state.signInAddr = addr;
             if (locInp) locInp.value = addr;
+            syncSignInRegionFromLoc(addr, poi);
           });
         };
       }
@@ -1954,33 +1991,28 @@
         }
       }
       if (rule && rule.hasActivityCount) {
-        if (state.activityCount === '' || !/^\d{1,3}$/.test(state.activityCount)) addErr('activityCount', '请填写活动人数（0～999 的整数）');
+        var acRaw = String(state.activityCount || '').trim();
+        if (!acRaw || !/^\d+$/.test(acRaw) || Number(acRaw) <= 0) addErr('activityCount', '请填写活动人数（大于 0 的整数）');
       }
       if (rule && rule.hasAccompany) {
-        var alen = state.accompanyTarget.trim().length;
-        if (alen < 2 || alen > 100) addErr('accompanyTarget', '请填写接待/陪同对象（2～100 字）');
+        if (!state.accompanyTarget.trim()) addErr('accompanyTarget', '请填写接待/陪同对象');
       }
       if (rule && rule.hasResearch) {
-        var rlen = state.researchConclusion.trim().length;
-        if (rlen < 10 || rlen > 200) addErr('researchConclusion', '请填写调研结论（10～200 字）');
+        if (!state.researchConclusion.trim()) addErr('researchConclusion', '请填写调研结论');
       }
       if (rule && rule.hasIntent) {
         if (!state.brand) addErr('brand', '请选择竞品品牌');
         if (state.brand === '其他' && !state.brandOther.trim()) addErr('brandOther', '请填写其他品牌说明');
-        var clen = state.contact.trim().length;
-        if (clen < 2 || clen > 50) addErr('contact', '请填写联系人（2～50 字）');
-        if (!state.phone.trim() || !/^[0-9+\-;,\s]{5,100}$/.test(state.phone.trim()) || normalizePhone(state.phone).length < 5) addErr('phone', '请填写有效的联系电话（允许数字、空格、+、-、;、,）');
+        if (!state.contact.trim()) addErr('contact', '请填写联系人');
+        if (!state.phone.trim()) addErr('phone', '请填写联系电话');
         if (!state.visitProgress) addErr('visitProgress', '请选择拜访进度');
       }
       if (rule && rule.hasMeeting) {
         if (!state.meetingForm) addErr('meetingForm', '请选择会议形式');
-        var slen = state.subject.trim().length;
-        if (slen < 2 || slen > 255) addErr('subject', '请填写会议主题（2～255 字）');
+        if (!state.subject.trim()) addErr('subject', '请填写会议主题');
       }
-      if (state.photos.length < 2) addErr('photos', '至少上传 2 张照片');
-      else if (state.photos.length > 9) addErr('photos', '最多上传 9 张照片');
-      var ctLen = state.content.trim().length;
-      if (ctLen < 10 || ctLen > 200) addErr('content', '请填写内容（去首尾空格后 10～200 字）');
+      if (state.photos.length < 1) addErr('photos', '至少上传 1 张照片');
+      if (!state.content.trim()) addErr('content', '请填写内容');
 
       render();
       if (errorList.length) {
@@ -2028,6 +2060,10 @@
         reportDate: state.date,
         location: (state.location || state.signInAddr || '').trim() || '—',
         signInAddr: (state.location || state.signInAddr || '').trim() || '—',
+        signInCountry: state.signInCountry || '',
+        signInProvince: state.signInProvince || '',
+        signInCity: state.signInCity || '',
+        signInDistrict: state.signInDistrict || '',
         updateCustomer: !!opts.updateCustomer,
         autoCreatedCustomer: !!opts.autoCreatedCustomer,
         linkedCustomerName: opts.linkedCustomerName || ''
@@ -2225,13 +2261,22 @@
     }
 
     var signInAddr = r.signInAddr || r.location || '';
+    var signInReg = parseSignInRegion(signInAddr);
+    var sCountry = r.signInCountry !== undefined ? r.signInCountry : signInReg.country;
+    var sProvince = r.signInProvince !== undefined ? r.signInProvince : signInReg.province;
+    var sCity = r.signInCity !== undefined ? r.signInCity : signInReg.city;
+    var sDistrict = r.signInDistrict !== undefined ? r.signInDistrict : signInReg.district;
     var hasMapAddr = signInAddr && signInAddr !== '—' && signInAddr !== '待定位' && signInAddr.indexOf('线上') < 0;
     var signInAddrHtml = hasMapAddr
       ? '<button class="att-ref-link" type="button" data-open-map="' + esc(signInAddr) + '"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg><span>' + esc(signInAddr) + '</span></button>'
       : esc(signInAddr || '—');
     var signInItems = [
       ['签到时间', r.signInTime || '—'],
-      ['签到定位', signInAddr || '—', { html: signInAddrHtml, span2: true }]
+      ['签到国家', sCountry || '—'],
+      ['签到省', sProvince || '—'],
+      ['签到市', sCity || '—'],
+      ['签到区', sDistrict || '—'],
+      ['签到定位', signInAddr || '—', { html: signInAddrHtml, wide: true }]
     ];
 
     var stVal = STATUS_LIST.indexOf(r.status) >= 0 ? r.status : '已完成';
@@ -2277,6 +2322,7 @@
     openLightbox: openLightbox,
     ensureStyle: injectStyle,
     openMapPicker: openMapPicker,
+    parseSignInRegion: parseSignInRegion,
     searchPois: searchPois,
     highlightAddr: highlightAddr
   };
