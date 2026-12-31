@@ -191,7 +191,8 @@
           '<a class="nav-i" href="客户资产.html?type=market_level_config" data-kind="market_level_config" data-customer-asset-link="market_level_config" data-tip="市场等级配置">市场等级配置</a>'
         : '<a class="nav-i" href="客户资产.html?type=retail" data-kind="retail" data-customer-asset-link="retail" data-tip="零售门店">零售门店</a>' +
           '<a class="nav-i" href="客户资产.html?type=home" data-kind="home" data-customer-asset-link="home" data-tip="家装门店">家装门店</a>' +
-          '<a class="nav-i" href="客户资产.html?type=network" data-kind="network" data-customer-asset-link="network" data-tip="流通网点">流通网点</a>';
+          '<a class="nav-i" href="客户资产.html?type=network" data-kind="network" data-customer-asset-link="network" data-tip="流通网点">流通网点</a>' +
+          '<a class="nav-i" href="客户资产.html?type=intent" data-kind="intent" data-customer-asset-link="intent" data-tip="意向客户">意向客户</a>';
 
       if (!navHost.querySelector('[data-customer-assets-nav]')) {
         var customerAssetsNav = document.createElement('div');

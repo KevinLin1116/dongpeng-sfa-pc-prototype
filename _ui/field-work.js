@@ -114,6 +114,48 @@
       brand: '其他', brandOther: '地方区域品牌（鑫洁）', contact: '黄文斌', phone: '13633229900', visitProgress: '多次拜访' }
   ];
 
+  var INTENT_SHARED_KEY = 'sfa.intent.customers.v1';
+  function loadSharedIntents() {
+    try {
+      var raw = localStorage.getItem(INTENT_SHARED_KEY);
+      if (!raw) return;
+      var list = JSON.parse(raw);
+      if (!Array.isArray(list) || !list.length) return;
+      var byId = {};
+      CUSTOMERS.forEach(function (c) { if (c.masterKey === 'intent') byId[c.id] = c; });
+      var added = [];
+      list.forEach(function (item) {
+        if (!item || !item.id) return;
+        var rawCh = Array.isArray(item.channels) && item.channels.length
+          ? item.channels.slice()
+          : String(item.channel || '').split(/[、,，]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+        var norm = Object.assign({}, item, {
+          masterKey: 'intent',
+          type: '意向客户（卫浴）',
+          channels: rawCh,
+          channel: rawCh.join('、'),
+          region: item.region || [item.province, item.city, item.district].filter(Boolean).join(' / ') || item.location || '待补充地区'
+        });
+        if (Object.prototype.hasOwnProperty.call(byId, norm.id)) {
+          Object.assign(byId[norm.id], norm);
+        } else {
+          added.push(norm);
+          byId[norm.id] = norm;
+        }
+      });
+      if (added.length) {
+        CUSTOMERS.unshift.apply(CUSTOMERS, added);
+      }
+    } catch (e) {}
+  }
+  function saveSharedIntents() {
+    try {
+      var intents = CUSTOMERS.filter(function (c) { return c.masterKey === 'intent' || c.type === '意向客户（卫浴）'; });
+      localStorage.setItem(INTENT_SHARED_KEY, JSON.stringify(intents));
+    } catch (e) {}
+  }
+  loadSharedIntents();
+
   /* ── 通用辅助函数 ──────────────────────────────────────────── */
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -174,6 +216,7 @@
       region: (st.location && st.location !== '—') ? st.location : '待补充地区'
     };
     CUSTOMERS.unshift(newCust);
+    saveSharedIntents();
     return newCust;
   }
   function updateIntentCustomerFromState(cust, st, chOut) {
@@ -188,6 +231,7 @@
       cust.channels = chOut.slice();
       cust.channel = chOut.join('、');
     }
+    saveSharedIntents();
   }
   function channelToStoreType(ch) {
     if (ch === '经销') return '零售门店（卫浴）';

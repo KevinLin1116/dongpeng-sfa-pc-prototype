@@ -6,7 +6,7 @@
 
   /* 各租户客户资产对象归属（卫浴 / 瓷砖） */
   const TENANT_TYPES={
-    bath:['retail','home','network'],
+    bath:['retail','home','network','intent'],
     tile:['tile_store','business_district','market_level_config']
   };
 
@@ -61,6 +61,8 @@
     '网点类型':['五金','中岛','展区','惠选店','待合作'],
     '经营类型':['瓷砖','灯具','卫浴','厨电','五金','其他'],
     '区域属性':['县城','乡镇'],
+    '竞品品牌（卫浴）':['箭牌','九牧','恒洁','惠达','法恩莎','安华','其他'],
+    '拜访进度':['初次拜访','二次拜访','多次拜访'],
     /* 瓷砖商圈档案（正式环境元数据校准口径） */
     '市场等级':['超一级','一级','二级','三级','四级','五级','六级','未列市场'],
     '是否主城区':['主城区','非主城区'],
@@ -87,7 +89,8 @@
   const COMPETITOR_BRANDS=['蒙娜丽莎','马可波罗','诺贝尔','冠珠','欧神诺','简一','箭牌','九牧','恒洁','其它'];
   const COMPETITOR_BRAND_CODES={'蒙娜丽莎':'MNL','马可波罗':'MKL','诺贝尔':'NBE','冠珠':'GZH','欧神诺':'OSN','简一':'JNY','箭牌':'ARP','九牧':'JOM','恒洁':'HEG','其它':'OTH'};
   const MULTI_OPTIONS={
-    '主营卫浴品牌':['九牧','箭牌','小牧','潜水艇','其他']
+    '主营卫浴品牌':['九牧','箭牌','小牧','潜水艇','其他'],
+    '适用渠道':['经销','家装','乡镇或流通']
   };
 
   function selectOptsFor(label){
@@ -161,6 +164,30 @@
         ['网点归属',['代理商名称','代理商编码','所属大区','渠道经理','线组业务']],
         ['审批信息',['审批状态','审批流程编号','审批人','审批时间']],
         ['其他信息',['创建人','创建时间','网点变更申请人','网点变更原因','网点变更日期','最后修改人','最后修改时间']]
+      ]
+    },
+    intent:{
+      label:'意向客户',
+      search:['name','code','contact','phone','brand','owner','region','addr'],
+      tabs:['详细信息'],
+      list:[
+        ['name','客户名称','20%'],
+        ['code','客户编码','124px'],
+        ['channel','适用渠道','112px'],
+        ['brand','竞品品牌（卫浴）','128px'],
+        ['contact','企业联系人','104px'],
+        ['phone','联系电话','124px'],
+        ['visitProgress','拜访进度','100px'],
+        ['owner','负责人','96px'],
+        ['state','状态','84px'],
+        ['updated','最后修改时间','148px']
+      ],
+      filters:['q','channel','brand','visitProgress','state'],
+      groups:[
+        ['基本信息',['客户名称','客户编码','适用渠道','竞品品牌（卫浴）','其他品牌说明','拜访进度','状态']],
+        ['联系与归属',['企业联系人','联系电话','负责人','所属部门']],
+        ['地区与地址',['省','市','区','定位','详细地址']],
+        ['系统信息',['创建人','创建时间','最后修改人','最后修改时间']]
       ]
     },
 
@@ -253,6 +280,13 @@
       {id:'N-2611-0109',name:'新桥建材卫浴店',code:'WD26110109',contact:'赵阳',contactPhone:'139****2202',isDongpeng:'是',networkType:'中岛',bizType:'五金',mainBrand:'九牧、潜水艇',plumber:'常驻水电工 3 名',attribute:'县城',networkState:'待审批',repName:'赵阳',signPhoto:'门头实景_新桥.jpg',networkPhoto:'网点全景_新桥.jpg',samplePhoto:'上样展架_新桥.jpg',country:'中国',province:'河南省',city:'郑州市',district:'新郑市',town:'龙湖镇',location:'113.6889,34.6025',addr:'河南省郑州市新郑市龙湖镇双湖大道 41 号',dealerName:'郑州新桥商贸有限公司',dealerCode:'1000018211',region:'华中大区',channelManager:'李明浩',lineSales:'赵阳',creator:'系统管理员',created:'2026-08-24 14:15',changeBy:'—',changeReason:'—',changeDate:'—',updatedBy:'林文凯',updated:'2026-11-10 08:52'},
       {id:'N-2611-0110',name:'金盛水暖批发部',code:'WD26110110',contact:'王强',contactPhone:'136****2203',isDongpeng:'是',networkType:'惠选店',bizType:'卫浴',mainBrand:'小牧、箭牌',plumber:'签约安装师傅 8 名',attribute:'乡镇',networkState:'生效',repName:'王强',signPhoto:'门头实景_金盛.jpg',networkPhoto:'店内陈列_金盛.jpg',samplePhoto:'惠选区上样_金盛.jpg',country:'中国',province:'山东省',city:'临沂市',district:'兰山区',town:'义堂镇',location:'118.2348,35.1204',addr:'山东省临沂市兰山区临西十一路 58 号',dealerName:'临沂金盛建材有限公司',dealerCode:'1000018212',region:'华东大区',channelManager:'王晓宁',lineSales:'王强',creator:'系统管理员',created:'2026-09-02 11:05',changeBy:'王强',changeReason:'升级为惠选店并补全上样照片',changeDate:'2026-11-01',updatedBy:'林文凯',updated:'2026-11-09 17:36'},
       {id:'N-2611-0111',name:'兴隆水电材料店',code:'WD26110111',contact:'陈航',contactPhone:'137****2204',isDongpeng:'否',networkType:'待合作',bizType:'瓷砖',mainBrand:'其他',plumber:'兼职水电工 2 名',attribute:'乡镇',networkState:'待提交',repName:'陈航',signPhoto:'门头照片_兴隆.jpg',networkPhoto:'网点照片_兴隆.jpg',samplePhoto:'待上样区域_兴隆.jpg',country:'中国',province:'江西省',city:'赣州市',district:'章贡区',town:'沙石镇',location:'114.9402,25.8142',addr:'江西省赣州市章贡区文明大道 219 号',dealerName:'赣州兴隆建材有限公司',dealerCode:'1000018213',region:'华南大区',channelManager:'陈志远',lineSales:'陈航',creator:'系统管理员',created:'2026-09-08 09:42',changeBy:'—',changeReason:'—',changeDate:'—',updatedBy:'林文凯',updated:'2026-11-09 15:21'}
+    ],
+    intent:[
+      {id:'C-I-001',masterKey:'intent',type:'意向客户（卫浴）',code:'YX26110001',name:'顺德美居卫浴体验馆（意向）',channel:'经销',channels:['经销'],brand:'箭牌',brandOther:'',contact:'陈志强',phone:'13800138201',visitProgress:'二次拜访',state:'生效',owner:'林文凯',department:'华南大区',province:'广东省',city:'佛山市',district:'顺德区',region:'广东省 / 佛山市 / 顺德区',location:'广东省佛山市顺德区大良街道南国东路 18 号',addr:'广东省佛山市顺德区大良街道南国东路 18 号美居卫浴馆',creator:'林文凯',created:'2026-11-02 10:15',updatedBy:'林文凯',updated:'2026-11-09 16:40'},
+      {id:'C-I-002',masterKey:'intent',type:'意向客户（卫浴）',code:'YX26110002',name:'天河优家整装设计中心（意向）',channel:'家装',channels:['家装'],brand:'九牧',brandOther:'',contact:'林佳慧',phone:'13922114455',visitProgress:'初次拜访',state:'生效',owner:'何雨薇',department:'华南大区',province:'广东省',city:'广州市',district:'天河区',region:'广东省 / 广州市 / 天河区',location:'广东省广州市天河区黄埔大道中 306 号优家整装',addr:'广东省广州市天河区黄埔大道中 306 号优家整装 2F',creator:'何雨薇',created:'2026-11-05 14:20',updatedBy:'何雨薇',updated:'2026-11-08 17:12'},
+      {id:'C-I-003',masterKey:'intent',type:'意向客户（卫浴）',code:'YX26110003',name:'南海乐居建材商行（意向）',channel:'乡镇或流通',channels:['乡镇或流通'],brand:'其他',brandOther:'地方区域品牌（鑫洁）',contact:'黄文斌',phone:'13633229900',visitProgress:'多次拜访',state:'生效',owner:'张帆',department:'华南大区',province:'广东省',city:'佛山市',district:'南海区',region:'广东省 / 佛山市 / 南海区',location:'广东省佛山市南海区狮山镇科技路 82 号',addr:'广东省佛山市南海区狮山镇科技路 82 号乐居建材商行',creator:'张帆',created:'2026-10-28 09:30',updatedBy:'林文凯',updated:'2026-11-10 09:18'},
+      {id:'C-I-004',masterKey:'intent',type:'意向客户（卫浴）',code:'YX26110004',name:'禅城悦享卫浴生活馆（意向）',channel:'经销、家装',channels:['经销','家装'],brand:'恒洁',brandOther:'',contact:'周晓东',phone:'13544556677',visitProgress:'二次拜访',state:'生效',owner:'林文凯',department:'华南大区',province:'广东省',city:'佛山市',district:'禅城区',region:'广东省 / 佛山市 / 禅城区',location:'广东省佛山市禅城区季华西路绿岛广场',addr:'广东省佛山市禅城区季华西路绿岛广场 A 座 112 号',creator:'林文凯',created:'2026-11-06 11:05',updatedBy:'林文凯',updated:'2026-11-10 10:02'},
+      {id:'C-I-005',masterKey:'intent',type:'意向客户（卫浴）',code:'YX26110005',name:'番禺名匠整装体验中心（意向）',channel:'家装',channels:['家装'],brand:'法恩莎',brandOther:'',contact:'梁敏仪',phone:'13788990011',visitProgress:'初次拜访',state:'失效',owner:'韩雪',department:'华南大区',province:'广东省',city:'广州市',district:'番禺区',region:'广东省 / 广州市 / 番禺区',location:'广东省广州市番禺区番禺大道北 537 号',addr:'广东省广州市番禺区番禺大道北 537 号名匠整装馆',creator:'韩雪',created:'2026-10-19 15:40',updatedBy:'韩雪',updated:'2026-11-03 18:20'}
     ],
     tile_store:[
       {id:'TS-2611-0001',name:'东鹏瓷砖·佛山中国陶瓷城旗舰店',code:'DPCZ07570018',operate:'经营中',state:'生效',archive:'2024-03-15',dealer:'佛山冠鹏陶瓷商贸有限公司',custCode:'RTM-CZ-8801',license:'佛山冠鹏陶瓷商贸有限公司',legal:'陈志强',phone:'138****5101',salesRep:'陈志强',region:'华南大区',regionHead:'陈志远',storeChannel:'瓷砖零售渠道',agent:'佛山冠鹏陶瓷商贸有限公司',agentCode:'2000021001',channel:'零售渠道',channelCode:'CH-LS01',renovationDate:'2026-05-20',storeType:'旗舰店',nature:'直营店',area:'680',manager:'林晓峰',managerPhone:'139****6201',designArea:'720',tileGrade:'S级',country:'中国',province:'广东省',city:'佛山市',district:'禅城区',addr:'广东省佛山市禅城区江湾三路 2 号中国陶瓷城 1F',lng:'113.0954',lat:'23.0126',creator:'系统管理员',created:'2026-07-12 09:30',updatedBy:'林文凯',updated:'2026-11-10 10:15'},
@@ -420,18 +454,88 @@
   };
 
   const STORAGE_KEY='dp-customer-assets-v6';
+  const INTENT_SHARED_KEY='sfa.intent.customers.v1';
+  function normalizeIntentRecord(r){
+    const ts=nowStr();
+    const rawCh=Array.isArray(r.channels)&&r.channels.length
+      ?r.channels
+      :String(r.channel||'').split(/[、,，]+/).map(s=>s.trim()).filter(Boolean);
+    const regionText=String(r.region||'').trim();
+    const regionParts=regionText&&regionText!=='待补充地区'?regionText.split(/\s*\/\s*/).filter(Boolean):[];
+    const province=r.province||(regionParts[0]||'');
+    const city=r.city||(regionParts[1]||'');
+    const district=r.district||(regionParts[2]||'');
+    const location=r.location||(regionText&&regionText!=='待补充地区'&&!regionParts[1]?regionText:'');
+    const addr=r.addr||(location||'');
+    return Object.assign({},r,{
+      masterKey:'intent',
+      type:'意向客户（卫浴）',
+      name:String(r.name||r.contact||'未命名意向客户').trim(),
+      contact:String(r.contact||'').trim(),
+      phone:String(r.phone||'').trim(),
+      brand:r.brand||'',
+      brandOther:r.brand==='其他'?String(r.brandOther||'').trim():'',
+      visitProgress:r.visitProgress||'',
+      channels:rawCh,
+      channel:rawCh.join('、'),
+      state:r.state||'生效',
+      owner:r.owner||'林文凯',
+      department:r.department||'华南大区',
+      province,
+      city,
+      district,
+      region:[province,city,district].filter(Boolean).join(' / ')||regionText||location||'',
+      location,
+      addr,
+      creator:r.creator||r.owner||'林文凯',
+      created:r.created||ts,
+      updatedBy:r.updatedBy||r.owner||'林文凯',
+      updated:r.updated||ts
+    });
+  }
+  function loadSharedIntents(){
+    try{
+      const raw=localStorage.getItem(INTENT_SHARED_KEY);
+      if(!raw)return;
+      const list=JSON.parse(raw);
+      if(!Array.isArray(list)||!list.length)return;
+      const byId=new Map();
+      (records.intent||[]).forEach(r=>byId.set(r.id,r));
+      const merged=[];
+      const seen=new Set();
+      list.forEach(item=>{
+        if(!item||!item.id)return;
+        const prev=byId.get(item.id)||{};
+        merged.push(normalizeIntentRecord(Object.assign({},prev,item)));
+        seen.add(item.id);
+      });
+      (records.intent||[]).forEach(r=>{
+        if(!seen.has(r.id))merged.push(r);
+      });
+      records.intent=merged;
+    }catch(e){}
+  }
+  function saveSharedIntents(){
+    try{
+      const list=(records.intent||[]).map(r=>normalizeIntentRecord(r));
+      localStorage.setItem(INTENT_SHARED_KEY,JSON.stringify(list));
+    }catch(e){}
+  }
   function loadSavedRecords(){
     try{
       const raw=sessionStorage.getItem(STORAGE_KEY);
-      if(!raw)return;
-      const parsed=JSON.parse(raw);
-      if(parsed&&typeof parsed==='object'){
-        Object.keys(records).forEach(k=>{if(Array.isArray(parsed[k]))records[k]=parsed[k];});
+      if(raw){
+        const parsed=JSON.parse(raw);
+        if(parsed&&typeof parsed==='object'){
+          Object.keys(records).forEach(k=>{if(Array.isArray(parsed[k]))records[k]=parsed[k];});
+        }
       }
     }catch(e){}
+    loadSharedIntents();
   }
   function persistRecords(){
     try{sessionStorage.setItem(STORAGE_KEY,JSON.stringify(records));}catch(e){}
+    saveSharedIntents();
   }
   loadSavedRecords();
 
@@ -926,24 +1030,40 @@
       bizType:SELECT_OPTIONS['经营类型'].map(x=>[x,x]),
       attribute:SELECT_OPTIONS['区域属性'].map(x=>[x,x]),
       networkState:[['生效','生效'],['失效','失效'],['待审批','待审批'],['待提交','待提交']],
+      intentChannel:MULTI_OPTIONS['适用渠道'].map(x=>[x,x]),
+      brand:SELECT_OPTIONS['竞品品牌（卫浴）'].map(x=>[x,x]),
+      visitProgress:SELECT_OPTIONS['拜访进度'].map(x=>[x,x]),
       districtFormat:SELECT_OPTIONS['商圈业态'].map(x=>[x,x]),
       oaStatus:[['已通过','已通过'],['审批中','审批中'],['已驳回','已驳回'],['待提交','待提交']],
       marketLevel:SELECT_OPTIONS['市场等级'].map(x=>[x,x]),
       isMainUrban:SELECT_OPTIONS['是否主城区'].map(x=>[x,x]),
       recordState:SELECT_OPTIONS['记录状态'].map(x=>[x,x])
     };
-    const searchLabel=k==='network'?'网点名称':k==='business_district'?'商圈名称':k==='market_level_config'?'省/市/区/乡镇':'门店名称';
+    const searchLabel=k==='network'?'网点名称':k==='intent'?'客户名称':k==='business_district'?'商圈名称':k==='market_level_config'?'省/市/区/乡镇':'门店名称';
     const searchPh=k==='network'
       ?'搜索网点名称、编码、代理商或地址'
-      :k==='business_district'
-        ?'搜索商圈名称、编码、负责人或城市'
-        :k==='market_level_config'
-          ?'搜索省、市、区/县或乡镇'
-          :'搜索门店名称、编码或地址';
+      :k==='intent'
+        ?'搜索客户名称、编码、联系人、手机号或地址'
+        :k==='business_district'
+          ?'搜索商圈名称、编码、负责人或城市'
+          :k==='market_level_config'
+            ?'搜索省、市、区/县或乡镇'
+            :'搜索门店名称、编码或地址';
     const map={
       q:{type:'text',label:searchLabel,opts:[],placeholder:searchPh},
       storeType:{type:'enum',label:'店态',opts:opts.storeType},
-      channel:{type:'enum',label:'客户渠道',opts:opts.channel},
+      channel:k==='intent'
+        ?{type:'enum',label:'适用渠道',opts:opts.intentChannel,match:(r,v)=>{
+            const arr=Array.isArray(v)?v.map(String):[String(v)];
+            if(!arr.length)return true;
+            const chs=Array.isArray(r.channels)&&r.channels.length
+              ?r.channels
+              :String(r.channel||'').split(/[、,，]+/).map(s=>s.trim()).filter(Boolean);
+            return chs.some(x=>arr.includes(x));
+          }}
+        :{type:'enum',label:'客户渠道',opts:opts.channel},
+      brand:{type:'enum',label:'竞品品牌（卫浴）',opts:opts.brand},
+      visitProgress:{type:'enum',label:'拜访进度',opts:opts.visitProgress},
       operate:{type:'enum',label:'经营状态',opts:opts.operate},
       state:{type:'enum',label:'状态',opts:opts.state},
       bathGrade:{type:'enum',label:'卫浴门店分级',opts:opts.bathGrade},
@@ -976,24 +1096,27 @@
       k:key,t:title,w,flt:fltMap[key],
       cell:r=>{
         if(key==='name'||key==='fullArea')return '<span style="font-weight:600">'+esc(r[key])+'</span>';
+        if(key==='brand'&&r.brand==='其他'&&r.brandOther)return esc('其他（'+r.brandOther+'）');
         if(key==='state'||key==='networkState'||key==='oaStatus'||key==='recordState')return '<span class="lk-st '+stateToneClass(r[key])+'"><i></i>'+esc(r[key]||'—')+'</span>';
         return esc(r[key]||'—');
       },
-      text:r=>r[key]||'—'
+      text:r=>(key==='brand'&&r.brand==='其他'&&r.brandOther)?('其他（'+r.brandOther+'）'):(r[key]||'—')
     }));
     ListKit.auditCols({skip:['up'],editor:'updatedBy'}).forEach(c=>cols.push(c));
     cols.push({
       k:'ops',t:'操作',w:'116px',align:'right',pin:'last',
       cell:r=>'<div class="lk-acts"><button class="lk-a pri" type="button" data-ca-view="'+esc(r.id)+'">查看</button><button class="lk-a" type="button" data-ca-edit="'+esc(r.id)+'">编辑</button></div>'
     });
-    const searchLabel=kind==='network'?'网点名称':kind==='business_district'?'商圈名称':kind==='market_level_config'?'省/市/区/乡镇':'门店名称';
+    const searchLabel=kind==='network'?'网点名称':kind==='intent'?'客户名称':kind==='business_district'?'商圈名称':kind==='market_level_config'?'省/市/区/乡镇':'门店名称';
     const searchPh=kind==='network'
       ?'搜索网点名称、编码、代理商或地址'
-      :kind==='business_district'
-        ?'搜索商圈名称、编码、负责人或城市'
-        :kind==='market_level_config'
-          ?'搜索省、市、区/县或乡镇'
-          :'搜索门店名称、编码或地址';
+      :kind==='intent'
+        ?'搜索客户名称、编码、联系人、手机号或地址'
+        :kind==='business_district'
+          ?'搜索商圈名称、编码、负责人或城市'
+          :kind==='market_level_config'
+            ?'搜索省、市、区/县或乡镇'
+            :'搜索门店名称、编码或地址';
     const batchActs=[];
     if(tenantId==='bath'&&(kind==='retail'||kind==='home')){
       batchActs.push({label:'批量设置门店级别',onClick:rows=>openBathGradeModal(rows,false)});
@@ -1235,6 +1358,26 @@
         }
       };
     }
+    if(k==='intent'){
+      const base={
+        '客户名称':r.name,'客户编码':r.code,'适用渠道':r.channel,'竞品品牌（卫浴）':r.brand
+      };
+      if(r.brand==='其他'||r.brandOther)base['其他品牌说明']=r.brandOther||'';
+      base['拜访进度']=r.visitProgress;
+      base['状态']=r.state;
+      return {
+        '基本信息':base,
+        '联系与归属':{
+          '企业联系人':r.contact,'联系电话':r.phone,'负责人':r.owner,'所属部门':r.department
+        },
+        '地区与地址':{
+          '省':r.province,'市':r.city,'区':r.district,'定位':r.location,'详细地址':r.addr
+        },
+        '系统信息':{
+          '创建人':r.creator,'创建时间':r.created,'最后修改人':r.updatedBy,'最后修改时间':r.updated
+        }
+      };
+    }
     if(k==='tile_store'){
       return {
         '基础信息':{
@@ -1304,7 +1447,7 @@
   }
 
   function statusMeta(k,r){
-    if(k==='retail'||k==='home'||k==='tile_store'){
+    if(k==='retail'||k==='home'||k==='tile_store'||k==='intent'){
       return {t:r.state||'—',tone:r.state==='生效'?'ok':'mute'};
     }
     if(k==='market_level_config'){
@@ -2026,6 +2169,13 @@
     const seq=records.network.length+108+1;
     return 'WD2611'+String(seq).padStart(4,'0');
   }
+  function genIntentCode(){
+    const max=(records.intent||[]).reduce((m,r)=>{
+      const hit=String(r.code||'').match(/(\d{4})$/);
+      return hit?Math.max(m,Number(hit[1])):m;
+    },records.intent?records.intent.length:0);
+    return 'YX2611'+String(max+1).padStart(4,'0');
+  }
   function genDistrictCode(){
     const seq=records.business_district.length+1;
     return 'SQ202611'+String(seq).padStart(4,'0');
@@ -2053,6 +2203,12 @@
             if(l==='网点编码')obj[l]=genNetworkCode();
             else if(l==='经销商业务员')obj[l]='林文凯';
             else if(l==='国家')obj[l]='中国';
+            else obj[l]='';
+          }else if(kind==='intent'){
+            if(l==='客户编码')obj[l]=genIntentCode();
+            else if(l==='状态')obj[l]='生效';
+            else if(l==='负责人')obj[l]='林文凯';
+            else if(l==='所属部门')obj[l]='华南大区';
             else obj[l]='';
           }else if(kind==='market_level_config'){
             if(l==='市场等级')obj[l]='三级';
@@ -2082,11 +2238,20 @@
         '商圈存续年限':cur.surviveYears!=null?String(cur.surviveYears):calcSurviveYears(cur.startDate,cur.closeDate)
       };
     }
+    if(kind==='intent'){
+      const base=out['基本信息']||{};
+      const ordered={};
+      ['客户名称','客户编码','适用渠道','竞品品牌（卫浴）','其他品牌说明','拜访进度','状态'].forEach(k=>{
+        ordered[k]=k==='其他品牌说明'?(edit?(cur.brandOther||''):''):(base[k]==null?'':base[k]);
+      });
+      out['基本信息']=ordered;
+    }
     return out;
   }
 
   function requiredSetForKind(){
     if(kind==='retail'||kind==='home')return new Set(['门店名称','门店编码']);
+    if(kind==='intent')return new Set(['客户名称','适用渠道','竞品品牌（卫浴）','企业联系人','联系电话','拜访进度']);
     if(kind==='tile_store')return new Set(['门店名称','店面编码']);
     if(kind==='market_level_config'){
       return new Set(['省','市','市场等级','是否主城区']);
@@ -2194,8 +2359,9 @@
         const bdLockedAfterApprove=edit&&current&&current.code&&current.oaStatus==='已通过'&&(label==='商圈开始经营时间'||label==='商圈面积(㎡)');
         const isBdAutoRegion=kind==='business_district'&&(label==='市场等级'||label==='是否主城区');
         const isReadonly=(kind==='network'&&label==='网点编码')
+          ||(kind==='intent'&&label==='客户编码')
           ||(kind==='business_district'&&(isBdAutoRegion||label==='商圈存续年限'||bdLockedAfterApprove));
-        const isAutoReq=g==='关闭信息'&&label!=='商圈存续年限';
+        const isAutoReq=(g==='关闭信息'&&label!=='商圈存续年限')||(kind==='intent'&&label==='其他品牌说明');
         const reqMark=(reqSet.has(label)||isAutoReq)?'<span class="req">*</span>':'';
 
         const CLOUD_SVG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a5 5 0 0 1-.8-9.93A6 6 0 0 1 19.8 10.5 4.2 4.2 0 0 1 17.5 19Z"/><path d="M12 12v5"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg>';
@@ -2411,6 +2577,26 @@
       inp.onkeydown=e=>{if(e.key==='Escape')sug.hidden=true;};
       globe.onclick=()=>{sug.hidden=true;openMapPicker(inp);};
     });
+
+    /* 意向客户：仅当竞品品牌选为「其他」时显示「其他品牌说明」 */
+    if(kind==='intent'){
+      const fieldByLabel=lbl=>{
+        const l=Array.from(document.querySelectorAll('#form-body .form-field label')).find(el=>el.dataset.rawLabel===lbl);
+        return l?l.closest('.form-field'):null;
+      };
+      const brandField=fieldByLabel('竞品品牌（卫浴）');
+      const otherField=fieldByLabel('其他品牌说明');
+      const brandSel=brandField?brandField.querySelector('select'):null;
+      const otherInp=otherField?otherField.querySelector('input'):null;
+      const syncBrandOther=()=>{
+        if(!otherField)return;
+        const show=!!(brandSel&&brandSel.value==='其他');
+        otherField.hidden=!show;
+        if(!show&&otherInp)otherInp.value='';
+      };
+      syncBrandOther();
+      if(brandSel)brandSel.addEventListener('change',syncBrandOther);
+    }
 
     /* 瓷砖门店：选客户渠道自动带出客户渠道编码 */
     if(kind==='tile_store'){
@@ -2718,6 +2904,10 @@
       toast('请填写必填项：'+missing[0]);
       return;
     }
+    if(kind==='intent'&&values['竞品品牌（卫浴）']==='其他'&&!String(values['其他品牌说明']||'').trim()){
+      toast('请填写其他品牌说明');
+      return;
+    }
 
     let compRows=[];
     if(kind==='business_district'){
@@ -2778,7 +2968,9 @@
       /* 卫浴 零售/家装 & 瓷砖 门店共用 */
       '门店名称':'name','门店编码':'code','店面编码':'code','客户渠道':'channel','客户渠道编码':'channelCode',
       '店面性质':'nature','店态':'storeType','经营状态':'operate','状态':'state','店面渠道':'storeChannel',
-      '卫浴门店分级':'bathGrade','瓷砖门店分级':'tileGrade','所属经销商':'dealer','客户编码':'custCode',
+      '卫浴门店分级':'bathGrade','瓷砖门店分级':'tileGrade','所属经销商':'dealer','客户编码':kind==='intent'?'code':'custCode',
+      '客户名称':'name','适用渠道':'channel','竞品品牌（卫浴）':'brand','其他品牌说明':'brandOther',
+      '企业联系人':'contact','联系电话':'phone','拜访进度':'visitProgress','所属部门':'department',
       '门店建档时间':'archive','最近一次全面装修完成时间':'renovationDate','门店东鹏展示面积（㎡）':'area',
       '国家':'country','省':'province','市':'city','区':'district','区/县':'district','乡镇':'town','定位':'location','详细地址':'addr',
       '定位经度':'lng','定位纬度':'lat',
@@ -2808,6 +3000,17 @@
     if(kind==='market_level_config'){
       target.fullArea=[target.province,target.city,target.district,target.town].filter(Boolean).join('');
     }
+    if(kind==='intent'){
+      target.masterKey='intent';
+      target.type='意向客户（卫浴）';
+      target.code=target.code||genIntentCode();
+      target.state=target.state||'生效';
+      if(target.brand!=='其他')target.brandOther='';
+      const chArr=String(target.channel||'').split(/[、,，]+/).map(s=>s.trim()).filter(Boolean);
+      target.channels=chArr;
+      target.channel=chArr.join('、');
+      target.region=[target.province,target.city,target.district].filter(Boolean).join(' / ')||target.location||'';
+    }
     if(kind==='business_district'){
       const orgInfo=OWNER_ORG_MAP[target.owner]||{opCenter:'总部运营中心',retailGroup:'广东省区',lineGroup:'粤海线组'};
       target.opCenter=orgInfo.opCenter;
@@ -2831,7 +3034,7 @@
       target.id=(kind==='market_level_config'?'MLC-':kind.toUpperCase()+'-2611-')+String(n).padStart(kind==='market_level_config'?5:4,'0');
       target.creator='林文凯';
       target.created=ts;
-      if(kind==='retail'||kind==='home'||kind==='tile_store'){
+      if(kind==='retail'||kind==='home'||kind==='tile_store'||kind==='intent'){
         target.state=target.state||'生效';
       }else if(kind==='network'){
         target.code=target.code||genNetworkCode();

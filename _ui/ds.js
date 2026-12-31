@@ -69,6 +69,7 @@ window.DS = (function () {
     assetRetail: ico('<path d="M4 10.5h16"/><path d="M6 10.5V7l6-3 6 3v3.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 14.5h4"/>'),
     assetHome: ico('<path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/>'),
     assetNetwork: ico('<circle cx="6.5" cy="7" r="2.4"/><circle cx="17.5" cy="7" r="2.4"/><circle cx="12" cy="17.5" r="2.4"/><path d="M8.6 8.3 11 15.3M15.4 8.3 13 15.3M8.9 7h6.2"/>'),
+    assetIntent: ico('<circle cx="10" cy="8" r="3.2"/><path d="M4 19.5v-1.2a4.2 4.2 0 0 1 4.2-4.2h3.6a4.2 4.2 0 0 1 4.2 4.2v1.2"/><path d="M18.5 8v5M16 10.5h5"/>'),
     assetTileStore: ico('<path d="M3.5 9.5 5 4.5h14l1.5 5a2.3 2.3 0 0 1-2.3 2.5 2.2 2.2 0 0 1-2.1-1.5 2.2 2.2 0 0 1-4.2 0 2.2 2.2 0 0 1-4.2 0A2.2 2.2 0 0 1 5.8 12a2.3 2.3 0 0 1-2.3-2.5Z"/><path d="M5.5 12v8h13v-8"/><path d="M9.5 20v-4.5h5V20"/>'),
     assetDistrict: ico('<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11Z"/><rect x="9.5" y="7.5" width="5" height="5" rx="1"/>'),
     assetMarketCfg: ico('<path d="M12 3 4 7.5 12 12l8-4.5L12 3Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/>')
@@ -86,7 +87,8 @@ window.DS = (function () {
     : [
         { t: '零售门店', i: I.assetRetail, href: '客户资产.html?type=retail' },
         { t: '家装门店', i: I.assetHome, href: '客户资产.html?type=home' },
-        { t: '流通网点', i: I.assetNetwork, href: '客户资产.html?type=network' }
+        { t: '流通网点', i: I.assetNetwork, href: '客户资产.html?type=network' },
+        { t: '意向客户', i: I.assetIntent, href: '客户资产.html?type=intent' }
       ];
 
   var MENU = [
@@ -1114,7 +1116,7 @@ window.DS = (function () {
 
 /* ── Online build freshness check (auto-injected for _pc-site) ── */
 (function () {
-  var BUILD_VER = '20261230183239';
+  var BUILD_VER = '20261231104353';
   try {
     if (location.protocol === 'file:' || window.self !== window.top) return;
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
