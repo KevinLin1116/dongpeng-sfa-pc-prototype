@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>考勤中心 · 东鹏 SFA</title>
-<link rel="stylesheet" href="_ui/listkit.css?v=20261231165418">
+<link rel="stylesheet" href="_ui/listkit.css?v=20261231171736">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#303133;background:#F5F7FA}.shell{height:100%;display:flex;flex-direction:column}.hd{height:52px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:center;padding:0 20px;gap:20px}.hd-logo{width:148px}.hd-right{display:flex;align-items:center;gap:16px;margin-left:auto}.search{position:relative;width:240px}.search input{height:36px;width:100%;border:1px solid #E5E6EB;border-radius:4px;padding:0 10px 0 32px}.search svg{position:absolute;top:10px;left:9px;color:#909399}.hd-user{display:flex;align-items:center;gap:8px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFF5F5;color:#E21413}.bd{display:flex;flex:1;min-height:0}.sb{width:216px;flex:none;background:#fff;border-right:1px solid #EBEEF5;display:flex;flex-direction:column}.sb-nav{flex:1;min-height:0;overflow:auto;padding:12px}.tenant-slot{margin-bottom:12px}.nav-gap{height:8px}.nav-i{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:4px;color:#606266;text-decoration:none;position:relative}.nav-i svg{width:16px;height:16px;flex:none}.nav-i.on{background:#FFF5F5;color:#E21413;font-weight:500}.nav-i.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:#E21413;border-radius:1px}.nav-sub{margin-left:20px}.nav-sub .nav-i{height:36px;font-size:13px}.sb-tg{height:44px;border:0;border-top:1px solid #EBEEF5;background:#fff;color:#909399}.sb.min{width:56px}.sb.min .nav-i{justify-content:center;gap:0;padding:0;font-size:0}.sb.min .nav-sub{margin:0}.main{flex:1;min-width:0;display:flex;flex-direction:column}.tabs{height:34px;flex:none;background:#fff;border-bottom:1px solid #EBEEF5;display:flex;align-items:flex-end;gap:4px;padding:0 16px}.tab{height:30px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px 4px 0 0;background:#E5E8ED;color:#606266;text-decoration:none;font-size:13px}.tab.on{height:34px;background:#fff;color:#E21413}.ws{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px}.pc{min-height:100%;padding:16px;background:#fff;border:1px solid #EBEEF5;border-radius:8px}.pg-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pg-title{margin:0;font-size:18px;line-height:1.4;font-weight:600}.pg-heading{display:flex;align-items:center;gap:12px;min-width:0}.category-divider{width:1px;height:16px;background:#DCDFE6;flex:none}.category-divider[hidden]{display:none!important}
 .pg-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -57,10 +57,10 @@
 @media(max-width:720px){.modal-body .data-grid{grid-template-columns:1fr}.modal-body .data-item.full{grid-column:auto}}
 #modal.report-edit{padding:0;place-items:stretch;background:#F5F7FA;backdrop-filter:none}#modal.report-edit .modal-box{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}#modal.report-edit #modal-form{display:flex;flex:1;min-height:0;flex-direction:column}#modal.report-edit .modal-body{flex:1;padding:20px 24px 28px}
 </style>
-<script src="_ui/shell.js?v=20261231165418" defer></script>
-<link rel="stylesheet" href="_ui/ds.css?v=20261231165418">
-<link rel="stylesheet" href="_ui/drawer.css?v=20261231165418">
-<link rel="stylesheet" href="_ui/approval-panel.css?v=20261231165418">
+<script src="_ui/shell.js?v=20261231171736" defer></script>
+<link rel="stylesheet" href="_ui/ds.css?v=20261231171736">
+<link rel="stylesheet" href="_ui/drawer.css?v=20261231171736">
+<link rel="stylesheet" href="_ui/approval-panel.css?v=20261231171736">
 <style>
 /* 抽屉里：标题与返回交给抽屉头；详情框铺满，去掉页内负边距与边框 */
 html.ds-embed .record-frame{margin:0;border:0;border-radius:0;min-height:100%}
@@ -120,7 +120,7 @@ html.ds-embed body.editing .shell{display:none!important}
 </head>
 <body>
 <div class="shell">
-<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261231165418" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
+<header class="hd"><img class="hd-logo" src="_ui/dongpeng-logo.svg?v=20261231171736" alt="东鹏"><div class="hd-right"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="搜索任务、门店、人员、考勤单号"></div><button class="btn" aria-label="通知">♧</button><div class="hd-user"><div class="avatar">林</div><span>林文凯</span><span>⌄</span></div></div></header>
 <div class="bd">
 <aside class="sb" id="sb"><div class="sb-nav"><div id="tenant-slot" class="tenant-slot"></div><div class="nav-gap"></div>
 <a class="nav-i" href="#" data-tip="任务中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>任务中心</a><div class="nav-sub"><a class="nav-i" href="任务类型列表.html">任务类型</a><a class="nav-i" href="任务项列表.html">任务项</a><a class="nav-i" href="任务发布列表.html">任务发布</a><a class="nav-i" href="任务清单.html">任务清单</a><a class="nav-i" href="任务项执行结果.html">任务执行结果</a></div>
@@ -612,7 +612,7 @@ html.ds-embed body.editing .shell{display:none!important}
   </section>
 </div>
 <div class="modal-mask" id="modal" hidden><section class="modal-box" role="dialog" aria-modal="true"><header class="modal-head"><h2 id="modal-title">新建</h2><button class="crumb" type="button" onclick="closeModal()" aria-label="关闭">×</button></header><form id="modal-form"><div class="modal-body" id="modal-body"></div><footer class="modal-foot"><button class="btn btn-tertiary" type="button" onclick="closeModal()">取消</button><button class="btn btn-primary" id="modal-submit" type="submit">保存</button></footer></form></section></div>
-<script src="_ui/orgdata.js?v=20261231165418"></script><script src="_ui/org-picker.js?v=20261231165418"></script><script src="_ui/listkit.js?v=20261231165418"></script><script src="_ui/select-picker.js?v=20261231165418"></script><script src="_ui/date-picker.js?v=20261231165418"></script><script src="_ui/tenant.js?v=20261231165418"></script><script src="_ui/date-multi.js?v=20261231165418"></script><script src="_ui/region-rule-picker.js?v=20261231165418"></script><script src="_ui/field-work.js?v=20261231165418"></script><script src="_ui/approval-panel.js?v=20261231165418"></script>
+<script src="_ui/orgdata.js?v=20261231171736"></script><script src="_ui/org-picker.js?v=20261231171736"></script><script src="_ui/listkit.js?v=20261231171736"></script><script src="_ui/select-picker.js?v=20261231171736"></script><script src="_ui/date-picker.js?v=20261231171736"></script><script src="_ui/tenant.js?v=20261231171736"></script><script src="_ui/date-multi.js?v=20261231171736"></script><script src="_ui/region-rule-picker.js?v=20261231171736"></script><script src="_ui/field-work.js?v=20261231171736"></script><script src="_ui/approval-panel.js?v=20261231171736"></script>
 <script>
 Tenant.renderSwitcher(document.getElementById('tenant-slot'));
 var q = new URLSearchParams(location.search);
@@ -2283,6 +2283,7 @@ function seedCurrentUserFutureLeaves() {
 function getCancelLeaveCandidates(empName, opts) {
   opts = opts || {};
   var today = opts.today || todayIso();
+  var curYm = String(today || '').slice(0, 7);
   var excludeCancelId = opts.excludeCancelId || '';
   var sourceLeaveId = opts.sourceLeaveId || '';
   var recovery = recoverySummaryFor(empName);
@@ -2345,9 +2346,9 @@ function getCancelLeaveCandidates(empName, opts) {
     } else if (canceledByDate[d]) {
       item.statusTag = '已销假';
       item.reason = '已销假（' + canceledByDate[d] + '）或无有效休假';
-    } else if (d <= today) {
-      item.statusTag = '已过期';
-      item.reason = '今天及以前不能自助销假，实际已工作可申请考勤更正';
+    } else if (ym !== curYm) {
+      item.statusTag = '非本月';
+      item.reason = '仅支持取消本月内已通过的休假日期';
     } else if (!rec.sourceLeaveId || closedMonths.indexOf(ym) >= 0) {
       item.statusTag = '不可调整';
       item.reason = '月份已关账或原单归属不清，转管理员核对';
@@ -2523,7 +2524,7 @@ function mountCancelLeaveForm(bodyEl, ctx) {
     if (!msPop) return;
     var cand = getCand();
     if (!cand.eligible.length) {
-      msPop.innerHTML = '<div class="cl-ms-empty">暂无可销假的未来已批准休假日期</div>';
+      msPop.innerHTML = '<div class="cl-ms-empty">本月暂无可销假的已通过休假日期</div>';
       return;
     }
     var allOn = cand.eligible.every(function(it) { return selected.indexOf(it.date) >= 0; });
@@ -4023,14 +4024,14 @@ function submitApproval(decision, txtArg) {
     items.forEach(function(it) {
       if (it.status && it.status !== '待审批') {
         if (it.status === '已通过') passCnt++;
-        else if (it.status === '已到期') expCnt++;
+        else if (it.status === '已到期' || it.status === '非本月') expCnt++;
         return;
       }
       if (decision === 'reject') {
         it.status = '已驳回';
         it.refundDays = 0;
-      } else if (it.date <= today) {
-        it.status = '已到期';
+      } else if (String(it.date || '').slice(0, 7) !== String(today || '').slice(0, 7)) {
+        it.status = '非本月';
         it.refundDays = 0;
         expCnt++;
       } else {
@@ -4053,8 +4054,8 @@ function submitApproval(decision, txtArg) {
     openRecord(r.id);
     showToast(decision === 'reject' ? '已驳回，原休假继续有效，不返还额度'
       : (passCnt > 0 && expCnt === 0 ? '已通过，' + passCnt + ' 天已取消并返还至原休假月份'
-      : (passCnt > 0 ? '部分通过：' + passCnt + ' 天已返还，' + expCnt + ' 天已到期保留原休假'
-      : '所选日期均已到期，保留原休假未返还额度')));
+      : (passCnt > 0 ? '部分通过：' + passCnt + ' 天已返还，' + expCnt + ' 天非本月保留原休假'
+      : '所选日期均非本月，保留原休假未返还额度')));
     return;
   } else {
     r.approval = decision === 'approve' ? '已通过' : '已驳回';
@@ -6820,7 +6821,7 @@ if (editMode) {
   if (editJobs[editMode]) editJobs[editMode]();
 }
 </script>
-<script src="_ui/ds.js?v=20261231165418"></script>
-<script src="_ui/detail-actions.js?v=20261231165418"></script>
-<script src="_ui/drawer.js?v=20261231165418"></script>
+<script src="_ui/ds.js?v=20261231171736"></script>
+<script src="_ui/detail-actions.js?v=20261231171736"></script>
+<script src="_ui/drawer.js?v=20261231171736"></script>
 </body></html>
