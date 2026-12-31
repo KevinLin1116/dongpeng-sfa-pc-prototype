@@ -1577,7 +1577,7 @@
               '<div class="fw-field"><label class="fw-label">签到省</label><div class="fw-ro" data-fw-reg="province">' + esc(state.signInProvince || '—') + '</div></div>' +
               '<div class="fw-field"><label class="fw-label">签到市</label><div class="fw-ro" data-fw-reg="city">' + esc(state.signInCity || '—') + '</div></div>' +
               '<div class="fw-field"><label class="fw-label">签到区</label><div class="fw-ro" data-fw-reg="district">' + esc(state.signInDistrict || '—') + '</div></div>' +
-              '<div class="fw-field fw-full" data-f="location">' +
+              '<div class="fw-field" data-f="location">' +
                 '<label class="fw-label">签到定位</label>' +
                 '<div class="fw-loc-wrap">' +
                   '<input class="fw-inp fw-loc-input" data-fw-loc placeholder="输入地址搜索，或点击右侧地球图标地图选点" autocomplete="off" value="' + esc(state.location || state.signInAddr || '') + '">' +
@@ -2276,7 +2276,7 @@
       ['签到省', sProvince || '—'],
       ['签到市', sCity || '—'],
       ['签到区', sDistrict || '—'],
-      ['签到定位', signInAddr || '—', { html: signInAddrHtml, wide: true }]
+      ['签到定位', signInAddr || '—', { html: signInAddrHtml }]
     ];
 
     var stVal = STATUS_LIST.indexOf(r.status) >= 0 ? r.status : '已完成';
