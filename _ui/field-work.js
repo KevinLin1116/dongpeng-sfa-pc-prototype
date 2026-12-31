@@ -1422,7 +1422,7 @@
           '</div>' +
           '<div class="fw-field' + (errors.phone ? ' has-err' : '') + '" data-f="phone">' +
             '<label class="fw-label"><span class="fw-req">*</span>联系电话</label>' +
-            '<input class="fw-inp" data-bind="phone" maxlength="100" placeholder="支持数字、+、-、;、," value="' + esc(state.phone) + '">' +
+            '<input class="fw-inp" data-bind="phone" maxlength="100" value="' + esc(state.phone) + '">' +
             (errors.phone ? '<div class="fw-err-msg">' + esc(errors.phone) + '</div>' : '') +
           '</div>' +
           '<div data-fw-dup-bar class="fw-dup-bar" hidden></div>' +
