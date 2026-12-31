@@ -168,7 +168,7 @@
     },
     intent:{
       label:'意向客户',
-      search:['name','code','contact','phone','brand','owner','region','addr'],
+      search:['name','code','contact','phone','brand','owner'],
       tabs:['详细信息'],
       list:[
         ['name','客户名称','20%'],
@@ -186,7 +186,6 @@
       groups:[
         ['基本信息',['客户名称','客户编码','适用渠道','竞品品牌（卫浴）','其他品牌说明','拜访进度','状态']],
         ['联系与归属',['企业联系人','联系电话','负责人','所属部门']],
-        ['地区与地址',['省','市','区','定位','详细地址']],
         ['系统信息',['创建人','创建时间','最后修改人','最后修改时间']]
       ]
     },
@@ -1043,7 +1042,7 @@
     const searchPh=k==='network'
       ?'搜索网点名称、编码、代理商或地址'
       :k==='intent'
-        ?'搜索客户名称、编码、联系人、手机号或地址'
+        ?'搜索客户名称、编码、联系人或手机号'
         :k==='business_district'
           ?'搜索商圈名称、编码、负责人或城市'
           :k==='market_level_config'
@@ -1111,7 +1110,7 @@
     const searchPh=kind==='network'
       ?'搜索网点名称、编码、代理商或地址'
       :kind==='intent'
-        ?'搜索客户名称、编码、联系人、手机号或地址'
+        ?'搜索客户名称、编码、联系人或手机号'
         :kind==='business_district'
           ?'搜索商圈名称、编码、负责人或城市'
           :kind==='market_level_config'
@@ -1369,9 +1368,6 @@
         '基本信息':base,
         '联系与归属':{
           '企业联系人':r.contact,'联系电话':r.phone,'负责人':r.owner,'所属部门':r.department
-        },
-        '地区与地址':{
-          '省':r.province,'市':r.city,'区':r.district,'定位':r.location,'详细地址':r.addr
         },
         '系统信息':{
           '创建人':r.creator,'创建时间':r.created,'最后修改人':r.updatedBy,'最后修改时间':r.updated
