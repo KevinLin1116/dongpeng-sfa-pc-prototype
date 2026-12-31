@@ -638,14 +638,6 @@
       '.fw-dup-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center}' +
       '.fw-dup-btn{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:1px solid #F59E0B;border-radius:4px;background:#fff;color:#92400E;font:inherit;font-size:12px;cursor:pointer}' +
       '.fw-dup-btn:hover{border-color:#E21413;color:#E21413;background:#FFF5F5}' +
-      '.fw-dup-modal-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:320px;overflow-y:auto}' +
-      '.fw-dup-card{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #E5E6EB;border-radius:6px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}' +
-      '.fw-dup-card:hover{border-color:#F3A5A5}' +
-      '.fw-dup-card.sel{border-color:#E21413;background:#FFF5F5}' +
-      '.fw-dup-card input[type=radio]{margin-top:3px;accent-color:#E21413;flex:none}' +
-      '.fw-dup-card-bd{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:12.5px;color:#606266}' +
-      '.fw-dup-card-tt{font-size:13.5px;font-weight:600;color:#303133}' +
-      '.fw-dup-card-meta{display:flex;flex-wrap:wrap;gap:4px 12px}' +
       '@media(max-width:960px){.fw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fw-field.fw-span2,.fw-kv-span2{grid-column:1/-1}.fw-field.fw-row-start,.fw-kv-row-start{grid-column-start:auto}}' +
       '@media(max-width:640px){.fw-grid{grid-template-columns:1fr}}';
     document.head.appendChild(st);
@@ -2088,79 +2080,7 @@
           return;
         }
 
-        /* 场景一：未选择外勤对象 → 提交前主动查重 */
-        var dups = findDuplicateIntents(state.contact, state.phone);
-        if (dups.length) {
-          var pickedId = dups[0].id;
-          var listHtml = dups.map(function (c) {
-            var brandTxt = c.brand === '其他' && c.brandOther ? (c.brand + '（' + c.brandOther + '）') : (c.brand || '—');
-            var chTxt = Array.isArray(c.channels) && c.channels.length ? c.channels.join('、') : (c.channel || '—');
-            return '<label class="fw-dup-card' + (c.id === pickedId ? ' sel' : '') + '" data-dup-card="' + esc(c.id) + '">' +
-              '<input type="radio" name="fw-dup-pick" value="' + esc(c.id) + '"' + (c.id === pickedId ? ' checked' : '') + '>' +
-              '<span class="fw-dup-card-bd">' +
-                '<span class="fw-dup-card-tt">' + esc(c.name) + ' <span style="font-weight:400;color:#909399;font-size:12px">' + esc(c.code || '') + '</span></span>' +
-                '<span class="fw-dup-card-meta">' +
-                  '<span>联系人：' + esc(c.contact || '—') + '</span>' +
-                  '<span>联系电话：' + esc(c.phone || '—') + '</span>' +
-                  '<span>竞品品牌：' + esc(brandTxt) + '</span>' +
-                  '<span>拜访进度：' + esc(c.visitProgress || '—') + '</span>' +
-                  '<span>适用渠道：' + esc(chTxt) + '</span>' +
-                '</span>' +
-              '</span>' +
-            '</label>';
-          }).join('');
-          openModalBox({
-            title: '发现疑似重复意向客户',
-            wide: true,
-            html: '<div>检测到以下已有「意向客户（卫浴）」与本次填写的联系人或联系电话一致，请选择处理方式：</div>' +
-              '<div class="fw-dup-modal-list">' + listHtml + '</div>',
-            buttons: [
-              { label: '忽略重复，继续新建并关联', onClick: function () {
-                var newCust = createIntentCustomerFromState(state, chOut);
-                state.targetId = newCust.id;
-                state.targetName = newCust.name;
-                state.targetType = newCust.type;
-                state.targetRegion = newCust.region;
-                state.targetUnfiled = false;
-                done(buildOutput({
-                  updateCustomer: false,
-                  autoCreatedCustomer: true,
-                  linkedCustomerName: newCust.name
-                }));
-              }},
-              { label: '关联已有客户并更新', primary: true, onClick: function () {
-                var hit = findCustomer(pickedId) || dups[0];
-                state.targetId = hit.id;
-                state.targetName = hit.name;
-                state.targetType = hit.type;
-                state.targetRegion = hit.region;
-                state.targetUnfiled = false;
-                updateIntentCustomerFromState(hit, state, chOut);
-                done(buildOutput({
-                  updateCustomer: true,
-                  autoCreatedCustomer: false,
-                  linkedCustomerName: hit.name
-                }));
-              }}
-            ],
-            onMount: function (mask) {
-              mask.querySelectorAll('[data-dup-card]').forEach(function (card) {
-                card.onclick = function () {
-                  pickedId = card.getAttribute('data-dup-card');
-                  mask.querySelectorAll('[data-dup-card]').forEach(function (el) {
-                    var on = el.getAttribute('data-dup-card') === pickedId;
-                    el.classList.toggle('sel', on);
-                    var rd = el.querySelector('input[type=radio]');
-                    if (rd) rd.checked = on;
-                  });
-                };
-              });
-            }
-          });
-          return;
-        }
-
-        /* 未命中重复 → 自动创建意向客户并回写关联 */
+        /* 场景一：未选择外勤对象 → 不做查重弹窗拦截，直接自动创建意向客户并回写关联 */
         var created = createIntentCustomerFromState(state, chOut);
         state.targetId = created.id;
         state.targetName = created.name;
